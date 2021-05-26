@@ -1,0 +1,577 @@
+# {py:mod}`qalgebra.core.hilbert_space_algebra`
+
+```{py:module} qalgebra.core.hilbert_space_algebra
+```
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`HilbertSpace <qalgebra.core.hilbert_space_algebra.HilbertSpace>`
+  - ```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.HilbertSpace
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`LocalSpace <qalgebra.core.hilbert_space_algebra.LocalSpace>`
+  - ```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.LocalSpace
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`ProductSpace <qalgebra.core.hilbert_space_algebra.ProductSpace>`
+  - ```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.ProductSpace
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`FullSpace <qalgebra.core.hilbert_space_algebra.FullSpace>`
+  - ```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.FullSpace
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`TrivialSpace <qalgebra.core.hilbert_space_algebra.TrivialSpace>`
+  - ```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.TrivialSpace
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} HilbertSpace
+:canonical: qalgebra.core.hilbert_space_algebra.HilbertSpace
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.HilbertSpace
+:parser: myst
+```
+
+````{py:method} tensor(*others)
+:canonical: qalgebra.core.hilbert_space_algebra.HilbertSpace.tensor
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.HilbertSpace.tensor
+:parser: myst
+```
+
+````
+
+````{py:method} remove(other)
+:canonical: qalgebra.core.hilbert_space_algebra.HilbertSpace.remove
+:abstractmethod:
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.HilbertSpace.remove
+:parser: myst
+```
+
+````
+
+````{py:method} intersect(other)
+:canonical: qalgebra.core.hilbert_space_algebra.HilbertSpace.intersect
+:abstractmethod:
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.HilbertSpace.intersect
+:parser: myst
+```
+
+````
+
+````{py:property} local_factors
+:canonical: qalgebra.core.hilbert_space_algebra.HilbertSpace.local_factors
+:abstractmethod:
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.HilbertSpace.local_factors
+:parser: myst
+```
+
+````
+
+````{py:method} isdisjoint(other)
+:canonical: qalgebra.core.hilbert_space_algebra.HilbertSpace.isdisjoint
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.HilbertSpace.isdisjoint
+:parser: myst
+```
+
+````
+
+````{py:method} is_tensor_factor_of(other)
+:canonical: qalgebra.core.hilbert_space_algebra.HilbertSpace.is_tensor_factor_of
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.HilbertSpace.is_tensor_factor_of
+:parser: myst
+```
+
+````
+
+````{py:method} is_strict_tensor_factor_of(other)
+:canonical: qalgebra.core.hilbert_space_algebra.HilbertSpace.is_strict_tensor_factor_of
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.HilbertSpace.is_strict_tensor_factor_of
+:parser: myst
+```
+
+````
+
+````{py:property} dimension
+:canonical: qalgebra.core.hilbert_space_algebra.HilbertSpace.dimension
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.HilbertSpace.dimension
+:parser: myst
+```
+
+````
+
+````{py:property} has_basis
+:canonical: qalgebra.core.hilbert_space_algebra.HilbertSpace.has_basis
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.HilbertSpace.has_basis
+:parser: myst
+```
+
+````
+
+````{py:property} basis_states
+:canonical: qalgebra.core.hilbert_space_algebra.HilbertSpace.basis_states
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.HilbertSpace.basis_states
+:parser: myst
+```
+
+````
+
+````{py:method} basis_state(index_or_label)
+:canonical: qalgebra.core.hilbert_space_algebra.HilbertSpace.basis_state
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.HilbertSpace.basis_state
+:parser: myst
+```
+
+````
+
+````{py:property} basis_labels
+:canonical: qalgebra.core.hilbert_space_algebra.HilbertSpace.basis_labels
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.HilbertSpace.basis_labels
+:parser: myst
+```
+
+````
+
+````{py:method} is_strict_subfactor_of(other)
+:canonical: qalgebra.core.hilbert_space_algebra.HilbertSpace.is_strict_subfactor_of
+:abstractmethod:
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.HilbertSpace.is_strict_subfactor_of
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} LocalSpace(label, *, basis=None, dimension=None, local_identifiers=None, order_index=None)
+:canonical: qalgebra.core.hilbert_space_algebra.LocalSpace
+
+Bases: {py:obj}`qalgebra.core.hilbert_space_algebra.HilbertSpace`, {py:obj}`qalgebra.core.abstract_algebra.Expression`
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.LocalSpace
+:parser: myst
+```
+
+````{py:property} args
+:canonical: qalgebra.core.hilbert_space_algebra.LocalSpace.args
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.LocalSpace.args
+:parser: myst
+```
+
+````
+
+````{py:property} label
+:canonical: qalgebra.core.hilbert_space_algebra.LocalSpace.label
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.LocalSpace.label
+:parser: myst
+```
+
+````
+
+````{py:property} has_basis
+:canonical: qalgebra.core.hilbert_space_algebra.LocalSpace.has_basis
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.LocalSpace.has_basis
+:parser: myst
+```
+
+````
+
+````{py:property} basis_states
+:canonical: qalgebra.core.hilbert_space_algebra.LocalSpace.basis_states
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.LocalSpace.basis_states
+:parser: myst
+```
+
+````
+
+````{py:method} basis_state(index_or_label)
+:canonical: qalgebra.core.hilbert_space_algebra.LocalSpace.basis_state
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.LocalSpace.basis_state
+:parser: myst
+```
+
+````
+
+````{py:property} basis_labels
+:canonical: qalgebra.core.hilbert_space_algebra.LocalSpace.basis_labels
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.LocalSpace.basis_labels
+:parser: myst
+```
+
+````
+
+````{py:property} dimension
+:canonical: qalgebra.core.hilbert_space_algebra.LocalSpace.dimension
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.LocalSpace.dimension
+:parser: myst
+```
+
+````
+
+````{py:property} kwargs
+:canonical: qalgebra.core.hilbert_space_algebra.LocalSpace.kwargs
+
+````
+
+````{py:property} minimal_kwargs
+:canonical: qalgebra.core.hilbert_space_algebra.LocalSpace.minimal_kwargs
+
+````
+
+````{py:method} remove(other)
+:canonical: qalgebra.core.hilbert_space_algebra.LocalSpace.remove
+
+````
+
+````{py:method} intersect(other)
+:canonical: qalgebra.core.hilbert_space_algebra.LocalSpace.intersect
+
+````
+
+````{py:property} local_factors
+:canonical: qalgebra.core.hilbert_space_algebra.LocalSpace.local_factors
+
+````
+
+````{py:method} is_strict_subfactor_of(other)
+:canonical: qalgebra.core.hilbert_space_algebra.LocalSpace.is_strict_subfactor_of
+
+````
+
+````{py:method} next_basis_label_or_index(label_or_index, n=1)
+:canonical: qalgebra.core.hilbert_space_algebra.LocalSpace.next_basis_label_or_index
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.LocalSpace.next_basis_label_or_index
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} ProductSpace(*local_spaces)
+:canonical: qalgebra.core.hilbert_space_algebra.ProductSpace
+
+Bases: {py:obj}`qalgebra.core.hilbert_space_algebra.HilbertSpace`, {py:obj}`qalgebra.core.abstract_algebra.Operation`
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.ProductSpace
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.hilbert_space_algebra.ProductSpace.simplifications
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.ProductSpace.simplifications
+:parser: myst
+```
+
+````
+
+````{py:method} create(*local_spaces)
+:canonical: qalgebra.core.hilbert_space_algebra.ProductSpace.create
+:classmethod:
+
+````
+
+````{py:property} has_basis
+:canonical: qalgebra.core.hilbert_space_algebra.ProductSpace.has_basis
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.ProductSpace.has_basis
+:parser: myst
+```
+
+````
+
+````{py:property} basis_states
+:canonical: qalgebra.core.hilbert_space_algebra.ProductSpace.basis_states
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.ProductSpace.basis_states
+:parser: myst
+```
+
+````
+
+````{py:property} basis_labels
+:canonical: qalgebra.core.hilbert_space_algebra.ProductSpace.basis_labels
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.ProductSpace.basis_labels
+:parser: myst
+```
+
+````
+
+````{py:method} basis_state(index_or_label)
+:canonical: qalgebra.core.hilbert_space_algebra.ProductSpace.basis_state
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.ProductSpace.basis_state
+:parser: myst
+```
+
+````
+
+````{py:property} dimension
+:canonical: qalgebra.core.hilbert_space_algebra.ProductSpace.dimension
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.ProductSpace.dimension
+:parser: myst
+```
+
+````
+
+````{py:method} remove(other)
+:canonical: qalgebra.core.hilbert_space_algebra.ProductSpace.remove
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.ProductSpace.remove
+:parser: myst
+```
+
+````
+
+````{py:property} local_factors
+:canonical: qalgebra.core.hilbert_space_algebra.ProductSpace.local_factors
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.ProductSpace.local_factors
+:parser: myst
+```
+
+````
+
+````{py:method} order_key(obj)
+:canonical: qalgebra.core.hilbert_space_algebra.ProductSpace.order_key
+:classmethod:
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.ProductSpace.order_key
+:parser: myst
+```
+
+````
+
+````{py:method} intersect(other)
+:canonical: qalgebra.core.hilbert_space_algebra.ProductSpace.intersect
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.ProductSpace.intersect
+:parser: myst
+```
+
+````
+
+````{py:method} is_strict_subfactor_of(other)
+:canonical: qalgebra.core.hilbert_space_algebra.ProductSpace.is_strict_subfactor_of
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.ProductSpace.is_strict_subfactor_of
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} FullSpace(*args, **kwargs)
+:canonical: qalgebra.core.hilbert_space_algebra.FullSpace
+
+Bases: {py:obj}`qalgebra.core.hilbert_space_algebra.HilbertSpace`, {py:obj}`qalgebra.core.abstract_algebra.Expression`
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.FullSpace
+:parser: myst
+```
+
+````{py:property} args
+:canonical: qalgebra.core.hilbert_space_algebra.FullSpace.args
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.FullSpace.args
+:parser: myst
+```
+
+````
+
+````{py:method} remove(other)
+:canonical: qalgebra.core.hilbert_space_algebra.FullSpace.remove
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.FullSpace.remove
+:parser: myst
+```
+
+````
+
+````{py:property} local_factors
+:canonical: qalgebra.core.hilbert_space_algebra.FullSpace.local_factors
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.FullSpace.local_factors
+:parser: myst
+```
+
+````
+
+````{py:method} intersect(other)
+:canonical: qalgebra.core.hilbert_space_algebra.FullSpace.intersect
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.FullSpace.intersect
+:parser: myst
+```
+
+````
+
+````{py:method} is_strict_subfactor_of(other)
+:canonical: qalgebra.core.hilbert_space_algebra.FullSpace.is_strict_subfactor_of
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.FullSpace.is_strict_subfactor_of
+:parser: myst
+```
+
+````
+
+````{py:property} label
+:canonical: qalgebra.core.hilbert_space_algebra.FullSpace.label
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.FullSpace.label
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} TrivialSpace(*args, **kwargs)
+:canonical: qalgebra.core.hilbert_space_algebra.TrivialSpace
+
+Bases: {py:obj}`qalgebra.core.hilbert_space_algebra.HilbertSpace`, {py:obj}`qalgebra.core.abstract_algebra.Expression`
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.TrivialSpace
+:parser: myst
+```
+
+````{py:property} args
+:canonical: qalgebra.core.hilbert_space_algebra.TrivialSpace.args
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.TrivialSpace.args
+:parser: myst
+```
+
+````
+
+````{py:property} dimension
+:canonical: qalgebra.core.hilbert_space_algebra.TrivialSpace.dimension
+
+````
+
+````{py:property} has_basis
+:canonical: qalgebra.core.hilbert_space_algebra.TrivialSpace.has_basis
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.TrivialSpace.has_basis
+:parser: myst
+```
+
+````
+
+````{py:property} basis_states
+:canonical: qalgebra.core.hilbert_space_algebra.TrivialSpace.basis_states
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.TrivialSpace.basis_states
+:parser: myst
+```
+
+````
+
+````{py:method} basis_state(index_or_label)
+:canonical: qalgebra.core.hilbert_space_algebra.TrivialSpace.basis_state
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.TrivialSpace.basis_state
+:parser: myst
+```
+
+````
+
+````{py:property} basis_labels
+:canonical: qalgebra.core.hilbert_space_algebra.TrivialSpace.basis_labels
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.TrivialSpace.basis_labels
+:parser: myst
+```
+
+````
+
+````{py:method} remove(other)
+:canonical: qalgebra.core.hilbert_space_algebra.TrivialSpace.remove
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.TrivialSpace.remove
+:parser: myst
+```
+
+````
+
+````{py:method} intersect(other)
+:canonical: qalgebra.core.hilbert_space_algebra.TrivialSpace.intersect
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.TrivialSpace.intersect
+:parser: myst
+```
+
+````
+
+````{py:property} local_factors
+:canonical: qalgebra.core.hilbert_space_algebra.TrivialSpace.local_factors
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.TrivialSpace.local_factors
+:parser: myst
+```
+
+````
+
+````{py:method} is_strict_subfactor_of(other)
+:canonical: qalgebra.core.hilbert_space_algebra.TrivialSpace.is_strict_subfactor_of
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.TrivialSpace.is_strict_subfactor_of
+:parser: myst
+```
+
+````
+
+````{py:property} label
+:canonical: qalgebra.core.hilbert_space_algebra.TrivialSpace.label
+
+```{autodoc2-docstring} qalgebra.core.hilbert_space_algebra.TrivialSpace.label
+:parser: myst
+```
+
+````
+
+`````

@@ -1,0 +1,146 @@
+# {py:mod}`qalgebra.library.fock_operators`
+
+```{py:module} qalgebra.library.fock_operators
+```
+
+```{autodoc2-docstring} qalgebra.library.fock_operators
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Destroy <qalgebra.library.fock_operators.Destroy>`
+  - ```{autodoc2-docstring} qalgebra.library.fock_operators.Destroy
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`Create <qalgebra.library.fock_operators.Create>`
+  - ```{autodoc2-docstring} qalgebra.library.fock_operators.Create
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`Phase <qalgebra.library.fock_operators.Phase>`
+  - ```{autodoc2-docstring} qalgebra.library.fock_operators.Phase
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`Displace <qalgebra.library.fock_operators.Displace>`
+  - ```{autodoc2-docstring} qalgebra.library.fock_operators.Displace
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`Squeeze <qalgebra.library.fock_operators.Squeeze>`
+  - ```{autodoc2-docstring} qalgebra.library.fock_operators.Squeeze
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} Destroy(*, hs)
+:canonical: qalgebra.library.fock_operators.Destroy
+
+Bases: {py:obj}`qalgebra.core.operator_algebra.LocalOperator`
+
+```{autodoc2-docstring} qalgebra.library.fock_operators.Destroy
+:parser: myst
+```
+
+````{py:property} identifier
+:canonical: qalgebra.library.fock_operators.Destroy.identifier
+
+```{autodoc2-docstring} qalgebra.library.fock_operators.Destroy.identifier
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} Create(*, hs)
+:canonical: qalgebra.library.fock_operators.Create
+
+Bases: {py:obj}`qalgebra.core.operator_algebra.LocalOperator`
+
+```{autodoc2-docstring} qalgebra.library.fock_operators.Create
+:parser: myst
+```
+
+````{py:property} identifier
+:canonical: qalgebra.library.fock_operators.Create.identifier
+
+```{autodoc2-docstring} qalgebra.library.fock_operators.Create.identifier
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} Phase(*args, hs)
+:canonical: qalgebra.library.fock_operators.Phase
+
+Bases: {py:obj}`qalgebra.core.operator_algebra.LocalOperator`
+
+```{autodoc2-docstring} qalgebra.library.fock_operators.Phase
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.library.fock_operators.Phase.simplifications
+
+```{autodoc2-docstring} qalgebra.library.fock_operators.Phase.simplifications
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} Displace(*args, hs)
+:canonical: qalgebra.library.fock_operators.Displace
+
+Bases: {py:obj}`qalgebra.core.operator_algebra.LocalOperator`
+
+```{autodoc2-docstring} qalgebra.library.fock_operators.Displace
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.library.fock_operators.Displace.simplifications
+
+```{autodoc2-docstring} qalgebra.library.fock_operators.Displace.simplifications
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} Squeeze(*args, hs)
+:canonical: qalgebra.library.fock_operators.Squeeze
+
+Bases: {py:obj}`qalgebra.core.operator_algebra.LocalOperator`
+
+```{autodoc2-docstring} qalgebra.library.fock_operators.Squeeze
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.library.fock_operators.Squeeze.simplifications
+
+```{autodoc2-docstring} qalgebra.library.fock_operators.Squeeze.simplifications
+:parser: myst
+```
+
+````
+
+`````

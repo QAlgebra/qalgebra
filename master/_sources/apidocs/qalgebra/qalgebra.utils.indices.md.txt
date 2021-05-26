@@ -1,0 +1,453 @@
+# {py:mod}`qalgebra.utils.indices`
+
+```{py:module} qalgebra.utils.indices
+```
+
+```{autodoc2-docstring} qalgebra.utils.indices
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`IdxSym <qalgebra.utils.indices.IdxSym>`
+  - ```{autodoc2-docstring} qalgebra.utils.indices.IdxSym
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`IntIndex <qalgebra.utils.indices.IntIndex>`
+  - ```{autodoc2-docstring} qalgebra.utils.indices.IntIndex
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`FockIndex <qalgebra.utils.indices.FockIndex>`
+  - ```{autodoc2-docstring} qalgebra.utils.indices.FockIndex
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`StrLabel <qalgebra.utils.indices.StrLabel>`
+  - ```{autodoc2-docstring} qalgebra.utils.indices.StrLabel
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`FockLabel <qalgebra.utils.indices.FockLabel>`
+  - ```{autodoc2-docstring} qalgebra.utils.indices.FockLabel
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`SpinIndex <qalgebra.utils.indices.SpinIndex>`
+  - ```{autodoc2-docstring} qalgebra.utils.indices.SpinIndex
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`IndexOverList <qalgebra.utils.indices.IndexOverList>`
+  - ```{autodoc2-docstring} qalgebra.utils.indices.IndexOverList
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`IndexOverRange <qalgebra.utils.indices.IndexOverRange>`
+  - ```{autodoc2-docstring} qalgebra.utils.indices.IndexOverRange
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`IndexOverFockSpace <qalgebra.utils.indices.IndexOverFockSpace>`
+  - ```{autodoc2-docstring} qalgebra.utils.indices.IndexOverFockSpace
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} IdxSym
+:canonical: qalgebra.utils.indices.IdxSym
+
+Bases: {py:obj}`sympy.Symbol`
+
+```{autodoc2-docstring} qalgebra.utils.indices.IdxSym
+:parser: myst
+```
+
+````{py:attribute} is_finite
+:canonical: qalgebra.utils.indices.IdxSym.is_finite
+
+```{autodoc2-docstring} qalgebra.utils.indices.IdxSym.is_finite
+:parser: myst
+```
+
+````
+
+````{py:attribute} is_Symbol
+:canonical: qalgebra.utils.indices.IdxSym.is_Symbol
+
+```{autodoc2-docstring} qalgebra.utils.indices.IdxSym.is_Symbol
+:parser: myst
+```
+
+````
+
+````{py:attribute} is_symbol
+:canonical: qalgebra.utils.indices.IdxSym.is_symbol
+
+```{autodoc2-docstring} qalgebra.utils.indices.IdxSym.is_symbol
+:parser: myst
+```
+
+````
+
+````{py:attribute} is_Atom
+:canonical: qalgebra.utils.indices.IdxSym.is_Atom
+
+```{autodoc2-docstring} qalgebra.utils.indices.IdxSym.is_Atom
+:parser: myst
+```
+
+````
+
+````{py:method} sort_key(order=None)
+:canonical: qalgebra.utils.indices.IdxSym.sort_key
+
+```{autodoc2-docstring} qalgebra.utils.indices.IdxSym.sort_key
+:parser: myst
+```
+
+````
+
+````{py:property} primed
+:canonical: qalgebra.utils.indices.IdxSym.primed
+
+```{autodoc2-docstring} qalgebra.utils.indices.IdxSym.primed
+:parser: myst
+```
+
+````
+
+````{py:method} incr_primed(incr=1)
+:canonical: qalgebra.utils.indices.IdxSym.incr_primed
+
+```{autodoc2-docstring} qalgebra.utils.indices.IdxSym.incr_primed
+:parser: myst
+```
+
+````
+
+````{py:property} prime
+:canonical: qalgebra.utils.indices.IdxSym.prime
+
+```{autodoc2-docstring} qalgebra.utils.indices.IdxSym.prime
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:class} IntIndex
+:canonical: qalgebra.utils.indices.IntIndex
+
+Bases: {py:obj}`qalgebra.utils.indices.SymbolicLabelBase`
+
+```{autodoc2-docstring} qalgebra.utils.indices.IntIndex
+:parser: myst
+```
+
+````
+
+`````{py:class} FockIndex
+:canonical: qalgebra.utils.indices.FockIndex
+
+Bases: {py:obj}`qalgebra.utils.indices.IntIndex`
+
+```{autodoc2-docstring} qalgebra.utils.indices.FockIndex
+:parser: myst
+```
+
+````{py:property} fock_index
+:canonical: qalgebra.utils.indices.FockIndex.fock_index
+
+```{autodoc2-docstring} qalgebra.utils.indices.FockIndex.fock_index
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:class} StrLabel
+:canonical: qalgebra.utils.indices.StrLabel
+
+Bases: {py:obj}`qalgebra.utils.indices.SymbolicLabelBase`
+
+```{autodoc2-docstring} qalgebra.utils.indices.StrLabel
+:parser: myst
+```
+
+````
+
+`````{py:class} FockLabel
+:canonical: qalgebra.utils.indices.FockLabel
+
+Bases: {py:obj}`qalgebra.utils.indices.StrLabel`
+
+```{autodoc2-docstring} qalgebra.utils.indices.FockLabel
+:parser: myst
+```
+
+````{py:attribute} hs
+:canonical: qalgebra.utils.indices.FockLabel.hs
+
+```{autodoc2-docstring} qalgebra.utils.indices.FockLabel.hs
+:parser: myst
+```
+
+````
+
+````{py:property} fock_index
+:canonical: qalgebra.utils.indices.FockLabel.fock_index
+
+```{autodoc2-docstring} qalgebra.utils.indices.FockLabel.fock_index
+:parser: myst
+```
+
+````
+
+````{py:method} substitute(var_map)
+:canonical: qalgebra.utils.indices.FockLabel.substitute
+
+```{autodoc2-docstring} qalgebra.utils.indices.FockLabel.substitute
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} SpinIndex
+:canonical: qalgebra.utils.indices.SpinIndex
+
+Bases: {py:obj}`qalgebra.utils.indices.StrLabel`
+
+```{autodoc2-docstring} qalgebra.utils.indices.SpinIndex
+:parser: myst
+```
+
+````{py:attribute} hs
+:canonical: qalgebra.utils.indices.SpinIndex.hs
+
+```{autodoc2-docstring} qalgebra.utils.indices.SpinIndex.hs
+:parser: myst
+```
+
+````
+
+````{py:property} fock_index
+:canonical: qalgebra.utils.indices.SpinIndex.fock_index
+
+```{autodoc2-docstring} qalgebra.utils.indices.SpinIndex.fock_index
+:parser: myst
+```
+
+````
+
+````{py:method} substitute(var_map)
+:canonical: qalgebra.utils.indices.SpinIndex.substitute
+
+```{autodoc2-docstring} qalgebra.utils.indices.SpinIndex.substitute
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} IndexOverList
+:canonical: qalgebra.utils.indices.IndexOverList
+
+Bases: {py:obj}`qalgebra.utils.indices.IndexRangeBase`
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverList
+:parser: myst
+```
+
+````{py:attribute} values
+:canonical: qalgebra.utils.indices.IndexOverList.values
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverList.values
+:parser: myst
+```
+
+````
+
+````{py:property} free_symbols
+:canonical: qalgebra.utils.indices.IndexOverList.free_symbols
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverList.free_symbols
+:parser: myst
+```
+
+````
+
+````{py:method} iter()
+:canonical: qalgebra.utils.indices.IndexOverList.iter
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverList.iter
+:parser: myst
+```
+
+````
+
+````{py:method} substitute(var_map)
+:canonical: qalgebra.utils.indices.IndexOverList.substitute
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverList.substitute
+:parser: myst
+```
+
+````
+
+````{py:method} piecewise_one(expr)
+:canonical: qalgebra.utils.indices.IndexOverList.piecewise_one
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverList.piecewise_one
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} IndexOverRange
+:canonical: qalgebra.utils.indices.IndexOverRange
+
+Bases: {py:obj}`qalgebra.utils.indices.IndexRangeBase`
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverRange
+:parser: myst
+```
+
+````{py:attribute} start_from
+:canonical: qalgebra.utils.indices.IndexOverRange.start_from
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverRange.start_from
+:parser: myst
+```
+
+````
+
+````{py:attribute} to
+:canonical: qalgebra.utils.indices.IndexOverRange.to
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverRange.to
+:parser: myst
+```
+
+````
+
+````{py:attribute} step
+:canonical: qalgebra.utils.indices.IndexOverRange.step
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverRange.step
+:parser: myst
+```
+
+````
+
+````{py:method} iter()
+:canonical: qalgebra.utils.indices.IndexOverRange.iter
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverRange.iter
+:parser: myst
+```
+
+````
+
+````{py:property} range
+:canonical: qalgebra.utils.indices.IndexOverRange.range
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverRange.range
+:parser: myst
+```
+
+````
+
+````{py:method} substitute(var_map)
+:canonical: qalgebra.utils.indices.IndexOverRange.substitute
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverRange.substitute
+:parser: myst
+```
+
+````
+
+````{py:method} piecewise_one(expr)
+:canonical: qalgebra.utils.indices.IndexOverRange.piecewise_one
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverRange.piecewise_one
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} IndexOverFockSpace
+:canonical: qalgebra.utils.indices.IndexOverFockSpace
+
+Bases: {py:obj}`qalgebra.utils.indices.IndexRangeBase`
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverFockSpace
+:parser: myst
+```
+
+````{py:attribute} hs
+:canonical: qalgebra.utils.indices.IndexOverFockSpace.hs
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverFockSpace.hs
+:parser: myst
+```
+
+````
+
+````{py:property} free_symbols
+:canonical: qalgebra.utils.indices.IndexOverFockSpace.free_symbols
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverFockSpace.free_symbols
+:parser: myst
+```
+
+````
+
+````{py:method} iter()
+:canonical: qalgebra.utils.indices.IndexOverFockSpace.iter
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverFockSpace.iter
+:parser: myst
+```
+
+````
+
+````{py:method} substitute(var_map)
+:canonical: qalgebra.utils.indices.IndexOverFockSpace.substitute
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverFockSpace.substitute
+:parser: myst
+```
+
+````
+
+````{py:method} piecewise_one(expr)
+:canonical: qalgebra.utils.indices.IndexOverFockSpace.piecewise_one
+
+```{autodoc2-docstring} qalgebra.utils.indices.IndexOverFockSpace.piecewise_one
+:parser: myst
+```
+
+````
+
+`````

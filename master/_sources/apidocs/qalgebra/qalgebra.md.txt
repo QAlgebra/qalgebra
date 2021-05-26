@@ -1,0 +1,34 @@
+# {py:mod}`qalgebra`
+
+```{py:module} qalgebra
+```
+
+```{autodoc2-docstring} qalgebra
+:parser: myst
+:allowtitles:
+```
+
+## Package Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`init_algebra <qalgebra.init_algebra>`
+  - ```{autodoc2-docstring} qalgebra.init_algebra
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} init_algebra(*, default_hs_cls='LocalSpace')
+:canonical: qalgebra.init_algebra
+
+```{autodoc2-docstring} qalgebra.init_algebra
+:parser: myst
+```
+````

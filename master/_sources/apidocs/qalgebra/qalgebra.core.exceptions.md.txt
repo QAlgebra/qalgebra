@@ -1,0 +1,145 @@
+# {py:mod}`qalgebra.core.exceptions`
+
+```{py:module} qalgebra.core.exceptions
+```
+
+```{autodoc2-docstring} qalgebra.core.exceptions
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### API
+
+````{py:exception} AlgebraException()
+:canonical: qalgebra.core.exceptions.AlgebraException
+
+Bases: {py:obj}`Exception`
+
+```{autodoc2-docstring} qalgebra.core.exceptions.AlgebraException
+:parser: myst
+```
+
+````
+
+````{py:exception} AlgebraError()
+:canonical: qalgebra.core.exceptions.AlgebraError
+
+Bases: {py:obj}`ValueError`
+
+```{autodoc2-docstring} qalgebra.core.exceptions.AlgebraError
+:parser: myst
+```
+
+````
+
+````{py:exception} InfiniteSumError()
+:canonical: qalgebra.core.exceptions.InfiniteSumError
+
+Bases: {py:obj}`qalgebra.core.exceptions.AlgebraError`
+
+```{autodoc2-docstring} qalgebra.core.exceptions.InfiniteSumError
+:parser: myst
+```
+
+````
+
+````{py:exception} IndexValueError()
+:canonical: qalgebra.core.exceptions.IndexValueError
+
+Bases: {py:obj}`qalgebra.core.exceptions.AlgebraError`
+
+```{autodoc2-docstring} qalgebra.core.exceptions.IndexValueError
+:parser: myst
+```
+
+````
+
+````{py:exception} CannotSimplify()
+:canonical: qalgebra.core.exceptions.CannotSimplify
+
+Bases: {py:obj}`qalgebra.core.exceptions.AlgebraException`
+
+```{autodoc2-docstring} qalgebra.core.exceptions.CannotSimplify
+:parser: myst
+```
+
+````
+
+````{py:exception} BasisNotSetError()
+:canonical: qalgebra.core.exceptions.BasisNotSetError
+
+Bases: {py:obj}`qalgebra.core.exceptions.AlgebraError`
+
+```{autodoc2-docstring} qalgebra.core.exceptions.BasisNotSetError
+:parser: myst
+```
+
+````
+
+````{py:exception} UnequalSpaces()
+:canonical: qalgebra.core.exceptions.UnequalSpaces
+
+Bases: {py:obj}`qalgebra.core.exceptions.AlgebraError`
+
+```{autodoc2-docstring} qalgebra.core.exceptions.UnequalSpaces
+:parser: myst
+```
+
+````
+
+````{py:exception} OverlappingSpaces()
+:canonical: qalgebra.core.exceptions.OverlappingSpaces
+
+Bases: {py:obj}`qalgebra.core.exceptions.AlgebraError`
+
+```{autodoc2-docstring} qalgebra.core.exceptions.OverlappingSpaces
+:parser: myst
+```
+
+````
+
+````{py:exception} SpaceTooLargeError()
+:canonical: qalgebra.core.exceptions.SpaceTooLargeError
+
+Bases: {py:obj}`qalgebra.core.exceptions.AlgebraError`
+
+```{autodoc2-docstring} qalgebra.core.exceptions.SpaceTooLargeError
+:parser: myst
+```
+
+````
+
+````{py:exception} CannotSymbolicallyDiagonalize()
+:canonical: qalgebra.core.exceptions.CannotSymbolicallyDiagonalize
+
+Bases: {py:obj}`qalgebra.core.exceptions.AlgebraException`
+
+```{autodoc2-docstring} qalgebra.core.exceptions.CannotSymbolicallyDiagonalize
+:parser: myst
+```
+
+````
+
+````{py:exception} NonSquareMatrix()
+:canonical: qalgebra.core.exceptions.NonSquareMatrix
+
+Bases: {py:obj}`qalgebra.core.exceptions.AlgebraError`
+
+```{autodoc2-docstring} qalgebra.core.exceptions.NonSquareMatrix
+:parser: myst
+```
+
+````
+
+````{py:exception} NoConjugateMatrix()
+:canonical: qalgebra.core.exceptions.NoConjugateMatrix
+
+Bases: {py:obj}`qalgebra.core.exceptions.AlgebraError`
+
+```{autodoc2-docstring} qalgebra.core.exceptions.NoConjugateMatrix
+:parser: myst
+```
+
+````

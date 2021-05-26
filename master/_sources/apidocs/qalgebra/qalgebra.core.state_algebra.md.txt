@@ -1,0 +1,640 @@
+# {py:mod}`qalgebra.core.state_algebra`
+
+```{py:module} qalgebra.core.state_algebra
+```
+
+```{autodoc2-docstring} qalgebra.core.state_algebra
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`BasisKet <qalgebra.core.state_algebra.BasisKet>`
+  - ```{autodoc2-docstring} qalgebra.core.state_algebra.BasisKet
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`Bra <qalgebra.core.state_algebra.Bra>`
+  - ```{autodoc2-docstring} qalgebra.core.state_algebra.Bra
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`BraKet <qalgebra.core.state_algebra.BraKet>`
+  - ```{autodoc2-docstring} qalgebra.core.state_algebra.BraKet
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`CoherentStateKet <qalgebra.core.state_algebra.CoherentStateKet>`
+  - ```{autodoc2-docstring} qalgebra.core.state_algebra.CoherentStateKet
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`State <qalgebra.core.state_algebra.State>`
+  - ```{autodoc2-docstring} qalgebra.core.state_algebra.State
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`KetBra <qalgebra.core.state_algebra.KetBra>`
+  - ```{autodoc2-docstring} qalgebra.core.state_algebra.KetBra
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`KetPlus <qalgebra.core.state_algebra.KetPlus>`
+  - ```{autodoc2-docstring} qalgebra.core.state_algebra.KetPlus
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`KetSymbol <qalgebra.core.state_algebra.KetSymbol>`
+  - ```{autodoc2-docstring} qalgebra.core.state_algebra.KetSymbol
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`LocalKet <qalgebra.core.state_algebra.LocalKet>`
+  - ```{autodoc2-docstring} qalgebra.core.state_algebra.LocalKet
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`OperatorTimesKet <qalgebra.core.state_algebra.OperatorTimesKet>`
+  - ```{autodoc2-docstring} qalgebra.core.state_algebra.OperatorTimesKet
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`ScalarTimesKet <qalgebra.core.state_algebra.ScalarTimesKet>`
+  - ```{autodoc2-docstring} qalgebra.core.state_algebra.ScalarTimesKet
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`TensorKet <qalgebra.core.state_algebra.TensorKet>`
+  - ```{autodoc2-docstring} qalgebra.core.state_algebra.TensorKet
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`TrivialKet <qalgebra.core.state_algebra.TrivialKet>`
+  - ```{autodoc2-docstring} qalgebra.core.state_algebra.TrivialKet
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`ZeroKet <qalgebra.core.state_algebra.ZeroKet>`
+  - ```{autodoc2-docstring} qalgebra.core.state_algebra.ZeroKet
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`KetIndexedSum <qalgebra.core.state_algebra.KetIndexedSum>`
+  - ```{autodoc2-docstring} qalgebra.core.state_algebra.KetIndexedSum
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`StateDerivative <qalgebra.core.state_algebra.StateDerivative>`
+  - ```{autodoc2-docstring} qalgebra.core.state_algebra.StateDerivative
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} BasisKet(label_or_index, *, hs)
+:canonical: qalgebra.core.state_algebra.BasisKet
+
+Bases: {py:obj}`qalgebra.core.state_algebra.LocalKet`, {py:obj}`qalgebra.core.state_algebra.KetSymbol`
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.BasisKet
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.state_algebra.BasisKet.simplifications
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.BasisKet.simplifications
+:parser: myst
+```
+
+````
+
+````{py:property} args
+:canonical: qalgebra.core.state_algebra.BasisKet.args
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.BasisKet.args
+:parser: myst
+```
+
+````
+
+````{py:property} index
+:canonical: qalgebra.core.state_algebra.BasisKet.index
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.BasisKet.index
+:parser: myst
+```
+
+````
+
+````{py:method} next(n=1)
+:canonical: qalgebra.core.state_algebra.BasisKet.next
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.BasisKet.next
+:parser: myst
+```
+
+````
+
+````{py:method} prev(n=1)
+:canonical: qalgebra.core.state_algebra.BasisKet.prev
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.BasisKet.prev
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} Bra(ket)
+:canonical: qalgebra.core.state_algebra.Bra
+
+Bases: {py:obj}`qalgebra.core.state_algebra.State`, {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumAdjoint`
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.Bra
+:parser: myst
+```
+
+````{py:property} ket
+:canonical: qalgebra.core.state_algebra.Bra.ket
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.Bra.ket
+:parser: myst
+```
+
+````
+
+````{py:property} bra
+:canonical: qalgebra.core.state_algebra.Bra.bra
+
+````
+
+````{py:attribute} operand
+:canonical: qalgebra.core.state_algebra.Bra.operand
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.Bra.operand
+:parser: myst
+```
+
+````
+
+````{py:property} isket
+:canonical: qalgebra.core.state_algebra.Bra.isket
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.Bra.isket
+:parser: myst
+```
+
+````
+
+````{py:property} isbra
+:canonical: qalgebra.core.state_algebra.Bra.isbra
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.Bra.isbra
+:parser: myst
+```
+
+````
+
+````{py:property} label
+:canonical: qalgebra.core.state_algebra.Bra.label
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.Bra.label
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} BraKet(bra, ket)
+:canonical: qalgebra.core.state_algebra.BraKet
+
+Bases: {py:obj}`qalgebra.core.scalar_algebra.ScalarExpression`, {py:obj}`qalgebra.core.abstract_algebra.Operation`
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.BraKet
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.state_algebra.BraKet.simplifications
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.BraKet.simplifications
+:parser: myst
+```
+
+````
+
+````{py:property} ket
+:canonical: qalgebra.core.state_algebra.BraKet.ket
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.BraKet.ket
+:parser: myst
+```
+
+````
+
+````{py:property} bra
+:canonical: qalgebra.core.state_algebra.BraKet.bra
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.BraKet.bra
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} CoherentStateKet(ampl, *, hs)
+:canonical: qalgebra.core.state_algebra.CoherentStateKet
+
+Bases: {py:obj}`qalgebra.core.state_algebra.LocalKet`
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.CoherentStateKet
+:parser: myst
+```
+
+````{py:property} args
+:canonical: qalgebra.core.state_algebra.CoherentStateKet.args
+
+````
+
+````{py:property} ampl
+:canonical: qalgebra.core.state_algebra.CoherentStateKet.ampl
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.CoherentStateKet.ampl
+:parser: myst
+```
+
+````
+
+````{py:method} to_fock_representation(index_symbol='n', max_terms=None)
+:canonical: qalgebra.core.state_algebra.CoherentStateKet.to_fock_representation
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.CoherentStateKet.to_fock_representation
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} State(*args, **kwargs)
+:canonical: qalgebra.core.state_algebra.State
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumExpression`
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.State
+:parser: myst
+```
+
+````{py:property} isket
+:canonical: qalgebra.core.state_algebra.State.isket
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.State.isket
+:parser: myst
+```
+
+````
+
+````{py:property} isbra
+:canonical: qalgebra.core.state_algebra.State.isbra
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.State.isbra
+:parser: myst
+```
+
+````
+
+````{py:property} bra
+:canonical: qalgebra.core.state_algebra.State.bra
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.State.bra
+:parser: myst
+```
+
+````
+
+````{py:property} ket
+:canonical: qalgebra.core.state_algebra.State.ket
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.State.ket
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} KetBra(ket, bra)
+:canonical: qalgebra.core.state_algebra.KetBra
+
+Bases: {py:obj}`qalgebra.core.operator_algebra.Operator`, {py:obj}`qalgebra.core.abstract_algebra.Operation`
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.KetBra
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.state_algebra.KetBra.simplifications
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.KetBra.simplifications
+:parser: myst
+```
+
+````
+
+````{py:property} ket
+:canonical: qalgebra.core.state_algebra.KetBra.ket
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.KetBra.ket
+:parser: myst
+```
+
+````
+
+````{py:property} bra
+:canonical: qalgebra.core.state_algebra.KetBra.bra
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.KetBra.bra
+:parser: myst
+```
+
+````
+
+````{py:property} space
+:canonical: qalgebra.core.state_algebra.KetBra.space
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.KetBra.space
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} KetPlus(*operands)
+:canonical: qalgebra.core.state_algebra.KetPlus
+
+Bases: {py:obj}`qalgebra.core.state_algebra.State`, {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumPlus`
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.KetPlus
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.state_algebra.KetPlus.simplifications
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.KetPlus.simplifications
+:parser: myst
+```
+
+````
+
+````{py:attribute} order_key
+:canonical: qalgebra.core.state_algebra.KetPlus.order_key
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.KetPlus.order_key
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:class} KetSymbol(label, *sym_args, hs)
+:canonical: qalgebra.core.state_algebra.KetSymbol
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumSymbol`, {py:obj}`qalgebra.core.state_algebra.State`
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.KetSymbol
+:parser: myst
+```
+
+````
+
+`````{py:class} LocalKet(*args, hs)
+:canonical: qalgebra.core.state_algebra.LocalKet
+
+Bases: {py:obj}`qalgebra.core.state_algebra.State`
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.LocalKet
+:parser: myst
+```
+
+````{py:property} space
+:canonical: qalgebra.core.state_algebra.LocalKet.space
+
+````
+
+````{py:property} kwargs
+:canonical: qalgebra.core.state_algebra.LocalKet.kwargs
+
+````
+
+`````
+
+`````{py:class} OperatorTimesKet(operator, ket)
+:canonical: qalgebra.core.state_algebra.OperatorTimesKet
+
+Bases: {py:obj}`qalgebra.core.state_algebra.State`, {py:obj}`qalgebra.core.abstract_algebra.Operation`
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.OperatorTimesKet
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.state_algebra.OperatorTimesKet.simplifications
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.OperatorTimesKet.simplifications
+:parser: myst
+```
+
+````
+
+````{py:property} space
+:canonical: qalgebra.core.state_algebra.OperatorTimesKet.space
+
+````
+
+````{py:property} operator
+:canonical: qalgebra.core.state_algebra.OperatorTimesKet.operator
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.OperatorTimesKet.operator
+:parser: myst
+```
+
+````
+
+````{py:property} ket
+:canonical: qalgebra.core.state_algebra.OperatorTimesKet.ket
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.OperatorTimesKet.ket
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} ScalarTimesKet(coeff, term)
+:canonical: qalgebra.core.state_algebra.ScalarTimesKet
+
+Bases: {py:obj}`qalgebra.core.state_algebra.State`, {py:obj}`qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression`
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.ScalarTimesKet
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.state_algebra.ScalarTimesKet.simplifications
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.ScalarTimesKet.simplifications
+:parser: myst
+```
+
+````
+
+````{py:method} create(coeff, term)
+:canonical: qalgebra.core.state_algebra.ScalarTimesKet.create
+:classmethod:
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.ScalarTimesKet.create
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} TensorKet(*operands)
+:canonical: qalgebra.core.state_algebra.TensorKet
+
+Bases: {py:obj}`qalgebra.core.state_algebra.State`, {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumTimes`
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.TensorKet
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.state_algebra.TensorKet.simplifications
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.TensorKet.simplifications
+:parser: myst
+```
+
+````
+
+````{py:attribute} order_key
+:canonical: qalgebra.core.state_algebra.TensorKet.order_key
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.TensorKet.order_key
+:parser: myst
+```
+
+````
+
+````{py:method} create(*ops)
+:canonical: qalgebra.core.state_algebra.TensorKet.create
+:classmethod:
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.TensorKet.create
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} TrivialKet(*args, **kwargs)
+:canonical: qalgebra.core.state_algebra.TrivialKet
+
+Bases: {py:obj}`qalgebra.core.state_algebra.State`, {py:obj}`qalgebra.core.abstract_algebra.Expression`
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.TrivialKet
+:parser: myst
+```
+
+````{py:property} space
+:canonical: qalgebra.core.state_algebra.TrivialKet.space
+
+````
+
+````{py:property} args
+:canonical: qalgebra.core.state_algebra.TrivialKet.args
+
+````
+
+`````
+
+`````{py:class} ZeroKet(*args, **kwargs)
+:canonical: qalgebra.core.state_algebra.ZeroKet
+
+Bases: {py:obj}`qalgebra.core.state_algebra.State`, {py:obj}`qalgebra.core.abstract_algebra.Expression`
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.ZeroKet
+:parser: myst
+```
+
+````{py:property} space
+:canonical: qalgebra.core.state_algebra.ZeroKet.space
+
+````
+
+````{py:property} args
+:canonical: qalgebra.core.state_algebra.ZeroKet.args
+
+````
+
+`````
+
+`````{py:class} KetIndexedSum(term, *, ranges)
+:canonical: qalgebra.core.state_algebra.KetIndexedSum
+
+Bases: {py:obj}`qalgebra.core.state_algebra.State`, {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum`
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.KetIndexedSum
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.state_algebra.KetIndexedSum.simplifications
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.KetIndexedSum.simplifications
+:parser: myst
+```
+
+````
+
+````{py:method} create(term, *, ranges)
+:canonical: qalgebra.core.state_algebra.KetIndexedSum.create
+:classmethod:
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.KetIndexedSum.create
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:class} StateDerivative(op, *, derivs, vals=None)
+:canonical: qalgebra.core.state_algebra.StateDerivative
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumDerivative`, {py:obj}`qalgebra.core.state_algebra.State`
+
+```{autodoc2-docstring} qalgebra.core.state_algebra.StateDerivative
+:parser: myst
+```
+
+````

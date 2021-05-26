@@ -1,140 +1,85 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../../">
 <head>
-  <meta charset="utf-8">
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <title>qalgebra.convert.to_qutip &mdash; QAlgebra 0.2.0+dev (84ee789) documentation</title>
-  
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>qalgebra.convert.to_qutip &mdash; QAlgebra 0.2.0+dev (3ce70b3) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../../_static/mycss.css" type="text/css" />
 
   
-  <link rel="stylesheet" href="../../../_static/css/theme.css" type="text/css" />
-  <link rel="stylesheet" href="../../../_static/pygments.css" type="text/css" />
-  <link rel="stylesheet" href="../../../_static/copybutton.css" type="text/css" />
-  <link rel="stylesheet" href="../../../_static/mycss.css" type="text/css" />
-
-  
-  
-  
-  
-
-  
-  <!--[if lt IE 9]>
-    <script src="../../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
-  
-    
-      <script type="text/javascript" id="documentation_options" data-url_root="../../../" src="../../../_static/documentation_options.js"></script>
-        <script src="../../../_static/jquery.js"></script>
-        <script src="../../../_static/underscore.js"></script>
-        <script src="../../../_static/doctools.js"></script>
-        <script src="../../../_static/clipboard.min.js"></script>
-        <script src="../../../_static/copybutton.js"></script>
-        <script src="../../../_static/doctr-versions-menu.js"></script>
-        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-        <script async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js"></script>
-        <script type="text/x-mathjax-config">MathJax.Hub.Config({"extensions": ["tex2jax.js"], "jax": ["input/TeX", "output/SVG"], "TeX": {"extensions": ["AMSmath.js", "AMSsymbols.js"], "Macros": {"tr": ["{\\operatorname{tr}}", 0], "Tr": ["{\\operatorname{tr}}", 0], "diag": ["{\\operatorname{diag}}", 0], "abs": ["{\\operatorname{abs}}", 0], "pop": ["{\\operatorname{pop}}", 0], "SLH": ["{\\operatorname{SLH}}", 0], "aux": ["{\\text{aux}}", 0], "opt": ["{\\text{opt}}", 0], "tgt": ["{\\text{tgt}}", 0], "init": ["{\\text{init}}", 0], "lab": ["{\\text{lab}}", 0], "rwa": ["{\\text{rwa}}", 0], "fwhm": ["{\\text{fwhm}}", 0], "bra": ["{\\langle#1\\vert}", 1], "ket": ["{\\vert#1\\rangle}", 1], "Bra": ["{\\left\\langle#1\\right\\vert}", 1], "Braket": ["{\\left\\langle #1\\vphantom{#2} \\mid #2\\vphantom{#1}\\right\\rangle}", 2], "Ket": ["{\\left\\vert#1\\right\\rangle}", 1], "mat": ["{\\mathbf{#1}}", 1], "op": ["{\\hat{#1}}", 1], "Op": ["{\\hat{#1}}", 1], "dd": ["{\\,\\text{d}}", 0], "daggered": ["{^{\\dagger}}", 0], "transposed": ["{^{\\text{T}}}", 0], "Liouville": ["{\\mathcal{L}}", 0], "DynMap": ["{\\mathcal{E}}", 0], "identity": ["{\\mathbf{1}}", 0], "Norm": ["{\\lVert#1\\rVert}", 1], "Abs": ["{\\left\\vert#1\\right\\vert}", 1], "avg": ["{\\langle#1\\rangle}", 1], "Avg": ["{\\left\\langle#1\\right\\rangle}", 1], "AbsSq": ["{\\left\\vert#1\\right\\vert^2}", 1], "Re": ["{\\operatorname{Re}}", 0], "Im": ["{\\operatorname{Im}}", 0], "Real": ["{\\mathbb{R}}", 0], "Complex": ["{\\mathbb{C}}", 0], "Integer": ["{\\mathbb{N}}", 0]}}, "tex2jax": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "ignoreClass": "document", "processClass": "math|output_area"}})</script>
-    
-    <script type="text/javascript" src="../../../_static/js/theme.js"></script>
-
-    
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=4f6a3e49"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/docs-versions-menu.js?v=2187e224"></script>
+    <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
 </head>
 
-<body class="wy-body-for-nav">
-
-   
+<body class="wy-body-for-nav"> 
   <div class="wy-grid-for-nav">
-    
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
-          
+  <a href="../../../index.html" class="icon icon-home">
+    QAlgebra
+  </a>
 
-          
-            <a href="../../../index.html" class="icon icon-home" alt="Documentation Home"> QAlgebra
-          
-
-          
-          </a>
-
-          
-            
-            
-              <div class="version">
-                0.2.0+dev
-              </div>
-            
-          
-
-          
+  <div class="version">
+    v0.2.0+dev
+  </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" />
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
-
-          
-        </div>
-
-        
-        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
-          
-            
-            
-              
-            
-            
-              <p class="caption"><span class="caption-text">Getting Started</span></p>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../readme.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../readme.html#development">Development</a></li>
 </ul>
-<p class="caption"><span class="caption-text">Quantum Algebra</span></p>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../symbolic_algebra.html">Symbolic Algebra</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../printing.html">The Printing System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../library_structure.html">Library Structure</a></li>
 </ul>
-<p class="caption"><span class="caption-text">Development</span></p>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../contributing.html">Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../authors.html">Credits</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html">History</a></li>
-</ul>
-<p class="caption"><span class="caption-text">Reference</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../library_structure.html">Library Structure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../API/qalgebra.html">API of the QAlgebra package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Changelog</a></li>
 </ul>
 
-            
-          
         </div>
-        
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-
-      
-      <nav class="wy-nav-top" aria-label="top navigation">
-        
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="../../../index.html">QAlgebra</a>
-        
       </nav>
 
-
       <div class="wy-nav-content">
-        
         <div class="rst-content">
-        
           
 
 
@@ -181,26 +126,28 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-            
+             
   <h1>Source code for qalgebra.convert.to_qutip</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Conversion of QAlgebra expressions to qutip objects.</span>
-<span class="sd">&quot;&quot;&quot;</span>
-<span class="kn">import</span> <span class="nn">re</span>
-<span class="kn">from</span> <span class="nn">functools</span> <span class="kn">import</span> <span class="n">reduce</span>
+<span></span><span class="sd">"""Conversion of QAlgebra expressions to QuTiP objects."""</span>
 
-<span class="kn">from</span> <span class="nn">numpy</span> <span class="kn">import</span> <span class="n">arange</span>
-<span class="kn">from</span> <span class="nn">numpy</span> <span class="kn">import</span> <span class="n">cos</span> <span class="k">as</span> <span class="n">np_cos</span>
-<span class="kn">from</span> <span class="nn">numpy</span> <span class="kn">import</span> <span class="n">diag</span> <span class="k">as</span> <span class="n">np_diag</span>
-<span class="kn">from</span> <span class="nn">numpy</span> <span class="kn">import</span> <span class="n">sin</span> <span class="k">as</span> <span class="n">np_sin</span>
-<span class="kn">from</span> <span class="nn">scipy.linalg</span> <span class="kn">import</span> <span class="n">pinv</span><span class="p">,</span> <span class="n">svd</span>
-<span class="kn">from</span> <span class="nn">scipy.sparse</span> <span class="kn">import</span> <span class="n">csr_matrix</span>
-<span class="kn">from</span> <span class="nn">sympy</span> <span class="kn">import</span> <span class="n">symbols</span>
-<span class="kn">from</span> <span class="nn">sympy.utilities.lambdify</span> <span class="kn">import</span> <span class="n">lambdify</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">reduce</span>
 
-<span class="kn">from</span> <span class="nn">..core.abstract_algebra</span> <span class="kn">import</span> <span class="n">Operation</span>
-<span class="kn">from</span> <span class="nn">..core.exceptions</span> <span class="kn">import</span> <span class="n">AlgebraError</span>
-<span class="kn">from</span> <span class="nn">..core.hilbert_space_algebra</span> <span class="kn">import</span> <span class="n">TrivialSpace</span>
-<span class="kn">from</span> <span class="nn">..core.operator_algebra</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">arange</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">cos</span> <span class="k">as</span> <span class="n">np_cos</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">diag</span> <span class="k">as</span> <span class="n">np_diag</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">sin</span> <span class="k">as</span> <span class="n">np_sin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">pinv</span><span class="p">,</span> <span class="n">svd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">csr_matrix</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="kn">import</span> <span class="n">symbols</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sympy.utilities.lambdify</span><span class="w"> </span><span class="kn">import</span> <span class="n">lambdify</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core.abstract_algebra</span><span class="w"> </span><span class="kn">import</span> <span class="n">Operation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core.abstract_quantum_algebra</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuantumDerivative</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlgebraError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core.hilbert_space_algebra</span><span class="w"> </span><span class="kn">import</span> <span class="n">TrivialSpace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core.indexed_operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">IndexedSum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core.operator_algebra</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">Adjoint</span><span class="p">,</span>
     <span class="n">IdentityOperator</span><span class="p">,</span>
     <span class="n">LocalOperator</span><span class="p">,</span>
@@ -214,9 +161,19 @@
     <span class="n">ScalarTimesOperator</span><span class="p">,</span>
     <span class="n">ZeroOperator</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span> <span class="nn">..core.scalar_algebra</span> <span class="kn">import</span> <span class="n">ScalarValue</span><span class="p">,</span> <span class="n">is_scalar</span>
-<span class="kn">from</span> <span class="nn">..core.state_algebra</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core.scalar_algebra</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Scalar</span><span class="p">,</span>
+    <span class="n">ScalarDerivative</span><span class="p">,</span>
+    <span class="n">ScalarIndexedSum</span><span class="p">,</span>
+    <span class="n">ScalarPlus</span><span class="p">,</span>
+    <span class="n">ScalarPower</span><span class="p">,</span>
+    <span class="n">ScalarTimes</span><span class="p">,</span>
+    <span class="n">ScalarValue</span><span class="p">,</span>
+    <span class="n">is_scalar</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core.state_algebra</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">BasisKet</span><span class="p">,</span>
+    <span class="n">Bra</span><span class="p">,</span>
     <span class="n">BraKet</span><span class="p">,</span>
     <span class="n">CoherentStateKet</span><span class="p">,</span>
     <span class="n">KetBra</span><span class="p">,</span>
@@ -225,77 +182,147 @@
     <span class="n">ScalarTimesKet</span><span class="p">,</span>
     <span class="n">State</span><span class="p">,</span>
     <span class="n">TensorKet</span><span class="p">,</span>
+    <span class="n">TrivialKet</span><span class="p">,</span>
+    <span class="n">ZeroKet</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span> <span class="nn">..core.super_operator_algebra</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core.super_operator_algebra</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">IdentitySuperOperator</span><span class="p">,</span>
     <span class="n">ScalarTimesSuperOperator</span><span class="p">,</span>
     <span class="n">SPost</span><span class="p">,</span>
     <span class="n">SPre</span><span class="p">,</span>
+    <span class="n">SuperAdjoint</span><span class="p">,</span>
     <span class="n">SuperOperator</span><span class="p">,</span>
     <span class="n">SuperOperatorPlus</span><span class="p">,</span>
     <span class="n">SuperOperatorTimes</span><span class="p">,</span>
     <span class="n">SuperOperatorTimesOperator</span><span class="p">,</span>
     <span class="n">ZeroSuperOperator</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span> <span class="nn">..library.fock_operators</span> <span class="kn">import</span> <span class="n">Create</span><span class="p">,</span> <span class="n">Destroy</span><span class="p">,</span> <span class="n">Displace</span><span class="p">,</span> <span class="n">Phase</span><span class="p">,</span> <span class="n">Squeeze</span>
-<span class="kn">from</span> <span class="nn">..library.spin_algebra</span> <span class="kn">import</span> <span class="n">Jminus</span><span class="p">,</span> <span class="n">Jplus</span><span class="p">,</span> <span class="n">Jz</span>
-
+<span class="kn">from</span><span class="w"> </span><span class="nn">..library.fock_operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">Create</span><span class="p">,</span> <span class="n">Destroy</span><span class="p">,</span> <span class="n">Displace</span><span class="p">,</span> <span class="n">Phase</span><span class="p">,</span> <span class="n">Squeeze</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..library.spin_algebra</span><span class="w"> </span><span class="kn">import</span> <span class="n">Jminus</span><span class="p">,</span> <span class="n">Jplus</span><span class="p">,</span> <span class="n">Jz</span>
 
 <span class="k">try</span><span class="p">:</span>
-    <span class="kn">import</span> <span class="nn">qutip</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">qutip</span>
 <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
     <span class="c1"># we want QAlgebra to be importable even if qutip is not installed. In this</span>
-    <span class="c1"># case, and exception will occur when any of the qutip conversion routines</span>
+    <span class="c1"># case, an exception will occur when any of the qutip conversion routines</span>
     <span class="c1"># are called</span>
     <span class="k">pass</span>
 
 
 <span class="n">DENSE_DIMENSION_LIMIT</span> <span class="o">=</span> <span class="mi">1000</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;convert_to_qutip&#39;</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'convert_to_qutip'</span><span class="p">]</span>
 
 
-<div class="viewcode-block" id="convert_to_qutip"><a class="viewcode-back" href="../../../API/qalgebra.convert.to_qutip.html#qalgebra.convert.to_qutip.convert_to_qutip">[docs]</a><span class="k">def</span> <span class="nf">convert_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Convert a QAlgebra expression to a qutip object</span>
+<div class="viewcode-block" id="convert_to_qutip">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.convert.to_qutip.html#qalgebra.convert.to_qutip.convert_to_qutip">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">convert_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert a QAlgebra expression to a QuTiP object.</span>
 
-<span class="sd">    Args:</span>
-<span class="sd">        expr: a QAlgebra expression</span>
-<span class="sd">        full_space (HilbertSpace): The</span>
-<span class="sd">            Hilbert space in which `expr` is defined. If not given,</span>
-<span class="sd">            ``expr.space`` is used. The Hilbert space must have a well-defined</span>
-<span class="sd">            basis.</span>
-<span class="sd">        mapping (dict): A mapping of any (sub-)expression to either a</span>
-<span class="sd">            `quip.Qobj` directly, or to a callable that will convert the</span>
-<span class="sd">            expression into a `qutip.Qobj`. Useful for e.g. supplying objects</span>
-<span class="sd">            for symbols</span>
+<span class="sd">    Arguments:</span>
+
+<span class="sd">    - `expr`: A QAlgebra expression</span>
+<span class="sd">    - `full_space`: The {class}`.HilbertSpace` in which `expr` is defined. If</span>
+<span class="sd">      not given, `expr.space` is used. The Hilbert space must have a</span>
+<span class="sd">      well-defined basis.</span>
+<span class="sd">    - `mapping`: A dictionary that maps any (sub-)expression to either a</span>
+<span class="sd">      `qutip.Qobj` directly, or to a callable that will convert the expression</span>
+<span class="sd">      into a `qutip.Qobj`. Useful for, e.g., supplying objects for symbols.</span>
+<span class="sd">      A composite (sub-)expression must appear as a whole in `expr`, e.g.,</span>
+<span class="sd">      `A + B` in `(A + B) * C`, but not in `A + B + C`.</span>
+<span class="sd">      The `qutip.Qobj` must have one tensor factor for each local factor of the</span>
+<span class="sd">      Hilbert space of the (sub-)expression. It is extended to `full_space`</span>
+<span class="sd">      with an identity for each additional factor. An object that is only</span>
+<span class="sd">      used as a term in a sum may also have all the tensor factors of</span>
+<span class="sd">      `full_space` already.</span>
+<span class="sd">      A {class}`.Scalar`, or a SymPy symbol in a scalar, is mapped to a number,</span>
+<span class="sd">      or to a callable that returns a number.</span>
+<span class="sd">      A symbolic derivative, such as an {class}`.OperatorDerivative`, can only</span>
+<span class="sd">      be converted if the derivative or its adjoint is in the `mapping`. An</span>
+<span class="sd">      object for the operand does not determine the derivative.</span>
+
+<span class="sd">    Returns a `qutip.Qobj`.</span>
+
+<span class="sd">    A {class}`.Scalar` is converted to its numerical value times the identity</span>
+<span class="sd">    in `full_space`. Like for the {obj}`.IdentityOperator`, `full_space` must</span>
+<span class="sd">    be given. A {class}`.BraKet`, including one in the coefficient of an</span>
+<span class="sd">    operator, state, or superoperator, is evaluated as the inner product of the</span>
+<span class="sd">    converted states, in the Hilbert space of these states.</span>
+
+<span class="sd">    The rows and columns follow the order of the basis states in the Hilbert</span>
+<span class="sd">    space. For a {class}`.SpinSpace` with spin $s$, this is the order from the</span>
+<span class="sd">    lowest to the highest level: the diagonal of {class}`.Jz` runs from $-s$ to</span>
+<span class="sd">    $+s$. Note that this is the reverse of the order in QuTiP's own functions</span>
+<span class="sd">    for spin systems, such as `qutip.jmat` and `qutip.spin_state`.</span>
+
+<span class="sd">    A state in a Hilbert space smaller than `full_space` is extended with an</span>
+<span class="sd">    identity for each additional factor. The result is not a state, but the</span>
+<span class="sd">    operator that maps any state of the additional factors to its tensor</span>
+<span class="sd">    product with the given state. Accordingly, the {obj}`.TrivialKet` is</span>
+<span class="sd">    converted to the identity in `full_space`. The {obj}`.ZeroKet` is converted</span>
+<span class="sd">    to a state with only zeros in `full_space`. For both, `full_space` must be</span>
+<span class="sd">    given.</span>
+
+<span class="sd">    A {class}`.CoherentStateKet` is converted by applying the matrix of</span>
+<span class="sd">    {class}`.Displace` in the truncated Hilbert space to the vacuum state. The</span>
+<span class="sd">    result is normalized, but its coefficients differ from those of</span>
+<span class="sd">    {meth}`.CoherentStateKet.to_fock_representation` if the dimension is too</span>
+<span class="sd">    small for the amplitude. The same truncation applies to a {class}`.BraKet`</span>
+<span class="sd">    of coherent states.</span>
+
 <span class="sd">    Raises:</span>
-<span class="sd">        ValueError: if `expr` is not in `full_space`, or if `expr` cannot be</span>
-<span class="sd">            converted.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+
+<span class="sd">    - {exc}`ValueError`: if `expr` is not in `full_space`, if `expr` cannot be</span>
+<span class="sd">      converted, e.g., because of a symbol or derivative that is not in</span>
+<span class="sd">      `mapping`, or if an object from `mapping` has the wrong number of tensor</span>
+<span class="sd">      factors</span>
+<span class="sd">    - {exc}`TypeError`: if `expr` contains a scalar that is not numerical,</span>
+<span class="sd">      e.g., because of a symbol that is not in `mapping`, or if the `mapping`</span>
+<span class="sd">      for a scalar coefficient does not give a number</span>
+<span class="sd">    - {exc}`.AlgebraError`: if `full_space` is the {obj}`.TrivialSpace`</span>
+<span class="sd">    - {exc}`.InfiniteSumError`: if `expr` contains an indexed sum with</span>
+<span class="sd">      infinitely many terms, or with too many terms to write out</span>
+<span class="sd">    - {exc}`NotImplementedError`: if `expr` contains an</span>
+<span class="sd">      {class}`.OperatorTrace`, or a {class}`.PseudoInverse` or</span>
+<span class="sd">      {class}`.NullSpaceProjector` in a Hilbert space with a dimension larger</span>
+<span class="sd">      than 1000</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">full_space</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">full_space</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="o">.</span><span class="n">is_tensor_factor_of</span><span class="p">(</span><span class="n">full_space</span><span class="p">):</span>
+    <span class="c1"># The zero state is in any Hilbert space</span>
+    <span class="n">ket</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">ket</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Bra</span><span class="p">)</span> <span class="k">else</span> <span class="n">expr</span>
+    <span class="k">if</span> <span class="n">ket</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">ZeroKet</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="o">.</span><span class="n">is_tensor_factor_of</span><span class="p">(</span><span class="n">full_space</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;expr &#39;</span><span class="si">%s</span><span class="s2">&#39; must be in full_space </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">)</span>
+            <span class="s2">"expr '</span><span class="si">%s</span><span class="s2">' must be in full_space </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">)</span>
         <span class="p">)</span>
     <span class="k">if</span> <span class="n">full_space</span> <span class="o">==</span> <span class="n">TrivialSpace</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">AlgebraError</span><span class="p">(</span>
-            <span class="s2">&quot;Cannot convert object in TrivialSpace to qutip. &quot;</span>
-            <span class="s2">&quot;You may pass a non-trivial `full_space`&quot;</span>
+            <span class="s2">"Cannot convert object in TrivialSpace to qutip. "</span>
+            <span class="s2">"You may pass a non-trivial `full_space`"</span>
         <span class="p">)</span>
     <span class="k">if</span> <span class="n">mapping</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">expr</span> <span class="ow">in</span> <span class="n">mapping</span><span class="p">:</span>
-            <span class="n">ret</span> <span class="o">=</span> <span class="n">mapping</span><span class="p">[</span><span class="n">expr</span><span class="p">]</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ret</span><span class="p">,</span> <span class="n">qutip</span><span class="o">.</span><span class="n">Qobj</span><span class="p">):</span>
-                <span class="k">return</span> <span class="n">ret</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="k">assert</span> <span class="n">callable</span><span class="p">(</span><span class="n">ret</span><span class="p">)</span>
-                <span class="k">return</span> <span class="n">ret</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">expr</span> <span class="ow">is</span> <span class="n">IdentityOperator</span><span class="p">:</span>
+            <span class="n">ret</span> <span class="o">=</span> <span class="n">_get_mapped_object</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ret</span><span class="p">,</span> <span class="n">qutip</span><span class="o">.</span><span class="n">Qobj</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Scalar</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">_extend_to_full_space</span><span class="p">(</span><span class="n">ret</span><span class="p">,</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">full_space</span><span class="p">)</span>
+            <span class="n">expr</span> <span class="o">=</span> <span class="n">ScalarValue</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">ret</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Scalar</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_convert_scalar</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span> <span class="o">*</span> <span class="n">convert_to_qutip</span><span class="p">(</span>
+            <span class="n">IdentityOperator</span><span class="p">,</span> <span class="n">full_space</span>
+        <span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">QuantumDerivative</span><span class="p">):</span>
+        <span class="n">adjoint</span> <span class="o">=</span> <span class="n">_get_mapped_adjoint</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">adjoint</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">IndexedSum</span><span class="p">):</span>
+        <span class="c1"># The product of an indexed sum of scalars with an operator or state</span>
+        <span class="c1"># may be an indexed sum of operators or states</span>
+        <span class="n">explicit_sum</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">doit</span><span class="p">(</span><span class="n">classes</span><span class="o">=</span><span class="p">[</span><span class="n">IndexedSum</span><span class="p">],</span> <span class="n">recursive</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">explicit_sum</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">expr</span> <span class="ow">is</span> <span class="n">IdentityOperator</span><span class="p">:</span>
         <span class="n">local_spaces</span> <span class="o">=</span> <span class="n">full_space</span><span class="o">.</span><span class="n">local_factors</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">local_spaces</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;full_space </span><span class="si">%s</span><span class="s2"> does not have local factors&quot;</span> <span class="o">%</span> <span class="n">full_space</span>
+                <span class="s2">"full_space </span><span class="si">%s</span><span class="s2"> does not have local factors"</span> <span class="o">%</span> <span class="n">full_space</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span>
@@ -313,27 +340,205 @@
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Operator</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Operation</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">_convert_operator_operation_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">OperatorTrace</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s1">&#39;Cannot convert OperatorTrace to &#39;</span> <span class="s1">&#39;qutip&#39;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s1">'Cannot convert OperatorTrace to '</span> <span class="s1">'qutip'</span><span class="p">)</span>
         <span class="c1"># actually, this is perfectly doable in principle, but requires a bit</span>
         <span class="c1"># of work</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">State</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">_convert_ket_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">SuperOperator</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">_convert_superoperator_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Operation</span><span class="p">):</span>
-        <span class="c1"># This is assumed to be an Operation on states, as we have handled all</span>
-        <span class="c1"># other Operations above. Eventually, a StateOperation should be</span>
-        <span class="c1"># defined as a common superclass for the Operations in the state</span>
-        <span class="c1"># algebra</span>
-        <span class="k">return</span> <span class="n">_convert_state_operation_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;Cannot convert &#39;</span><span class="si">%s</span><span class="s2">&#39; of type </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
+            <span class="s2">"Cannot convert '</span><span class="si">%s</span><span class="s2">' of type </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
         <span class="p">)</span></div>
 
 
-<span class="k">def</span> <span class="nf">_convert_local_operator_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Convert a LocalOperator instance to qutip.&quot;&quot;&quot;</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_convert_scalar</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Evaluate a {class}`.Scalar` or scalar value to a complex number.</span>
+
+<span class="sd">    Any {class}`.BraKet` is evaluated from the converted states.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">mapping</span> <span class="ow">and</span> <span class="n">expr</span> <span class="ow">in</span> <span class="n">mapping</span><span class="p">:</span>
+        <span class="n">expr</span> <span class="o">=</span> <span class="n">_get_mapped_number</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">ScalarPlus</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">_convert_scalar</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">ScalarTimes</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">reduce</span><span class="p">(</span>
+            <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span><span class="p">,</span>
+            <span class="p">[</span><span class="n">_convert_scalar</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span><span class="p">],</span>
+        <span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">ScalarPower</span><span class="p">):</span>
+        <span class="c1"># Adding zero turns an imaginary part of -0.0 into 0.0, which matters</span>
+        <span class="c1"># for the root of a negative number</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="n">_convert_scalar</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">base</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span> <span class="o">+</span> <span class="mi">0</span><span class="n">j</span>
+        <span class="k">return</span> <span class="n">base</span> <span class="o">**</span> <span class="n">_convert_scalar</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">ScalarIndexedSum</span><span class="p">):</span>
+        <span class="nb">len</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>  <span class="c1"># side-effect: raise InfiniteSumError</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">((</span><span class="n">_convert_scalar</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">terms</span><span class="p">),</span> <span class="mi">0</span><span class="n">j</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">BraKet</span><span class="p">):</span>
+        <span class="c1"># The states have to be in their own space: extending them to a larger</span>
+        <span class="c1"># space would multiply the result with the dimension of that space</span>
+        <span class="n">bra</span> <span class="o">=</span> <span class="n">_convert_tensor_factor</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">bra</span><span class="p">,</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span><span class="o">.</span><span class="n">full</span><span class="p">()</span>
+        <span class="n">ket</span> <span class="o">=</span> <span class="n">_convert_tensor_factor</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">ket</span><span class="p">,</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span><span class="o">.</span><span class="n">full</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">bra</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">bra</span><span class="o">.</span><span class="n">shape</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">ket</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Cannot evaluate '</span><span class="si">%s</span><span class="s2">' from objects with shapes </span><span class="si">%s</span><span class="s2"> and </span><span class="si">%s</span><span class="s2">"</span>
+                <span class="o">%</span> <span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">bra</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">ket</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="nb">complex</span><span class="p">((</span><span class="n">bra</span> <span class="o">@</span> <span class="n">ket</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">ScalarDerivative</span><span class="p">):</span>
+        <span class="n">adjoint</span> <span class="o">=</span> <span class="n">_get_mapped_adjoint</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">complex</span><span class="p">(</span><span class="n">_convert_scalar</span><span class="p">(</span><span class="n">adjoint</span><span class="p">,</span> <span class="n">mapping</span><span class="p">))</span><span class="o">.</span><span class="n">conjugate</span><span class="p">()</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Operation</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"Cannot convert '</span><span class="si">%s</span><span class="s2">' of type </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
+        <span class="p">)</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="n">expr</span>
+    <span class="k">if</span> <span class="n">mapping</span> <span class="ow">and</span> <span class="n">is_scalar</span><span class="p">(</span><span class="n">expr</span><span class="p">):</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">ScalarValue</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">substitute</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="n">symbol</span><span class="p">:</span> <span class="n">_get_mapped_number</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">value</span><span class="o">.</span><span class="n">free_symbols</span>
+                <span class="k">if</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">mapping</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">complex</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Scalar '</span><span class="si">%s</span><span class="s2">' is not numerical"</span> <span class="o">%</span> <span class="n">expr</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_mapped_object</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The object for `expr` in the `mapping`.</span>
+
+<span class="sd">    This is a `qutip.Qobj`, or, for a scalar, possibly a number. A callable is</span>
+<span class="sd">    applied to `expr`.</span>
+<span class="sd">    """</span>
+    <span class="n">obj</span> <span class="o">=</span> <span class="n">mapping</span><span class="p">[</span><span class="n">expr</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">qutip</span><span class="o">.</span><span class="n">Qobj</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">is_scalar</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span> <span class="ow">and</span> <span class="n">is_scalar</span><span class="p">(</span><span class="n">obj</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="n">obj</span>
+    <span class="k">assert</span> <span class="nb">callable</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">obj</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_mapped_number</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The number for a scalar or symbol `expr` in the `mapping`."""</span>
+    <span class="n">number</span> <span class="o">=</span> <span class="n">_get_mapped_object</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_scalar</span><span class="p">(</span><span class="n">number</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">number</span><span class="p">,</span> <span class="n">Operation</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+            <span class="s2">"Scalar '</span><span class="si">%s</span><span class="s2">' must be mapped to a number, not </span><span class="si">%s</span><span class="s2">"</span>
+            <span class="o">%</span> <span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">number</span><span class="p">))</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">number</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_mapped_adjoint</span><span class="p">(</span><span class="n">derivative</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The adjoint of a `derivative` that is not in the `mapping` itself.</span>
+
+<span class="sd">    The adjoint of a derivative is the derivative of the adjoint operand, not</span>
+<span class="sd">    an {class}`.Adjoint`. Raises a {exc}`ValueError` if it is not in the</span>
+<span class="sd">    `mapping` either.</span>
+<span class="sd">    """</span>
+    <span class="n">adjoint</span> <span class="o">=</span> <span class="n">derivative</span><span class="o">.</span><span class="n">adjoint</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">mapping</span> <span class="ow">and</span> <span class="n">adjoint</span> <span class="ow">in</span> <span class="n">mapping</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">adjoint</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+        <span class="s2">"Cannot convert the derivative '</span><span class="si">%s</span><span class="s2">' of type </span><span class="si">%s</span><span class="s2">. You may pass a "</span>
+        <span class="s2">"`mapping` that contains this derivative"</span>
+        <span class="o">%</span> <span class="p">(</span><span class="n">derivative</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">derivative</span><span class="p">))</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_contains_mapped_operation</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Whether the `mapping` applies to `expr`, or to any of its operands.</span>
+
+<span class="sd">    This is only for an {class}`.Operation`, which might not survive when</span>
+<span class="sd">    `expr` is expanded. The operands are checked recursively.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">mapping</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Operation</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="n">expr</span> <span class="ow">in</span> <span class="n">mapping</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span>
+        <span class="n">_contains_mapped_operation</span><span class="p">(</span><span class="n">operand</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">operand</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_count_tensor_factors</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The number of tensor factors of a `qutip.Qobj`."""</span>
+    <span class="c1"># The dimensions of a superoperator are nested one level deeper. For a</span>
+    <span class="c1"># state, one of the two dimensions may be collapsed to [1].</span>
+    <span class="n">dims</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">dims</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">obj</span><span class="o">.</span><span class="n">issuper</span> <span class="k">else</span> <span class="n">obj</span><span class="o">.</span><span class="n">dims</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">dims</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_convert_tensor_factor</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert a factor of a tensor product in `full_space` to QuTiP.</span>
+
+<span class="sd">    Returns the converted `expr` in its own space. Raises a {exc}`ValueError`</span>
+<span class="sd">    if the `mapping` gives an object with the wrong number of tensor factors,</span>
+<span class="sd">    e.g., because it is already in the `full_space`. An object for a local</span>
+<span class="sd">    space may have an internal tensor structure, if its size matches the</span>
+<span class="sd">    dimension of the space.</span>
+<span class="sd">    """</span>
+    <span class="n">obj</span> <span class="o">=</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span> <span class="o">==</span> <span class="n">full_space</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">obj</span>
+    <span class="k">if</span> <span class="n">_count_tensor_factors</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">max</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="o">.</span><span class="n">_dimension</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">obj</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"Cannot use object with dimensions </span><span class="si">%s</span><span class="s2"> for '</span><span class="si">%s</span><span class="s2">' in a product: it "</span>
+            <span class="s2">"must be in space </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">dims</span><span class="p">,</span> <span class="n">expr</span><span class="p">,</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">obj</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_extend_to_full_space</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">space</span><span class="p">,</span> <span class="n">full_space</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Extend a `qutip.Qobj` in `space` with identities to `full_space`.</span>
+
+<span class="sd">    The local factors of `space` do not have to be adjacent in `full_space`. An</span>
+<span class="sd">    `obj` that already has all the factors of `full_space` is returned</span>
+<span class="sd">    unchanged.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">space</span> <span class="o">==</span> <span class="n">full_space</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">obj</span>
+    <span class="n">own_spaces</span> <span class="o">=</span> <span class="n">space</span><span class="o">.</span><span class="n">local_factors</span>
+    <span class="n">all_spaces</span> <span class="o">=</span> <span class="n">full_space</span><span class="o">.</span><span class="n">local_factors</span>
+    <span class="n">n_factors</span> <span class="o">=</span> <span class="n">_count_tensor_factors</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n_factors</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">all_spaces</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">obj</span>
+    <span class="k">if</span> <span class="n">n_factors</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">own_spaces</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"Cannot extend object with dimensions </span><span class="si">%s</span><span class="s2"> from space </span><span class="si">%s</span><span class="s2"> to "</span>
+            <span class="s2">"full_space </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">dims</span><span class="p">,</span> <span class="n">space</span><span class="p">,</span> <span class="n">full_space</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">obj</span><span class="o">.</span><span class="n">isbra</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_extend_to_full_space</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">dag</span><span class="p">(),</span> <span class="n">space</span><span class="p">,</span> <span class="n">full_space</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span>
+    <span class="n">other_spaces</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">all_spaces</span> <span class="k">if</span> <span class="n">s</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">own_spaces</span><span class="p">)</span>
+    <span class="n">identities</span> <span class="o">=</span> <span class="p">[</span><span class="n">qutip</span><span class="o">.</span><span class="n">qeye</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">dimension</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">other_spaces</span><span class="p">]</span>
+    <span class="c1"># We append the identities, and then reorder</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="p">[(</span><span class="n">own_spaces</span> <span class="o">+</span> <span class="n">other_spaces</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">all_spaces</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">obj</span><span class="o">.</span><span class="n">issuper</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">all_spaces</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">super_tensor</span><span class="p">(</span>
+            <span class="n">obj</span><span class="p">,</span> <span class="o">*</span><span class="p">[</span><span class="n">qutip</span><span class="o">.</span><span class="n">to_super</span><span class="p">(</span><span class="n">identity</span><span class="p">)</span> <span class="k">for</span> <span class="n">identity</span> <span class="ow">in</span> <span class="n">identities</span><span class="p">]</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">permute</span><span class="p">([</span><span class="n">order</span><span class="p">,</span> <span class="p">[</span><span class="n">n</span> <span class="o">+</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">order</span><span class="p">]])</span>
+    <span class="k">if</span> <span class="n">obj</span><span class="o">.</span><span class="n">isket</span><span class="p">:</span>
+        <span class="c1"># QuTiP can only reorder square operators, so we extend |obj⟩⟨0|, and</span>
+        <span class="c1"># then apply it to |0⟩</span>
+        <span class="n">zeros</span> <span class="o">=</span> <span class="p">[</span><span class="n">qutip</span><span class="o">.</span><span class="n">basis</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">obj</span><span class="o">.</span><span class="n">dims</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+        <span class="n">op</span> <span class="o">=</span> <span class="n">obj</span> <span class="o">*</span> <span class="n">qutip</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="o">*</span><span class="n">zeros</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span>
+        <span class="n">factors</span> <span class="o">=</span> <span class="n">zeros</span> <span class="o">+</span> <span class="n">identities</span>
+        <span class="k">return</span> <span class="n">_extend_to_full_space</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">space</span><span class="p">,</span> <span class="n">full_space</span><span class="p">)</span> <span class="o">*</span> <span class="n">qutip</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span>
+            <span class="o">*</span><span class="p">[</span><span class="n">factors</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">order</span><span class="p">]</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="o">*</span><span class="n">identities</span><span class="p">)</span><span class="o">.</span><span class="n">permute</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_convert_local_operator_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert a {class}`.LocalOperator` instance to QuTiP."""</span>
     <span class="n">n</span> <span class="o">=</span> <span class="n">full_space</span><span class="o">.</span><span class="n">dimension</span>
     <span class="k">if</span> <span class="n">full_space</span> <span class="o">!=</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">:</span>
         <span class="n">all_spaces</span> <span class="o">=</span> <span class="n">full_space</span><span class="o">.</span><span class="n">local_factors</span>
@@ -351,23 +556,28 @@
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Create</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Jz</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">jmat</span><span class="p">((</span><span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="o">.</span><span class="n">dimension</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">)</span>
+        <span class="c1"># QuTiP orders the basis of a spin system from the highest to the</span>
+        <span class="c1"># lowest level, whereas the basis of a SpinSpace is from the lowest to</span>
+        <span class="c1"># the highest level. Reversing the order of both rows and columns</span>
+        <span class="c1"># changes the sign of J_z, and exchanges J_+ and J_-.</span>
+        <span class="k">return</span> <span class="o">-</span><span class="n">qutip</span><span class="o">.</span><span class="n">jmat</span><span class="p">((</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Jplus</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">jmat</span><span class="p">((</span><span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="o">.</span><span class="n">dimension</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s2">&quot;+&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">jmat</span><span class="p">((</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Jminus</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">jmat</span><span class="p">((</span><span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="o">.</span><span class="n">dimension</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s2">&quot;-&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">jmat</span><span class="p">((</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s2">"+"</span><span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Destroy</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">destroy</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Phase</span><span class="p">):</span>
-        <span class="n">arg</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">operands</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">arg</span> <span class="o">=</span> <span class="n">_convert_scalar</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">phase</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span> <span class="o">*</span> <span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
         <span class="n">d</span> <span class="o">=</span> <span class="n">np_cos</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">np_sin</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">Qobj</span><span class="p">(</span><span class="n">np_diag</span><span class="p">(</span><span class="n">d</span><span class="p">))</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Displace</span><span class="p">):</span>
-        <span class="n">alpha</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">displace</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">alpha</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">displace</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">_convert_scalar</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">displacement</span><span class="p">,</span> <span class="n">mapping</span><span class="p">))</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Squeeze</span><span class="p">):</span>
-        <span class="n">eta</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">displace</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">eta</span><span class="p">)</span>
+        <span class="c1"># QuTiP defines the squeezing factor with the opposite sign</span>
+        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span>
+            <span class="n">n</span><span class="p">,</span> <span class="o">-</span><span class="n">_convert_scalar</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">squeezing_factor</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
+        <span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">LocalSigma</span><span class="p">):</span>
         <span class="n">j</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">j</span>
         <span class="n">k</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">k</span>
@@ -380,11 +590,11 @@
         <span class="k">return</span> <span class="n">ket</span> <span class="o">*</span> <span class="n">bra</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;Cannot convert &#39;</span><span class="si">%s</span><span class="s2">&#39; of type </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
+            <span class="s2">"Cannot convert '</span><span class="si">%s</span><span class="s2">' of type </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
         <span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">_convert_operator_operation_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_convert_operator_operation_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">OperatorPlus</span><span class="p">):</span>
         <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span>
             <span class="p">(</span>
@@ -395,20 +605,27 @@
         <span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">OperatorTimes</span><span class="p">):</span>
         <span class="c1"># if any factor acts non-locally, we need to expand distributively.</span>
-        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">space</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span><span class="p">):</span>
-            <span class="n">se</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">expand</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">se</span> <span class="o">==</span> <span class="n">expr</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="s2">&quot;Cannot represent as QuTiP object: </span><span class="si">{!s}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
-                <span class="p">)</span>
-            <span class="k">return</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">se</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
+        <span class="c1"># An indexed sum of multiples of the identity is not in any local space</span>
+        <span class="c1"># either.</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">space</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">_contains_mapped_operation</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
+                <span class="n">se</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">expand</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">se</span> <span class="o">!=</span> <span class="n">expr</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">se</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
+            <span class="c1"># a factor that cannot be split into local operators, such as a</span>
+            <span class="c1"># symbol or a sum in the `mapping`</span>
+            <span class="n">factors</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span>
+            <span class="p">]</span>
+            <span class="k">return</span> <span class="n">reduce</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span><span class="p">,</span> <span class="n">factors</span><span class="p">)</span>
         <span class="n">all_spaces</span> <span class="o">=</span> <span class="n">full_space</span><span class="o">.</span><span class="n">local_factors</span>
         <span class="n">by_space</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">ck</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="k">for</span> <span class="n">ls</span> <span class="ow">in</span> <span class="n">all_spaces</span><span class="p">:</span>
             <span class="c1"># group factors by associated local space</span>
             <span class="n">ls_ops</span> <span class="o">=</span> <span class="p">[</span>
-                <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
+                <span class="n">_convert_tensor_factor</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
                 <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span>
                 <span class="k">if</span> <span class="n">o</span><span class="o">.</span><span class="n">space</span> <span class="o">==</span> <span class="n">ls</span>
             <span class="p">]</span>
@@ -424,90 +641,60 @@
         <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="o">*</span><span class="n">by_space</span><span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Adjoint</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">convert_to_qutip</span><span class="p">(</span>
-            <span class="n">qutip</span><span class="o">.</span><span class="n">dag</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">operands</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span>
-        <span class="p">)</span>
+            <span class="n">expr</span><span class="o">.</span><span class="n">operand</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">ScalarTimesOperator</span><span class="p">):</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="n">coeff</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">coeff</span><span class="p">)</span>
-        <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
-                <span class="s2">&quot;Scalar coefficient &#39;</span><span class="si">%s</span><span class="s2">&#39; is not numerical&quot;</span> <span class="o">%</span> <span class="n">expr</span><span class="o">.</span><span class="n">coeff</span>
-            <span class="p">)</span>
-        <span class="k">return</span> <span class="n">coeff</span> <span class="o">*</span> <span class="n">convert_to_qutip</span><span class="p">(</span>
+        <span class="k">return</span> <span class="n">_convert_scalar</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">coeff</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span> <span class="o">*</span> <span class="n">convert_to_qutip</span><span class="p">(</span>
             <span class="n">expr</span><span class="o">.</span><span class="n">term</span><span class="p">,</span> <span class="n">full_space</span><span class="o">=</span><span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span>
         <span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">KetBra</span><span class="p">):</span>
+        <span class="n">kq</span> <span class="o">=</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">ket</span><span class="p">,</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
+        <span class="n">bq</span> <span class="o">=</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">bra</span><span class="p">,</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_extend_to_full_space</span><span class="p">(</span><span class="n">kq</span> <span class="o">*</span> <span class="n">bq</span><span class="p">,</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">full_space</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">SuperOperatorTimesOperator</span><span class="p">):</span>
+        <span class="n">sop</span> <span class="o">=</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">sop</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">sop</span><span class="p">(</span><span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">op</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">))</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">PseudoInverse</span><span class="p">):</span>
         <span class="n">mo</span> <span class="o">=</span> <span class="n">convert_to_qutip</span><span class="p">(</span>
             <span class="n">expr</span><span class="o">.</span><span class="n">operand</span><span class="p">,</span> <span class="n">full_space</span><span class="o">=</span><span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">full_space</span><span class="o">.</span><span class="n">dimension</span> <span class="o">&lt;=</span> <span class="n">DENSE_DIMENSION_LIMIT</span><span class="p">:</span>
-            <span class="n">arr</span> <span class="o">=</span> <span class="n">mo</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
-            <span class="n">piarr</span> <span class="o">=</span> <span class="n">pinv</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
-            <span class="n">pimo</span> <span class="o">=</span> <span class="n">qutip</span><span class="o">.</span><span class="n">Qobj</span><span class="p">(</span><span class="n">piarr</span><span class="p">)</span>
-            <span class="n">pimo</span><span class="o">.</span><span class="n">dims</span> <span class="o">=</span> <span class="n">mo</span><span class="o">.</span><span class="n">dims</span>
-            <span class="n">pimo</span><span class="o">.</span><span class="n">isherm</span> <span class="o">=</span> <span class="n">mo</span><span class="o">.</span><span class="n">isherm</span>
-            <span class="n">pimo</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="s1">&#39;oper&#39;</span>
-            <span class="k">return</span> <span class="n">pimo</span>
+            <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">Qobj</span><span class="p">(</span><span class="n">pinv</span><span class="p">(</span><span class="n">mo</span><span class="o">.</span><span class="n">full</span><span class="p">()),</span> <span class="n">dims</span><span class="o">=</span><span class="n">mo</span><span class="o">.</span><span class="n">dims</span><span class="p">,</span> <span class="n">isherm</span><span class="o">=</span><span class="n">mo</span><span class="o">.</span><span class="n">isherm</span><span class="p">)</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-            <span class="s2">&quot;Only implemented for smaller state &quot;</span> <span class="s2">&quot;spaces&quot;</span>
+            <span class="s2">"Only implemented for smaller state "</span> <span class="s2">"spaces"</span>
         <span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">NullSpaceProjector</span><span class="p">):</span>
         <span class="n">mo</span> <span class="o">=</span> <span class="n">convert_to_qutip</span><span class="p">(</span>
             <span class="n">expr</span><span class="o">.</span><span class="n">operand</span><span class="p">,</span> <span class="n">full_space</span><span class="o">=</span><span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">full_space</span><span class="o">.</span><span class="n">dimension</span> <span class="o">&lt;=</span> <span class="n">DENSE_DIMENSION_LIMIT</span><span class="p">:</span>
-            <span class="n">arr</span> <span class="o">=</span> <span class="n">mo</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
+            <span class="n">arr</span> <span class="o">=</span> <span class="n">mo</span><span class="o">.</span><span class="n">full</span><span class="p">()</span>
             <span class="c1"># compute Singular Value Decomposition</span>
             <span class="n">U</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">Vh</span> <span class="o">=</span> <span class="n">svd</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
             <span class="n">tol</span> <span class="o">=</span> <span class="mf">1e-8</span> <span class="o">*</span> <span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
             <span class="n">zero_svs</span> <span class="o">=</span> <span class="n">s</span> <span class="o">&lt;</span> <span class="n">tol</span>
             <span class="n">Vhzero</span> <span class="o">=</span> <span class="n">Vh</span><span class="p">[</span><span class="n">zero_svs</span><span class="p">,</span> <span class="p">:]</span>
             <span class="n">PKarr</span> <span class="o">=</span> <span class="n">Vhzero</span><span class="o">.</span><span class="n">conjugate</span><span class="p">()</span><span class="o">.</span><span class="n">transpose</span><span class="p">()</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">Vhzero</span><span class="p">)</span>
-            <span class="n">PKmo</span> <span class="o">=</span> <span class="n">qutip</span><span class="o">.</span><span class="n">Qobj</span><span class="p">(</span><span class="n">PKarr</span><span class="p">)</span>
-            <span class="n">PKmo</span><span class="o">.</span><span class="n">dims</span> <span class="o">=</span> <span class="n">mo</span><span class="o">.</span><span class="n">dims</span>
-            <span class="n">PKmo</span><span class="o">.</span><span class="n">isherm</span> <span class="o">=</span> <span class="kc">True</span>
-            <span class="n">PKmo</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="s1">&#39;oper&#39;</span>
-            <span class="k">return</span> <span class="n">PKmo</span>
+            <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">Qobj</span><span class="p">(</span><span class="n">PKarr</span><span class="p">,</span> <span class="n">dims</span><span class="o">=</span><span class="n">mo</span><span class="o">.</span><span class="n">dims</span><span class="p">,</span> <span class="n">isherm</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-            <span class="s2">&quot;Only implemented for smaller state &quot;</span> <span class="s2">&quot;spaces&quot;</span>
+            <span class="s2">"Only implemented for smaller state "</span> <span class="s2">"spaces"</span>
         <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;Cannot convert &#39;</span><span class="si">%s</span><span class="s2">&#39; of type </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
+            <span class="s2">"Cannot convert '</span><span class="si">%s</span><span class="s2">' of type </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
         <span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">_convert_state_operation_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">full_space</span> <span class="o">!=</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">:</span>
-        <span class="n">all_spaces</span> <span class="o">=</span> <span class="n">full_space</span><span class="o">.</span><span class="n">local_factors</span>
-        <span class="n">own_space_index</span> <span class="o">=</span> <span class="n">all_spaces</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span>
-            <span class="o">*</span><span class="p">(</span>
-                <span class="p">[</span><span class="n">qutip</span><span class="o">.</span><span class="n">qeye</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">dimension</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">all_spaces</span><span class="p">[:</span><span class="n">own_space_index</span><span class="p">]]</span>
-                <span class="o">+</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
-                <span class="o">+</span> <span class="p">[</span>
-                    <span class="n">qutip</span><span class="o">.</span><span class="n">qeye</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">dimension</span><span class="p">)</span>
-                    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">all_spaces</span><span class="p">[</span><span class="n">own_space_index</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:]</span>
-                <span class="p">]</span>
-            <span class="p">)</span>
-        <span class="p">)</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">BraKet</span><span class="p">):</span>
-        <span class="n">bq</span> <span class="o">=</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">bra</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
-        <span class="n">kq</span> <span class="o">=</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">ket</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">bq</span> <span class="o">*</span> <span class="n">kq</span>
-    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">KetBra</span><span class="p">):</span>
-        <span class="n">bq</span> <span class="o">=</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">bra</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
-        <span class="n">kq</span> <span class="o">=</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">ket</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">kq</span> <span class="o">*</span> <span class="n">bq</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;Cannot convert &#39;</span><span class="si">%s</span><span class="s2">&#39; of type </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
-        <span class="p">)</span>
-
-
-<span class="k">def</span> <span class="nf">_convert_ket_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_convert_ket_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
     <span class="n">n</span> <span class="o">=</span> <span class="n">full_space</span><span class="o">.</span><span class="n">dimension</span>
-    <span class="k">if</span> <span class="n">full_space</span> <span class="o">!=</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Bra</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">ket</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">expr</span> <span class="ow">is</span> <span class="n">ZeroKet</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">zero_ket</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">dimension</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">full_space</span><span class="o">.</span><span class="n">local_factors</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">expr</span> <span class="ow">is</span> <span class="n">TrivialKet</span><span class="p">:</span>
+        <span class="c1"># The tensor product of no states, extended to the `full_space`</span>
+        <span class="k">return</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">IdentityOperator</span><span class="p">,</span> <span class="n">full_space</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">full_space</span> <span class="o">!=</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
         <span class="n">all_spaces</span> <span class="o">=</span> <span class="n">full_space</span><span class="o">.</span><span class="n">local_factors</span>
         <span class="n">own_space_index</span> <span class="o">=</span> <span class="n">all_spaces</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">)</span>
         <span class="n">factors</span> <span class="o">=</span> <span class="p">(</span>
@@ -529,54 +716,67 @@
         <span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">TensorKet</span><span class="p">):</span>
         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">space</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span><span class="p">):</span>
-            <span class="n">se</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">expand</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">se</span> <span class="o">==</span> <span class="n">expr</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="s2">&quot;Cannot represent as QuTiP &quot;</span> <span class="s2">&quot;object: </span><span class="si">{!s}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
-                <span class="p">)</span>
-            <span class="k">return</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">se</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
-        <span class="n">factors</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">_contains_mapped_operation</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
+                <span class="n">se</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">expand</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">se</span> <span class="o">!=</span> <span class="n">expr</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">se</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
+            <span class="c1"># a factor that cannot be split into local states, such as a symbol</span>
+            <span class="c1"># or a sum in the `mapping`</span>
+            <span class="n">ket</span> <span class="o">=</span> <span class="n">qutip</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span>
+                <span class="o">*</span><span class="p">[</span>
+                    <span class="n">_convert_tensor_factor</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
+                    <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span>
+                <span class="p">]</span>
+            <span class="p">)</span>
+            <span class="n">spaces</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">o</span><span class="o">.</span><span class="n">space</span><span class="o">.</span><span class="n">local_factors</span><span class="p">]</span>
+            <span class="n">order</span> <span class="o">=</span> <span class="p">[</span><span class="n">spaces</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="o">.</span><span class="n">local_factors</span><span class="p">]</span>
+            <span class="k">return</span> <span class="n">_extend_to_full_space</span><span class="p">(</span>
+                <span class="n">ket</span><span class="o">.</span><span class="n">permute</span><span class="p">(</span><span class="n">order</span><span class="p">),</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">full_space</span>
+            <span class="p">)</span>
+        <span class="n">factors</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">o</span><span class="o">.</span><span class="n">space</span><span class="p">:</span> <span class="n">_convert_tensor_factor</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span>
-        <span class="p">]</span>
-        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="o">*</span><span class="n">factors</span><span class="p">)</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span>
+            <span class="o">*</span><span class="p">[</span>
+                <span class="n">factors</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="k">if</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">factors</span> <span class="k">else</span> <span class="n">qutip</span><span class="o">.</span><span class="n">qeye</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">dimension</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">full_space</span><span class="o">.</span><span class="n">local_factors</span>
+            <span class="p">]</span>
+        <span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">ScalarTimesKet</span><span class="p">):</span>
-        <span class="k">return</span> <span class="nb">complex</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">coeff</span><span class="p">)</span> <span class="o">*</span> <span class="n">convert_to_qutip</span><span class="p">(</span>
+        <span class="k">return</span> <span class="n">_convert_scalar</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">coeff</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span> <span class="o">*</span> <span class="n">convert_to_qutip</span><span class="p">(</span>
             <span class="n">expr</span><span class="o">.</span><span class="n">term</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span>
         <span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">OperatorTimesKet</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">convert_to_qutip</span><span class="p">(</span>
-            <span class="n">expr</span><span class="o">.</span><span class="n">coeff</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span>
-        <span class="p">)</span> <span class="o">*</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">term</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
+            <span class="n">expr</span><span class="o">.</span><span class="n">operator</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span>
+        <span class="p">)</span> <span class="o">*</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">ket</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">BasisKet</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">basis</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="o">.</span><span class="n">dimension</span><span class="p">,</span> <span class="n">expr</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">CoherentStateKet</span><span class="p">):</span>
+        <span class="c1"># The displacement operator applied to the vacuum, like the</span>
+        <span class="c1"># conversion of `Displace`</span>
+        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">coherent</span><span class="p">(</span>
+            <span class="n">n</span><span class="p">,</span> <span class="n">_convert_scalar</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">ampl</span><span class="p">,</span> <span class="n">mapping</span><span class="p">),</span> <span class="n">method</span><span class="o">=</span><span class="s1">'operator'</span>
+        <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;Cannot convert &#39;</span><span class="si">%s</span><span class="s2">&#39; of type </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
+            <span class="s2">"Cannot convert '</span><span class="si">%s</span><span class="s2">' of type </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
         <span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">_convert_superoperator_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">full_space</span> <span class="o">!=</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">:</span>
-        <span class="n">all_spaces</span> <span class="o">=</span> <span class="n">full_space</span><span class="o">.</span><span class="n">local_factors</span>
-        <span class="n">own_space_index</span> <span class="o">=</span> <span class="n">all_spaces</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span>
-            <span class="o">*</span><span class="p">(</span>
-                <span class="p">[</span><span class="n">qutip</span><span class="o">.</span><span class="n">qeye</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">dimension</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">all_spaces</span><span class="p">[:</span><span class="n">own_space_index</span><span class="p">]]</span>
-                <span class="o">+</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
-                <span class="o">+</span> <span class="p">[</span>
-                    <span class="n">qutip</span><span class="o">.</span><span class="n">qeye</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">dimension</span><span class="p">)</span>
-                    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">all_spaces</span><span class="p">[</span><span class="n">own_space_index</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:]</span>
-                <span class="p">]</span>
-            <span class="p">)</span>
-        <span class="p">)</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">IdentitySuperOperator</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_convert_superoperator_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">expr</span> <span class="ow">is</span> <span class="n">IdentitySuperOperator</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">spre</span><span class="p">(</span>
             <span class="n">qutip</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span>
                 <span class="o">*</span><span class="p">[</span><span class="n">qutip</span><span class="o">.</span><span class="n">qeye</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">dimension</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">full_space</span><span class="o">.</span><span class="n">local_factors</span><span class="p">]</span>
             <span class="p">)</span>
         <span class="p">)</span>
-    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">SuperOperatorPlus</span><span class="p">):</span>
+    <span class="k">elif</span> <span class="n">expr</span> <span class="ow">is</span> <span class="n">ZeroSuperOperator</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">spre</span><span class="p">(</span>
+            <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">ZeroOperator</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">SuperOperatorPlus</span><span class="p">):</span>
         <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span>
             <span class="p">(</span>
                 <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
@@ -591,7 +791,7 @@
         <span class="p">]</span>
         <span class="k">return</span> <span class="n">reduce</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span><span class="p">,</span> <span class="n">ops_qutip</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">ScalarTimesSuperOperator</span><span class="p">):</span>
-        <span class="k">return</span> <span class="nb">complex</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">coeff</span><span class="p">)</span> <span class="o">*</span> <span class="n">convert_to_qutip</span><span class="p">(</span>
+        <span class="k">return</span> <span class="n">_convert_scalar</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">coeff</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span> <span class="o">*</span> <span class="n">convert_to_qutip</span><span class="p">(</span>
             <span class="n">expr</span><span class="o">.</span><span class="n">term</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span>
         <span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">SPre</span><span class="p">):</span>
@@ -602,29 +802,27 @@
         <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">spost</span><span class="p">(</span>
             <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">operands</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="p">)</span>
         <span class="p">)</span>
-    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">SuperOperatorTimesOperator</span><span class="p">):</span>
-        <span class="n">sop</span><span class="p">,</span> <span class="n">op</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">SuperAdjoint</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">convert_to_qutip</span><span class="p">(</span>
-            <span class="n">sop</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span>
-        <span class="p">)</span> <span class="o">*</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">ZeroSuperOperator</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">qutip</span><span class="o">.</span><span class="n">spre</span><span class="p">(</span>
-            <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">ZeroOperator</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
-        <span class="p">)</span>
+            <span class="n">expr</span><span class="o">.</span><span class="n">operand</span><span class="p">,</span> <span class="n">full_space</span><span class="p">,</span> <span class="n">mapping</span><span class="o">=</span><span class="n">mapping</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;Cannot convert &#39;</span><span class="si">%s</span><span class="s2">&#39; of type </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
+            <span class="s2">"Cannot convert '</span><span class="si">%s</span><span class="s2">' of type </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
         <span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">_time_dependent_to_qutip</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_time_dependent_to_qutip</span><span class="p">(</span>
     <span class="n">op</span><span class="p">,</span>
     <span class="n">full_space</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">time_symbol</span><span class="o">=</span><span class="n">symbols</span><span class="p">(</span><span class="s2">&quot;t&quot;</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-    <span class="n">convert_as</span><span class="o">=</span><span class="s1">&#39;pyfunc&#39;</span><span class="p">,</span>
+    <span class="n">time_symbol</span><span class="o">=</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"t"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="n">convert_as</span><span class="o">=</span><span class="s1">'pyfunc'</span><span class="p">,</span>
 <span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Convert a possiblty time-dependent operator into the nested-list</span>
-<span class="sd">    structure required by QuTiP&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Convert a possibly time-dependent operator for use in QuTiP.</span>
+
+<span class="sd">    Returns the nested-list structure required by QuTiP if `op` depends on</span>
+<span class="sd">    `time_symbol`, and a `qutip.Qobj` otherwise.</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">full_space</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">full_space</span> <span class="o">=</span> <span class="n">op</span><span class="o">.</span><span class="n">space</span>
     <span class="k">if</span> <span class="n">time_symbol</span> <span class="ow">in</span> <span class="n">op</span><span class="o">.</span><span class="n">free_symbols</span><span class="p">:</span>
@@ -650,92 +848,72 @@
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">ScalarTimesOperator</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span>
             <span class="n">op</span><span class="o">.</span><span class="n">coeff</span><span class="p">,</span> <span class="n">ScalarValue</span>
         <span class="p">):</span>
-            <span class="k">if</span> <span class="n">convert_as</span> <span class="o">==</span> <span class="s1">&#39;pyfunc&#39;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">convert_as</span> <span class="o">==</span> <span class="s1">'pyfunc'</span><span class="p">:</span>
                 <span class="n">func_no_args</span> <span class="o">=</span> <span class="n">lambdify</span><span class="p">(</span><span class="n">time_symbol</span><span class="p">,</span> <span class="n">op</span><span class="o">.</span><span class="n">coeff</span><span class="o">.</span><span class="n">val</span><span class="p">)</span>
                 <span class="k">if</span> <span class="p">{</span><span class="n">time_symbol</span><span class="p">}</span> <span class="o">==</span> <span class="n">op</span><span class="o">.</span><span class="n">coeff</span><span class="o">.</span><span class="n">free_symbols</span><span class="p">:</span>
 
-                    <span class="k">def</span> <span class="nf">func</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+                    <span class="k">def</span><span class="w"> </span><span class="nf">func</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
                         <span class="c1"># args are ignored for increased efficiency, since we</span>
                         <span class="c1"># know there are no free symbols except t</span>
                         <span class="k">return</span> <span class="n">func_no_args</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
 
                 <span class="k">else</span><span class="p">:</span>
 
-                    <span class="k">def</span> <span class="nf">func</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
+                    <span class="k">def</span><span class="w"> </span><span class="nf">func</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">args</span><span class="p">):</span>
                         <span class="k">return</span> <span class="n">func_no_args</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
 
                 <span class="n">coeff</span> <span class="o">=</span> <span class="n">func</span>
-            <span class="k">elif</span> <span class="n">convert_as</span> <span class="o">==</span> <span class="s1">&#39;str&#39;</span><span class="p">:</span>
+            <span class="k">elif</span> <span class="n">convert_as</span> <span class="o">==</span> <span class="s1">'str'</span><span class="p">:</span>
                 <span class="c1"># a bit of a hack to replace imaginary unit</span>
                 <span class="c1"># TODO: we can probably use one of the sympy code generation</span>
-                <span class="c1"># routines, or lambdify with &#39;numexpr&#39; to implement this in a</span>
+                <span class="c1"># routines, or lambdify with 'numexpr' to implement this in a</span>
                 <span class="c1"># more robust way</span>
-                <span class="n">coeff</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s2">&quot;I&quot;</span><span class="p">,</span> <span class="s2">&quot;(1.0j)&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">coeff</span><span class="o">.</span><span class="n">val</span><span class="p">))</span>
+                <span class="n">coeff</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s2">"I"</span><span class="p">,</span> <span class="s2">"(1.0j)"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">coeff</span><span class="o">.</span><span class="n">val</span><span class="p">))</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                     <span class="p">(</span>
-                        <span class="s2">&quot;Invalid value &#39;</span><span class="si">%s</span><span class="s2">&#39; for `convert_as`, must &quot;</span>
-                        <span class="s2">&quot;be one of &#39;str&#39;, &#39;pyfunc&#39;&quot;</span>
+                        <span class="s2">"Invalid value '</span><span class="si">%s</span><span class="s2">' for `convert_as`, must "</span>
+                        <span class="s2">"be one of 'str', 'pyfunc'"</span>
                     <span class="p">)</span>
                     <span class="o">%</span> <span class="n">convert_as</span>
                 <span class="p">)</span>
             <span class="k">return</span> <span class="p">[</span><span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">term</span><span class="p">,</span> <span class="n">full_space</span><span class="p">),</span> <span class="n">coeff</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;op cannot be expressed in qutip. It must have &quot;</span>
-                <span class="s2">&quot;the structure op = sum_i f_i(t) * op_i&quot;</span>
+                <span class="s2">"op cannot be expressed in qutip. It must have "</span>
+                <span class="s2">"the structure op = sum_i f_i(t) * op_i"</span>
             <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">convert_to_qutip</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">full_space</span><span class="o">=</span><span class="n">full_space</span><span class="p">)</span>
 </pre></div>
 
            </div>
-           
           </div>
           <footer>
-  
 
   <hr/>
 
   <div role="contentinfo">
-    <p>
-        
-        &copy; Copyright 2020, Michael Goerz
-      <span class="lastupdated">
-        Last updated on Dec 31, 2020.
-      </span>
-
-    </p>
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 02, 2027.
+      </span></p>
   </div>
-    
-    
-    
-    Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a
-    
-    <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a>
-    
-    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
 
 </footer>
-
         </div>
       </div>
-
     </section>
-
   </div>
-  
-
-  <script type="text/javascript">
+  <script>
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script>
-
-  
-  
-    
-   
+  </script> 
 
 </body>
 </html>

@@ -1,0 +1,663 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>qalgebra.core.abstract_algebra &mdash; QAlgebra 0.2.0+dev (3ce70b3) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../_static/mycss.css" type="text/css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=4f6a3e49"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/docs-versions-menu.js?v=2187e224"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="qalgebra.core.abstract_quantum_algebra" href="qalgebra.core.abstract_quantum_algebra.html" />
+    <link rel="prev" title="qalgebra.core" href="qalgebra.core.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="../../index.html" class="icon icon-home">
+    QAlgebra
+  </a>
+
+  <div class="version">
+    v0.2.0+dev
+  </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#development">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../symbolic_algebra.html">Symbolic Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../printing.html">The Printing System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../library_structure.html">Library Structure</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../api.html">API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.pattern_matching.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.pattern_matching</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../api.html#algebraic-objects">Algebraic objects</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core</span></code></a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#module-contents">Module Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.algebraic_properties.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.algebraic_properties</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.exceptions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.exceptions</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.hilbert_space_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.indexed_operations.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.indexed_operations</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.matrix_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.matrix_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.operator_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.operator_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.scalar_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.state_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.super_operator_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#library">Library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#toolbox">Toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#printing">Printing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#conversion">Conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#utilities">Utilities</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">QAlgebra</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../../api.html">API</a> &raquo;</li>
+        
+      <li><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra</span></code></li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="module-qalgebra.core.abstract_algebra">
+<span id="qalgebra-core-abstract-algebra"></span><h1><a class="reference internal" href="#module-qalgebra.core.abstract_algebra" title="qalgebra.core.abstract_algebra"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra</span></code></a><a class="headerlink" href="#module-qalgebra.core.abstract_algebra" title="Link to this heading"></a></h1>
+<p>Base classes for all expressions and operations.</p>
+<p>This module provides the foundation for the symbolic algebra of quantum
+objects. All symbolic objects are an instance of <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-class docutils literal notranslate"><span class="pre">Expression</span></code></a>.
+Algebraic combinations of atomic expressions are instances of
+<a class="reference internal" href="#qalgebra.core.abstract_algebra.Operation" title="qalgebra.core.abstract_algebra.Operation"><code class="xref py py-class docutils literal notranslate"><span class="pre">Operation</span></code></a>. In this way, any symbolic expression is a tree of
+operations, with the children of each node defined through the
+<a class="reference internal" href="#qalgebra.core.abstract_algebra.Operation.operands" title="qalgebra.core.abstract_algebra.Operation.operands"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Operation.operands</span></code></a> attribute, and the leaves being atomic expressions.</p>
+<p>See <a class="reference internal" href="../../symbolic_algebra.html#abstract-algebra"><span class="std std-ref">Expressions and Operations</span></a> for design details and usage.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<section id="classes">
+<h3>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p></td>
+<td><p>Base class for all QAlgebra expressions.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.abstract_algebra.Operation" title="qalgebra.core.abstract_algebra.Operation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Operation</span></code></a></p></td>
+<td><p>Base class for “operations”.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h3>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.abstract_algebra.substitute" title="qalgebra.core.abstract_algebra.substitute"><code class="xref py py-obj docutils literal notranslate"><span class="pre">substitute</span></code></a></p></td>
+<td><p>Substitute symbols or (sub-)expressions with the given replacements.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api">
+<h3>API<a class="headerlink" href="#api" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.abstract_algebra.</span></span><span class="sig-name descname"><span class="pre">Expression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_algebra.html#Expression"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression" title="Link to this definition"></a></dt>
+<dd><p>Base class for all QAlgebra expressions.</p>
+<p>Expressions should generally be instantiated using the
+<a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.create" title="qalgebra.core.abstract_algebra.Expression.create"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.create()</span></code></a> class method, which takes into account the
+algebraic properties of the expression and applies simplifications. It also
+uses memoization to cache all known (sub-)expressions. This is possible
+because expressions are intended to be immutable. Any changes to an
+expression should be made through e.g. <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.substitute" title="qalgebra.core.abstract_algebra.Expression.substitute"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.substitute()</span></code></a> or
+<a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.apply_rule" title="qalgebra.core.abstract_algebra.Expression.apply_rule"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.apply_rule()</span></code></a>, which return a new modified expression.</p>
+<p>Every expression has a well-defined list of positional and keyword
+arguments that uniquely determine the expression and that may be accessed
+through the <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.args" title="qalgebra.core.abstract_algebra.Expression.args"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Expression.args</span></code></a> and <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.kwargs" title="qalgebra.core.abstract_algebra.Expression.kwargs"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Expression.kwargs</span></code></a>
+properties. That is,</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">expr</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="o">*</span><span class="n">expr</span><span class="o">.</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">expr</span><span class="o">.</span><span class="n">kwargs</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>returns an object identical to <code class="docutils literal notranslate"><span class="pre">expr</span></code>. An expression is copied or pickled
+in the same way, so that the result is equal to the original.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.simplifications" title="Link to this definition"></a></dt>
+<dd><p>List of callable simplifications that <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.create" title="qalgebra.core.abstract_algebra.Expression.create"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.create()</span></code></a> uses to
+process its positional and keyword arguments.</p>
+<p>Each callable must take three parameters (the class, the list <code class="docutils literal notranslate"><span class="pre">args</span></code> of
+positional arguments given to <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.create" title="qalgebra.core.abstract_algebra.Expression.create"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.create()</span></code></a>, and a dictionary
+<code class="docutils literal notranslate"><span class="pre">kwargs</span></code> of keyword arguments given to <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.create" title="qalgebra.core.abstract_algebra.Expression.create"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.create()</span></code></a>) and
+return either a tuple of new <code class="docutils literal notranslate"><span class="pre">args</span></code> and <code class="docutils literal notranslate"><span class="pre">kwargs</span></code> (which are then handed to
+the next callable), or an <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-class docutils literal notranslate"><span class="pre">Expression</span></code></a> (which is directly returned
+as the result of the call to <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.create" title="qalgebra.core.abstract_algebra.Expression.create"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.create()</span></code></a>). The built-in
+simplification callables are in <code class="docutils literal notranslate"><span class="pre">qalgebra.core.algebraic_properties</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.instance_caching">
+<span class="sig-name descname"><span class="pre">instance_caching</span></span><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.instance_caching" title="Link to this definition"></a></dt>
+<dd><p>Flag to indicate whether <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.create" title="qalgebra.core.abstract_algebra.Expression.create"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.create()</span></code></a> should cache
+instances.</p>
+<p>If True, repeated calls to <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.create" title="qalgebra.core.abstract_algebra.Expression.create"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.create()</span></code></a> with the same
+arguments return instantly, instead of re-evaluating all simplifications
+and rules.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.create">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_algebra.html#Expression.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.create" title="Link to this definition"></a></dt>
+<dd><p>Instantiate while applying automatic simplifications.</p>
+<p>Instead of directly instantiating <code class="docutils literal notranslate"><span class="pre">cls</span></code>, it is recommended to use
+<a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.create" title="qalgebra.core.abstract_algebra.Expression.create"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.create()</span></code></a>, which applies simplifications to the
+positional and keyword arguments according to the <code class="docutils literal notranslate"><span class="pre">simplifications</span></code>
+class attribute, and returns an appropriate object (which may or may
+not be an instance of the original <code class="docutils literal notranslate"><span class="pre">cls</span></code>).</p>
+<p>Two simplifications of particular importance are <code class="docutils literal notranslate"><span class="pre">match_replace</span></code> and
+<code class="docutils literal notranslate"><span class="pre">match_replace_binary</span></code>, which apply rule-based simplifications.</p>
+<p>The <a class="reference internal" href="qalgebra.toolbox.core.html#qalgebra.toolbox.core.temporary_rules" title="qalgebra.toolbox.core.temporary_rules"><code class="xref py py-func docutils literal notranslate"><span class="pre">temporary_rules()</span></code></a> context manager may be used to allow
+temporary modification of the automatic simplifications that
+<a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.create" title="qalgebra.core.abstract_algebra.Expression.create"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.create()</span></code></a> uses, in particular the rules for
+<code class="docutils literal notranslate"><span class="pre">match_replace</span></code> and <code class="docutils literal notranslate"><span class="pre">match_replace_binary</span></code>. Inside the managed context,
+the <code class="docutils literal notranslate"><span class="pre">simplifications</span></code> class attribute may be modified, and rules can be
+managed with <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.add_rule" title="qalgebra.core.abstract_algebra.Expression.add_rule"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.add_rule()</span></code></a> and
+<a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.del_rules" title="qalgebra.core.abstract_algebra.Expression.del_rules"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.del_rules()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.add_rule">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pattern</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replacement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_algebra.html#Expression.add_rule"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.add_rule" title="Link to this definition"></a></dt>
+<dd><p>Add an algebraic rule for <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.create" title="qalgebra.core.abstract_algebra.Expression.create"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.create()</span></code></a> to the class.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code>: Name of the rule, as a string. This is used for debug logging
+to allow an analysis of which rules were applied when creating an
+expression. The <code class="docutils literal notranslate"><span class="pre">name</span></code> can be arbitrary, but it must be unique.
+Built-in rules have names <code class="docutils literal notranslate"><span class="pre">'Rxxx'</span></code> where <code class="docutils literal notranslate"><span class="pre">x</span></code> is a digit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pattern</span></code>: A <a class="reference internal" href="qalgebra.pattern_matching.html#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a> constructed by <a class="reference internal" href="qalgebra.pattern_matching.html#qalgebra.pattern_matching.pattern_head" title="qalgebra.pattern_matching.pattern_head"><code class="xref py py-func docutils literal notranslate"><span class="pre">pattern_head()</span></code></a>
+to match a <code class="docutils literal notranslate"><span class="pre">ProtoExpr</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replacement</span></code>: A callable that takes the wildcard names defined in
+<code class="docutils literal notranslate"><span class="pre">pattern</span></code> as keyword arguments and returns an evaluated expression.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">attr</span></code>: Name of the class attribute to which to add the rule. If
+None, one of <code class="docutils literal notranslate"><span class="pre">'_rules'</span></code>, <code class="docutils literal notranslate"><span class="pre">'_binary_rules'</span></code> is automatically chosen.</p></li>
+</ul>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">name</span></code> is not a string, if <code class="docutils literal notranslate"><span class="pre">pattern</span></code> is not a
+<a class="reference internal" href="qalgebra.pattern_matching.html#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a> instance, or if <code class="docutils literal notranslate"><span class="pre">attr</span></code> is None and the class does
+not use rules.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">pattern</span></code> is not set up to match a <code class="docutils literal notranslate"><span class="pre">ProtoExpr</span></code>;
+if there is already a rule with the same <code class="docutils literal notranslate"><span class="pre">name</span></code>; or if <code class="docutils literal notranslate"><span class="pre">replacement</span></code>
+is not a callable or does not take exactly the wildcard names in
+<code class="docutils literal notranslate"><span class="pre">pattern</span></code> as arguments.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">AttributeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">attr</span></code> is not an attribute of the class.</p></li>
+</ul>
+<p>The “automatic” rules added by this method are applied <em>before</em>
+expressions are instantiated (against a corresponding <code class="docutils literal notranslate"><span class="pre">ProtoExpr</span></code>). In
+contrast, <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.apply_rules" title="qalgebra.core.abstract_algebra.Expression.apply_rules"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.apply_rules()</span></code></a> and
+<a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.apply_rule" title="qalgebra.core.abstract_algebra.Expression.apply_rule"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.apply_rule()</span></code></a> are applied to fully instantiated
+objects.</p>
+<p>The <a class="reference internal" href="qalgebra.toolbox.core.html#qalgebra.toolbox.core.temporary_rules" title="qalgebra.toolbox.core.temporary_rules"><code class="xref py py-func docutils literal notranslate"><span class="pre">temporary_rules()</span></code></a> context manager may be used to create a
+context in which rules may be defined locally.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.show_rules">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">show_rules</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_algebra.html#Expression.show_rules"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.show_rules" title="Link to this definition"></a></dt>
+<dd><p>Print algebraic rules used by <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.create" title="qalgebra.core.abstract_algebra.Expression.create"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.create()</span></code></a>.</p>
+<p>Print a summary of the algebraic rules with the given names, or all
+rules if no names are given.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">names</span></code>: Names of the rules to show.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">attr</span></code>: Name of the class attribute from which to get the rules, see
+<a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.add_rule" title="qalgebra.core.abstract_algebra.Expression.add_rule"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.add_rule()</span></code></a>.</p></li>
+</ul>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">AttributeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">attr</span></code> is not an attribute of the class.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.del_rules">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">del_rules</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_algebra.html#Expression.del_rules"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.del_rules" title="Link to this definition"></a></dt>
+<dd><p>Delete algebraic rules used by <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.create" title="qalgebra.core.abstract_algebra.Expression.create"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.create()</span></code></a>.</p>
+<p>Remove the rules with the given <code class="docutils literal notranslate"><span class="pre">names</span></code>, or all rules if no names are
+given.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">names</span></code>: Names of the rules to delete.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">attr</span></code>: Name of the class attribute from which to delete the rules,
+see <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.add_rule" title="qalgebra.core.abstract_algebra.Expression.add_rule"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.add_rule()</span></code></a>.</p></li>
+</ul>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">KeyError</span></code></a>: if any rule in <code class="docutils literal notranslate"><span class="pre">names</span></code> does not exist.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">attr</span></code> is None and the class does not use rules.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">AttributeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">attr</span></code> is not an attribute of the class.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.rules">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rules</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">attr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_algebra.html#Expression.rules"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.rules" title="Link to this definition"></a></dt>
+<dd><p>Return an iterable of the rule names used by
+<a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.create" title="qalgebra.core.abstract_algebra.Expression.create"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.create()</span></code></a>.</p>
+<p>The iterable is empty if the class does not use rules.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">attr</span></code>: Name of the class attribute from which to get the names. If
+None, one of <code class="docutils literal notranslate"><span class="pre">'_rules'</span></code>, <code class="docutils literal notranslate"><span class="pre">'_binary_rules'</span></code> is automatically chosen.</p></li>
+</ul>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">AttributeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">attr</span></code> is not an attribute of the class.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.args">
+<span class="property"><span class="k"><span class="pre">abstract</span></span><span class="w"> </span><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">args</span></span><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.args" title="Link to this definition"></a></dt>
+<dd><p>The tuple of positional arguments for the instantiation of the
+expression.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.kwargs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">kwargs</span></span><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.kwargs" title="Link to this definition"></a></dt>
+<dd><p>The dictionary of keyword-only arguments for the instantiation of
+the expression.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.minimal_kwargs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">minimal_kwargs</span></span><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.minimal_kwargs" title="Link to this definition"></a></dt>
+<dd><p>A “minimal” dictionary of keyword-only arguments, i.e., a subset of
+<code class="docutils literal notranslate"><span class="pre">kwargs</span></code> that may exclude default options.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.substitute">
+<span class="sig-name descname"><span class="pre">substitute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var_map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_algebra.html#Expression.substitute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.substitute" title="Link to this definition"></a></dt>
+<dd><p>Substitute sub-expressions.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">var_map</span></code>: Dictionary with entries of the form <code class="docutils literal notranslate"><span class="pre">{expr:</span> <span class="pre">substitution}</span></code>.</p></li>
+</ul>
+<p>Returns the expression that results from the substitution.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.doit">
+<span class="sig-name descname"><span class="pre">doit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">classes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recursive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_algebra.html#Expression.doit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.doit" title="Link to this definition"></a></dt>
+<dd><p>Rewrite (sub-)expressions in a more explicit form.</p>
+<p>Return a modified expression that is more explicit than the original
+expression. The definition of “more explicit” is decided by the
+relevant subclass, e.g. a <a class="reference internal" href="qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.Commutator" title="qalgebra.core.operator_algebra.Commutator"><code class="xref py py-class docutils literal notranslate"><span class="pre">Commutator</span></code></a> is written out according
+to its definition, see <a class="reference internal" href="qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.Commutator.doit" title="qalgebra.core.operator_algebra.Commutator.doit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Commutator.doit()</span></code></a>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">classes</span></code>: An optional list of classes. If given, only
+(sub-)expressions that are an instance of one of the classes in the
+list will be rewritten.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">recursive</span></code>: If True, also rewrite any sub-expressions of any
+rewritten expression. Note that <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.doit" title="qalgebra.core.abstract_algebra.Expression.doit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.doit()</span></code></a> always
+recurses into sub-expressions of expressions not affected by it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kwargs</span></code>: Any remaining keyword arguments may be used by the <code class="docutils literal notranslate"><span class="pre">doit</span></code>
+method of a particular expression.</p></li>
+</ul>
+<p>Consider the following expression:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="kn">import</span> <span class="n">IndexedBase</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">IdxSym</span><span class="p">(</span><span class="s1">'i'</span><span class="p">);</span> <span class="n">N</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'N'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Asym</span><span class="p">,</span> <span class="n">Csym</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'A, C'</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">IndexedBase</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">i</span><span class="p">:</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="n">StrLabel</span><span class="p">(</span><span class="n">Asym</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">i</span><span class="p">:</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="n">StrLabel</span><span class="p">(</span><span class="n">Csym</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">expr</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">unicode</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">show_hs_label</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">expr</span> <span class="o">=</span> <span class="n">Sum</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)(</span><span class="n">Commutator</span><span class="p">(</span><span class="n">A</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="n">B</span><span class="p">)</span> <span class="o">+</span> <span class="n">C</span><span class="p">(</span><span class="n">i</span><span class="p">))</span> <span class="o">/</span> <span class="n">N</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">show</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+<span class="go">1/N (∑_{i=1}^{3} (Ĉ_i + [Â_i, B̂]))</span>
+
+</pre></div>
+</div>
+<p>Calling <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.doit" title="qalgebra.core.abstract_algebra.Expression.doit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.doit()</span></code></a> without parameters rewrites both the
+indexed sum and the commutator:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">show</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">doit</span><span class="p">())</span>
+<span class="go">1/N (Ĉ₁ + Ĉ₂ + Ĉ₃ + Â₁ B̂ + Â₂ B̂ + Â₃ B̂ - B̂ Â₁ - B̂ Â₂ - B̂ Â₃)</span>
+
+</pre></div>
+</div>
+<p>A non-recursive call only expands the sum, as it does not recurse into
+the expanded summands:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">show</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">doit</span><span class="p">(</span><span class="n">recursive</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="go">1/N (Ĉ₁ + Ĉ₂ + Ĉ₃ + [Â₁, B̂] + [Â₂, B̂] + [Â₃, B̂])</span>
+
+</pre></div>
+</div>
+<p>We can selectively expand only the sum or only the commutator:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">show</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">doit</span><span class="p">(</span><span class="n">classes</span><span class="o">=</span><span class="p">[</span><span class="n">IndexedSum</span><span class="p">]))</span>
+<span class="go">1/N (Ĉ₁ + Ĉ₂ + Ĉ₃ + [Â₁, B̂] + [Â₂, B̂] + [Â₃, B̂])</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">show</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">doit</span><span class="p">(</span><span class="n">classes</span><span class="o">=</span><span class="p">[</span><span class="n">Commutator</span><span class="p">]))</span>
+<span class="go">1/N (∑_{i=1}^{3} (Ĉ_i - B̂ Â_i + Â_i B̂))</span>
+
+</pre></div>
+</div>
+<p>We can also pass a keyword argument that expands the sum only up to the
+second term, as documented in <a class="reference internal" href="qalgebra.core.indexed_operations.html#qalgebra.core.indexed_operations.IndexedSum.doit" title="qalgebra.core.indexed_operations.IndexedSum.doit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">IndexedSum.doit()</span></code></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">show</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">doit</span><span class="p">(</span><span class="n">classes</span><span class="o">=</span><span class="p">[</span><span class="n">IndexedSum</span><span class="p">],</span> <span class="n">max_terms</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">1/N (Ĉ₁ + Ĉ₂ + [Â₁, B̂] + [Â₂, B̂])</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.apply">
+<span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_algebra.html#Expression.apply"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.apply" title="Link to this definition"></a></dt>
+<dd><p>Apply <code class="docutils literal notranslate"><span class="pre">func</span></code> to the expression.</p>
+<p>Returns the result of <code class="docutils literal notranslate"><span class="pre">func(self,</span> <span class="pre">*args,</span> <span class="pre">**kwargs)</span></code>. This method exists
+for easy chaining:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">D</span> <span class="o">=</span> <span class="p">(</span>
+<span class="gp">... </span>    <span class="n">OperatorSymbol</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">,</span> <span class="s1">'C'</span><span class="p">,</span> <span class="s1">'D'</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">expr</span> <span class="o">=</span> <span class="p">(</span>
+<span class="gp">... </span>    <span class="n">Commutator</span><span class="p">(</span><span class="n">A</span> <span class="o">*</span> <span class="n">B</span><span class="p">,</span> <span class="n">C</span> <span class="o">*</span> <span class="n">D</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">expr</span><span class="p">:</span> <span class="n">expr</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">expand_commutators_leibniz</span><span class="p">,</span> <span class="n">expand_expr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">A</span><span class="p">:</span> <span class="n">IdentityOperator</span><span class="p">}))</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.apply_rules">
+<span class="sig-name descname"><span class="pre">apply_rules</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rules</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recursive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_algebra.html#Expression.apply_rules"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.apply_rules" title="Link to this definition"></a></dt>
+<dd><p>Rebuild the expression while applying a list of rules.</p>
+<p>The rules are applied against the instantiated expression, and any
+sub-expressions if <code class="docutils literal notranslate"><span class="pre">recursive</span></code> is True. Rule application is best
+thought of as a pattern-based substitution. This is different from the
+<em>automatic</em> rules that <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.create" title="qalgebra.core.abstract_algebra.Expression.create"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.create()</span></code></a> uses (see
+<a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.add_rule" title="qalgebra.core.abstract_algebra.Expression.add_rule"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.add_rule()</span></code></a>), which are applied <em>before</em> expressions
+are instantiated.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rules</span></code>: List of rules or dictionary mapping names to rules, where
+each rule is a tuple (<a class="reference internal" href="qalgebra.pattern_matching.html#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a>, replacement callable), see
+<a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.apply_rule" title="qalgebra.core.abstract_algebra.Expression.apply_rule"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.apply_rule()</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">recursive</span></code>: If True (default), apply rules to all arguments and
+keyword arguments of the expression. Otherwise, only the expression
+itself will be re-instantiated.</p></li>
+</ul>
+<p>If <code class="docutils literal notranslate"><span class="pre">rules</span></code> is a dictionary, the keys (rule names) serve only as
+documentation and do not affect the result.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.apply_rule">
+<span class="sig-name descname"><span class="pre">apply_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replacement</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recursive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_algebra.html#Expression.apply_rule"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.apply_rule" title="Link to this definition"></a></dt>
+<dd><p>Apply a single rule to the expression.</p>
+<p>This is equivalent to <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.apply_rules" title="qalgebra.core.abstract_algebra.Expression.apply_rules"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.apply_rules()</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">rules=[(pattern,</span> <span class="pre">replacement)]</span></code>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pattern</span></code>: A <a class="reference internal" href="qalgebra.pattern_matching.html#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a> containing one or more wildcards.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replacement</span></code>: A callable that takes the wildcard names in <code class="docutils literal notranslate"><span class="pre">pattern</span></code>
+as keyword arguments, and returns a replacement for any expression
+that <code class="docutils literal notranslate"><span class="pre">pattern</span></code> matches.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">recursive</span></code>: Whether to apply the rule to sub-expressions, see
+<a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.apply_rules" title="qalgebra.core.abstract_algebra.Expression.apply_rules"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.apply_rules()</span></code></a>.</p></li>
+</ul>
+<p>Consider the following Heisenberg Hamiltonian:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tls</span> <span class="o">=</span> <span class="n">SpinSpace</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s1">'s'</span><span class="p">,</span> <span class="n">spin</span><span class="o">=</span><span class="s1">'1/2'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'i, j, n'</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">IdxSym</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">J</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'J'</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">sympy</span><span class="o">.</span><span class="n">IndexedBase</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">Sig</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">OperatorSymbol</span><span class="p">(</span>
+<span class="gp">... </span>        <span class="n">StrLabel</span><span class="p">(</span><span class="n">sympy</span><span class="o">.</span><span class="n">Indexed</span><span class="p">(</span><span class="s1">'sigma'</span><span class="p">,</span> <span class="n">i</span><span class="p">)),</span> <span class="n">hs</span><span class="o">=</span><span class="n">tls</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">H</span> <span class="o">=</span> <span class="o">-</span> <span class="n">Sum</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">tls</span><span class="p">)(</span><span class="n">Sum</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">tls</span><span class="p">)(</span>
+<span class="gp">... </span>    <span class="n">J</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="n">Sig</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">*</span> <span class="n">Sig</span><span class="p">(</span><span class="n">j</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unicode</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>
+<span class="go">'- (∑_{i,j ∈ ℌₛ} J_ij σ̂_i^(s) σ̂_j^(s))'</span>
+
+</pre></div>
+</div>
+<p>We can transform this into a classical Hamiltonian by replacing the
+operators with scalars:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">H_classical</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">apply_rule</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">pattern</span><span class="p">(</span><span class="n">OperatorSymbol</span><span class="p">,</span> <span class="n">wc</span><span class="p">(</span><span class="s1">'label'</span><span class="p">,</span> <span class="n">head</span><span class="o">=</span><span class="n">StrLabel</span><span class="p">)),</span>
+<span class="gp">... </span>    <span class="k">lambda</span> <span class="n">label</span><span class="p">:</span> <span class="n">label</span><span class="o">.</span><span class="n">expr</span> <span class="o">*</span> <span class="n">IdentityOperator</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unicode</span><span class="p">(</span><span class="n">H_classical</span><span class="p">)</span>
+<span class="go">'- (∑_{i,j ∈ ℌₛ} J_ij σ_i σ_j)'</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.rebuild">
+<span class="sig-name descname"><span class="pre">rebuild</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_algebra.html#Expression.rebuild"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.rebuild" title="Link to this definition"></a></dt>
+<dd><p>Recursively re-instantiate the expression.</p>
+<p>This is generally used within a managed context such as
+<a class="reference internal" href="qalgebra.toolbox.core.html#qalgebra.toolbox.core.temporary_rules" title="qalgebra.toolbox.core.temporary_rules"><code class="xref py py-func docutils literal notranslate"><span class="pre">temporary_rules()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.free_symbols">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">free_symbols</span></span><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.free_symbols" title="Link to this definition"></a></dt>
+<dd><p>Set of free SymPy symbols contained within the expression.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.bound_symbols">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bound_symbols</span></span><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.bound_symbols" title="Link to this definition"></a></dt>
+<dd><p>Set of bound SymPy symbols in the expression.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Expression.all_symbols">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">all_symbols</span></span><a class="headerlink" href="#qalgebra.core.abstract_algebra.Expression.all_symbols" title="Link to this definition"></a></dt>
+<dd><p>Combination of <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.free_symbols" title="qalgebra.core.abstract_algebra.Expression.free_symbols"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Expression.free_symbols</span></code></a> and
+<a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression.bound_symbols" title="qalgebra.core.abstract_algebra.Expression.bound_symbols"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Expression.bound_symbols</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Operation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.abstract_algebra.</span></span><span class="sig-name descname"><span class="pre">Operation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">operands</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_algebra.html#Operation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_algebra.Operation" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra.Expression</span></code></a></p>
+<p>Base class for “operations”.</p>
+<p>Operations are expressions that act algebraically on other expressions
+(their “operands”).</p>
+<p>Operations differ from more general expressions by the convention that the
+arguments of the operation are exactly the operands (which must be members
+of the algebra). Any other parameters (non-operands) that may be required
+must be given as keyword arguments.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Operation.operands">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">operands</span></span><a class="headerlink" href="#qalgebra.core.abstract_algebra.Operation.operands" title="Link to this definition"></a></dt>
+<dd><p>Tuple of operands of the operation.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.Operation.args">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">args</span></span><a class="headerlink" href="#qalgebra.core.abstract_algebra.Operation.args" title="Link to this definition"></a></dt>
+<dd><p>Alias for <a class="reference internal" href="#qalgebra.core.abstract_algebra.Operation.operands" title="qalgebra.core.abstract_algebra.Operation.operands"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Operation.operands</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_algebra.substitute">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.core.abstract_algebra.</span></span><span class="sig-name descname"><span class="pre">substitute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_algebra.html#substitute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_algebra.substitute" title="Link to this definition"></a></dt>
+<dd><p>Substitute symbols or (sub-)expressions with the given replacements.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">expr</span></code>: The expression in which to perform the substitution. This may
+also be a SymPy expression or matrix, or a (nested) tuple, list,
+dictionary, or NumPy array of expressions. For a dictionary, the
+substitution applies only to the values, not to the keys.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">var_map</span></code>: The substitution dictionary, mapping expressions to their
+replacements.</p></li>
+</ul>
+<p>Returns an object of the same structure as <code class="docutils literal notranslate"><span class="pre">expr</span></code>, with all substitutions
+applied. Any object without a matching substitution is returned unchanged.</p>
+<p>All substitutions are simultaneous, so an entry does not apply to the
+replacement in another entry:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'x, y'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">substitute</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">y</span><span class="p">,</span> <span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">x</span><span class="p">})</span>
+<span class="go">2*x + y</span>
+
+</pre></div>
+</div>
+<p>The replacement for a symbol in a SymPy expression may be any scalar, such
+as a <a class="reference internal" href="qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.BraKet" title="qalgebra.core.state_algebra.BraKet"><code class="xref py py-class docutils literal notranslate"><span class="pre">BraKet</span></code></a>. The sums, products, powers, and exponentials of the
+SymPy expression then become operations in the algebra of scalars:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">braket</span> <span class="o">=</span> <span class="n">KetSymbol</span><span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span> <span class="o">*</span> <span class="n">KetSymbol</span><span class="p">(</span><span class="s2">"b"</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">substitute</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">y</span><span class="p">,</span> <span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="n">braket</span><span class="p">})))</span>
+<span class="go">y + 2 * (&lt;a|b&gt;^(0))**2</span>
+
+</pre></div>
+</div>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>: if the result would contain a function that is not
+defined for such a scalar, such as the sine of a <a class="reference internal" href="qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.BraKet" title="qalgebra.core.state_algebra.BraKet"><code class="xref py py-class docutils literal notranslate"><span class="pre">BraKet</span></code></a>.</p></li>
+</ul>
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="qalgebra.core.html" class="btn btn-neutral float-left" title="qalgebra.core" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="qalgebra.core.abstract_quantum_algebra.html" class="btn btn-neutral float-right" title="qalgebra.core.abstract_quantum_algebra" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 02, 2027.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

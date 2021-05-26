@@ -1,0 +1,299 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>qalgebra.core.exceptions &mdash; QAlgebra 0.2.0+dev (3ce70b3) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../_static/mycss.css" type="text/css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=4f6a3e49"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/docs-versions-menu.js?v=2187e224"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="qalgebra.core.hilbert_space_algebra" href="qalgebra.core.hilbert_space_algebra.html" />
+    <link rel="prev" title="qalgebra.core.algebraic_properties" href="qalgebra.core.algebraic_properties.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="../../index.html" class="icon icon-home">
+    QAlgebra
+  </a>
+
+  <div class="version">
+    v0.2.0+dev
+  </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#development">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../symbolic_algebra.html">Symbolic Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../printing.html">The Printing System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../library_structure.html">Library Structure</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../api.html">API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.pattern_matching.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.pattern_matching</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../api.html#algebraic-objects">Algebraic objects</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.abstract_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.algebraic_properties.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.algebraic_properties</span></code></a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.exceptions</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#module-contents">Module Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.hilbert_space_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.indexed_operations.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.indexed_operations</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.matrix_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.matrix_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.operator_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.operator_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.scalar_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.state_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.super_operator_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#library">Library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#toolbox">Toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#printing">Printing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#conversion">Conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#utilities">Utilities</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">QAlgebra</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../../api.html">API</a> &raquo;</li>
+        
+      <li><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.exceptions</span></code></li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="module-qalgebra.core.exceptions">
+<span id="qalgebra-core-exceptions"></span><h1><a class="reference internal" href="#module-qalgebra.core.exceptions" title="qalgebra.core.exceptions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.exceptions</span></code></a><a class="headerlink" href="#module-qalgebra.core.exceptions" title="Link to this heading"></a></h1>
+<p>Exceptions and Errors raised by QAlgebra.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<section id="api">
+<h3>API<a class="headerlink" href="#api" title="Link to this heading"></a></h3>
+<dl class="py exception">
+<dt class="sig sig-object py" id="qalgebra.core.exceptions.AlgebraException">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.exceptions.</span></span><span class="sig-name descname"><span class="pre">AlgebraException</span></span><a class="reference internal" href="../../_modules/qalgebra/core/exceptions.html#AlgebraException"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.exceptions.AlgebraException" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#Exception" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Exception</span></code></a></p>
+<p>Base class for all algebraic exceptions.</p>
+<p>These are used only for internal signaling, and should never be raised to a
+user.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="qalgebra.core.exceptions.AlgebraError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.exceptions.</span></span><span class="sig-name descname"><span class="pre">AlgebraError</span></span><a class="reference internal" href="../../_modules/qalgebra/core/exceptions.html#AlgebraError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.exceptions.AlgebraError" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
+<p>Base class for all algebraic errors.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="qalgebra.core.exceptions.InfiniteSumError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.exceptions.</span></span><span class="sig-name descname"><span class="pre">InfiniteSumError</span></span><a class="reference internal" href="../../_modules/qalgebra/core/exceptions.html#InfiniteSumError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.exceptions.InfiniteSumError" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.exceptions.AlgebraError" title="qalgebra.core.exceptions.AlgebraError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.exceptions.AlgebraError</span></code></a></p>
+<p>Raised when expanding a sum with infinitely many (or too many) terms.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="qalgebra.core.exceptions.IndexValueError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.exceptions.</span></span><span class="sig-name descname"><span class="pre">IndexValueError</span></span><a class="reference internal" href="../../_modules/qalgebra/core/exceptions.html#IndexValueError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.exceptions.IndexValueError" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.exceptions.AlgebraError" title="qalgebra.core.exceptions.AlgebraError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.exceptions.AlgebraError</span></code></a></p>
+<p>Raised when the value of an index contradicts its assumptions.</p>
+<p>For example, <a class="reference internal" href="qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverList" title="qalgebra.utils.indices.IndexOverList"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndexOverList</span></code></a> raises this exception for an index
+that is declared as an integer, if one of the values is 1/2.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="qalgebra.core.exceptions.CannotSimplify">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.exceptions.</span></span><span class="sig-name descname"><span class="pre">CannotSimplify</span></span><a class="reference internal" href="../../_modules/qalgebra/core/exceptions.html#CannotSimplify"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.exceptions.CannotSimplify" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.exceptions.AlgebraException" title="qalgebra.core.exceptions.AlgebraException"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.exceptions.AlgebraException</span></code></a></p>
+<p>Raised when a rule cannot further simplify an expression.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="qalgebra.core.exceptions.BasisNotSetError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.exceptions.</span></span><span class="sig-name descname"><span class="pre">BasisNotSetError</span></span><a class="reference internal" href="../../_modules/qalgebra/core/exceptions.html#BasisNotSetError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.exceptions.BasisNotSetError" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.exceptions.AlgebraError" title="qalgebra.core.exceptions.AlgebraError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.exceptions.AlgebraError</span></code></a></p>
+<p>Raised if the basis or dimension of a Hilbert space is unavailable.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="qalgebra.core.exceptions.UnequalSpaces">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.exceptions.</span></span><span class="sig-name descname"><span class="pre">UnequalSpaces</span></span><a class="reference internal" href="../../_modules/qalgebra/core/exceptions.html#UnequalSpaces"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.exceptions.UnequalSpaces" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.exceptions.AlgebraError" title="qalgebra.core.exceptions.AlgebraError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.exceptions.AlgebraError</span></code></a></p>
+<p>Raised when objects fail to be in the same Hilbert space.</p>
+<p>This happens, for example, when trying to add two states from different
+Hilbert spaces.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="qalgebra.core.exceptions.OverlappingSpaces">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.exceptions.</span></span><span class="sig-name descname"><span class="pre">OverlappingSpaces</span></span><a class="reference internal" href="../../_modules/qalgebra/core/exceptions.html#OverlappingSpaces"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.exceptions.OverlappingSpaces" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.exceptions.AlgebraError" title="qalgebra.core.exceptions.AlgebraError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.exceptions.AlgebraError</span></code></a></p>
+<p>Raised when objects fail to be in separate Hilbert spaces.</p>
+<p>This happens, for example, when trying to form the tensor product of two
+states from the same Hilbert space.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="qalgebra.core.exceptions.SpaceTooLargeError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.exceptions.</span></span><span class="sig-name descname"><span class="pre">SpaceTooLargeError</span></span><a class="reference internal" href="../../_modules/qalgebra/core/exceptions.html#SpaceTooLargeError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.exceptions.SpaceTooLargeError" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.exceptions.AlgebraError" title="qalgebra.core.exceptions.AlgebraError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.exceptions.AlgebraError</span></code></a></p>
+<p>Raised when an operator acts outside the Hilbert space of a state.</p>
+<p>Specifically, the Hilbert space of an operator that is applied to a state
+must be a tensor factor of (or equal to) the Hilbert space of the state.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="qalgebra.core.exceptions.CannotSymbolicallyDiagonalize">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.exceptions.</span></span><span class="sig-name descname"><span class="pre">CannotSymbolicallyDiagonalize</span></span><a class="reference internal" href="../../_modules/qalgebra/core/exceptions.html#CannotSymbolicallyDiagonalize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.exceptions.CannotSymbolicallyDiagonalize" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.exceptions.AlgebraException" title="qalgebra.core.exceptions.AlgebraException"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.exceptions.AlgebraException</span></code></a></p>
+<p>Raised when a matrix cannot be diagonalized analytically.</p>
+<p>Signals that a fallback to numerical diagonalization is required.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="qalgebra.core.exceptions.NonSquareMatrix">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.exceptions.</span></span><span class="sig-name descname"><span class="pre">NonSquareMatrix</span></span><a class="reference internal" href="../../_modules/qalgebra/core/exceptions.html#NonSquareMatrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.exceptions.NonSquareMatrix" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.exceptions.AlgebraError" title="qalgebra.core.exceptions.AlgebraError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.exceptions.AlgebraError</span></code></a></p>
+<p>Raised when a <a class="reference internal" href="qalgebra.core.matrix_algebra.html#qalgebra.core.matrix_algebra.Matrix" title="qalgebra.core.matrix_algebra.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> fails to be square.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="qalgebra.core.exceptions.NoConjugateMatrix">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.exceptions.</span></span><span class="sig-name descname"><span class="pre">NoConjugateMatrix</span></span><a class="reference internal" href="../../_modules/qalgebra/core/exceptions.html#NoConjugateMatrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.exceptions.NoConjugateMatrix" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.exceptions.AlgebraError" title="qalgebra.core.exceptions.AlgebraError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.exceptions.AlgebraError</span></code></a></p>
+<p>Raised when entries of a <a class="reference internal" href="qalgebra.core.matrix_algebra.html#qalgebra.core.matrix_algebra.Matrix" title="qalgebra.core.matrix_algebra.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> have no defined conjugate.</p>
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="qalgebra.core.algebraic_properties.html" class="btn btn-neutral float-left" title="qalgebra.core.algebraic_properties" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="qalgebra.core.hilbert_space_algebra.html" class="btn btn-neutral float-right" title="qalgebra.core.hilbert_space_algebra" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 02, 2027.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

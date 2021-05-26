@@ -1,0 +1,738 @@
+# {py:mod}`qalgebra.core.operator_algebra`
+
+```{py:module} qalgebra.core.operator_algebra
+```
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Adjoint <qalgebra.core.operator_algebra.Adjoint>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.Adjoint
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`LocalOperator <qalgebra.core.operator_algebra.LocalOperator>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.LocalOperator
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`LocalSigma <qalgebra.core.operator_algebra.LocalSigma>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.LocalSigma
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`NullSpaceProjector <qalgebra.core.operator_algebra.NullSpaceProjector>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.NullSpaceProjector
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`Operator <qalgebra.core.operator_algebra.Operator>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.Operator
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`OperatorPlus <qalgebra.core.operator_algebra.OperatorPlus>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorPlus
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`OperatorPlusMinusCC <qalgebra.core.operator_algebra.OperatorPlusMinusCC>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorPlusMinusCC
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`OperatorSymbol <qalgebra.core.operator_algebra.OperatorSymbol>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorSymbol
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`OperatorTimes <qalgebra.core.operator_algebra.OperatorTimes>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorTimes
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`OperatorTrace <qalgebra.core.operator_algebra.OperatorTrace>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorTrace
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`PseudoInverse <qalgebra.core.operator_algebra.PseudoInverse>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.PseudoInverse
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`ScalarTimesOperator <qalgebra.core.operator_algebra.ScalarTimesOperator>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.ScalarTimesOperator
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`IdentityOperator <qalgebra.core.operator_algebra.IdentityOperator>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.IdentityOperator
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`ZeroOperator <qalgebra.core.operator_algebra.ZeroOperator>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.ZeroOperator
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`OperatorDerivative <qalgebra.core.operator_algebra.OperatorDerivative>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorDerivative
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`Commutator <qalgebra.core.operator_algebra.Commutator>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.Commutator
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`OperatorIndexedSum <qalgebra.core.operator_algebra.OperatorIndexedSum>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorIndexedSum
+    :parser: myst
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`LocalProjector <qalgebra.core.operator_algebra.LocalProjector>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.LocalProjector
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`adjoint <qalgebra.core.operator_algebra.adjoint>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.adjoint
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`rewrite_with_operator_pm_cc <qalgebra.core.operator_algebra.rewrite_with_operator_pm_cc>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.rewrite_with_operator_pm_cc
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`decompose_space <qalgebra.core.operator_algebra.decompose_space>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.decompose_space
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`factor_coeff <qalgebra.core.operator_algebra.factor_coeff>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.factor_coeff
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`factor_for_trace <qalgebra.core.operator_algebra.factor_for_trace>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.factor_for_trace
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`get_coeffs <qalgebra.core.operator_algebra.get_coeffs>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.get_coeffs
+    :parser: myst
+    :summary:
+    ```
+````
+
+### Data
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`II <qalgebra.core.operator_algebra.II>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.II
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`tr <qalgebra.core.operator_algebra.tr>`
+  - ```{autodoc2-docstring} qalgebra.core.operator_algebra.tr
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} Adjoint(op, **kwargs)
+:canonical: qalgebra.core.operator_algebra.Adjoint
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumAdjoint`, {py:obj}`qalgebra.core.operator_algebra.Operator`
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.Adjoint
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.operator_algebra.Adjoint.simplifications
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.Adjoint.simplifications
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} LocalOperator(*args, hs)
+:canonical: qalgebra.core.operator_algebra.LocalOperator
+
+Bases: {py:obj}`qalgebra.core.operator_algebra.Operator`
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.LocalOperator
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.operator_algebra.LocalOperator.simplifications
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.LocalOperator.simplifications
+:parser: myst
+```
+
+````
+
+````{py:property} space
+:canonical: qalgebra.core.operator_algebra.LocalOperator.space
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.LocalOperator.space
+:parser: myst
+```
+
+````
+
+````{py:property} args
+:canonical: qalgebra.core.operator_algebra.LocalOperator.args
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.LocalOperator.args
+:parser: myst
+```
+
+````
+
+````{py:property} kwargs
+:canonical: qalgebra.core.operator_algebra.LocalOperator.kwargs
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.LocalOperator.kwargs
+:parser: myst
+```
+
+````
+
+````{py:property} identifier
+:canonical: qalgebra.core.operator_algebra.LocalOperator.identifier
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.LocalOperator.identifier
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} LocalSigma(j, k, *, hs)
+:canonical: qalgebra.core.operator_algebra.LocalSigma
+
+Bases: {py:obj}`qalgebra.core.operator_algebra.LocalOperator`
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.LocalSigma
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.operator_algebra.LocalSigma.simplifications
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.LocalSigma.simplifications
+:parser: myst
+```
+
+````
+
+````{py:property} args
+:canonical: qalgebra.core.operator_algebra.LocalSigma.args
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.LocalSigma.args
+:parser: myst
+```
+
+````
+
+````{py:property} index_j
+:canonical: qalgebra.core.operator_algebra.LocalSigma.index_j
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.LocalSigma.index_j
+:parser: myst
+```
+
+````
+
+````{py:property} index_k
+:canonical: qalgebra.core.operator_algebra.LocalSigma.index_k
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.LocalSigma.index_k
+:parser: myst
+```
+
+````
+
+````{py:method} raise_jk(j_incr=0, k_incr=0)
+:canonical: qalgebra.core.operator_algebra.LocalSigma.raise_jk
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.LocalSigma.raise_jk
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} NullSpaceProjector(op, **kwargs)
+:canonical: qalgebra.core.operator_algebra.NullSpaceProjector
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation`, {py:obj}`qalgebra.core.operator_algebra.Operator`
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.NullSpaceProjector
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.operator_algebra.NullSpaceProjector.simplifications
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.NullSpaceProjector.simplifications
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} Operator(*args, **kwargs)
+:canonical: qalgebra.core.operator_algebra.Operator
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumExpression`
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.Operator
+:parser: myst
+```
+
+````{py:method} pseudo_inverse()
+:canonical: qalgebra.core.operator_algebra.Operator.pseudo_inverse
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.Operator.pseudo_inverse
+:parser: myst
+```
+
+````
+
+````{py:method} expand_in_basis(basis_states=None, hermitian=False)
+:canonical: qalgebra.core.operator_algebra.Operator.expand_in_basis
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.Operator.expand_in_basis
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} OperatorPlus(*operands, **kwargs)
+:canonical: qalgebra.core.operator_algebra.OperatorPlus
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumPlus`, {py:obj}`qalgebra.core.operator_algebra.Operator`
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorPlus
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.operator_algebra.OperatorPlus.simplifications
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorPlus.simplifications
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} OperatorPlusMinusCC(op, *, sign=+1)
+:canonical: qalgebra.core.operator_algebra.OperatorPlusMinusCC
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation`, {py:obj}`qalgebra.core.operator_algebra.Operator`
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorPlusMinusCC
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.operator_algebra.OperatorPlusMinusCC.simplifications
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorPlusMinusCC.simplifications
+:parser: myst
+```
+
+````
+
+````{py:property} kwargs
+:canonical: qalgebra.core.operator_algebra.OperatorPlusMinusCC.kwargs
+
+````
+
+````{py:property} minimal_kwargs
+:canonical: qalgebra.core.operator_algebra.OperatorPlusMinusCC.minimal_kwargs
+
+````
+
+````{py:method} doit(classes=None, recursive=True, **kwargs)
+:canonical: qalgebra.core.operator_algebra.OperatorPlusMinusCC.doit
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorPlusMinusCC.doit
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:class} OperatorSymbol(label, *sym_args, hs)
+:canonical: qalgebra.core.operator_algebra.OperatorSymbol
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumSymbol`, {py:obj}`qalgebra.core.operator_algebra.Operator`
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorSymbol
+:parser: myst
+```
+
+````
+
+`````{py:class} OperatorTimes(*operands, **kwargs)
+:canonical: qalgebra.core.operator_algebra.OperatorTimes
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumTimes`, {py:obj}`qalgebra.core.operator_algebra.Operator`
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorTimes
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.operator_algebra.OperatorTimes.simplifications
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorTimes.simplifications
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} OperatorTrace(op, *, over_space)
+:canonical: qalgebra.core.operator_algebra.OperatorTrace
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation`, {py:obj}`qalgebra.core.operator_algebra.Operator`
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorTrace
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.operator_algebra.OperatorTrace.simplifications
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorTrace.simplifications
+:parser: myst
+```
+
+````
+
+````{py:property} kwargs
+:canonical: qalgebra.core.operator_algebra.OperatorTrace.kwargs
+
+````
+
+````{py:property} operand
+:canonical: qalgebra.core.operator_algebra.OperatorTrace.operand
+
+````
+
+````{py:property} space
+:canonical: qalgebra.core.operator_algebra.OperatorTrace.space
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorTrace.space
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} PseudoInverse(op, **kwargs)
+:canonical: qalgebra.core.operator_algebra.PseudoInverse
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation`, {py:obj}`qalgebra.core.operator_algebra.Operator`
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.PseudoInverse
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.operator_algebra.PseudoInverse.simplifications
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.PseudoInverse.simplifications
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} ScalarTimesOperator(*args, **kwargs)
+:canonical: qalgebra.core.operator_algebra.ScalarTimesOperator
+
+Bases: {py:obj}`qalgebra.core.operator_algebra.Operator`, {py:obj}`qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression`
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.ScalarTimesOperator
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.operator_algebra.ScalarTimesOperator.simplifications
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.ScalarTimesOperator.simplifications
+:parser: myst
+```
+
+````
+
+````{py:method} has_minus_prefactor(c)
+:canonical: qalgebra.core.operator_algebra.ScalarTimesOperator.has_minus_prefactor
+:staticmethod:
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.ScalarTimesOperator.has_minus_prefactor
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:function} LocalProjector(j, *, hs)
+:canonical: qalgebra.core.operator_algebra.LocalProjector
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.LocalProjector
+:parser: myst
+```
+````
+
+````{py:function} adjoint(obj)
+:canonical: qalgebra.core.operator_algebra.adjoint
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.adjoint
+:parser: myst
+```
+````
+
+````{py:function} rewrite_with_operator_pm_cc(expr)
+:canonical: qalgebra.core.operator_algebra.rewrite_with_operator_pm_cc
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.rewrite_with_operator_pm_cc
+:parser: myst
+```
+````
+
+````{py:function} decompose_space(H, A)
+:canonical: qalgebra.core.operator_algebra.decompose_space
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.decompose_space
+:parser: myst
+```
+````
+
+````{py:function} factor_coeff(cls, ops, kwargs)
+:canonical: qalgebra.core.operator_algebra.factor_coeff
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.factor_coeff
+:parser: myst
+```
+````
+
+````{py:function} factor_for_trace(ls: qalgebra.core.hilbert_space_algebra.HilbertSpace, op: qalgebra.core.operator_algebra.Operator) -> qalgebra.core.operator_algebra.Operator
+:canonical: qalgebra.core.operator_algebra.factor_for_trace
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.factor_for_trace
+:parser: myst
+```
+````
+
+````{py:function} get_coeffs(expr, expand=False, epsilon=0.0)
+:canonical: qalgebra.core.operator_algebra.get_coeffs
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.get_coeffs
+:parser: myst
+```
+````
+
+````{py:data} II
+:canonical: qalgebra.core.operator_algebra.II
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.II
+:parser: myst
+```
+
+````
+
+`````{py:class} IdentityOperator(*args, **kwargs)
+:canonical: qalgebra.core.operator_algebra.IdentityOperator
+
+Bases: {py:obj}`qalgebra.core.operator_algebra.Operator`
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.IdentityOperator
+:parser: myst
+```
+
+````{py:property} space
+:canonical: qalgebra.core.operator_algebra.IdentityOperator.space
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.IdentityOperator.space
+:parser: myst
+```
+
+````
+
+````{py:property} args
+:canonical: qalgebra.core.operator_algebra.IdentityOperator.args
+
+````
+
+`````
+
+`````{py:class} ZeroOperator(*args, **kwargs)
+:canonical: qalgebra.core.operator_algebra.ZeroOperator
+
+Bases: {py:obj}`qalgebra.core.operator_algebra.Operator`
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.ZeroOperator
+:parser: myst
+```
+
+````{py:property} space
+:canonical: qalgebra.core.operator_algebra.ZeroOperator.space
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.ZeroOperator.space
+:parser: myst
+```
+
+````
+
+````{py:property} args
+:canonical: qalgebra.core.operator_algebra.ZeroOperator.args
+
+````
+
+`````
+
+````{py:class} OperatorDerivative(op, *, derivs, vals=None)
+:canonical: qalgebra.core.operator_algebra.OperatorDerivative
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumDerivative`, {py:obj}`qalgebra.core.operator_algebra.Operator`
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorDerivative
+:parser: myst
+```
+
+````
+
+`````{py:class} Commutator(A, B)
+:canonical: qalgebra.core.operator_algebra.Commutator
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumOperation`, {py:obj}`qalgebra.core.operator_algebra.Operator`
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.Commutator
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.operator_algebra.Commutator.simplifications
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.Commutator.simplifications
+:parser: myst
+```
+
+````
+
+````{py:attribute} order_key
+:canonical: qalgebra.core.operator_algebra.Commutator.order_key
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.Commutator.order_key
+:parser: myst
+```
+
+````
+
+````{py:property} A
+:canonical: qalgebra.core.operator_algebra.Commutator.A
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.Commutator.A
+:parser: myst
+```
+
+````
+
+````{py:property} B
+:canonical: qalgebra.core.operator_algebra.Commutator.B
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.Commutator.B
+:parser: myst
+```
+
+````
+
+````{py:method} doit(classes=None, recursive=True, **kwargs)
+:canonical: qalgebra.core.operator_algebra.Commutator.doit
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.Commutator.doit
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} OperatorIndexedSum(term, *, ranges)
+:canonical: qalgebra.core.operator_algebra.OperatorIndexedSum
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum`, {py:obj}`qalgebra.core.operator_algebra.Operator`
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorIndexedSum
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.operator_algebra.OperatorIndexedSum.simplifications
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.OperatorIndexedSum.simplifications
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:data} tr
+:canonical: qalgebra.core.operator_algebra.tr
+
+```{autodoc2-docstring} qalgebra.core.operator_algebra.tr
+:parser: myst
+```
+
+````

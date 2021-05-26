@@ -1,0 +1,756 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>qalgebra.core.scalar_algebra &mdash; QAlgebra 0.2.0+dev (3ce70b3) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../_static/mycss.css" type="text/css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=4f6a3e49"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/docs-versions-menu.js?v=2187e224"></script>
+      <script>window.MathJax = {"tex": {"macros": {"Re": "\\operatorname{Re}", "Im": "\\operatorname{Im}", "Real": "\\mathbb{R}", "Complex": "\\mathbb{C}", "Integer": "\\mathbb{N}", "tr": "\\operatorname{tr}", "op": ["\\hat{#1}", 1], "Op": ["\\hat{#1}", 1], "bra": ["\\langle#1\\vert", 1], "ket": ["\\vert#1\\rangle", 1], "Bra": ["\\left\\langle#1\\right\\vert", 1], "Ket": ["\\left\\vert#1\\right\\rangle", 1], "Braket": ["\\left\\langle#1 \\middle\\vert #2\\right\\rangle", 2], "ketbra": ["\\vert#1\\rangle\\!\\langle#2\\vert", 2], "dd": "\\mathrm{d}", "identity": "\\mathbf{1}", "Liouville": "\\mathcal{L}", "DynMap": "\\mathcal{E}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="qalgebra.core.state_algebra" href="qalgebra.core.state_algebra.html" />
+    <link rel="prev" title="qalgebra.core.operator_algebra" href="qalgebra.core.operator_algebra.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="../../index.html" class="icon icon-home">
+    QAlgebra
+  </a>
+
+  <div class="version">
+    v0.2.0+dev
+  </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#development">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../symbolic_algebra.html">Symbolic Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../printing.html">The Printing System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../library_structure.html">Library Structure</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../api.html">API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.pattern_matching.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.pattern_matching</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../api.html#algebraic-objects">Algebraic objects</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.abstract_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.algebraic_properties.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.algebraic_properties</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.exceptions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.exceptions</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.hilbert_space_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.indexed_operations.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.indexed_operations</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.matrix_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.matrix_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.operator_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.operator_algebra</span></code></a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#module-contents">Module Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.state_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.super_operator_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#library">Library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#toolbox">Toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#printing">Printing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#conversion">Conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#utilities">Utilities</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">QAlgebra</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../../api.html">API</a> &raquo;</li>
+        
+      <li><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra</span></code></li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="module-qalgebra.core.scalar_algebra">
+<span id="qalgebra-core-scalar-algebra"></span><h1><a class="reference internal" href="#module-qalgebra.core.scalar_algebra" title="qalgebra.core.scalar_algebra"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra</span></code></a><a class="headerlink" href="#module-qalgebra.core.scalar_algebra" title="Link to this heading"></a></h1>
+<p>Implementation of the scalar (quantum) algebra.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<section id="classes">
+<h3>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Scalar</span></code></a></p></td>
+<td><p>Base class for scalars.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarValue" title="qalgebra.core.scalar_algebra.ScalarValue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ScalarValue</span></code></a></p></td>
+<td><p>Wrapper around a numeric or symbolic value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarExpression" title="qalgebra.core.scalar_algebra.ScalarExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ScalarExpression</span></code></a></p></td>
+<td><p>Base class for scalars with non-scalar arguments.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.scalar_algebra.Zero" title="qalgebra.core.scalar_algebra.Zero"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Zero</span></code></a></p></td>
+<td><p>The neutral element with respect to scalar addition.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.scalar_algebra.One" title="qalgebra.core.scalar_algebra.One"><code class="xref py py-obj docutils literal notranslate"><span class="pre">One</span></code></a></p></td>
+<td><p>The neutral element with respect to scalar multiplication.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarPlus" title="qalgebra.core.scalar_algebra.ScalarPlus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ScalarPlus</span></code></a></p></td>
+<td><p>Sum of scalars.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarTimes" title="qalgebra.core.scalar_algebra.ScalarTimes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ScalarTimes</span></code></a></p></td>
+<td><p>Product of scalars.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarIndexedSum" title="qalgebra.core.scalar_algebra.ScalarIndexedSum"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ScalarIndexedSum</span></code></a></p></td>
+<td><p>Indexed sum over scalars.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarPower" title="qalgebra.core.scalar_algebra.ScalarPower"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ScalarPower</span></code></a></p></td>
+<td><p>A scalar raised to a power.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarDerivative" title="qalgebra.core.scalar_algebra.ScalarDerivative"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ScalarDerivative</span></code></a></p></td>
+<td><p>Symbolic partial derivative of a scalar.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h3>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.scalar_algebra.sqrt" title="qalgebra.core.scalar_algebra.sqrt"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sqrt</span></code></a></p></td>
+<td><p>Square root of a <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a> or scalar value.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.scalar_algebra.KroneckerDelta" title="qalgebra.core.scalar_algebra.KroneckerDelta"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KroneckerDelta</span></code></a></p></td>
+<td><p>Kronecker delta symbol.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api">
+<h3>API<a class="headerlink" href="#api" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.Scalar">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.scalar_algebra.</span></span><span class="sig-name descname"><span class="pre">Scalar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#Scalar"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.Scalar" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumExpression" title="qalgebra.core.abstract_quantum_algebra.QuantumExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumExpression</span></code></a></p>
+<p>Base class for scalars.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.Scalar.space">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.Scalar.space" title="Link to this definition"></a></dt>
+<dd><p>The Hilbert space, <a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.TrivialSpace" title="qalgebra.core.hilbert_space_algebra.TrivialSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TrivialSpace</span></code></a> by definition.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.Scalar.conjugate">
+<span class="sig-name descname"><span class="pre">conjugate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#Scalar.conjugate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.Scalar.conjugate" title="Link to this definition"></a></dt>
+<dd><p>Return the complex conjugate.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.Scalar.real">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">real</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.Scalar.real" title="Link to this definition"></a></dt>
+<dd><p>Real part.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.Scalar.imag">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">imag</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.Scalar.imag" title="Link to this definition"></a></dt>
+<dd><p>Imaginary part.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarValue">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.scalar_algebra.</span></span><span class="sig-name descname"><span class="pre">ScalarValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">val</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#ScalarValue"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarValue" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra.Scalar</span></code></a></p>
+<p>Wrapper around a numeric or symbolic value.</p>
+<p>The wrapped value may be of any of the following types:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">ScalarValue</span><span class="o">.</span><span class="n">_val_types</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<span class="go">&lt;class 'int'&gt;</span>
+<span class="go">&lt;class 'float'&gt;</span>
+<span class="go">&lt;class 'complex'&gt;</span>
+<span class="go">&lt;class 'sympy.core.basic.Basic'&gt;</span>
+<span class="go">&lt;class 'numpy.int64'&gt;</span>
+<span class="go">&lt;class 'numpy.complex128'&gt;</span>
+<span class="go">&lt;class 'numpy.float64'&gt;</span>
+
+</pre></div>
+</div>
+<p>A numpy number is converted to the equal Python number.</p>
+<p>A <a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarValue" title="qalgebra.core.scalar_algebra.ScalarValue"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarValue</span></code></a> behaves exactly like its wrapped value in all
+algebraic contexts:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">5</span> <span class="o">*</span> <span class="n">ScalarValue</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">10</span>
+
+</pre></div>
+</div>
+<p>Any unknown attributes or methods will be forwarded to the wrapped value to
+ensure complete “duck-typing”:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">alpha</span> <span class="o">=</span> <span class="n">ScalarValue</span><span class="p">(</span><span class="n">sympy</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'alpha'</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">alpha</span><span class="o">.</span><span class="n">is_positive</span>   <span class="c1"># same as alpha.val.is_positive</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ScalarValue</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">is_positive</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="w">  </span><span class="c">...</span>
+<span class="gr">AttributeError</span>: <span class="n">'int' object has no attribute 'is_positive'</span>
+
+</pre></div>
+</div>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">val</span></code>: The value to wrap.</p></li>
+</ul>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">val</span></code> is not of a supported type.</p></li>
+</ul>
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarValue.create">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">val</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#ScalarValue.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarValue.create" title="Link to this definition"></a></dt>
+<dd><p>Instantiate the <a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarValue" title="qalgebra.core.scalar_algebra.ScalarValue"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarValue</span></code></a> while recognizing <a class="reference internal" href="#qalgebra.core.scalar_algebra.Zero" title="qalgebra.core.scalar_algebra.Zero"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Zero</span></code></a>
+and <a class="reference internal" href="#qalgebra.core.scalar_algebra.One" title="qalgebra.core.scalar_algebra.One"><code class="xref py py-obj docutils literal notranslate"><span class="pre">One</span></code></a>.</p>
+<p><a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a> instances as <code class="docutils literal notranslate"><span class="pre">val</span></code> (including
+<a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarExpression" title="qalgebra.core.scalar_algebra.ScalarExpression"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarExpression</span></code></a> instances) are left unchanged. This makes
+<a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarValue.create" title="qalgebra.core.scalar_algebra.ScalarValue.create"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ScalarValue.create()</span></code></a> a safe method for converting unknown
+objects to <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a>.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">val</span></code> is infinite or not a number.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">val</span></code> is not of a supported type.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarValue.val">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">val</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarValue.val" title="Link to this definition"></a></dt>
+<dd><p>The wrapped scalar value.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarValue.args">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">args</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarValue.args" title="Link to this definition"></a></dt>
+<dd><p>Tuple containing the wrapped scalar value as its only element.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarValue.real">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">real</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarValue.real" title="Link to this definition"></a></dt>
+<dd><p>Real part, as an unwrapped value.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarValue.imag">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">imag</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarValue.imag" title="Link to this definition"></a></dt>
+<dd><p>Imaginary part, as an unwrapped value.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarExpression">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.scalar_algebra.</span></span><span class="sig-name descname"><span class="pre">ScalarExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#ScalarExpression"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarExpression" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra.Scalar</span></code></a></p>
+<p>Base class for scalars with non-scalar arguments.</p>
+<p>For example, a <a class="reference internal" href="qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.BraKet" title="qalgebra.core.state_algebra.BraKet"><code class="xref py py-class docutils literal notranslate"><span class="pre">BraKet</span></code></a> is a <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a>, but has arguments
+that are states.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.Zero">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.scalar_algebra.</span></span><span class="sig-name descname"><span class="pre">Zero</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#Zero"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.Zero" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra.Scalar</span></code></a></p>
+<p>The neutral element with respect to scalar addition.</p>
+<p>Equivalent to the scalar value zero:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Zero</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="go">True</span>
+
+</pre></div>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.Zero.args">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">args</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.Zero.args" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.Zero.val">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">val</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.Zero.val" title="Link to this definition"></a></dt>
+<dd><p>The equivalent Python value, 0.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.Zero.real">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">real</span></span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#Zero.real"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.Zero.real" title="Link to this definition"></a></dt>
+<dd><p>Real part.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.Zero.imag">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">imag</span></span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#Zero.imag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.Zero.imag" title="Link to this definition"></a></dt>
+<dd><p>Imaginary part.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.One">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.scalar_algebra.</span></span><span class="sig-name descname"><span class="pre">One</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#One"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.One" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra.Scalar</span></code></a></p>
+<p>The neutral element with respect to scalar multiplication.</p>
+<p>Equivalent to the scalar value one:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">One</span> <span class="o">==</span> <span class="mi">1</span>
+<span class="go">True</span>
+
+</pre></div>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.One.args">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">args</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.One.args" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.One.val">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">val</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.One.val" title="Link to this definition"></a></dt>
+<dd><p>The equivalent Python value, 1.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.One.real">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">real</span></span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#One.real"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.One.real" title="Link to this definition"></a></dt>
+<dd><p>Real part.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.One.imag">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">imag</span></span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#One.imag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.One.imag" title="Link to this definition"></a></dt>
+<dd><p>Imaginary part.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarPlus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.scalar_algebra.</span></span><span class="sig-name descname"><span class="pre">ScalarPlus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">operands</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#ScalarPlus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarPlus" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumPlus" title="qalgebra.core.abstract_quantum_algebra.QuantumPlus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumPlus</span></code></a>, <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra.Scalar</span></code></a></p>
+<p>Sum of scalars.</p>
+<p>Generally, <a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarValue" title="qalgebra.core.scalar_algebra.ScalarValue"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarValue</span></code></a> instances are combined directly:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">alpha</span> <span class="o">=</span> <span class="n">ScalarValue</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">sympy</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'alpha'</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">srepr</span><span class="p">(</span><span class="n">alpha</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+<span class="go">ScalarValue(Add(Symbol('alpha'), Integer(1)))</span>
+
+</pre></div>
+</div>
+<p>An unevaluated <a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarPlus" title="qalgebra.core.scalar_algebra.ScalarPlus"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarPlus</span></code></a> remains only for
+<a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarExpression" title="qalgebra.core.scalar_algebra.ScalarExpression"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarExpression</span></code></a> instances:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">braket</span> <span class="o">=</span> <span class="n">KetSymbol</span><span class="p">(</span><span class="s1">'Psi'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span> <span class="o">*</span> <span class="n">KetSymbol</span><span class="p">(</span><span class="s1">'Phi'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">srepr</span><span class="p">(</span><span class="n">braket</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">indented</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="go">ScalarPlus(</span>
+<span class="go">    One,</span>
+<span class="go">    BraKet(</span>
+<span class="go">        KetSymbol(</span>
+<span class="go">            'Psi',</span>
+<span class="go">            hs=LocalSpace(</span>
+<span class="go">                '0')),</span>
+<span class="go">        KetSymbol(</span>
+<span class="go">            'Phi',</span>
+<span class="go">            hs=LocalSpace(</span>
+<span class="go">                '0'))))</span>
+
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarPlus.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarPlus.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarPlus.conjugate">
+<span class="sig-name descname"><span class="pre">conjugate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#ScalarPlus.conjugate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarPlus.conjugate" title="Link to this definition"></a></dt>
+<dd><p>Return the complex conjugate of the sum.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarTimes">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.scalar_algebra.</span></span><span class="sig-name descname"><span class="pre">ScalarTimes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">operands</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#ScalarTimes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarTimes" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumTimes" title="qalgebra.core.abstract_quantum_algebra.QuantumTimes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumTimes</span></code></a>, <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra.Scalar</span></code></a></p>
+<p>Product of scalars.</p>
+<p>Generally, <a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarValue" title="qalgebra.core.scalar_algebra.ScalarValue"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarValue</span></code></a> instances are combined directly:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">alpha</span> <span class="o">=</span> <span class="n">ScalarValue</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">sympy</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'alpha'</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">srepr</span><span class="p">(</span><span class="n">alpha</span> <span class="o">*</span> <span class="mi">2</span><span class="p">))</span>
+<span class="go">ScalarValue(Mul(Integer(2), Symbol('alpha')))</span>
+
+</pre></div>
+</div>
+<p>An unevaluated <a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarTimes" title="qalgebra.core.scalar_algebra.ScalarTimes"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarTimes</span></code></a> remains only for
+<a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarExpression" title="qalgebra.core.scalar_algebra.ScalarExpression"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarExpression</span></code></a> instances:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">braket</span> <span class="o">=</span> <span class="n">KetSymbol</span><span class="p">(</span><span class="s1">'Psi'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span> <span class="o">*</span> <span class="n">KetSymbol</span><span class="p">(</span><span class="s1">'Phi'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">srepr</span><span class="p">(</span><span class="n">braket</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="n">indented</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="go">ScalarTimes(</span>
+<span class="go">    ScalarValue(</span>
+<span class="go">        2),</span>
+<span class="go">    BraKet(</span>
+<span class="go">        KetSymbol(</span>
+<span class="go">            'Psi',</span>
+<span class="go">            hs=LocalSpace(</span>
+<span class="go">                '0')),</span>
+<span class="go">        KetSymbol(</span>
+<span class="go">            'Phi',</span>
+<span class="go">            hs=LocalSpace(</span>
+<span class="go">                '0'))))</span>
+
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarTimes.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarTimes.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarTimes.create">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">operands</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#ScalarTimes.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarTimes.create" title="Link to this definition"></a></dt>
+<dd><p>Instantiate the product while applying simplification rules.</p>
+<p>Any operand that is not a <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a> is converted to one first.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarTimes.conjugate">
+<span class="sig-name descname"><span class="pre">conjugate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#ScalarTimes.conjugate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarTimes.conjugate" title="Link to this definition"></a></dt>
+<dd><p>Return the complex conjugate of the product.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarIndexedSum">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.scalar_algebra.</span></span><span class="sig-name descname"><span class="pre">ScalarIndexedSum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">term</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">ranges</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#ScalarIndexedSum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarIndexedSum" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum" title="qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum</span></code></a>, <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra.Scalar</span></code></a></p>
+<p>Indexed sum over scalars.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">term</span></code>: The <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a> or scalar value to sum over.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ranges</span></code>: A tuple of index ranges, e.g. <a class="reference internal" href="qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverRange" title="qalgebra.utils.indices.IndexOverRange"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndexOverRange</span></code></a>
+instances.</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarIndexedSum.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarIndexedSum.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarIndexedSum.create">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">term</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">ranges</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#ScalarIndexedSum.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarIndexedSum.create" title="Link to this definition"></a></dt>
+<dd><p>Instantiate the indexed sum while applying simplification rules.</p>
+<p>This internally converts <code class="docutils literal notranslate"><span class="pre">term</span></code> to a <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a> before applying
+any rules.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarIndexedSum.conjugate">
+<span class="sig-name descname"><span class="pre">conjugate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#ScalarIndexedSum.conjugate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarIndexedSum.conjugate" title="Link to this definition"></a></dt>
+<dd><p>Return the complex conjugate of the indexed sum.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarIndexedSum.real">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">real</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarIndexedSum.real" title="Link to this definition"></a></dt>
+<dd><p>Real part.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarIndexedSum.imag">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">imag</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarIndexedSum.imag" title="Link to this definition"></a></dt>
+<dd><p>Imaginary part.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarPower">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.scalar_algebra.</span></span><span class="sig-name descname"><span class="pre">ScalarPower</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">e</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#ScalarPower"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarPower" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumOperation" title="qalgebra.core.abstract_quantum_algebra.QuantumOperation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumOperation</span></code></a>, <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra.Scalar</span></code></a></p>
+<p>A scalar raised to a power.</p>
+<p>Generally, <a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarValue" title="qalgebra.core.scalar_algebra.ScalarValue"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarValue</span></code></a> instances are exponentiated directly:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">alpha</span> <span class="o">=</span> <span class="n">ScalarValue</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">sympy</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'alpha'</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">srepr</span><span class="p">(</span><span class="n">alpha</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">ScalarValue(Pow(Symbol('alpha'), Integer(2)))</span>
+
+</pre></div>
+</div>
+<p>An unevaluated <a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarPower" title="qalgebra.core.scalar_algebra.ScalarPower"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarPower</span></code></a> remains only for
+<a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarExpression" title="qalgebra.core.scalar_algebra.ScalarExpression"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarExpression</span></code></a> instances, see e.g. <a class="reference internal" href="#qalgebra.core.scalar_algebra.sqrt" title="qalgebra.core.scalar_algebra.sqrt"><code class="xref py py-func docutils literal notranslate"><span class="pre">sqrt()</span></code></a>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">b</span></code>: The base (<a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">e</span></code>: The exponent (<a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a>).</p></li>
+</ul>
+<p>As in SymPy, a power <span class="math notranslate nohighlight">\(b^e\)</span> is the principal value <span class="math notranslate nohighlight">\(\exp(e \log b)\)</span>. The
+exponents in a power of a power are multiplied only if this is correct for
+any complex base, e.g. if the outer exponent is an integer:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">braket</span> <span class="o">=</span> <span class="n">KetSymbol</span><span class="p">(</span><span class="s1">'Psi'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span> <span class="o">*</span> <span class="n">KetSymbol</span><span class="p">(</span><span class="s1">'Phi'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sqrt</span><span class="p">(</span><span class="n">braket</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">==</span> <span class="n">braket</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sqrt</span><span class="p">(</span><span class="n">braket</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="n">braket</span>
+<span class="go">False</span>
+
+</pre></div>
+</div>
+<p>The complex conjugate of a power is always written as</p>
+<div class="math notranslate nohighlight">
+\[(b^e)^* = (b^*)^{e^*}\]</div>
+<p>If <span class="math notranslate nohighlight">\(e\)</span> is not an integer, this assumes that <span class="math notranslate nohighlight">\(b\)</span> is not a negative real
+number. There, the principal value is discontinuous: for <span class="math notranslate nohighlight">\(b = -4\)</span> and
+<span class="math notranslate nohighlight">\(e = 1/2\)</span>, the conjugate of <span class="math notranslate nohighlight">\(b^e = 2i\)</span> is <span class="math notranslate nohighlight">\(-2i\)</span>, but the right-hand side is
+<span class="math notranslate nohighlight">\(2i\)</span>. To avoid this, substitute the value of <span class="math notranslate nohighlight">\(b\)</span> before taking the
+conjugate:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sqrt</span><span class="p">(</span><span class="n">braket</span><span class="p">)</span><span class="o">.</span><span class="n">conjugate</span><span class="p">()</span> <span class="o">==</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">braket</span><span class="o">.</span><span class="n">conjugate</span><span class="p">())</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">sqrt</span><span class="p">(</span><span class="n">braket</span><span class="p">)</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">braket</span><span class="p">:</span> <span class="o">-</span><span class="mi">4</span><span class="p">})</span><span class="o">.</span><span class="n">conjugate</span><span class="p">()))</span>
+<span class="go">-2*I</span>
+
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarPower.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarPower.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarPower.base">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">base</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarPower.base" title="Link to this definition"></a></dt>
+<dd><p>The base of the power.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarPower.exp">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">exp</span></span><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarPower.exp" title="Link to this definition"></a></dt>
+<dd><p>The exponent.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.ScalarDerivative">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.scalar_algebra.</span></span><span class="sig-name descname"><span class="pre">ScalarDerivative</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">op</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#ScalarDerivative"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.ScalarDerivative" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumDerivative" title="qalgebra.core.abstract_quantum_algebra.QuantumDerivative"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumDerivative</span></code></a>, <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra.Scalar</span></code></a></p>
+<p>Symbolic partial derivative of a scalar.</p>
+<p>See <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumDerivative" title="qalgebra.core.abstract_quantum_algebra.QuantumDerivative"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumDerivative</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.sqrt">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.core.scalar_algebra.</span></span><span class="sig-name descname"><span class="pre">sqrt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scalar</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#sqrt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.sqrt" title="Link to this definition"></a></dt>
+<dd><p>Square root of a <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a> or scalar value.</p>
+<p>This always returns a <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a>, and uses a symbolic square root if
+possible (i.e., for non-floats):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">sqrt(2)</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span>
+<span class="go">1.414213...</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sqrt</span><span class="p">(</span><span class="o">-</span><span class="mf">4.0</span><span class="p">)</span>
+<span class="go">2j</span>
+
+</pre></div>
+</div>
+<p>For a <a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarExpression" title="qalgebra.core.scalar_algebra.ScalarExpression"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarExpression</span></code></a> argument, it returns a
+<a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarPower" title="qalgebra.core.scalar_algebra.ScalarPower"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarPower</span></code></a> instance:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">braket</span> <span class="o">=</span> <span class="n">KetSymbol</span><span class="p">(</span><span class="s1">'Psi'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span> <span class="o">*</span> <span class="n">KetSymbol</span><span class="p">(</span><span class="s1">'Phi'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">nrm</span> <span class="o">=</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">braket</span> <span class="o">*</span> <span class="n">braket</span><span class="o">.</span><span class="n">dag</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">srepr</span><span class="p">(</span><span class="n">nrm</span><span class="p">,</span> <span class="n">indented</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="go">ScalarPower(</span>
+<span class="go">    ScalarTimes(</span>
+<span class="go">        BraKet(</span>
+<span class="go">            KetSymbol(</span>
+<span class="go">                'Phi',</span>
+<span class="go">                hs=LocalSpace(</span>
+<span class="go">                    '0')),</span>
+<span class="go">            KetSymbol(</span>
+<span class="go">                'Psi',</span>
+<span class="go">                hs=LocalSpace(</span>
+<span class="go">                    '0'))),</span>
+<span class="go">        BraKet(</span>
+<span class="go">            KetSymbol(</span>
+<span class="go">                'Psi',</span>
+<span class="go">                hs=LocalSpace(</span>
+<span class="go">                    '0')),</span>
+<span class="go">            KetSymbol(</span>
+<span class="go">                'Phi',</span>
+<span class="go">                hs=LocalSpace(</span>
+<span class="go">                    '0')))),</span>
+<span class="go">    ScalarValue(</span>
+<span class="go">        Rational(1, 2)))</span>
+
+</pre></div>
+</div>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">scalar</span></code> is neither a <a class="reference internal" href="#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a> nor a scalar
+value.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.core.scalar_algebra.KroneckerDelta">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.core.scalar_algebra.</span></span><span class="sig-name descname"><span class="pre">KroneckerDelta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">i</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">j</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">simplify</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/scalar_algebra.html#KroneckerDelta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.scalar_algebra.KroneckerDelta" title="Link to this definition"></a></dt>
+<dd><p>Kronecker delta symbol.</p>
+<p>Returns <a class="reference internal" href="#qalgebra.core.scalar_algebra.One" title="qalgebra.core.scalar_algebra.One"><code class="xref py py-obj docutils literal notranslate"><span class="pre">One</span></code></a> (<code class="docutils literal notranslate"><span class="pre">i</span></code> equals <code class="docutils literal notranslate"><span class="pre">j</span></code>), <a class="reference internal" href="#qalgebra.core.scalar_algebra.Zero" title="qalgebra.core.scalar_algebra.Zero"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Zero</span></code></a> (<code class="docutils literal notranslate"><span class="pre">i</span></code> and <code class="docutils literal notranslate"><span class="pre">j</span></code> are
+non-symbolic and unequal), or a <a class="reference internal" href="#qalgebra.core.scalar_algebra.ScalarValue" title="qalgebra.core.scalar_algebra.ScalarValue"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarValue</span></code></a> wrapping SymPy’s
+<a class="reference external" href="https://docs.sympy.org/latest/modules/functions/special.html#sympy.functions.special.tensor_functions.KroneckerDelta" title="(in SymPy v1.14.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">KroneckerDelta</span></code></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">IdxSym</span><span class="p">(</span><span class="s1">'i'</span><span class="p">),</span> <span class="n">IdxSym</span><span class="p">(</span><span class="s1">'j'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">KroneckerDelta</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+<span class="go">One</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">KroneckerDelta</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">Zero</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">KroneckerDelta</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span>
+<span class="go">KroneckerDelta(i, j)</span>
+
+</pre></div>
+</div>
+<p>By default, the Kronecker delta is returned in a simplified form, e.g.:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">KroneckerDelta</span><span class="p">((</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span>
+<span class="go">KroneckerDelta(i, j)</span>
+
+</pre></div>
+</div>
+<p>This may be suppressed by setting <code class="docutils literal notranslate"><span class="pre">simplify</span></code> to False:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">KroneckerDelta</span><span class="p">((</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">simplify</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="go">KroneckerDelta(i/2 + 1/2, j/2 + 1/2)</span>
+
+</pre></div>
+</div>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">i</span></code> or <code class="docutils literal notranslate"><span class="pre">j</span></code> is not an integer or SymPy expression.
+There is no automatic sympification of <code class="docutils literal notranslate"><span class="pre">i</span></code> and <code class="docutils literal notranslate"><span class="pre">j</span></code>.</p></li>
+</ul>
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="qalgebra.core.operator_algebra.html" class="btn btn-neutral float-left" title="qalgebra.core.operator_algebra" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="qalgebra.core.state_algebra.html" class="btn btn-neutral float-right" title="qalgebra.core.state_algebra" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 02, 2027.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

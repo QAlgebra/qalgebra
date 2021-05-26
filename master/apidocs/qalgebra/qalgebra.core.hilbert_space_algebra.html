@@ -1,0 +1,767 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>qalgebra.core.hilbert_space_algebra &mdash; QAlgebra 0.2.0+dev (3ce70b3) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../_static/mycss.css" type="text/css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=4f6a3e49"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/docs-versions-menu.js?v=2187e224"></script>
+      <script>window.MathJax = {"tex": {"macros": {"Re": "\\operatorname{Re}", "Im": "\\operatorname{Im}", "Real": "\\mathbb{R}", "Complex": "\\mathbb{C}", "Integer": "\\mathbb{N}", "tr": "\\operatorname{tr}", "op": ["\\hat{#1}", 1], "Op": ["\\hat{#1}", 1], "bra": ["\\langle#1\\vert", 1], "ket": ["\\vert#1\\rangle", 1], "Bra": ["\\left\\langle#1\\right\\vert", 1], "Ket": ["\\left\\vert#1\\right\\rangle", 1], "Braket": ["\\left\\langle#1 \\middle\\vert #2\\right\\rangle", 2], "ketbra": ["\\vert#1\\rangle\\!\\langle#2\\vert", 2], "dd": "\\mathrm{d}", "identity": "\\mathbf{1}", "Liouville": "\\mathcal{L}", "DynMap": "\\mathcal{E}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="qalgebra.core.indexed_operations" href="qalgebra.core.indexed_operations.html" />
+    <link rel="prev" title="qalgebra.core.exceptions" href="qalgebra.core.exceptions.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="../../index.html" class="icon icon-home">
+    QAlgebra
+  </a>
+
+  <div class="version">
+    v0.2.0+dev
+  </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#development">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../symbolic_algebra.html">Symbolic Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../printing.html">The Printing System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../library_structure.html">Library Structure</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../api.html">API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.pattern_matching.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.pattern_matching</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../api.html#algebraic-objects">Algebraic objects</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.abstract_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.algebraic_properties.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.algebraic_properties</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.exceptions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.exceptions</span></code></a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.hilbert_space_algebra</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#module-contents">Module Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.indexed_operations.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.indexed_operations</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.matrix_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.matrix_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.operator_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.operator_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.scalar_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.state_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.super_operator_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#library">Library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#toolbox">Toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#printing">Printing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#conversion">Conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#utilities">Utilities</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">QAlgebra</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../../api.html">API</a> &raquo;</li>
+        
+      <li><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.hilbert_space_algebra</span></code></li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="module-qalgebra.core.hilbert_space_algebra">
+<span id="qalgebra-core-hilbert-space-algebra"></span><h1><a class="reference internal" href="#module-qalgebra.core.hilbert_space_algebra" title="qalgebra.core.hilbert_space_algebra"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.hilbert_space_algebra</span></code></a><a class="headerlink" href="#module-qalgebra.core.hilbert_space_algebra" title="Link to this heading"></a></h1>
+<p>Core class hierarchy for Hilbert spaces.</p>
+<p>This module defines classes to describe simple and <em>composite/tensor</em> (i.e.,
+multiple degree of freedom) Hilbert spaces of quantum systems.</p>
+<p>For more details see <a class="reference internal" href="../../symbolic_algebra.html#hilbert-space-algebra"><span class="std std-ref">Hilbert Space Algebra</span></a>.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<section id="classes">
+<h3>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace" title="qalgebra.core.hilbert_space_algebra.HilbertSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">HilbertSpace</span></code></a></p></td>
+<td><p>Base class for Hilbert spaces.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LocalSpace</span></code></a></p></td>
+<td><p>Hilbert space for a single degree of freedom.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.ProductSpace" title="qalgebra.core.hilbert_space_algebra.ProductSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProductSpace</span></code></a></p></td>
+<td><p>Tensor product of local Hilbert spaces.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.FullSpace" title="qalgebra.core.hilbert_space_algebra.FullSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FullSpace</span></code></a></p></td>
+<td><p>The “full space”, i.e., a Hilbert space that includes any other Hilbert
+space as a tensor factor.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.TrivialSpace" title="qalgebra.core.hilbert_space_algebra.TrivialSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TrivialSpace</span></code></a></p></td>
+<td><p>The “nullspace”, i.e., a one-dimensional Hilbert space that is a factor
+space of every other Hilbert space.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api">
+<h3>API<a class="headerlink" href="#api" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.HilbertSpace">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.hilbert_space_algebra.</span></span><span class="sig-name descname"><span class="pre">HilbertSpace</span></span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#HilbertSpace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace" title="Link to this definition"></a></dt>
+<dd><p>Base class for Hilbert spaces.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.HilbertSpace.tensor">
+<span class="sig-name descname"><span class="pre">tensor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">others</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#HilbertSpace.tensor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace.tensor" title="Link to this definition"></a></dt>
+<dd><p>Return the tensor product with one or more other Hilbert spaces.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.HilbertSpace.remove">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#HilbertSpace.remove"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace.remove" title="Link to this definition"></a></dt>
+<dd><p>Remove a particular factor from a tensor product space.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.HilbertSpace.intersect">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">intersect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#HilbertSpace.intersect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace.intersect" title="Link to this definition"></a></dt>
+<dd><p>Find the mutual tensor factors of two Hilbert spaces.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.HilbertSpace.local_factors">
+<span class="property"><span class="k"><span class="pre">abstract</span></span><span class="w"> </span><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">local_factors</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace.local_factors" title="Link to this definition"></a></dt>
+<dd><p>Tuple of <a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSpace</span></code></a> objects that tensored together yield
+this Hilbert space.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.HilbertSpace.isdisjoint">
+<span class="sig-name descname"><span class="pre">isdisjoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#HilbertSpace.isdisjoint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace.isdisjoint" title="Link to this definition"></a></dt>
+<dd><p>Check whether two Hilbert spaces are disjoint.</p>
+<p>Disjoint Hilbert spaces do not have any common local factors. Note that
+<a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.TrivialSpace" title="qalgebra.core.hilbert_space_algebra.TrivialSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TrivialSpace</span></code></a> has no local factors, and is thus disjoint from
+every Hilbert space, even from <a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.FullSpace" title="qalgebra.core.hilbert_space_algebra.FullSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FullSpace</span></code></a> and from itself. No
+other Hilbert space is disjoint from <a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.FullSpace" title="qalgebra.core.hilbert_space_algebra.FullSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FullSpace</span></code></a>, and a Hilbert
+space with a symbolic label (a <a class="reference internal" href="qalgebra.utils.indices.html#qalgebra.utils.indices.StrLabel" title="qalgebra.utils.indices.StrLabel"><code class="xref py py-class docutils literal notranslate"><span class="pre">StrLabel</span></code></a>) is never considered
+to be disjoint from any space except <a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.TrivialSpace" title="qalgebra.core.hilbert_space_algebra.TrivialSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TrivialSpace</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.HilbertSpace.is_tensor_factor_of">
+<span class="sig-name descname"><span class="pre">is_tensor_factor_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#HilbertSpace.is_tensor_factor_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace.is_tensor_factor_of" title="Link to this definition"></a></dt>
+<dd><p>Test if a space is included within a larger tensor product space.</p>
+<p>Also True if <code class="docutils literal notranslate"><span class="pre">self</span> <span class="pre">==</span> <span class="pre">other</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.HilbertSpace.is_strict_tensor_factor_of">
+<span class="sig-name descname"><span class="pre">is_strict_tensor_factor_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#HilbertSpace.is_strict_tensor_factor_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace.is_strict_tensor_factor_of" title="Link to this definition"></a></dt>
+<dd><p>Test if a space is included within a larger tensor product space.</p>
+<p>Not True if <code class="docutils literal notranslate"><span class="pre">self</span> <span class="pre">==</span> <span class="pre">other</span></code>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.HilbertSpace.dimension">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dimension</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace.dimension" title="Link to this definition"></a></dt>
+<dd><p>Full dimension of the Hilbert space.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.BasisNotSetError" title="qalgebra.core.exceptions.BasisNotSetError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BasisNotSetError</span></code></a>: if the Hilbert space has no defined basis.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.HilbertSpace.has_basis">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">has_basis</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace.has_basis" title="Link to this definition"></a></dt>
+<dd><p>True if the Hilbert space has a basis.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.HilbertSpace.basis_states">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">basis_states</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace.basis_states" title="Link to this definition"></a></dt>
+<dd><p>Iterator over the states (<a class="reference internal" href="qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-class docutils literal notranslate"><span class="pre">State</span></code></a> instances) that form the
+canonical basis of the Hilbert space.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.BasisNotSetError" title="qalgebra.core.exceptions.BasisNotSetError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BasisNotSetError</span></code></a>: if the Hilbert space has no defined basis.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.HilbertSpace.basis_state">
+<span class="sig-name descname"><span class="pre">basis_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index_or_label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#HilbertSpace.basis_state"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace.basis_state" title="Link to this definition"></a></dt>
+<dd><p>Return the basis state with the given index or label.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.BasisNotSetError" title="qalgebra.core.exceptions.BasisNotSetError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BasisNotSetError</span></code></a>: if the Hilbert space has no defined basis.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#IndexError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">IndexError</span></code></a>: if there is no basis state with the given index.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">KeyError</span></code></a>: if there is no basis state with the given label.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.HilbertSpace.basis_labels">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">basis_labels</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace.basis_labels" title="Link to this definition"></a></dt>
+<dd><p>Tuple of basis labels.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.BasisNotSetError" title="qalgebra.core.exceptions.BasisNotSetError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BasisNotSetError</span></code></a>: if the Hilbert space has no defined basis.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.HilbertSpace.is_strict_subfactor_of">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_strict_subfactor_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#HilbertSpace.is_strict_subfactor_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace.is_strict_subfactor_of" title="Link to this definition"></a></dt>
+<dd><p>Test whether a Hilbert space occurs as a strict sub-factor in a
+(larger) Hilbert space.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.LocalSpace">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.hilbert_space_algebra.</span></span><span class="sig-name descname"><span class="pre">LocalSpace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">basis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimension</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_identifiers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#LocalSpace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.LocalSpace" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace" title="qalgebra.core.hilbert_space_algebra.HilbertSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.hilbert_space_algebra.HilbertSpace</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra.Expression</span></code></a></p>
+<p>Hilbert space for a single degree of freedom.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">label</span></code>: Label (subscript) of the Hilbert space, as a string, an integer,
+or a <a class="reference internal" href="qalgebra.utils.indices.html#qalgebra.utils.indices.StrLabel" title="qalgebra.utils.indices.StrLabel"><code class="xref py py-class docutils literal notranslate"><span class="pre">StrLabel</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">basis</span></code>: An explicit basis for the Hilbert space, as a tuple of labels
+for the basis states.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dimension</span></code>: The dimension <span class="math notranslate nohighlight">\(n\)</span> of the Hilbert space. Unless <code class="docutils literal notranslate"><span class="pre">basis</span></code> is
+given, this implies a basis numbered from 0 to <span class="math notranslate nohighlight">\(n-1\)</span>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">local_identifiers</span></code>: Mapping of class names of <a class="reference internal" href="qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.LocalOperator" title="qalgebra.core.operator_algebra.LocalOperator"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalOperator</span></code></a>
+subclasses to identifier names. This may be used e.g. to set “b” instead
+of the default “a” for the annihilation operator. The mapping can be a
+dictionary or a compatible structure, e.g. a list or tuple of key-value
+tuples.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">order_index</span></code>: An optional integer that determines the preferred order of
+Hilbert spaces. This also changes the order of e.g. sums or products of
+operators. Hilbert spaces will be ordered from left to right by
+increasing <code class="docutils literal notranslate"><span class="pre">order_index</span></code>. Hilbert spaces without an explicit
+<code class="docutils literal notranslate"><span class="pre">order_index</span></code> come last, sorted by their label.</p></li>
+</ul>
+<p>A <a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSpace</span></code></a> fundamentally has a Fock-space-like structure, in
+that its basis states may be understood as an “excitation”. The spectrum
+can be infinite, with levels labeled by integers 0, 1, …:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hs</span> <span class="o">=</span> <span class="n">LocalSpace</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p>or truncated to a finite dimension:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hs</span> <span class="o">=</span> <span class="n">LocalSpace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dimension</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hs</span><span class="o">.</span><span class="n">basis_labels</span>
+<span class="go">('0', '1', '2', '3', '4')</span>
+
+</pre></div>
+</div>
+<p>For finite-dimensional (truncated) Hilbert spaces, we also allow an
+arbitrary alternative labeling of the canonical basis:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hs</span> <span class="o">=</span> <span class="n">LocalSpace</span><span class="p">(</span><span class="s1">'rydberg'</span><span class="p">,</span> <span class="n">dimension</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="p">(</span><span class="s1">'g'</span><span class="p">,</span> <span class="s1">'e'</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">))</span>
+
+</pre></div>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.LocalSpace.args">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">args</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.LocalSpace.args" title="Link to this definition"></a></dt>
+<dd><p>Tuple of positional arguments, consisting only of <code class="docutils literal notranslate"><span class="pre">label</span></code>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.LocalSpace.label">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">label</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.LocalSpace.label" title="Link to this definition"></a></dt>
+<dd><p>Label of the Hilbert space.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.LocalSpace.has_basis">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">has_basis</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.LocalSpace.has_basis" title="Link to this definition"></a></dt>
+<dd><p>True if the Hilbert space has a basis.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.LocalSpace.basis_states">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">basis_states</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.LocalSpace.basis_states" title="Link to this definition"></a></dt>
+<dd><p>Iterator over the states (<a class="reference internal" href="qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.BasisKet" title="qalgebra.core.state_algebra.BasisKet"><code class="xref py py-class docutils literal notranslate"><span class="pre">BasisKet</span></code></a> instances) that form
+the canonical basis of the Hilbert space.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.BasisNotSetError" title="qalgebra.core.exceptions.BasisNotSetError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BasisNotSetError</span></code></a>: if the Hilbert space has no defined basis.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.LocalSpace.basis_state">
+<span class="sig-name descname"><span class="pre">basis_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index_or_label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#LocalSpace.basis_state"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.LocalSpace.basis_state" title="Link to this definition"></a></dt>
+<dd><p>Return the basis state with the given index or label.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.BasisNotSetError" title="qalgebra.core.exceptions.BasisNotSetError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BasisNotSetError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">index_or_label</span></code> is a label, but the
+Hilbert space has no defined basis.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#IndexError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">IndexError</span></code></a>: if there is no basis state with the given index.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">KeyError</span></code></a>: if there is no basis state with the given label.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.LocalSpace.basis_labels">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">basis_labels</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.LocalSpace.basis_labels" title="Link to this definition"></a></dt>
+<dd><p>Tuple of basis labels (strings).</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.BasisNotSetError" title="qalgebra.core.exceptions.BasisNotSetError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BasisNotSetError</span></code></a>: if the Hilbert space has no defined basis.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.LocalSpace.dimension">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dimension</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.LocalSpace.dimension" title="Link to this definition"></a></dt>
+<dd><p>Dimension of the Hilbert space.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.BasisNotSetError" title="qalgebra.core.exceptions.BasisNotSetError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BasisNotSetError</span></code></a>: if the Hilbert space has no defined basis.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.LocalSpace.kwargs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">kwargs</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.LocalSpace.kwargs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.LocalSpace.minimal_kwargs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">minimal_kwargs</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.LocalSpace.minimal_kwargs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.LocalSpace.remove">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#LocalSpace.remove"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.LocalSpace.remove" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.LocalSpace.intersect">
+<span class="sig-name descname"><span class="pre">intersect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#LocalSpace.intersect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.LocalSpace.intersect" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.LocalSpace.local_factors">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">local_factors</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.LocalSpace.local_factors" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.LocalSpace.is_strict_subfactor_of">
+<span class="sig-name descname"><span class="pre">is_strict_subfactor_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#LocalSpace.is_strict_subfactor_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.LocalSpace.is_strict_subfactor_of" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.LocalSpace.next_basis_label_or_index">
+<span class="sig-name descname"><span class="pre">next_basis_label_or_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label_or_index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#LocalSpace.next_basis_label_or_index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.LocalSpace.next_basis_label_or_index" title="Link to this definition"></a></dt>
+<dd><p>Given the label or index of a basis state, return the label or index
+of the next basis state.</p>
+<p>More generally, if <code class="docutils literal notranslate"><span class="pre">n</span></code> is given, return the <code class="docutils literal notranslate"><span class="pre">n</span></code>’th next basis state
+label or index; <code class="docutils literal notranslate"><span class="pre">n</span></code> may also be negative to obtain previous basis state
+labels or indices.</p>
+<p>The return type is the same as the type of <code class="docutils literal notranslate"><span class="pre">label_or_index</span></code>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">label_or_index</span></code>: If an integer, the index of a basis state; if a
+string, the label of a basis state. This may also be a symbolic label
+such as <a class="reference internal" href="qalgebra.utils.indices.html#qalgebra.utils.indices.FockIndex" title="qalgebra.utils.indices.FockIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">FockIndex</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span></code>: The increment.</p></li>
+</ul>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#IndexError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">IndexError</span></code></a>: if going beyond the last or first basis state, or
+if <code class="docutils literal notranslate"><span class="pre">label_or_index</span></code> is an integer that is not the index of any basis
+state. This is not checked for symbolic labels.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">label_or_index</span></code> is a string that is not a
+label for any basis state in the Hilbert space.</p></li>
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.BasisNotSetError" title="qalgebra.core.exceptions.BasisNotSetError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BasisNotSetError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">label_or_index</span></code> is a string, but the
+Hilbert space has no defined basis.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">label_or_index</span></code> is neither a string, nor an
+integer, nor a symbolic label.</p></li>
+</ul>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.ProductSpace">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.hilbert_space_algebra.</span></span><span class="sig-name descname"><span class="pre">ProductSpace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">local_spaces</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#ProductSpace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.ProductSpace" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace" title="qalgebra.core.hilbert_space_algebra.HilbertSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.hilbert_space_algebra.HilbertSpace</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Operation" title="qalgebra.core.abstract_algebra.Operation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra.Operation</span></code></a></p>
+<p>Tensor product of local Hilbert spaces.</p>
+<p>For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hs1</span> <span class="o">=</span> <span class="n">LocalSpace</span><span class="p">(</span><span class="s1">'1'</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hs2</span> <span class="o">=</span> <span class="n">LocalSpace</span><span class="p">(</span><span class="s1">'2'</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hs</span> <span class="o">=</span> <span class="n">hs1</span> <span class="o">*</span> <span class="n">hs2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hs</span><span class="o">.</span><span class="n">basis_labels</span>
+<span class="go">('0,0', '0,1', '1,0', '1,1')</span>
+
+</pre></div>
+</div>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">local_spaces</span></code>: The <a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSpace</span></code></a> instances that are the factors
+of the product. These must all be different.</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.ProductSpace.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.ProductSpace.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.ProductSpace.create">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">local_spaces</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#ProductSpace.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.ProductSpace.create" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.ProductSpace.has_basis">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">has_basis</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.ProductSpace.has_basis" title="Link to this definition"></a></dt>
+<dd><p>True if all the local factors of the product space have a defined
+basis.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.ProductSpace.basis_states">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">basis_states</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.ProductSpace.basis_states" title="Link to this definition"></a></dt>
+<dd><p>Iterator over the states (<a class="reference internal" href="qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.TensorKet" title="qalgebra.core.state_algebra.TensorKet"><code class="xref py py-class docutils literal notranslate"><span class="pre">TensorKet</span></code></a> instances) that form
+the canonical basis of the Hilbert space.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.BasisNotSetError" title="qalgebra.core.exceptions.BasisNotSetError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BasisNotSetError</span></code></a>: if the Hilbert space has no defined basis.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.ProductSpace.basis_labels">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">basis_labels</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.ProductSpace.basis_labels" title="Link to this definition"></a></dt>
+<dd><p>Tuple of basis labels.</p>
+<p>Each basis label consists of the labels of the <a class="reference internal" href="qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.BasisKet" title="qalgebra.core.state_algebra.BasisKet"><code class="xref py py-class docutils literal notranslate"><span class="pre">BasisKet</span></code></a>
+states that factor the basis state, separated by commas.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.BasisNotSetError" title="qalgebra.core.exceptions.BasisNotSetError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BasisNotSetError</span></code></a>: if the Hilbert space has no defined basis.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.ProductSpace.basis_state">
+<span class="sig-name descname"><span class="pre">basis_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index_or_label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#ProductSpace.basis_state"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.ProductSpace.basis_state" title="Link to this definition"></a></dt>
+<dd><p>Return the basis state with the given index or label.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.BasisNotSetError" title="qalgebra.core.exceptions.BasisNotSetError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BasisNotSetError</span></code></a>: if the Hilbert space has no defined basis.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#IndexError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">IndexError</span></code></a>: if there is no basis state with the given index.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">KeyError</span></code></a>: if there is no basis state with the given label, or
+if there is more than one, which is possible only if the labels of
+the local factors contain commas.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">index_or_label</span></code> is neither an integer nor a
+string.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.ProductSpace.dimension">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dimension</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.ProductSpace.dimension" title="Link to this definition"></a></dt>
+<dd><p>Dimension of the Hilbert space.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.BasisNotSetError" title="qalgebra.core.exceptions.BasisNotSetError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BasisNotSetError</span></code></a>: if the Hilbert space has no defined basis.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.ProductSpace.remove">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#ProductSpace.remove"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.ProductSpace.remove" title="Link to this definition"></a></dt>
+<dd><p>Remove a particular factor from a tensor product space.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.ProductSpace.local_factors">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">local_factors</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.ProductSpace.local_factors" title="Link to this definition"></a></dt>
+<dd><p>The <a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSpace</span></code></a> instances that make up the product.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.ProductSpace.order_key">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">order_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#ProductSpace.order_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.ProductSpace.order_key" title="Link to this definition"></a></dt>
+<dd><p>Key by which operands are sorted.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.ProductSpace.intersect">
+<span class="sig-name descname"><span class="pre">intersect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#ProductSpace.intersect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.ProductSpace.intersect" title="Link to this definition"></a></dt>
+<dd><p>Find the mutual tensor factors of two Hilbert spaces.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.ProductSpace.is_strict_subfactor_of">
+<span class="sig-name descname"><span class="pre">is_strict_subfactor_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#ProductSpace.is_strict_subfactor_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.ProductSpace.is_strict_subfactor_of" title="Link to this definition"></a></dt>
+<dd><p>Test if a space is included within a larger tensor product space.</p>
+<p>Not True if <code class="docutils literal notranslate"><span class="pre">self</span> <span class="pre">==</span> <span class="pre">other</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.FullSpace">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.hilbert_space_algebra.</span></span><span class="sig-name descname"><span class="pre">FullSpace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#FullSpace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.FullSpace" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace" title="qalgebra.core.hilbert_space_algebra.HilbertSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.hilbert_space_algebra.HilbertSpace</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra.Expression</span></code></a></p>
+<p>The “full space”, i.e., a Hilbert space that includes any other Hilbert
+space as a tensor factor.</p>
+<p>The full space has no defined basis. Any related properties will raise a
+<a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.BasisNotSetError" title="qalgebra.core.exceptions.BasisNotSetError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BasisNotSetError</span></code></a>.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.FullSpace.args">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">args</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.FullSpace.args" title="Link to this definition"></a></dt>
+<dd><p>Empty tuple (no arguments).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.FullSpace.remove">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#FullSpace.remove"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.FullSpace.remove" title="Link to this definition"></a></dt>
+<dd><p>Raise <a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.AlgebraError" title="qalgebra.core.exceptions.AlgebraError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">AlgebraError</span></code></a>, as the remaining space is undefined.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.FullSpace.local_factors">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">local_factors</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.FullSpace.local_factors" title="Link to this definition"></a></dt>
+<dd><p>Raise <a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.AlgebraError" title="qalgebra.core.exceptions.AlgebraError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">AlgebraError</span></code></a>, as the factors of the full space are
+undefined.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.FullSpace.intersect">
+<span class="sig-name descname"><span class="pre">intersect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#FullSpace.intersect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.FullSpace.intersect" title="Link to this definition"></a></dt>
+<dd><p>Return <code class="docutils literal notranslate"><span class="pre">other</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.FullSpace.is_strict_subfactor_of">
+<span class="sig-name descname"><span class="pre">is_strict_subfactor_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#FullSpace.is_strict_subfactor_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.FullSpace.is_strict_subfactor_of" title="Link to this definition"></a></dt>
+<dd><p>False, as the full space by definition is not contained in any other
+space.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.FullSpace.label">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">label</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.FullSpace.label" title="Link to this definition"></a></dt>
+<dd><p>The fixed label “total”.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.TrivialSpace">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.hilbert_space_algebra.</span></span><span class="sig-name descname"><span class="pre">TrivialSpace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#TrivialSpace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.TrivialSpace" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.HilbertSpace" title="qalgebra.core.hilbert_space_algebra.HilbertSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.hilbert_space_algebra.HilbertSpace</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra.Expression</span></code></a></p>
+<p>The “nullspace”, i.e., a one-dimensional Hilbert space that is a factor
+space of every other Hilbert space.</p>
+<p>This is the Hilbert space of scalars.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.TrivialSpace.args">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">args</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.TrivialSpace.args" title="Link to this definition"></a></dt>
+<dd><p>Empty tuple (no arguments).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.TrivialSpace.dimension">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dimension</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.TrivialSpace.dimension" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.TrivialSpace.has_basis">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">has_basis</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.TrivialSpace.has_basis" title="Link to this definition"></a></dt>
+<dd><p>True, by definition (the basis consists of <a class="reference internal" href="qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.TrivialKet" title="qalgebra.core.state_algebra.TrivialKet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TrivialKet</span></code></a>).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.TrivialSpace.basis_states">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">basis_states</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.TrivialSpace.basis_states" title="Link to this definition"></a></dt>
+<dd><p>Iterator that yields only <a class="reference internal" href="qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.TrivialKet" title="qalgebra.core.state_algebra.TrivialKet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TrivialKet</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.TrivialSpace.basis_state">
+<span class="sig-name descname"><span class="pre">basis_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index_or_label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#TrivialSpace.basis_state"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.TrivialSpace.basis_state" title="Link to this definition"></a></dt>
+<dd><p>Return the basis state with the given index 0 or label “0”.</p>
+<p>All other indices or labels raise an exception.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#IndexError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">IndexError</span></code></a>: if the index is different from 0.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">KeyError</span></code></a>: if the label is different from “0”.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">index_or_label</span></code> is neither an integer nor a
+string.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.TrivialSpace.basis_labels">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">basis_labels</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.TrivialSpace.basis_labels" title="Link to this definition"></a></dt>
+<dd><p>The one-element tuple containing the label “0”.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.TrivialSpace.remove">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#TrivialSpace.remove"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.TrivialSpace.remove" title="Link to this definition"></a></dt>
+<dd><p>Return <a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.TrivialSpace" title="qalgebra.core.hilbert_space_algebra.TrivialSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TrivialSpace</span></code></a> again.</p>
+<p>Removing any Hilbert space from the trivial space yields the trivial
+space again.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.TrivialSpace.intersect">
+<span class="sig-name descname"><span class="pre">intersect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#TrivialSpace.intersect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.TrivialSpace.intersect" title="Link to this definition"></a></dt>
+<dd><p>Return <a class="reference internal" href="#qalgebra.core.hilbert_space_algebra.TrivialSpace" title="qalgebra.core.hilbert_space_algebra.TrivialSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TrivialSpace</span></code></a> again.</p>
+<p>The intersection of the trivial space with any other space is only the
+trivial space.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.TrivialSpace.local_factors">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">local_factors</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.TrivialSpace.local_factors" title="Link to this definition"></a></dt>
+<dd><p>Empty tuple (the trivial space has no factors).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.TrivialSpace.is_strict_subfactor_of">
+<span class="sig-name descname"><span class="pre">is_strict_subfactor_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/hilbert_space_algebra.html#TrivialSpace.is_strict_subfactor_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.TrivialSpace.is_strict_subfactor_of" title="Link to this definition"></a></dt>
+<dd><p>Test whether <code class="docutils literal notranslate"><span class="pre">other</span></code> is different from the trivial space.</p>
+<p>The trivial space is a strict sub-factor of any space except itself.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.hilbert_space_algebra.TrivialSpace.label">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">label</span></span><a class="headerlink" href="#qalgebra.core.hilbert_space_algebra.TrivialSpace.label" title="Link to this definition"></a></dt>
+<dd><p>The fixed label “null”.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="qalgebra.core.exceptions.html" class="btn btn-neutral float-left" title="qalgebra.core.exceptions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="qalgebra.core.indexed_operations.html" class="btn btn-neutral float-right" title="qalgebra.core.indexed_operations" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 02, 2027.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+# {py:mod}`qalgebra.convert.to_qutip`
+
+```{py:module} qalgebra.convert.to_qutip
+```
+
+```{autodoc2-docstring} qalgebra.convert.to_qutip
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`convert_to_qutip <qalgebra.convert.to_qutip.convert_to_qutip>`
+  - ```{autodoc2-docstring} qalgebra.convert.to_qutip.convert_to_qutip
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} convert_to_qutip(expr, full_space=None, mapping=None)
+:canonical: qalgebra.convert.to_qutip.convert_to_qutip
+
+```{autodoc2-docstring} qalgebra.convert.to_qutip.convert_to_qutip
+:parser: myst
+```
+````

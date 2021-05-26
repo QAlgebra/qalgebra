@@ -1,0 +1,9 @@
+# {py:mod}`qalgebra.utils.ordering`
+
+```{py:module} qalgebra.utils.ordering
+```
+
+```{autodoc2-docstring} qalgebra.utils.ordering
+:parser: myst
+:allowtitles:
+```

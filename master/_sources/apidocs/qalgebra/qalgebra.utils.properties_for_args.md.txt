@@ -1,0 +1,9 @@
+# {py:mod}`qalgebra.utils.properties_for_args`
+
+```{py:module} qalgebra.utils.properties_for_args
+```
+
+```{autodoc2-docstring} qalgebra.utils.properties_for_args
+:parser: myst
+:allowtitles:
+```

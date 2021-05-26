@@ -1,0 +1,173 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="317pt" height="380pt" viewBox="0.00 0.00 317.00 380.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 375.75)">
+<ns0:title>inheritance92ba4b29c5</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>AlgebraError</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.exceptions.html#qalgebra.core.exceptions.AlgebraError" ns1:title="Base class for all algebraic errors." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="89.12,-157.75 12.38,-157.75 12.38,-137 89.12,-137 89.12,-157.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="50.75" y="-144.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">AlgebraError</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>BasisNotSetError</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.exceptions.html#qalgebra.core.exceptions.BasisNotSetError" ns1:title="Raised if the basis or dimension of a Hilbert space is unavailable." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="272.38,-293.75 173.88,-293.75 173.88,-273 272.38,-273 272.38,-293.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="223.12" y="-280.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BasisNotSetError</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>AlgebraError-&gt;BasisNotSetError</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M56.42,-157.98C67.16,-181.06 95.9,-235.93 137.5,-263.38 146.45,-269.28 156.96,-273.45 167.46,-276.39" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="167.62,-278.24 172.9,-277.79 168.49,-274.85 167.62,-278.24" />
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>IndexValueError</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.exceptions.html#qalgebra.core.exceptions.IndexValueError" ns1:title="Raised when the value of an index contradicts its assumptions." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="269.75,-254.75 176.5,-254.75 176.5,-234 269.75,-234 269.75,-254.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="223.12" y="-241.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">IndexValueError</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>AlgebraError-&gt;IndexValueError</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M60.54,-158.17C74.85,-175 104.88,-207.31 137.5,-224.38 147.55,-229.63 158.98,-233.52 170.12,-236.4" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="170.27,-238.23 175.54,-237.72 171.09,-234.83 170.27,-238.23" />
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>InfiniteSumError</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.exceptions.html#qalgebra.core.exceptions.InfiniteSumError" ns1:title="Raised when expanding a sum with infinitely many (or too many) terms." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="270.5,-215.75 175.75,-215.75 175.75,-195 270.5,-195 270.5,-215.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="223.12" y="-202.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">InfiniteSumError</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>AlgebraError-&gt;InfiniteSumError</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M73.16,-158.19C90.25,-166.5 114.97,-177.79 137.5,-185.38 147.67,-188.8 158.71,-191.86 169.36,-194.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="169.57,-196.35 174.84,-195.83 170.39,-192.95 169.57,-196.35" />
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>NoConjugateMatrix</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.exceptions.html#qalgebra.core.exceptions.NoConjugateMatrix" ns1:title="Raised when entries of a {class}`.Matrix` have no defined conjugate." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="278.38,-176.75 167.88,-176.75 167.88,-156 278.38,-156 278.38,-176.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="223.12" y="-163.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">NoConjugateMatrix</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>AlgebraError-&gt;NoConjugateMatrix</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M89.56,-151.59C110.62,-153.94 137.34,-156.92 161.27,-159.59" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="161.69,-161.4 166.86,-160.21 162.08,-157.92 161.69,-161.4" />
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>NonSquareMatrix</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.exceptions.html#qalgebra.core.exceptions.NonSquareMatrix" ns1:title="Raised when a {class}`.Matrix` fails to be square." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="273.5,-137.75 172.75,-137.75 172.75,-117 273.5,-117 273.5,-137.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="223.12" y="-124.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">NonSquareMatrix</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>AlgebraError-&gt;NonSquareMatrix</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M89.56,-142.94C112.07,-140.29 141.04,-136.89 166.15,-133.95" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="166.93,-135.62 171.7,-133.29 166.53,-132.14 166.93,-135.62" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>OverlappingSpaces</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.exceptions.html#qalgebra.core.exceptions.OverlappingSpaces" ns1:title="Raised when objects fail to be in separate Hilbert spaces." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="278,-98.75 168.25,-98.75 168.25,-78 278,-78 278,-98.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="223.12" y="-85.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">OverlappingSpaces</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge8" class="edge">
+<ns0:title>AlgebraError-&gt;OverlappingSpaces</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M72.43,-136.59C89.52,-128.02 114.6,-116.21 137.5,-108.38 145.66,-105.58 154.39,-103.04 163.04,-100.78" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="164.16,-102.3 168.57,-99.37 163.3,-98.91 164.16,-102.3" />
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>SpaceTooLargeError</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.exceptions.html#qalgebra.core.exceptions.SpaceTooLargeError" ns1:title="Raised when an operator acts outside the Hilbert space of a state." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="279.12,-59.75 167.12,-59.75 167.12,-39 279.12,-39 279.12,-59.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="223.12" y="-46.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SpaceTooLargeError</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge9" class="edge">
+<ns0:title>AlgebraError-&gt;SpaceTooLargeError</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M60.28,-136.71C74.45,-119.74 104.56,-86.74 137.5,-69.38 144.74,-65.56 152.7,-62.46 160.76,-59.95" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="161.9,-61.44 166.21,-58.36 160.92,-58.09 161.9,-61.44" />
+</ns0:g>
+
+<ns0:g id="node12" class="node">
+<ns0:title>UnequalSpaces</ns0:title>
+<ns0:g id="a_node12"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.exceptions.html#qalgebra.core.exceptions.UnequalSpaces" ns1:title="Raised when objects fail to be in the same Hilbert space." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="268.62,-20.75 177.62,-20.75 177.62,0 268.62,0 268.62,-20.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="223.12" y="-7.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">UnequalSpaces</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge10" class="edge">
+<ns0:title>AlgebraError-&gt;UnequalSpaces</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M56.4,-136.67C67.08,-113.4 95.72,-58.06 137.5,-30.38 147.57,-23.7 159.62,-19.24 171.42,-16.27" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="172.35,-17.85 176.82,-15.02 171.56,-14.44 172.35,-17.85" />
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>AlgebraException</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.exceptions.html#qalgebra.core.exceptions.AlgebraException" ns1:title="Base class for all algebraic exceptions." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="101.5,-351.75 0,-351.75 0,-331 101.5,-331 101.5,-351.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="50.75" y="-338.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">AlgebraException</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>CannotSimplify</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.exceptions.html#qalgebra.core.exceptions.CannotSimplify" ns1:title="Raised when a rule cannot further simplify an expression." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="268.25,-371.75 178,-371.75 178,-351 268.25,-351 268.25,-371.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="223.12" y="-358.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CannotSimplify</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>AlgebraException-&gt;CannotSimplify</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M101.95,-347.27C123.75,-349.83 149.24,-352.82 171.13,-355.39" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="171.58,-357.2 176.75,-356.05 171.99,-353.73 171.58,-357.2" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>CannotSymbolicallyDiagonalize</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.exceptions.html#qalgebra.core.exceptions.CannotSymbolicallyDiagonalize" ns1:title="Raised when a matrix cannot be diagonalized analytically." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="308.75,-332.75 137.5,-332.75 137.5,-312 308.75,-312 308.75,-332.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="223.12" y="-319.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CannotSymbolicallyDiagonalize</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>AlgebraException-&gt;CannotSymbolicallyDiagonalize</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M101.95,-335.78C111.13,-334.75 120.97,-333.66 130.93,-332.55" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="131.61,-334.23 136.38,-331.94 131.22,-330.75 131.61,-334.23" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

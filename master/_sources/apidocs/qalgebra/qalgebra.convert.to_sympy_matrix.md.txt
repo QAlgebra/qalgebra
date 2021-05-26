@@ -1,0 +1,34 @@
+# {py:mod}`qalgebra.convert.to_sympy_matrix`
+
+```{py:module} qalgebra.convert.to_sympy_matrix
+```
+
+```{autodoc2-docstring} qalgebra.convert.to_sympy_matrix
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`convert_to_sympy_matrix <qalgebra.convert.to_sympy_matrix.convert_to_sympy_matrix>`
+  - ```{autodoc2-docstring} qalgebra.convert.to_sympy_matrix.convert_to_sympy_matrix
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} convert_to_sympy_matrix(expr, full_space=None)
+:canonical: qalgebra.convert.to_sympy_matrix.convert_to_sympy_matrix
+
+```{autodoc2-docstring} qalgebra.convert.to_sympy_matrix.convert_to_sympy_matrix
+:parser: myst
+```
+````

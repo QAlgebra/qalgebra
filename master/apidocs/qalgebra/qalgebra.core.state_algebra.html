@@ -1,0 +1,832 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>qalgebra.core.state_algebra &mdash; QAlgebra 0.2.0+dev (3ce70b3) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../_static/mycss.css" type="text/css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=4f6a3e49"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/docs-versions-menu.js?v=2187e224"></script>
+      <script>window.MathJax = {"tex": {"macros": {"Re": "\\operatorname{Re}", "Im": "\\operatorname{Im}", "Real": "\\mathbb{R}", "Complex": "\\mathbb{C}", "Integer": "\\mathbb{N}", "tr": "\\operatorname{tr}", "op": ["\\hat{#1}", 1], "Op": ["\\hat{#1}", 1], "bra": ["\\langle#1\\vert", 1], "ket": ["\\vert#1\\rangle", 1], "Bra": ["\\left\\langle#1\\right\\vert", 1], "Ket": ["\\left\\vert#1\\right\\rangle", 1], "Braket": ["\\left\\langle#1 \\middle\\vert #2\\right\\rangle", 2], "ketbra": ["\\vert#1\\rangle\\!\\langle#2\\vert", 2], "dd": "\\mathrm{d}", "identity": "\\mathbf{1}", "Liouville": "\\mathcal{L}", "DynMap": "\\mathcal{E}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="qalgebra.core.super_operator_algebra" href="qalgebra.core.super_operator_algebra.html" />
+    <link rel="prev" title="qalgebra.core.scalar_algebra" href="qalgebra.core.scalar_algebra.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="../../index.html" class="icon icon-home">
+    QAlgebra
+  </a>
+
+  <div class="version">
+    v0.2.0+dev
+  </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#development">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../symbolic_algebra.html">Symbolic Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../printing.html">The Printing System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../library_structure.html">Library Structure</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../api.html">API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.pattern_matching.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.pattern_matching</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../api.html#algebraic-objects">Algebraic objects</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.abstract_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.algebraic_properties.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.algebraic_properties</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.exceptions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.exceptions</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.hilbert_space_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.indexed_operations.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.indexed_operations</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.matrix_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.matrix_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.operator_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.operator_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.scalar_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra</span></code></a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#module-contents">Module Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.super_operator_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#library">Library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#toolbox">Toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#printing">Printing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#conversion">Conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#utilities">Utilities</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">QAlgebra</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../../api.html">API</a> &raquo;</li>
+        
+      <li><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra</span></code></li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="module-qalgebra.core.state_algebra">
+<span id="qalgebra-core-state-algebra"></span><h1><a class="reference internal" href="#module-qalgebra.core.state_algebra" title="qalgebra.core.state_algebra"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra</span></code></a><a class="headerlink" href="#module-qalgebra.core.state_algebra" title="Link to this heading"></a></h1>
+<p>Implementation of the algebra of states in a Hilbert space.</p>
+<p>For more details, see <a class="reference internal" href="../../symbolic_algebra.html#state-algebra"><span class="std std-ref">State (Ket-) Algebra</span></a>.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<section id="classes">
+<h3>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.state_algebra.BasisKet" title="qalgebra.core.state_algebra.BasisKet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BasisKet</span></code></a></p></td>
+<td><p>Local basis state, identified by index or label.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.state_algebra.Bra" title="qalgebra.core.state_algebra.Bra"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Bra</span></code></a></p></td>
+<td><p>The associated dual/adjoint state for any ket.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.state_algebra.BraKet" title="qalgebra.core.state_algebra.BraKet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BraKet</span></code></a></p></td>
+<td><p>The symbolic inner product between two states.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.state_algebra.CoherentStateKet" title="qalgebra.core.state_algebra.CoherentStateKet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CoherentStateKet</span></code></a></p></td>
+<td><p>Local coherent state, labeled by a complex amplitude <span class="math notranslate nohighlight">\(\alpha\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-obj docutils literal notranslate"><span class="pre">State</span></code></a></p></td>
+<td><p>Base class for states in a Hilbert space.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.state_algebra.KetBra" title="qalgebra.core.state_algebra.KetBra"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KetBra</span></code></a></p></td>
+<td><p>Outer product of two states.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.state_algebra.KetPlus" title="qalgebra.core.state_algebra.KetPlus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KetPlus</span></code></a></p></td>
+<td><p>Sum of states.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.state_algebra.KetSymbol" title="qalgebra.core.state_algebra.KetSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KetSymbol</span></code></a></p></td>
+<td><p>Symbolic state.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.state_algebra.LocalKet" title="qalgebra.core.state_algebra.LocalKet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LocalKet</span></code></a></p></td>
+<td><p>A state on a <a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSpace</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.state_algebra.OperatorTimesKet" title="qalgebra.core.state_algebra.OperatorTimesKet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OperatorTimesKet</span></code></a></p></td>
+<td><p>Product of an operator and a state.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.state_algebra.ScalarTimesKet" title="qalgebra.core.state_algebra.ScalarTimesKet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ScalarTimesKet</span></code></a></p></td>
+<td><p>Product of a <a class="reference internal" href="qalgebra.core.scalar_algebra.html#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a> coefficient and a ket.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.state_algebra.TensorKet" title="qalgebra.core.state_algebra.TensorKet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TensorKet</span></code></a></p></td>
+<td><p>A tensor product of kets.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.state_algebra.TrivialKet" title="qalgebra.core.state_algebra.TrivialKet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TrivialKet</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TrivialKet</span></code> constant (singleton) object.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.state_algebra.ZeroKet" title="qalgebra.core.state_algebra.ZeroKet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZeroKet</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ZeroKet</span></code> constant (singleton) object for the null-state.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.state_algebra.KetIndexedSum" title="qalgebra.core.state_algebra.KetIndexedSum"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KetIndexedSum</span></code></a></p></td>
+<td><p>Indexed sum over kets.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.state_algebra.StateDerivative" title="qalgebra.core.state_algebra.StateDerivative"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StateDerivative</span></code></a></p></td>
+<td><p>Symbolic partial derivative of a state.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api">
+<h3>API<a class="headerlink" href="#api" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.BasisKet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.state_algebra.</span></span><span class="sig-name descname"><span class="pre">BasisKet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label_or_index</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">hs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#BasisKet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.BasisKet" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.state_algebra.LocalKet" title="qalgebra.core.state_algebra.LocalKet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra.LocalKet</span></code></a>, <a class="reference internal" href="#qalgebra.core.state_algebra.KetSymbol" title="qalgebra.core.state_algebra.KetSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra.KetSymbol</span></code></a></p>
+<p>Local basis state, identified by index or label.</p>
+<p>Basis kets are orthonormal, and the <a class="reference internal" href="#qalgebra.core.state_algebra.BasisKet.next" title="qalgebra.core.state_algebra.BasisKet.next"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BasisKet.next()</span></code></a> and
+<a class="reference internal" href="#qalgebra.core.state_algebra.BasisKet.prev" title="qalgebra.core.state_algebra.BasisKet.prev"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BasisKet.prev()</span></code></a> methods can be used to move between basis states.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">label_or_index</span></code>: If <code class="docutils literal notranslate"><span class="pre">str</span></code>, the label of the basis state (must be an
+element of <code class="docutils literal notranslate"><span class="pre">hs.basis_labels</span></code>). If <code class="docutils literal notranslate"><span class="pre">int</span></code>, the (zero-based) index of the
+basis state. This works if <code class="docutils literal notranslate"><span class="pre">hs</span></code> has an unknown dimension. For a symbolic
+index, <code class="docutils literal notranslate"><span class="pre">label_or_index</span></code> can be an instance of an appropriate symbolic
+label class, e.g. <a class="reference internal" href="qalgebra.utils.indices.html#qalgebra.utils.indices.FockIndex" title="qalgebra.utils.indices.FockIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">FockIndex</span></code></a> or <a class="reference internal" href="qalgebra.utils.indices.html#qalgebra.utils.indices.SpinIndex" title="qalgebra.utils.indices.SpinIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpinIndex</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hs</span></code>: The <a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSpace</span></code></a> in which the basis is defined, or an <code class="docutils literal notranslate"><span class="pre">int</span></code>
+or <code class="docutils literal notranslate"><span class="pre">str</span></code> label for an implicit Hilbert space.</p></li>
+</ul>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">label_or_index</span></code> is not in the Hilbert space.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">label_or_index</span></code> is not of an appropriate type.</p></li>
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.BasisNotSetError" title="qalgebra.core.exceptions.BasisNotSetError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BasisNotSetError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">label_or_index</span></code> is a <code class="docutils literal notranslate"><span class="pre">str</span></code> but no basis is
+defined for <code class="docutils literal notranslate"><span class="pre">hs</span></code>.</p></li>
+</ul>
+<p>Basis states that are instantiated via a label or via an index are
+equivalent:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hs</span> <span class="o">=</span> <span class="n">LocalSpace</span><span class="p">(</span><span class="s1">'tls'</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="p">(</span><span class="s1">'g'</span><span class="p">,</span> <span class="s1">'e'</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">BasisKet</span><span class="p">(</span><span class="s1">'g'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">)</span> <span class="o">==</span> <span class="n">BasisKet</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">BasisKet</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">)))</span>
+<span class="go">|g&gt;^(tls)</span>
+
+</pre></div>
+</div>
+<p>When instantiating the <a class="reference internal" href="#qalgebra.core.state_algebra.BasisKet" title="qalgebra.core.state_algebra.BasisKet"><code class="xref py py-class docutils literal notranslate"><span class="pre">BasisKet</span></code></a> via <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression.create" title="qalgebra.core.abstract_algebra.Expression.create"><code class="xref py py-meth docutils literal notranslate"><span class="pre">create()</span></code></a>,
+an integer label outside the range of the underlying Hilbert space results
+in a <a class="reference internal" href="#qalgebra.core.state_algebra.ZeroKet" title="qalgebra.core.state_algebra.ZeroKet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZeroKet</span></code></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">BasisKet</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="go">ZeroKet</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">BasisKet</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">LocalSpace</span><span class="p">(</span><span class="s1">'tls'</span><span class="p">,</span> <span class="n">dimension</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">ZeroKet</span>
+
+</pre></div>
+</div>
+<p>The same applies if a substitution evaluates a symbolic label to a state
+outside of the Hilbert space:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'i'</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">IdxSym</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hs</span> <span class="o">=</span> <span class="n">SpinSpace</span><span class="p">(</span><span class="s1">'s'</span><span class="p">,</span> <span class="n">spin</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">BasisKet</span><span class="p">(</span><span class="n">SpinIndex</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">hs</span><span class="p">),</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">)</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">i</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+<span class="go">ZeroKet</span>
+
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.BasisKet.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.BasisKet.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.BasisKet.args">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">args</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.BasisKet.args" title="Link to this definition"></a></dt>
+<dd><p>Tuple containing <code class="docutils literal notranslate"><span class="pre">label_or_index</span></code> as its only element.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.BasisKet.index">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">index</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.BasisKet.index" title="Link to this definition"></a></dt>
+<dd><p>The index of the state in the Hilbert space basis.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hs</span> <span class="o">=</span> <span class="n">LocalSpace</span><span class="p">(</span><span class="s1">'tls'</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="p">(</span><span class="s1">'g'</span><span class="p">,</span> <span class="s1">'e'</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">BasisKet</span><span class="p">(</span><span class="s1">'g'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">)</span><span class="o">.</span><span class="n">index</span>
+<span class="go">0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">BasisKet</span><span class="p">(</span><span class="s1">'e'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">)</span><span class="o">.</span><span class="n">index</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">BasisKet</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">)</span><span class="o">.</span><span class="n">index</span>
+<span class="go">1</span>
+
+</pre></div>
+</div>
+<p>For a <a class="reference internal" href="#qalgebra.core.state_algebra.BasisKet" title="qalgebra.core.state_algebra.BasisKet"><code class="xref py py-class docutils literal notranslate"><span class="pre">BasisKet</span></code></a> with an indexed label, this may return a SymPy
+expression:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hs</span> <span class="o">=</span> <span class="n">SpinSpace</span><span class="p">(</span><span class="s1">'s'</span><span class="p">,</span> <span class="n">spin</span><span class="o">=</span><span class="s1">'3/2'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'i'</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">IdxSym</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lbl</span> <span class="o">=</span> <span class="n">SpinIndex</span><span class="p">(</span><span class="n">i</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">hs</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ket</span> <span class="o">=</span> <span class="n">BasisKet</span><span class="p">(</span><span class="n">lbl</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ket</span><span class="o">.</span><span class="n">index</span>
+<span class="go">i/2 + 3/2</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.BasisKet.next">
+<span class="sig-name descname"><span class="pre">next</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#BasisKet.next"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.BasisKet.next" title="Link to this definition"></a></dt>
+<dd><p>Move up by <code class="docutils literal notranslate"><span class="pre">n</span></code> steps in the Hilbert space.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hs</span> <span class="o">=</span>  <span class="n">LocalSpace</span><span class="p">(</span><span class="s1">'tls'</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="p">(</span><span class="s1">'g'</span><span class="p">,</span> <span class="s1">'e'</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ascii</span><span class="p">(</span><span class="n">BasisKet</span><span class="p">(</span><span class="s1">'g'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">)</span><span class="o">.</span><span class="n">next</span><span class="p">())</span>
+<span class="go">'|e&gt;^(tls)'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ascii</span><span class="p">(</span><span class="n">BasisKet</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">)</span><span class="o">.</span><span class="n">next</span><span class="p">())</span>
+<span class="go">'|e&gt;^(tls)'</span>
+
+</pre></div>
+</div>
+<p>We can also go multiple steps:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hs</span> <span class="o">=</span>  <span class="n">LocalSpace</span><span class="p">(</span><span class="s1">'ten'</span><span class="p">,</span> <span class="n">dimension</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ascii</span><span class="p">(</span><span class="n">BasisKet</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">)</span><span class="o">.</span><span class="n">next</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">'|2&gt;^(ten)'</span>
+
+</pre></div>
+</div>
+<p>An increment that leads out of the Hilbert space returns
+<a class="reference internal" href="#qalgebra.core.state_algebra.ZeroKet" title="qalgebra.core.state_algebra.ZeroKet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZeroKet</span></code></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">BasisKet</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">)</span><span class="o">.</span><span class="n">next</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="go">ZeroKet</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.BasisKet.prev">
+<span class="sig-name descname"><span class="pre">prev</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#BasisKet.prev"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.BasisKet.prev" title="Link to this definition"></a></dt>
+<dd><p>Move down by <code class="docutils literal notranslate"><span class="pre">n</span></code> steps in the Hilbert space, cf.
+<a class="reference internal" href="#qalgebra.core.state_algebra.BasisKet.next" title="qalgebra.core.state_algebra.BasisKet.next"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BasisKet.next()</span></code></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hs</span> <span class="o">=</span>  <span class="n">LocalSpace</span><span class="p">(</span><span class="s1">'3l'</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="p">(</span><span class="s1">'g'</span><span class="p">,</span> <span class="s1">'e'</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ascii</span><span class="p">(</span><span class="n">BasisKet</span><span class="p">(</span><span class="s1">'r'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">)</span><span class="o">.</span><span class="n">prev</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">'|g&gt;^(3l)'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">BasisKet</span><span class="p">(</span><span class="s1">'r'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">)</span><span class="o">.</span><span class="n">prev</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">ZeroKet</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.Bra">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.state_algebra.</span></span><span class="sig-name descname"><span class="pre">Bra</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ket</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#Bra"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.Bra" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra.State</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumAdjoint" title="qalgebra.core.abstract_quantum_algebra.QuantumAdjoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumAdjoint</span></code></a></p>
+<p>The associated dual/adjoint state for any ket.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ket</span></code>: The <a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-class docutils literal notranslate"><span class="pre">State</span></code></a> to take the adjoint of. It must not be a
+<a class="reference internal" href="#qalgebra.core.state_algebra.Bra" title="qalgebra.core.state_algebra.Bra"><code class="xref py py-class docutils literal notranslate"><span class="pre">Bra</span></code></a> instance.</p></li>
+</ul>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.Bra.ket">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ket</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.Bra.ket" title="Link to this definition"></a></dt>
+<dd><p>The original <a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-class docutils literal notranslate"><span class="pre">State</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.Bra.bra">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bra</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.Bra.bra" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.Bra.operand">
+<span class="sig-name descname"><span class="pre">operand</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.Bra.operand" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.Bra.isket">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isket</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.Bra.isket" title="Link to this definition"></a></dt>
+<dd><p>False, by definition.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.Bra.isbra">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isbra</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.Bra.isbra" title="Link to this definition"></a></dt>
+<dd><p>True, by definition.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.Bra.label">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">label</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.Bra.label" title="Link to this definition"></a></dt>
+<dd><p>The label of the associated ket.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.BraKet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.state_algebra.</span></span><span class="sig-name descname"><span class="pre">BraKet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bra</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ket</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#BraKet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.BraKet" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.scalar_algebra.html#qalgebra.core.scalar_algebra.ScalarExpression" title="qalgebra.core.scalar_algebra.ScalarExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra.ScalarExpression</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Operation" title="qalgebra.core.abstract_algebra.Operation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra.Operation</span></code></a></p>
+<p>The symbolic inner product between two states.</p>
+<p>This mathematically corresponds to</p>
+<div class="math notranslate nohighlight">
+\[\langle b | k \rangle\]</div>
+<p>which we define to be linear in the state <span class="math notranslate nohighlight">\(k\)</span> and anti-linear in <span class="math notranslate nohighlight">\(b\)</span>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bra</span></code>: The anti-linear <a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-class docutils literal notranslate"><span class="pre">State</span></code></a> argument. Note that this is <em>not</em>
+a <a class="reference internal" href="#qalgebra.core.state_algebra.Bra" title="qalgebra.core.state_algebra.Bra"><code class="xref py py-class docutils literal notranslate"><span class="pre">Bra</span></code></a> instance.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ket</span></code>: The linear <a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-class docutils literal notranslate"><span class="pre">State</span></code></a> argument.</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.BraKet.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.BraKet.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.BraKet.ket">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ket</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.BraKet.ket" title="Link to this definition"></a></dt>
+<dd><p>The ket of the braket.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.BraKet.bra">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bra</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.BraKet.bra" title="Link to this definition"></a></dt>
+<dd><p>The bra of the braket (<a class="reference internal" href="#qalgebra.core.state_algebra.Bra" title="qalgebra.core.state_algebra.Bra"><code class="xref py py-class docutils literal notranslate"><span class="pre">Bra</span></code></a> instance).</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.CoherentStateKet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.state_algebra.</span></span><span class="sig-name descname"><span class="pre">CoherentStateKet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ampl</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">hs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#CoherentStateKet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.CoherentStateKet" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.state_algebra.LocalKet" title="qalgebra.core.state_algebra.LocalKet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra.LocalKet</span></code></a></p>
+<p>Local coherent state, labeled by a complex amplitude <span class="math notranslate nohighlight">\(\alpha\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\ket{\alpha}
+= \exp\left[ \alpha \Op{a}^\dagger - \alpha^* \Op{a} \right] \ket{0}
+= \Op{D}(\alpha) \ket{0}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\Op{D}\)</span> is the displacement operator, see <a class="reference internal" href="qalgebra.library.fock_operators.html#qalgebra.library.fock_operators.Displace" title="qalgebra.library.fock_operators.Displace"><code class="xref py py-class docutils literal notranslate"><span class="pre">Displace</span></code></a>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ampl</span></code>: The coherent displacement amplitude <span class="math notranslate nohighlight">\(\alpha\)</span>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hs</span></code>: The <a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSpace</span></code></a> degree of freedom, or an <code class="docutils literal notranslate"><span class="pre">int</span></code> or <code class="docutils literal notranslate"><span class="pre">str</span></code>
+label for an implicit Hilbert space.</p></li>
+</ul>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">hs</span></code> is a <a class="reference internal" href="qalgebra.library.spin_algebra.html#qalgebra.library.spin_algebra.SpinSpace" title="qalgebra.library.spin_algebra.SpinSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpinSpace</span></code></a>, whose basis states
+are not Fock states.</p></li>
+</ul>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.CoherentStateKet.args">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">args</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.CoherentStateKet.args" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.CoherentStateKet.ampl">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ampl</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.CoherentStateKet.ampl" title="Link to this definition"></a></dt>
+<dd><p>The coherent displacement amplitude <span class="math notranslate nohighlight">\(\alpha\)</span>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.CoherentStateKet.to_fock_representation">
+<span class="sig-name descname"><span class="pre">to_fock_representation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index_symbol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'n'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_terms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#CoherentStateKet.to_fock_representation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.CoherentStateKet.to_fock_representation" title="Link to this definition"></a></dt>
+<dd><p>Return the coherent state written out as an indexed sum over Fock
+basis states.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">index_symbol</span></code>: The summation index, as an <a class="reference internal" href="qalgebra.utils.indices.html#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdxSym</span></code></a> or the
+name of the symbol. It is primed if the state already contains the
+same symbol.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_terms</span></code>: The number of terms in the sum. If None, sum over the
+entire Fock space.</p></li>
+</ul>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.State">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.state_algebra.</span></span><span class="sig-name descname"><span class="pre">State</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#State"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.State" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumExpression" title="qalgebra.core.abstract_quantum_algebra.QuantumExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumExpression</span></code></a></p>
+<p>Base class for states in a Hilbert space.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.State.isket">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isket</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.State.isket" title="Link to this definition"></a></dt>
+<dd><p>Whether the state represents a ket.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.State.isbra">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">isbra</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.State.isbra" title="Link to this definition"></a></dt>
+<dd><p>Whether the state represents a bra (adjoint ket).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.State.bra">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bra</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.State.bra" title="Link to this definition"></a></dt>
+<dd><p>The bra associated with a ket.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.State.ket">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ket</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.State.ket" title="Link to this definition"></a></dt>
+<dd><p>The ket associated with a bra.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.KetBra">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.state_algebra.</span></span><span class="sig-name descname"><span class="pre">KetBra</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ket</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bra</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#KetBra"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.KetBra" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.Operator" title="qalgebra.core.operator_algebra.Operator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.operator_algebra.Operator</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Operation" title="qalgebra.core.abstract_algebra.Operation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra.Operation</span></code></a></p>
+<p>Outer product of two states.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ket</span></code>: The <a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-class docutils literal notranslate"><span class="pre">State</span></code></a> that is the left factor in the product.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bra</span></code>: The <a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-class docutils literal notranslate"><span class="pre">State</span></code></a> that is the right factor in the product. Note
+that this is <em>not</em> a <a class="reference internal" href="#qalgebra.core.state_algebra.Bra" title="qalgebra.core.state_algebra.Bra"><code class="xref py py-class docutils literal notranslate"><span class="pre">Bra</span></code></a> instance.</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.KetBra.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.KetBra.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.KetBra.ket">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ket</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.KetBra.ket" title="Link to this definition"></a></dt>
+<dd><p>The left factor in the product.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.KetBra.bra">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bra</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.KetBra.bra" title="Link to this definition"></a></dt>
+<dd><p>The co-state right factor in the product.</p>
+<p>This is a <a class="reference internal" href="#qalgebra.core.state_algebra.Bra" title="qalgebra.core.state_algebra.Bra"><code class="xref py py-class docutils literal notranslate"><span class="pre">Bra</span></code></a> instance (unlike the <code class="docutils literal notranslate"><span class="pre">bra</span></code> given to the
+constructor).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.KetBra.space">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.KetBra.space" title="Link to this definition"></a></dt>
+<dd><p>The Hilbert space of the states being multiplied.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.KetPlus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.state_algebra.</span></span><span class="sig-name descname"><span class="pre">KetPlus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">operands</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#KetPlus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.KetPlus" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra.State</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumPlus" title="qalgebra.core.abstract_quantum_algebra.QuantumPlus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumPlus</span></code></a></p>
+<p>Sum of states.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">operands</span></code>: The kets to sum over. They must all be in the same Hilbert
+space.</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.KetPlus.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.KetPlus.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.KetPlus.order_key">
+<span class="sig-name descname"><span class="pre">order_key</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.KetPlus.order_key" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.KetSymbol">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.state_algebra.</span></span><span class="sig-name descname"><span class="pre">KetSymbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">sym_args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#KetSymbol"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.KetSymbol" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumSymbol" title="qalgebra.core.abstract_quantum_algebra.QuantumSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumSymbol</span></code></a>, <a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra.State</span></code></a></p>
+<p>Symbolic state.</p>
+<p>See <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumSymbol" title="qalgebra.core.abstract_quantum_algebra.QuantumSymbol"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumSymbol</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.LocalKet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.state_algebra.</span></span><span class="sig-name descname"><span class="pre">LocalKet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#LocalKet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.LocalKet" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra.State</span></code></a></p>
+<p>A state on a <a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSpace</span></code></a>.</p>
+<p>This does not include operations, even if these operations only involve
+states acting on the same local space.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">args</span></code>: The positional arguments of the state, as defined by the
+subclass.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hs</span></code>: The <a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSpace</span></code></a> of the state, or an <code class="docutils literal notranslate"><span class="pre">int</span></code> or <code class="docutils literal notranslate"><span class="pre">str</span></code> label
+for an implicit Hilbert space.</p></li>
+</ul>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.LocalKet.space">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.LocalKet.space" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.LocalKet.kwargs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">kwargs</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.LocalKet.kwargs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.OperatorTimesKet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.state_algebra.</span></span><span class="sig-name descname"><span class="pre">OperatorTimesKet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">operator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ket</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#OperatorTimesKet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.OperatorTimesKet" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra.State</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Operation" title="qalgebra.core.abstract_algebra.Operation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra.Operation</span></code></a></p>
+<p>Product of an operator and a state.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">operator</span></code>: The <a class="reference internal" href="qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.Operator" title="qalgebra.core.operator_algebra.Operator"><code class="xref py py-class docutils literal notranslate"><span class="pre">Operator</span></code></a> to apply.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ket</span></code>: The ket to which to apply the <code class="docutils literal notranslate"><span class="pre">operator</span></code>.</p></li>
+</ul>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.SpaceTooLargeError" title="qalgebra.core.exceptions.SpaceTooLargeError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">SpaceTooLargeError</span></code></a>: if the Hilbert space of the <code class="docutils literal notranslate"><span class="pre">operator</span></code> is not
+contained in the Hilbert space of the <code class="docutils literal notranslate"><span class="pre">ket</span></code>.</p></li>
+</ul>
+<p>If the Hilbert spaces have symbolic labels, the exception is raised only if
+the Hilbert space of the <code class="docutils literal notranslate"><span class="pre">operator</span></code> is not contained in that of the <code class="docutils literal notranslate"><span class="pre">ket</span></code>
+for any value of the labels. Otherwise, the product remains unevaluated
+until the labels are substituted:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'i, j'</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">IdxSym</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hs_i</span><span class="p">,</span> <span class="n">hs_j</span> <span class="o">=</span> <span class="n">LocalSpace</span><span class="p">(</span><span class="n">StrLabel</span><span class="p">(</span><span class="n">i</span><span class="p">)),</span> <span class="n">LocalSpace</span><span class="p">(</span><span class="n">StrLabel</span><span class="p">(</span><span class="n">j</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ket</span> <span class="o">=</span> <span class="n">BasisKet</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs_i</span><span class="p">)</span> <span class="o">*</span> <span class="n">BasisKet</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs_j</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">expr</span> <span class="o">=</span> <span class="n">LocalSigma</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">ket</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
+<span class="go">|0&gt;&lt;1|^(2) |1,1&gt;^(i*j)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">i</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span><span class="p">:</span> <span class="mi">2</span><span class="p">})))</span>
+<span class="go">|1,0&gt;^(1*2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">i</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="n">j</span><span class="p">:</span> <span class="mi">3</span><span class="p">})))</span>
+<span class="go">|0,1&gt;^(2*3)</span>
+
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.OperatorTimesKet.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.OperatorTimesKet.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.OperatorTimesKet.space">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.OperatorTimesKet.space" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.OperatorTimesKet.operator">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">operator</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.OperatorTimesKet.operator" title="Link to this definition"></a></dt>
+<dd><p>The operator that is applied to the ket.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.OperatorTimesKet.ket">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ket</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.OperatorTimesKet.ket" title="Link to this definition"></a></dt>
+<dd><p>The ket to which the operator is applied.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.ScalarTimesKet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.state_algebra.</span></span><span class="sig-name descname"><span class="pre">ScalarTimesKet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coeff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">term</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#ScalarTimesKet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.ScalarTimesKet" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra.State</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression" title="qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression</span></code></a></p>
+<p>Product of a <a class="reference internal" href="qalgebra.core.scalar_algebra.html#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a> coefficient and a ket.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">coeff</span></code>: The coefficient.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">term</span></code>: The ket that is multiplied.</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.ScalarTimesKet.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.ScalarTimesKet.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.ScalarTimesKet.create">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coeff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">term</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#ScalarTimesKet.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.ScalarTimesKet.create" title="Link to this definition"></a></dt>
+<dd><p>Instantiate the product while applying simplification rules.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">term</span></code> is a bra, the result is a <a class="reference internal" href="#qalgebra.core.state_algebra.Bra" title="qalgebra.core.state_algebra.Bra"><code class="xref py py-class docutils literal notranslate"><span class="pre">Bra</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.TensorKet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.state_algebra.</span></span><span class="sig-name descname"><span class="pre">TensorKet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">operands</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#TensorKet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.TensorKet" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra.State</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumTimes" title="qalgebra.core.abstract_quantum_algebra.QuantumTimes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumTimes</span></code></a></p>
+<p>A tensor product of kets.</p>
+<p>Each ket must belong to a different degree of freedom
+(<a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSpace</span></code></a>).</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">operands</span></code>: The kets to multiply.</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.TensorKet.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.TensorKet.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.TensorKet.order_key">
+<span class="sig-name descname"><span class="pre">order_key</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.TensorKet.order_key" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.TensorKet.create">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">ops</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#TensorKet.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.TensorKet.create" title="Link to this definition"></a></dt>
+<dd><p>Instantiate the tensor product while applying simplification rules.</p>
+<p>The product is <a class="reference internal" href="#qalgebra.core.state_algebra.ZeroKet" title="qalgebra.core.state_algebra.ZeroKet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZeroKet</span></code></a> if any of the operands is
+<a class="reference internal" href="#qalgebra.core.state_algebra.ZeroKet" title="qalgebra.core.state_algebra.ZeroKet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZeroKet</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.TrivialKet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.state_algebra.</span></span><span class="sig-name descname"><span class="pre">TrivialKet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#TrivialKet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.TrivialKet" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra.State</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra.Expression</span></code></a></p>
+<p><code class="docutils literal notranslate"><span class="pre">TrivialKet</span></code> constant (singleton) object.</p>
+<p>This is the neutral element under the state tensor-product.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.TrivialKet.space">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.TrivialKet.space" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.TrivialKet.args">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">args</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.TrivialKet.args" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.ZeroKet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.state_algebra.</span></span><span class="sig-name descname"><span class="pre">ZeroKet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#ZeroKet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.ZeroKet" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra.State</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra.Expression</span></code></a></p>
+<p><code class="docutils literal notranslate"><span class="pre">ZeroKet</span></code> constant (singleton) object for the null-state.</p>
+<p>This is the neutral element of state addition.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.ZeroKet.space">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.ZeroKet.space" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.ZeroKet.args">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">args</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.ZeroKet.args" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.KetIndexedSum">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.state_algebra.</span></span><span class="sig-name descname"><span class="pre">KetIndexedSum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">term</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">ranges</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#KetIndexedSum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.KetIndexedSum" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra.State</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum" title="qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum</span></code></a></p>
+<p>Indexed sum over kets.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">term</span></code>: The ket to sum over.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ranges</span></code>: A tuple of index ranges, e.g. <a class="reference internal" href="qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverFockSpace" title="qalgebra.utils.indices.IndexOverFockSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndexOverFockSpace</span></code></a>
+instances.</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.KetIndexedSum.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.state_algebra.KetIndexedSum.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.KetIndexedSum.create">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">term</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">ranges</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#KetIndexedSum.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.KetIndexedSum.create" title="Link to this definition"></a></dt>
+<dd><p>Instantiate the indexed sum while applying simplification rules.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">term</span></code> is a bra, the result is a <a class="reference internal" href="#qalgebra.core.state_algebra.Bra" title="qalgebra.core.state_algebra.Bra"><code class="xref py py-class docutils literal notranslate"><span class="pre">Bra</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.state_algebra.StateDerivative">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.state_algebra.</span></span><span class="sig-name descname"><span class="pre">StateDerivative</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">op</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/state_algebra.html#StateDerivative"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.state_algebra.StateDerivative" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumDerivative" title="qalgebra.core.abstract_quantum_algebra.QuantumDerivative"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumDerivative</span></code></a>, <a class="reference internal" href="#qalgebra.core.state_algebra.State" title="qalgebra.core.state_algebra.State"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra.State</span></code></a></p>
+<p>Symbolic partial derivative of a state.</p>
+<p>See <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumDerivative" title="qalgebra.core.abstract_quantum_algebra.QuantumDerivative"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumDerivative</span></code></a>.</p>
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="qalgebra.core.scalar_algebra.html" class="btn btn-neutral float-left" title="qalgebra.core.scalar_algebra" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="qalgebra.core.super_operator_algebra.html" class="btn btn-neutral float-right" title="qalgebra.core.super_operator_algebra" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 02, 2027.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

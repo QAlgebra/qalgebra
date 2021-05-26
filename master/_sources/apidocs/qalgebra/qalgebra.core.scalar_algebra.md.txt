@@ -1,0 +1,480 @@
+# {py:mod}`qalgebra.core.scalar_algebra`
+
+```{py:module} qalgebra.core.scalar_algebra
+```
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Scalar <qalgebra.core.scalar_algebra.Scalar>`
+  - ```{autodoc2-docstring} qalgebra.core.scalar_algebra.Scalar
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`ScalarValue <qalgebra.core.scalar_algebra.ScalarValue>`
+  - ```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarValue
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`ScalarExpression <qalgebra.core.scalar_algebra.ScalarExpression>`
+  - ```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarExpression
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`Zero <qalgebra.core.scalar_algebra.Zero>`
+  - ```{autodoc2-docstring} qalgebra.core.scalar_algebra.Zero
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`One <qalgebra.core.scalar_algebra.One>`
+  - ```{autodoc2-docstring} qalgebra.core.scalar_algebra.One
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`ScalarPlus <qalgebra.core.scalar_algebra.ScalarPlus>`
+  - ```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarPlus
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`ScalarTimes <qalgebra.core.scalar_algebra.ScalarTimes>`
+  - ```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarTimes
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`ScalarIndexedSum <qalgebra.core.scalar_algebra.ScalarIndexedSum>`
+  - ```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarIndexedSum
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`ScalarPower <qalgebra.core.scalar_algebra.ScalarPower>`
+  - ```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarPower
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`ScalarDerivative <qalgebra.core.scalar_algebra.ScalarDerivative>`
+  - ```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarDerivative
+    :parser: myst
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`sqrt <qalgebra.core.scalar_algebra.sqrt>`
+  - ```{autodoc2-docstring} qalgebra.core.scalar_algebra.sqrt
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`KroneckerDelta <qalgebra.core.scalar_algebra.KroneckerDelta>`
+  - ```{autodoc2-docstring} qalgebra.core.scalar_algebra.KroneckerDelta
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} Scalar(*args, **kwargs)
+:canonical: qalgebra.core.scalar_algebra.Scalar
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumExpression`
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.Scalar
+:parser: myst
+```
+
+````{py:property} space
+:canonical: qalgebra.core.scalar_algebra.Scalar.space
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.Scalar.space
+:parser: myst
+```
+
+````
+
+````{py:method} conjugate()
+:canonical: qalgebra.core.scalar_algebra.Scalar.conjugate
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.Scalar.conjugate
+:parser: myst
+```
+
+````
+
+````{py:property} real
+:canonical: qalgebra.core.scalar_algebra.Scalar.real
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.Scalar.real
+:parser: myst
+```
+
+````
+
+````{py:property} imag
+:canonical: qalgebra.core.scalar_algebra.Scalar.imag
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.Scalar.imag
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} ScalarValue(val)
+:canonical: qalgebra.core.scalar_algebra.ScalarValue
+
+Bases: {py:obj}`qalgebra.core.scalar_algebra.Scalar`
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarValue
+:parser: myst
+```
+
+````{py:method} create(val)
+:canonical: qalgebra.core.scalar_algebra.ScalarValue.create
+:classmethod:
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarValue.create
+:parser: myst
+```
+
+````
+
+````{py:property} val
+:canonical: qalgebra.core.scalar_algebra.ScalarValue.val
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarValue.val
+:parser: myst
+```
+
+````
+
+````{py:property} args
+:canonical: qalgebra.core.scalar_algebra.ScalarValue.args
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarValue.args
+:parser: myst
+```
+
+````
+
+````{py:property} real
+:canonical: qalgebra.core.scalar_algebra.ScalarValue.real
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarValue.real
+:parser: myst
+```
+
+````
+
+````{py:property} imag
+:canonical: qalgebra.core.scalar_algebra.ScalarValue.imag
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarValue.imag
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:class} ScalarExpression(*args, **kwargs)
+:canonical: qalgebra.core.scalar_algebra.ScalarExpression
+
+Bases: {py:obj}`qalgebra.core.scalar_algebra.Scalar`
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarExpression
+:parser: myst
+```
+
+````
+
+`````{py:class} Zero(*args, **kwargs)
+:canonical: qalgebra.core.scalar_algebra.Zero
+
+Bases: {py:obj}`qalgebra.core.scalar_algebra.Scalar`
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.Zero
+:parser: myst
+```
+
+````{py:property} args
+:canonical: qalgebra.core.scalar_algebra.Zero.args
+
+````
+
+````{py:property} val
+:canonical: qalgebra.core.scalar_algebra.Zero.val
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.Zero.val
+:parser: myst
+```
+
+````
+
+````{py:property} real
+:canonical: qalgebra.core.scalar_algebra.Zero.real
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.Zero.real
+:parser: myst
+```
+
+````
+
+````{py:property} imag
+:canonical: qalgebra.core.scalar_algebra.Zero.imag
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.Zero.imag
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} One(*args, **kwargs)
+:canonical: qalgebra.core.scalar_algebra.One
+
+Bases: {py:obj}`qalgebra.core.scalar_algebra.Scalar`
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.One
+:parser: myst
+```
+
+````{py:property} args
+:canonical: qalgebra.core.scalar_algebra.One.args
+
+````
+
+````{py:property} val
+:canonical: qalgebra.core.scalar_algebra.One.val
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.One.val
+:parser: myst
+```
+
+````
+
+````{py:property} real
+:canonical: qalgebra.core.scalar_algebra.One.real
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.One.real
+:parser: myst
+```
+
+````
+
+````{py:property} imag
+:canonical: qalgebra.core.scalar_algebra.One.imag
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.One.imag
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} ScalarPlus(*operands, **kwargs)
+:canonical: qalgebra.core.scalar_algebra.ScalarPlus
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumPlus`, {py:obj}`qalgebra.core.scalar_algebra.Scalar`
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarPlus
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.scalar_algebra.ScalarPlus.simplifications
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarPlus.simplifications
+:parser: myst
+```
+
+````
+
+````{py:method} conjugate()
+:canonical: qalgebra.core.scalar_algebra.ScalarPlus.conjugate
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarPlus.conjugate
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} ScalarTimes(*operands, **kwargs)
+:canonical: qalgebra.core.scalar_algebra.ScalarTimes
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumTimes`, {py:obj}`qalgebra.core.scalar_algebra.Scalar`
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarTimes
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.scalar_algebra.ScalarTimes.simplifications
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarTimes.simplifications
+:parser: myst
+```
+
+````
+
+````{py:method} create(*operands, **kwargs)
+:canonical: qalgebra.core.scalar_algebra.ScalarTimes.create
+:classmethod:
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarTimes.create
+:parser: myst
+```
+
+````
+
+````{py:method} conjugate()
+:canonical: qalgebra.core.scalar_algebra.ScalarTimes.conjugate
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarTimes.conjugate
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} ScalarIndexedSum(term, *, ranges)
+:canonical: qalgebra.core.scalar_algebra.ScalarIndexedSum
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum`, {py:obj}`qalgebra.core.scalar_algebra.Scalar`
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarIndexedSum
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.scalar_algebra.ScalarIndexedSum.simplifications
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarIndexedSum.simplifications
+:parser: myst
+```
+
+````
+
+````{py:method} create(term, *, ranges)
+:canonical: qalgebra.core.scalar_algebra.ScalarIndexedSum.create
+:classmethod:
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarIndexedSum.create
+:parser: myst
+```
+
+````
+
+````{py:method} conjugate()
+:canonical: qalgebra.core.scalar_algebra.ScalarIndexedSum.conjugate
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarIndexedSum.conjugate
+:parser: myst
+```
+
+````
+
+````{py:property} real
+:canonical: qalgebra.core.scalar_algebra.ScalarIndexedSum.real
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarIndexedSum.real
+:parser: myst
+```
+
+````
+
+````{py:property} imag
+:canonical: qalgebra.core.scalar_algebra.ScalarIndexedSum.imag
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarIndexedSum.imag
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} ScalarPower(b, e)
+:canonical: qalgebra.core.scalar_algebra.ScalarPower
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumOperation`, {py:obj}`qalgebra.core.scalar_algebra.Scalar`
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarPower
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.scalar_algebra.ScalarPower.simplifications
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarPower.simplifications
+:parser: myst
+```
+
+````
+
+````{py:property} base
+:canonical: qalgebra.core.scalar_algebra.ScalarPower.base
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarPower.base
+:parser: myst
+```
+
+````
+
+````{py:property} exp
+:canonical: qalgebra.core.scalar_algebra.ScalarPower.exp
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarPower.exp
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:class} ScalarDerivative(op, *, derivs, vals=None)
+:canonical: qalgebra.core.scalar_algebra.ScalarDerivative
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumDerivative`, {py:obj}`qalgebra.core.scalar_algebra.Scalar`
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.ScalarDerivative
+:parser: myst
+```
+
+````
+
+````{py:function} sqrt(scalar)
+:canonical: qalgebra.core.scalar_algebra.sqrt
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.sqrt
+:parser: myst
+```
+````
+
+````{py:function} KroneckerDelta(i, j, simplify=True)
+:canonical: qalgebra.core.scalar_algebra.KroneckerDelta
+
+```{autodoc2-docstring} qalgebra.core.scalar_algebra.KroneckerDelta
+:parser: myst
+```
+````

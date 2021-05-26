@@ -1,0 +1,437 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>qalgebra.pattern_matching &mdash; QAlgebra 0.2.0+dev (3ce70b3) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../_static/mycss.css" type="text/css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=4f6a3e49"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/docs-versions-menu.js?v=2187e224"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="qalgebra.core" href="qalgebra.core.html" />
+    <link rel="prev" title="qalgebra" href="qalgebra.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="../../index.html" class="icon icon-home">
+    QAlgebra
+  </a>
+
+  <div class="version">
+    v0.2.0+dev
+  </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#development">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../symbolic_algebra.html">Symbolic Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../printing.html">The Printing System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../library_structure.html">Library Structure</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../api.html">API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra</span></code></a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.pattern_matching</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#module-contents">Module Contents</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#classes">Classes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#api">API</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#algebraic-objects">Algebraic objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#library">Library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#toolbox">Toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#printing">Printing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#conversion">Conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#utilities">Utilities</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">QAlgebra</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../../api.html">API</a> &raquo;</li>
+        
+      <li><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.pattern_matching</span></code></li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="module-qalgebra.pattern_matching">
+<span id="qalgebra-pattern-matching"></span><h1><a class="reference internal" href="#module-qalgebra.pattern_matching" title="qalgebra.pattern_matching"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.pattern_matching</span></code></a><a class="headerlink" href="#module-qalgebra.pattern_matching" title="Link to this heading"></a></h1>
+<p>QAlgebra’s pattern matching engine.</p>
+<p>Patterns may be constructed by either instantiating a <a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a>
+directly, or (preferred) by calling the <a class="reference internal" href="#qalgebra.pattern_matching.pattern" title="qalgebra.pattern_matching.pattern"><code class="xref py py-func docutils literal notranslate"><span class="pre">pattern()</span></code></a>,
+<a class="reference internal" href="#qalgebra.pattern_matching.pattern_head" title="qalgebra.pattern_matching.pattern_head"><code class="xref py py-func docutils literal notranslate"><span class="pre">pattern_head()</span></code></a>, or <a class="reference internal" href="#qalgebra.pattern_matching.wc" title="qalgebra.pattern_matching.wc"><code class="xref py py-func docutils literal notranslate"><span class="pre">wc()</span></code></a> helper routines.</p>
+<p>The pattern may then be matched against an expression using
+<a class="reference internal" href="#qalgebra.pattern_matching.match_pattern" title="qalgebra.pattern_matching.match_pattern"><code class="xref py py-func docutils literal notranslate"><span class="pre">match_pattern()</span></code></a>. The result of a match is a <a class="reference internal" href="#qalgebra.pattern_matching.MatchDict" title="qalgebra.pattern_matching.MatchDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatchDict</span></code></a> object,
+which evaluates to True or False in a boolean context to indicate the success
+or failure of the match (or alternatively, through its <code class="docutils literal notranslate"><span class="pre">success</span></code> attribute).
+The <a class="reference internal" href="#qalgebra.pattern_matching.MatchDict" title="qalgebra.pattern_matching.MatchDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatchDict</span></code></a> object also maps any wildcard names to the expression
+that the corresponding wildcard pattern matches.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<section id="classes">
+<h3>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.pattern_matching.MatchDict" title="qalgebra.pattern_matching.MatchDict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MatchDict</span></code></a></p></td>
+<td><p>Result of a <a class="reference internal" href="#qalgebra.pattern_matching.Pattern.match" title="qalgebra.pattern_matching.Pattern.match"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Pattern.match()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Pattern</span></code></a></p></td>
+<td><p>Pattern for matching an expression.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h3>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.pattern_matching.match_pattern" title="qalgebra.pattern_matching.match_pattern"><code class="xref py py-obj docutils literal notranslate"><span class="pre">match_pattern</span></code></a></p></td>
+<td><p>Recursively match <code class="docutils literal notranslate"><span class="pre">expr</span></code> with the given <code class="docutils literal notranslate"><span class="pre">expr_or_pattern</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.pattern_matching.pattern" title="qalgebra.pattern_matching.pattern"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pattern</span></code></a></p></td>
+<td><p>Construct a <a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a> from “flat” arguments.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.pattern_matching.pattern_head" title="qalgebra.pattern_matching.pattern_head"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pattern_head</span></code></a></p></td>
+<td><p>Construct a <a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a> for the arguments of an expression.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.pattern_matching.wc" title="qalgebra.pattern_matching.wc"><code class="xref py py-obj docutils literal notranslate"><span class="pre">wc</span></code></a></p></td>
+<td><p>Construct a wildcard <a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api">
+<h3>API<a class="headerlink" href="#api" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.pattern_matching.MatchDict">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.pattern_matching.</span></span><span class="sig-name descname"><span class="pre">MatchDict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/pattern_matching.html#MatchDict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.pattern_matching.MatchDict" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/collections.html#collections.OrderedDict" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">collections.OrderedDict</span></code></a></p>
+<p>Result of a <a class="reference internal" href="#qalgebra.pattern_matching.Pattern.match" title="qalgebra.pattern_matching.Pattern.match"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Pattern.match()</span></code></a>.</p>
+<p>Dictionary of wildcard names to expressions. Once the value for a key is
+set, attempting to set it again with a different value raises a
+<a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">KeyError</span></code></a>. The attribute <code class="docutils literal notranslate"><span class="pre">merge_lists</span></code> may be set to modify this
+behavior for values that are lists: If it is set to a value different from
+zero, two lists that are set via the same key are merged. If <code class="docutils literal notranslate"><span class="pre">merge_lists</span></code>
+is negative, the new values are appended to the existing values; if it is
+positive, the new values are prepended. Keys cannot be deleted.</p>
+<p>In a boolean context, a <a class="reference internal" href="#qalgebra.pattern_matching.MatchDict" title="qalgebra.pattern_matching.MatchDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatchDict</span></code></a> always evaluates as True (even
+if empty, unlike a normal dictionary), unless the <code class="docutils literal notranslate"><span class="pre">success</span></code> attribute is
+explicitly set to False (as a failed <a class="reference internal" href="#qalgebra.pattern_matching.Pattern.match" title="qalgebra.pattern_matching.Pattern.match"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Pattern.match()</span></code></a> does).</p>
+<p>Attributes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">success</span></code>: Value (<code class="docutils literal notranslate"><span class="pre">bool</span></code>) of the <a class="reference internal" href="#qalgebra.pattern_matching.MatchDict" title="qalgebra.pattern_matching.MatchDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatchDict</span></code></a> object in a boolean
+context: <code class="docutils literal notranslate"><span class="pre">bool(match)</span> <span class="pre">==</span> <span class="pre">match.success</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reason</span></code>: If <code class="docutils literal notranslate"><span class="pre">success</span></code> is False, a string explaining why the match failed</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">merge_lists</span></code>: Integer code that indicates how to combine multiple values
+that are lists</p></li>
+</ul>
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.pattern_matching.MatchDict.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">others</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/pattern_matching.html#MatchDict.update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.pattern_matching.MatchDict.update" title="Link to this definition"></a></dt>
+<dd><p>Update the dictionary with the entries from each of the <code class="docutils literal notranslate"><span class="pre">others</span></code>.</p>
+<p>If any of the <code class="docutils literal notranslate"><span class="pre">others</span></code> has an attribute <code class="docutils literal notranslate"><span class="pre">success</span></code> that is False, its
+<code class="docutils literal notranslate"><span class="pre">success</span></code> and <code class="docutils literal notranslate"><span class="pre">reason</span></code> attributes are copied as well.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.pattern_matching.Pattern">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.pattern_matching.</span></span><span class="sig-name descname"><span class="pre">Pattern</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">head</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wc_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conditions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/pattern_matching.html#Pattern"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.pattern_matching.Pattern" title="Link to this definition"></a></dt>
+<dd><p>Pattern for matching an expression.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">head</span></code>: The type (or tuple of types) of the expression that can be
+matched. If None, any type of expression matches.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">args</span></code>: List or tuple of patterns for the positional arguments of the
+matched expression (cf. <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression.args" title="qalgebra.core.abstract_algebra.Expression.args"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Expression.args</span></code></a>). Each element is an
+expression (to be matched exactly) or another <a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a> instance
+(matched recursively). If None, no arguments are checked.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kwargs</span></code>: Dictionary of patterns for the keyword arguments of the
+expression (cf. <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression.kwargs" title="qalgebra.core.abstract_algebra.Expression.kwargs"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Expression.kwargs</span></code></a>). As for <code class="docutils literal notranslate"><span class="pre">args</span></code>, each value is
+an expression or a <a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a> instance. If None, no keyword
+arguments are checked.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mode</span></code>: If the pattern is used to match the arguments of an expression,
+code to indicate how many arguments the pattern can consume:
+<code class="docutils literal notranslate"><span class="pre">Pattern.single</span></code>, <code class="docutils literal notranslate"><span class="pre">Pattern.one_or_more</span></code>, or <code class="docutils literal notranslate"><span class="pre">Pattern.zero_or_more</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wc_name</span></code>: If the pattern matches an expression, the key (<code class="docutils literal notranslate"><span class="pre">str</span></code>) in the
+resulting <a class="reference internal" href="#qalgebra.pattern_matching.MatchDict" title="qalgebra.pattern_matching.MatchDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatchDict</span></code></a> for the expression. If None, the match will
+not be recorded in the result.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">conditions</span></code>: If not None, a list of callables that take <code class="docutils literal notranslate"><span class="pre">expr</span></code> and
+return a boolean value. If any return value is False, the pattern is
+determined not to match <code class="docutils literal notranslate"><span class="pre">expr</span></code>.</p></li>
+</ul>
+<p>For (sub-)patterns that occur nested in the <code class="docutils literal notranslate"><span class="pre">args</span></code> attribute of another
+pattern, only the first or last sub-pattern may have a <code class="docutils literal notranslate"><span class="pre">mode</span></code> other than
+<code class="docutils literal notranslate"><span class="pre">Pattern.single</span></code>, and only one of the <code class="docutils literal notranslate"><span class="pre">args</span></code> may have such a <code class="docutils literal notranslate"><span class="pre">mode</span></code>. This
+restriction ensures that patterns can be matched without backtracking, thus
+guaranteeing numerical efficiency.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">head</span></code> is not a class or a tuple of classes</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">mode</span></code> is invalid, if an element of <code class="docutils literal notranslate"><span class="pre">args</span></code> other
+than the first or last has a <code class="docutils literal notranslate"><span class="pre">mode</span></code> other than <code class="docutils literal notranslate"><span class="pre">Pattern.single</span></code>, or if
+more than one element of <code class="docutils literal notranslate"><span class="pre">args</span></code> has such a <code class="docutils literal notranslate"><span class="pre">mode</span></code></p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.pattern_matching.Pattern.single">
+<span class="sig-name descname"><span class="pre">single</span></span><a class="headerlink" href="#qalgebra.pattern_matching.Pattern.single" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.pattern_matching.Pattern.one_or_more">
+<span class="sig-name descname"><span class="pre">one_or_more</span></span><a class="headerlink" href="#qalgebra.pattern_matching.Pattern.one_or_more" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.pattern_matching.Pattern.zero_or_more">
+<span class="sig-name descname"><span class="pre">zero_or_more</span></span><a class="headerlink" href="#qalgebra.pattern_matching.Pattern.zero_or_more" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.pattern_matching.Pattern.extended_arg_patterns">
+<span class="sig-name descname"><span class="pre">extended_arg_patterns</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/pattern_matching.html#Pattern.extended_arg_patterns"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.pattern_matching.Pattern.extended_arg_patterns" title="Link to this definition"></a></dt>
+<dd><p>Iterate over the patterns for the positional arguments.</p>
+<p>This yields the elements of <code class="docutils literal notranslate"><span class="pre">args</span></code>. Any element with a <code class="docutils literal notranslate"><span class="pre">mode</span></code> other
+than <code class="docutils literal notranslate"><span class="pre">Pattern.single</span></code> is repeated indefinitely. If that element is the
+first one, the iteration is in reverse order.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.pattern_matching.Pattern.match">
+<span class="sig-name descname"><span class="pre">match</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qalgebra.pattern_matching.MatchDict" title="qalgebra.pattern_matching.MatchDict"><span class="pre">qalgebra.pattern_matching.MatchDict</span></a></span></span><a class="reference internal" href="../../_modules/qalgebra/pattern_matching.html#Pattern.match"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.pattern_matching.Pattern.match" title="Link to this definition"></a></dt>
+<dd><p>Match the given expression (recursively).</p>
+<p>Returns a <a class="reference internal" href="#qalgebra.pattern_matching.MatchDict" title="qalgebra.pattern_matching.MatchDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatchDict</span></code></a> instance that maps any wildcard names to
+the expressions that the corresponding wildcard pattern matches. For
+(sub-)patterns that have a <code class="docutils literal notranslate"><span class="pre">mode</span></code> attribute other than
+<code class="docutils literal notranslate"><span class="pre">Pattern.single</span></code>, the wildcard name is mapped to a list of all matched
+expressions.</p>
+<p>If the match is successful, the resulting <a class="reference internal" href="#qalgebra.pattern_matching.MatchDict" title="qalgebra.pattern_matching.MatchDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatchDict</span></code></a> instance
+will evaluate to True in a boolean context. If the match is not
+successful, it will evaluate to False, and the reason for the failure
+is available in the <code class="docutils literal notranslate"><span class="pre">reason</span></code> attribute of the <a class="reference internal" href="#qalgebra.pattern_matching.MatchDict" title="qalgebra.pattern_matching.MatchDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatchDict</span></code></a>
+object.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.pattern_matching.Pattern.findall">
+<span class="sig-name descname"><span class="pre">findall</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/pattern_matching.html#Pattern.findall"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.pattern_matching.Pattern.findall" title="Link to this definition"></a></dt>
+<dd><p>Return a list of all matching (sub-)expressions in <code class="docutils literal notranslate"><span class="pre">expr</span></code>.</p>
+<p>To obtain the matches (<a class="reference internal" href="#qalgebra.pattern_matching.MatchDict" title="qalgebra.pattern_matching.MatchDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatchDict</span></code></a> instances) for the matched
+expressions, use <a class="reference internal" href="#qalgebra.pattern_matching.Pattern.finditer" title="qalgebra.pattern_matching.Pattern.finditer"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Pattern.finditer()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.pattern_matching.Pattern.finditer">
+<span class="sig-name descname"><span class="pre">finditer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/pattern_matching.html#Pattern.finditer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.pattern_matching.Pattern.finditer" title="Link to this definition"></a></dt>
+<dd><p>Return an iterator over all matches in <code class="docutils literal notranslate"><span class="pre">expr</span></code>.</p>
+<p>Iterate over all <a class="reference internal" href="#qalgebra.pattern_matching.MatchDict" title="qalgebra.pattern_matching.MatchDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatchDict</span></code></a> results of matches for any
+matching (sub-)expressions in <code class="docutils literal notranslate"><span class="pre">expr</span></code>. The order of the matches conforms
+to the equivalent matched expressions returned by
+<a class="reference internal" href="#qalgebra.pattern_matching.Pattern.findall" title="qalgebra.pattern_matching.Pattern.findall"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Pattern.findall()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.pattern_matching.Pattern.wc_names">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">wc_names</span></span><a class="headerlink" href="#qalgebra.pattern_matching.Pattern.wc_names" title="Link to this definition"></a></dt>
+<dd><p>Set of all wildcard names occurring in the pattern.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.pattern_matching.match_pattern">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.pattern_matching.</span></span><span class="sig-name descname"><span class="pre">match_pattern</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr_or_pattern</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">expr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qalgebra.pattern_matching.MatchDict" title="qalgebra.pattern_matching.MatchDict"><span class="pre">qalgebra.pattern_matching.MatchDict</span></a></span></span><a class="reference internal" href="../../_modules/qalgebra/pattern_matching.html#match_pattern"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.pattern_matching.match_pattern" title="Link to this definition"></a></dt>
+<dd><p>Recursively match <code class="docutils literal notranslate"><span class="pre">expr</span></code> with the given <code class="docutils literal notranslate"><span class="pre">expr_or_pattern</span></code>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">expr_or_pattern</span></code>: Either a direct expression (equal to <code class="docutils literal notranslate"><span class="pre">expr</span></code> for a
+successful match), or an instance of <a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">expr</span></code>: The expression to be matched</p></li>
+</ul>
+<p>Returns a <a class="reference internal" href="#qalgebra.pattern_matching.MatchDict" title="qalgebra.pattern_matching.MatchDict"><code class="xref py py-class docutils literal notranslate"><span class="pre">MatchDict</span></code></a> that evaluates to True if the match is
+successful.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.pattern_matching.pattern">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.pattern_matching.</span></span><span class="sig-name descname"><span class="pre">pattern</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">head</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wc_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conditions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><span class="pre">qalgebra.pattern_matching.Pattern</span></a></span></span><a class="reference internal" href="../../_modules/qalgebra/pattern_matching.html#pattern"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.pattern_matching.pattern" title="Link to this definition"></a></dt>
+<dd><p>Construct a <a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a> from “flat” arguments.</p>
+<p>Positional and keyword arguments are mapped into <code class="docutils literal notranslate"><span class="pre">args</span></code> and <code class="docutils literal notranslate"><span class="pre">kwargs</span></code>,
+respectively. This is useful for defining rules that match an instantiated
+expression with specific arguments. See <a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a> for the remaining
+arguments.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.pattern_matching.pattern_head">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.pattern_matching.</span></span><span class="sig-name descname"><span class="pre">pattern_head</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conditions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wc_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><span class="pre">qalgebra.pattern_matching.Pattern</span></a></span></span><a class="reference internal" href="../../_modules/qalgebra/pattern_matching.html#pattern_head"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.pattern_matching.pattern_head" title="Link to this definition"></a></dt>
+<dd><p>Construct a <a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a> for the arguments of an expression.</p>
+<p>The resulting pattern matches a <code class="docutils literal notranslate"><span class="pre">ProtoExpr</span></code>, which holds the positional and
+keyword arguments of an <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-class docutils literal notranslate"><span class="pre">Expression</span></code></a> that has not been instantiated
+yet. The patterns associated with the <code class="docutils literal notranslate"><span class="pre">_rules</span></code> and <code class="docutils literal notranslate"><span class="pre">_binary_rules</span></code> of an
+<a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-class docutils literal notranslate"><span class="pre">Expression</span></code></a> subclass, or those passed to
+<a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression.add_rule" title="qalgebra.core.abstract_algebra.Expression.add_rule"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Expression.add_rule()</span></code></a>, must be instantiated through this routine.</p>
+<p>The function does not allow setting a wildcard name: It raises a
+<a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> if <code class="docutils literal notranslate"><span class="pre">wc_name</span></code> is not None.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.pattern_matching.wc">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.pattern_matching.</span></span><span class="sig-name descname"><span class="pre">wc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'_'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">head</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">conditions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><span class="pre">qalgebra.pattern_matching.Pattern</span></a></span></span><a class="reference internal" href="../../_modules/qalgebra/pattern_matching.html#wc"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.pattern_matching.wc" title="Link to this definition"></a></dt>
+<dd><p>Construct a wildcard <a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a>.</p>
+<p>This is a helper function to create a <a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a> object with an
+emphasis on wildcard patterns, if we don’t care about the arguments of the
+matched expressions (otherwise, use <a class="reference internal" href="#qalgebra.pattern_matching.pattern" title="qalgebra.pattern_matching.pattern"><code class="xref py py-func docutils literal notranslate"><span class="pre">pattern()</span></code></a>).</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">name_mode</span></code>: String that combines the <code class="docutils literal notranslate"><span class="pre">wc_name</span></code> and <code class="docutils literal notranslate"><span class="pre">mode</span></code> arguments of
+<a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a>. See below for the syntax.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">head</span></code>: See <a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">args</span></code>: See <a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kwargs</span></code>: See <a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">conditions</span></code>: See <a class="reference internal" href="#qalgebra.pattern_matching.Pattern" title="qalgebra.pattern_matching.Pattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pattern</span></code></a></p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">name_mode</span></code> argument uses trailing underscores to indicate the <code class="docutils literal notranslate"><span class="pre">mode</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">A</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Pattern(wc_name=&quot;A&quot;,</span> <span class="pre">mode=Pattern.single,</span> <span class="pre">...)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">A_</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Pattern(wc_name=&quot;A&quot;,</span> <span class="pre">mode=Pattern.single,</span> <span class="pre">...)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B__</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Pattern(wc_name=&quot;B&quot;,</span> <span class="pre">mode=Pattern.one_or_more,</span> <span class="pre">...)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B___</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Pattern(wc_name=&quot;B&quot;,</span> <span class="pre">mode=Pattern.zero_or_more,</span> <span class="pre">...)</span></code></p></li>
+</ul>
+<p>If there is nothing before the underscores, the <code class="docutils literal notranslate"><span class="pre">wc_name</span></code> is None. A
+<a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a> is raised if <code class="docutils literal notranslate"><span class="pre">name_mode</span></code> does not follow this syntax.</p>
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="qalgebra.html" class="btn btn-neutral float-left" title="qalgebra" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="qalgebra.core.html" class="btn btn-neutral float-right" title="qalgebra.core" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 02, 2027.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

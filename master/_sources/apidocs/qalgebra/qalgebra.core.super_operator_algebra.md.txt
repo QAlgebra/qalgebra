@@ -1,0 +1,398 @@
+# {py:mod}`qalgebra.core.super_operator_algebra`
+
+```{py:module} qalgebra.core.super_operator_algebra
+```
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`SPost <qalgebra.core.super_operator_algebra.SPost>`
+  - ```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SPost
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`SPre <qalgebra.core.super_operator_algebra.SPre>`
+  - ```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SPre
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`ScalarTimesSuperOperator <qalgebra.core.super_operator_algebra.ScalarTimesSuperOperator>`
+  - ```{autodoc2-docstring} qalgebra.core.super_operator_algebra.ScalarTimesSuperOperator
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`SuperAdjoint <qalgebra.core.super_operator_algebra.SuperAdjoint>`
+  - ```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperAdjoint
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`SuperOperator <qalgebra.core.super_operator_algebra.SuperOperator>`
+  - ```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperator
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`SuperOperatorPlus <qalgebra.core.super_operator_algebra.SuperOperatorPlus>`
+  - ```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperatorPlus
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`SuperOperatorSymbol <qalgebra.core.super_operator_algebra.SuperOperatorSymbol>`
+  - ```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperatorSymbol
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`SuperOperatorTimes <qalgebra.core.super_operator_algebra.SuperOperatorTimes>`
+  - ```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperatorTimes
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`SuperOperatorTimesOperator <qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator>`
+  - ```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`IdentitySuperOperator <qalgebra.core.super_operator_algebra.IdentitySuperOperator>`
+  - ```{autodoc2-docstring} qalgebra.core.super_operator_algebra.IdentitySuperOperator
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`ZeroSuperOperator <qalgebra.core.super_operator_algebra.ZeroSuperOperator>`
+  - ```{autodoc2-docstring} qalgebra.core.super_operator_algebra.ZeroSuperOperator
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`SuperOperatorDerivative <qalgebra.core.super_operator_algebra.SuperOperatorDerivative>`
+  - ```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperatorDerivative
+    :parser: myst
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`anti_commutator <qalgebra.core.super_operator_algebra.anti_commutator>`
+  - ```{autodoc2-docstring} qalgebra.core.super_operator_algebra.anti_commutator
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`commutator <qalgebra.core.super_operator_algebra.commutator>`
+  - ```{autodoc2-docstring} qalgebra.core.super_operator_algebra.commutator
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`lindblad <qalgebra.core.super_operator_algebra.lindblad>`
+  - ```{autodoc2-docstring} qalgebra.core.super_operator_algebra.lindblad
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`liouvillian <qalgebra.core.super_operator_algebra.liouvillian>`
+  - ```{autodoc2-docstring} qalgebra.core.super_operator_algebra.liouvillian
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} SPost(*args, **kwargs)
+:canonical: qalgebra.core.super_operator_algebra.SPost
+
+Bases: {py:obj}`qalgebra.core.super_operator_algebra.SuperOperator`, {py:obj}`qalgebra.core.abstract_algebra.Operation`
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SPost
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.super_operator_algebra.SPost.simplifications
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SPost.simplifications
+:parser: myst
+```
+
+````
+
+````{py:property} space
+:canonical: qalgebra.core.super_operator_algebra.SPost.space
+
+````
+
+`````
+
+`````{py:class} SPre(*args, **kwargs)
+:canonical: qalgebra.core.super_operator_algebra.SPre
+
+Bases: {py:obj}`qalgebra.core.super_operator_algebra.SuperOperator`, {py:obj}`qalgebra.core.abstract_algebra.Operation`
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SPre
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.super_operator_algebra.SPre.simplifications
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SPre.simplifications
+:parser: myst
+```
+
+````
+
+````{py:property} space
+:canonical: qalgebra.core.super_operator_algebra.SPre.space
+
+````
+
+`````
+
+`````{py:class} ScalarTimesSuperOperator(*args, **kwargs)
+:canonical: qalgebra.core.super_operator_algebra.ScalarTimesSuperOperator
+
+Bases: {py:obj}`qalgebra.core.super_operator_algebra.SuperOperator`, {py:obj}`qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression`
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.ScalarTimesSuperOperator
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.super_operator_algebra.ScalarTimesSuperOperator.simplifications
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.ScalarTimesSuperOperator.simplifications
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} SuperAdjoint(operand)
+:canonical: qalgebra.core.super_operator_algebra.SuperAdjoint
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumAdjoint`, {py:obj}`qalgebra.core.super_operator_algebra.SuperOperator`
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperAdjoint
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.super_operator_algebra.SuperAdjoint.simplifications
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperAdjoint.simplifications
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:class} SuperOperator(*args, **kwargs)
+:canonical: qalgebra.core.super_operator_algebra.SuperOperator
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumExpression`
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperator
+:parser: myst
+```
+
+````
+
+`````{py:class} SuperOperatorPlus(*operands, **kwargs)
+:canonical: qalgebra.core.super_operator_algebra.SuperOperatorPlus
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumPlus`, {py:obj}`qalgebra.core.super_operator_algebra.SuperOperator`
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperatorPlus
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.super_operator_algebra.SuperOperatorPlus.simplifications
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperatorPlus.simplifications
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:class} SuperOperatorSymbol(label, *sym_args, hs)
+:canonical: qalgebra.core.super_operator_algebra.SuperOperatorSymbol
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumSymbol`, {py:obj}`qalgebra.core.super_operator_algebra.SuperOperator`
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperatorSymbol
+:parser: myst
+```
+
+````
+
+`````{py:class} SuperOperatorTimes(*operands, **kwargs)
+:canonical: qalgebra.core.super_operator_algebra.SuperOperatorTimes
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumTimes`, {py:obj}`qalgebra.core.super_operator_algebra.SuperOperator`
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperatorTimes
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.super_operator_algebra.SuperOperatorTimes.simplifications
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperatorTimes.simplifications
+:parser: myst
+```
+
+````
+
+````{py:attribute} order_key
+:canonical: qalgebra.core.super_operator_algebra.SuperOperatorTimes.order_key
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperatorTimes.order_key
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} SuperOperatorTimesOperator(sop, op)
+:canonical: qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator
+
+Bases: {py:obj}`qalgebra.core.operator_algebra.Operator`, {py:obj}`qalgebra.core.abstract_algebra.Operation`
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator.simplifications
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator.simplifications
+:parser: myst
+```
+
+````
+
+````{py:property} space
+:canonical: qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator.space
+
+````
+
+````{py:property} sop
+:canonical: qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator.sop
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator.sop
+:parser: myst
+```
+
+````
+
+````{py:property} op
+:canonical: qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator.op
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator.op
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:function} anti_commutator(A, B=None)
+:canonical: qalgebra.core.super_operator_algebra.anti_commutator
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.anti_commutator
+:parser: myst
+```
+````
+
+````{py:function} commutator(A, B=None)
+:canonical: qalgebra.core.super_operator_algebra.commutator
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.commutator
+:parser: myst
+```
+````
+
+````{py:function} lindblad(C)
+:canonical: qalgebra.core.super_operator_algebra.lindblad
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.lindblad
+:parser: myst
+```
+````
+
+````{py:function} liouvillian(H, Ls=None)
+:canonical: qalgebra.core.super_operator_algebra.liouvillian
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.liouvillian
+:parser: myst
+```
+````
+
+`````{py:class} IdentitySuperOperator(*args, **kwargs)
+:canonical: qalgebra.core.super_operator_algebra.IdentitySuperOperator
+
+Bases: {py:obj}`qalgebra.core.super_operator_algebra.SuperOperator`
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.IdentitySuperOperator
+:parser: myst
+```
+
+````{py:property} space
+:canonical: qalgebra.core.super_operator_algebra.IdentitySuperOperator.space
+
+````
+
+````{py:property} args
+:canonical: qalgebra.core.super_operator_algebra.IdentitySuperOperator.args
+
+````
+
+`````
+
+`````{py:class} ZeroSuperOperator(*args, **kwargs)
+:canonical: qalgebra.core.super_operator_algebra.ZeroSuperOperator
+
+Bases: {py:obj}`qalgebra.core.super_operator_algebra.SuperOperator`
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.ZeroSuperOperator
+:parser: myst
+```
+
+````{py:property} space
+:canonical: qalgebra.core.super_operator_algebra.ZeroSuperOperator.space
+
+````
+
+````{py:property} args
+:canonical: qalgebra.core.super_operator_algebra.ZeroSuperOperator.args
+
+````
+
+`````
+
+````{py:class} SuperOperatorDerivative(op, *, derivs, vals=None)
+:canonical: qalgebra.core.super_operator_algebra.SuperOperatorDerivative
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumDerivative`, {py:obj}`qalgebra.core.super_operator_algebra.SuperOperator`
+
+```{autodoc2-docstring} qalgebra.core.super_operator_algebra.SuperOperatorDerivative
+:parser: myst
+```
+
+````

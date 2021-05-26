@@ -1,0 +1,267 @@
+# {py:mod}`qalgebra.core.abstract_algebra`
+
+```{py:module} qalgebra.core.abstract_algebra
+```
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Expression <qalgebra.core.abstract_algebra.Expression>`
+  - ```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`Operation <qalgebra.core.abstract_algebra.Operation>`
+  - ```{autodoc2-docstring} qalgebra.core.abstract_algebra.Operation
+    :parser: myst
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`substitute <qalgebra.core.abstract_algebra.substitute>`
+  - ```{autodoc2-docstring} qalgebra.core.abstract_algebra.substitute
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} Expression(*args, **kwargs)
+:canonical: qalgebra.core.abstract_algebra.Expression
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.abstract_algebra.Expression.simplifications
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.simplifications
+:parser: myst
+```
+
+````
+
+````{py:attribute} instance_caching
+:canonical: qalgebra.core.abstract_algebra.Expression.instance_caching
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.instance_caching
+:parser: myst
+```
+
+````
+
+````{py:method} create(*args, **kwargs)
+:canonical: qalgebra.core.abstract_algebra.Expression.create
+:classmethod:
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.create
+:parser: myst
+```
+
+````
+
+````{py:method} add_rule(name, pattern, replacement, attr=None)
+:canonical: qalgebra.core.abstract_algebra.Expression.add_rule
+:classmethod:
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.add_rule
+:parser: myst
+```
+
+````
+
+````{py:method} show_rules(*names, attr=None)
+:canonical: qalgebra.core.abstract_algebra.Expression.show_rules
+:classmethod:
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.show_rules
+:parser: myst
+```
+
+````
+
+````{py:method} del_rules(*names, attr=None)
+:canonical: qalgebra.core.abstract_algebra.Expression.del_rules
+:classmethod:
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.del_rules
+:parser: myst
+```
+
+````
+
+````{py:method} rules(attr=None)
+:canonical: qalgebra.core.abstract_algebra.Expression.rules
+:classmethod:
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.rules
+:parser: myst
+```
+
+````
+
+````{py:property} args
+:canonical: qalgebra.core.abstract_algebra.Expression.args
+:abstractmethod:
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.args
+:parser: myst
+```
+
+````
+
+````{py:property} kwargs
+:canonical: qalgebra.core.abstract_algebra.Expression.kwargs
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.kwargs
+:parser: myst
+```
+
+````
+
+````{py:property} minimal_kwargs
+:canonical: qalgebra.core.abstract_algebra.Expression.minimal_kwargs
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.minimal_kwargs
+:parser: myst
+```
+
+````
+
+````{py:method} substitute(var_map)
+:canonical: qalgebra.core.abstract_algebra.Expression.substitute
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.substitute
+:parser: myst
+```
+
+````
+
+````{py:method} doit(classes=None, recursive=True, **kwargs)
+:canonical: qalgebra.core.abstract_algebra.Expression.doit
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.doit
+:parser: myst
+```
+
+````
+
+````{py:method} apply(func, *args, **kwargs)
+:canonical: qalgebra.core.abstract_algebra.Expression.apply
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.apply
+:parser: myst
+```
+
+````
+
+````{py:method} apply_rules(rules, recursive=True)
+:canonical: qalgebra.core.abstract_algebra.Expression.apply_rules
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.apply_rules
+:parser: myst
+```
+
+````
+
+````{py:method} apply_rule(pattern, replacement, recursive=True)
+:canonical: qalgebra.core.abstract_algebra.Expression.apply_rule
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.apply_rule
+:parser: myst
+```
+
+````
+
+````{py:method} rebuild()
+:canonical: qalgebra.core.abstract_algebra.Expression.rebuild
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.rebuild
+:parser: myst
+```
+
+````
+
+````{py:property} free_symbols
+:canonical: qalgebra.core.abstract_algebra.Expression.free_symbols
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.free_symbols
+:parser: myst
+```
+
+````
+
+````{py:property} bound_symbols
+:canonical: qalgebra.core.abstract_algebra.Expression.bound_symbols
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.bound_symbols
+:parser: myst
+```
+
+````
+
+````{py:property} all_symbols
+:canonical: qalgebra.core.abstract_algebra.Expression.all_symbols
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Expression.all_symbols
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} Operation(*operands, **kwargs)
+:canonical: qalgebra.core.abstract_algebra.Operation
+
+Bases: {py:obj}`qalgebra.core.abstract_algebra.Expression`
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Operation
+:parser: myst
+```
+
+````{py:property} operands
+:canonical: qalgebra.core.abstract_algebra.Operation.operands
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Operation.operands
+:parser: myst
+```
+
+````
+
+````{py:property} args
+:canonical: qalgebra.core.abstract_algebra.Operation.args
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.Operation.args
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:function} substitute(expr, var_map)
+:canonical: qalgebra.core.abstract_algebra.substitute
+
+```{autodoc2-docstring} qalgebra.core.abstract_algebra.substitute
+:parser: myst
+```
+````

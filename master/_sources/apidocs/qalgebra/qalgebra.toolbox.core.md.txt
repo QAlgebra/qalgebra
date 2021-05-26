@@ -1,0 +1,73 @@
+# {py:mod}`qalgebra.toolbox.core`
+
+```{py:module} qalgebra.toolbox.core
+```
+
+```{autodoc2-docstring} qalgebra.toolbox.core
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`no_instance_caching <qalgebra.toolbox.core.no_instance_caching>`
+  - ```{autodoc2-docstring} qalgebra.toolbox.core.no_instance_caching
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`temporary_instance_cache <qalgebra.toolbox.core.temporary_instance_cache>`
+  - ```{autodoc2-docstring} qalgebra.toolbox.core.temporary_instance_cache
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`temporary_rules <qalgebra.toolbox.core.temporary_rules>`
+  - ```{autodoc2-docstring} qalgebra.toolbox.core.temporary_rules
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`symbols <qalgebra.toolbox.core.symbols>`
+  - ```{autodoc2-docstring} qalgebra.toolbox.core.symbols
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} no_instance_caching()
+:canonical: qalgebra.toolbox.core.no_instance_caching
+
+```{autodoc2-docstring} qalgebra.toolbox.core.no_instance_caching
+:parser: myst
+```
+````
+
+````{py:function} temporary_instance_cache(*classes)
+:canonical: qalgebra.toolbox.core.temporary_instance_cache
+
+```{autodoc2-docstring} qalgebra.toolbox.core.temporary_instance_cache
+:parser: myst
+```
+````
+
+````{py:function} temporary_rules(*classes, clear=False)
+:canonical: qalgebra.toolbox.core.temporary_rules
+
+```{autodoc2-docstring} qalgebra.toolbox.core.temporary_rules
+:parser: myst
+```
+````
+
+````{py:function} symbols(names, **args)
+:canonical: qalgebra.toolbox.core.symbols
+
+```{autodoc2-docstring} qalgebra.toolbox.core.symbols
+:parser: myst
+```
+````

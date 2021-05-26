@@ -1,0 +1,60 @@
+# {py:mod}`qalgebra.library.pauli_matrices`
+
+```{py:module} qalgebra.library.pauli_matrices
+```
+
+```{autodoc2-docstring} qalgebra.library.pauli_matrices
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`PauliX <qalgebra.library.pauli_matrices.PauliX>`
+  - ```{autodoc2-docstring} qalgebra.library.pauli_matrices.PauliX
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`PauliY <qalgebra.library.pauli_matrices.PauliY>`
+  - ```{autodoc2-docstring} qalgebra.library.pauli_matrices.PauliY
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`PauliZ <qalgebra.library.pauli_matrices.PauliZ>`
+  - ```{autodoc2-docstring} qalgebra.library.pauli_matrices.PauliZ
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} PauliX(local_space, states=None)
+:canonical: qalgebra.library.pauli_matrices.PauliX
+
+```{autodoc2-docstring} qalgebra.library.pauli_matrices.PauliX
+:parser: myst
+```
+````
+
+````{py:function} PauliY(local_space, states=None)
+:canonical: qalgebra.library.pauli_matrices.PauliY
+
+```{autodoc2-docstring} qalgebra.library.pauli_matrices.PauliY
+:parser: myst
+```
+````
+
+````{py:function} PauliZ(local_space, states=None)
+:canonical: qalgebra.library.pauli_matrices.PauliZ
+
+```{autodoc2-docstring} qalgebra.library.pauli_matrices.PauliZ
+:parser: myst
+```
+````

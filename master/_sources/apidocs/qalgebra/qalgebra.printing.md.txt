@@ -1,0 +1,151 @@
+# {py:mod}`qalgebra.printing`
+
+```{py:module} qalgebra.printing
+```
+
+```{autodoc2-docstring} qalgebra.printing
+:parser: myst
+:allowtitles:
+```
+
+## Package Contents
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`init_printing <qalgebra.printing.init_printing>`
+  - ```{autodoc2-docstring} qalgebra.printing.init_printing
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`configure_printing <qalgebra.printing.configure_printing>`
+  - ```{autodoc2-docstring} qalgebra.printing.configure_printing
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`ascii <qalgebra.printing.ascii>`
+  - ```{autodoc2-docstring} qalgebra.printing.ascii
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`unicode <qalgebra.printing.unicode>`
+  - ```{autodoc2-docstring} qalgebra.printing.unicode
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`latex <qalgebra.printing.latex>`
+  - ```{autodoc2-docstring} qalgebra.printing.latex
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`tex <qalgebra.printing.tex>`
+  - ```{autodoc2-docstring} qalgebra.printing.tex
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`srepr <qalgebra.printing.srepr>`
+  - ```{autodoc2-docstring} qalgebra.printing.srepr
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`dotprint <qalgebra.printing.dot.dotprint>`
+  - ```{autodoc2-docstring} qalgebra.printing.dot.dotprint
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`tree <qalgebra.printing.treeprinting.tree>`
+  - ```{autodoc2-docstring} qalgebra.printing.treeprinting.tree
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`print_tree <qalgebra.printing.treeprinting.print_tree>`
+  - ```{autodoc2-docstring} qalgebra.printing.treeprinting.print_tree
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} init_printing(*, reset=False, init_sympy=True, **kwargs)
+:canonical: qalgebra.printing.init_printing
+
+```{autodoc2-docstring} qalgebra.printing.init_printing
+:parser: myst
+```
+````
+
+````{py:function} configure_printing(**kwargs)
+:canonical: qalgebra.printing.configure_printing
+
+```{autodoc2-docstring} qalgebra.printing.configure_printing
+:parser: myst
+```
+````
+
+````{py:function} ascii(expr, *, cache=None, **settings)
+:canonical: qalgebra.printing.ascii
+
+```{autodoc2-docstring} qalgebra.printing.ascii
+:parser: myst
+```
+````
+
+````{py:function} unicode(expr, *, cache=None, **settings)
+:canonical: qalgebra.printing.unicode
+
+```{autodoc2-docstring} qalgebra.printing.unicode
+:parser: myst
+```
+````
+
+````{py:function} latex(expr, *, cache=None, **settings)
+:canonical: qalgebra.printing.latex
+
+```{autodoc2-docstring} qalgebra.printing.latex
+:parser: myst
+```
+````
+
+````{py:function} tex(expr, *, cache=None, **settings)
+:canonical: qalgebra.printing.tex
+
+```{autodoc2-docstring} qalgebra.printing.tex
+:parser: myst
+```
+````
+
+````{py:function} srepr(expr, *, indented=False, cache=None)
+:canonical: qalgebra.printing.srepr
+
+```{autodoc2-docstring} qalgebra.printing.srepr
+:parser: myst
+```
+````
+
+````{py:function} dotprint(expr, styles=None, maxdepth=None, repeat=True, labelfunc=expr_labelfunc(str, str), idfunc=None, get_children=_op_children, **kwargs)
+:canonical: qalgebra.printing.dot.dotprint
+
+```{autodoc2-docstring} qalgebra.printing.dot.dotprint
+:parser: myst
+```
+````
+
+````{py:function} tree(expr, **kwargs)
+:canonical: qalgebra.printing.treeprinting.tree
+
+```{autodoc2-docstring} qalgebra.printing.treeprinting.tree
+:parser: myst
+```
+````
+
+````{py:function} print_tree(expr, attr='operands', padding='', exclude_type=None, depth=None, unicode=True, srepr_leaves=False, _last=False, _root=True, _level=0, _print=True)
+:canonical: qalgebra.printing.treeprinting.print_tree
+
+```{autodoc2-docstring} qalgebra.printing.treeprinting.print_tree
+:parser: myst
+```
+````

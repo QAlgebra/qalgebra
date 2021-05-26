@@ -1,0 +1,151 @@
+# {py:mod}`qalgebra.library.spin_algebra`
+
+```{py:module} qalgebra.library.spin_algebra
+```
+
+```{autodoc2-docstring} qalgebra.library.spin_algebra
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`SpinSpace <qalgebra.library.spin_algebra.SpinSpace>`
+  - ```{autodoc2-docstring} qalgebra.library.spin_algebra.SpinSpace
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`SpinOperator <qalgebra.library.spin_algebra.SpinOperator>`
+  - ```{autodoc2-docstring} qalgebra.library.spin_algebra.SpinOperator
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`Jz <qalgebra.library.spin_algebra.Jz>`
+  - ```{autodoc2-docstring} qalgebra.library.spin_algebra.Jz
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`Jplus <qalgebra.library.spin_algebra.Jplus>`
+  - ```{autodoc2-docstring} qalgebra.library.spin_algebra.Jplus
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`Jminus <qalgebra.library.spin_algebra.Jminus>`
+  - ```{autodoc2-docstring} qalgebra.library.spin_algebra.Jminus
+    :parser: myst
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`SpinBasisKet <qalgebra.library.spin_algebra.SpinBasisKet>`
+  - ```{autodoc2-docstring} qalgebra.library.spin_algebra.SpinBasisKet
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} SpinSpace(label, *, spin, basis=None, local_identifiers=None, order_index=None)
+:canonical: qalgebra.library.spin_algebra.SpinSpace
+
+Bases: {py:obj}`qalgebra.core.hilbert_space_algebra.LocalSpace`
+
+```{autodoc2-docstring} qalgebra.library.spin_algebra.SpinSpace
+:parser: myst
+```
+
+````{py:method} next_basis_label_or_index(label_or_index, n=1)
+:canonical: qalgebra.library.spin_algebra.SpinSpace.next_basis_label_or_index
+
+```{autodoc2-docstring} qalgebra.library.spin_algebra.SpinSpace.next_basis_label_or_index
+:parser: myst
+```
+
+````
+
+````{py:property} spin
+:canonical: qalgebra.library.spin_algebra.SpinSpace.spin
+:type: sympy.Rational
+
+```{autodoc2-docstring} qalgebra.library.spin_algebra.SpinSpace.spin
+:parser: myst
+```
+
+````
+
+````{py:property} multiplicity
+:canonical: qalgebra.library.spin_algebra.SpinSpace.multiplicity
+:type: int
+
+```{autodoc2-docstring} qalgebra.library.spin_algebra.SpinSpace.multiplicity
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:function} SpinBasisKet(*numer_denom, hs)
+:canonical: qalgebra.library.spin_algebra.SpinBasisKet
+
+```{autodoc2-docstring} qalgebra.library.spin_algebra.SpinBasisKet
+:parser: myst
+```
+````
+
+````{py:class} SpinOperator(*args, hs)
+:canonical: qalgebra.library.spin_algebra.SpinOperator
+
+Bases: {py:obj}`qalgebra.core.operator_algebra.LocalOperator`
+
+```{autodoc2-docstring} qalgebra.library.spin_algebra.SpinOperator
+:parser: myst
+```
+
+````
+
+````{py:class} Jz(*, hs)
+:canonical: qalgebra.library.spin_algebra.Jz
+
+Bases: {py:obj}`qalgebra.library.spin_algebra.SpinOperator`
+
+```{autodoc2-docstring} qalgebra.library.spin_algebra.Jz
+:parser: myst
+```
+
+````
+
+````{py:class} Jplus(*, hs)
+:canonical: qalgebra.library.spin_algebra.Jplus
+
+Bases: {py:obj}`qalgebra.library.spin_algebra.SpinOperator`
+
+```{autodoc2-docstring} qalgebra.library.spin_algebra.Jplus
+:parser: myst
+```
+
+````
+
+````{py:class} Jminus(*, hs)
+:canonical: qalgebra.library.spin_algebra.Jminus
+
+Bases: {py:obj}`qalgebra.library.spin_algebra.SpinOperator`
+
+```{autodoc2-docstring} qalgebra.library.spin_algebra.Jminus
+:parser: myst
+```
+
+````

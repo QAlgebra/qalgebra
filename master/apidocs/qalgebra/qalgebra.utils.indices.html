@@ -1,0 +1,693 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>qalgebra.utils.indices &mdash; QAlgebra 0.2.0+dev (3ce70b3) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../_static/mycss.css" type="text/css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=4f6a3e49"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/docs-versions-menu.js?v=2187e224"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="qalgebra.utils.numeric" href="qalgebra.utils.numeric.html" />
+    <link rel="prev" title="qalgebra.utils.containers" href="qalgebra.utils.containers.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="../../index.html" class="icon icon-home">
+    QAlgebra
+  </a>
+
+  <div class="version">
+    v0.2.0+dev
+  </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#development">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../symbolic_algebra.html">Symbolic Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../printing.html">The Printing System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../library_structure.html">Library Structure</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../api.html">API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.pattern_matching.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.pattern_matching</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#algebraic-objects">Algebraic objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#library">Library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#toolbox">Toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#printing">Printing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#conversion">Conversion</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../api.html#utilities">Utilities</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.utils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.utils</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.utils.check_rules.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.utils.check_rules</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.utils.containers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.utils.containers</span></code></a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.utils.indices</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#module-contents">Module Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.utils.numeric.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.utils.numeric</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.utils.ordering.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.utils.ordering</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.utils.properties_for_args.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.utils.properties_for_args</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.utils.singleton.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.utils.singleton</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.utils.testing.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.utils.testing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.utils.unicode.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.utils.unicode</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">QAlgebra</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../../api.html">API</a> &raquo;</li>
+        
+      <li><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.utils.indices</span></code></li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="module-qalgebra.utils.indices">
+<span id="qalgebra-utils-indices"></span><h1><a class="reference internal" href="#module-qalgebra.utils.indices" title="qalgebra.utils.indices"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.utils.indices</span></code></a><a class="headerlink" href="#module-qalgebra.utils.indices" title="Link to this heading"></a></h1>
+<p>Symbolic indices, labels, and index ranges for indexed sums.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<section id="classes">
+<h3>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IdxSym</span></code></a></p></td>
+<td><p>Index symbol in an indexed sum or product.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.utils.indices.IntIndex" title="qalgebra.utils.indices.IntIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IntIndex</span></code></a></p></td>
+<td><p>A symbolic label that evaluates to an integer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.utils.indices.FockIndex" title="qalgebra.utils.indices.FockIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FockIndex</span></code></a></p></td>
+<td><p>Symbolic index labeling a basis state in a <a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSpace</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.utils.indices.StrLabel" title="qalgebra.utils.indices.StrLabel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StrLabel</span></code></a></p></td>
+<td><p>Symbolic label that evaluates to a string.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.utils.indices.FockLabel" title="qalgebra.utils.indices.FockLabel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FockLabel</span></code></a></p></td>
+<td><p>Symbolic label that evaluates to the label of a basis state.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.utils.indices.SpinIndex" title="qalgebra.utils.indices.SpinIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SpinIndex</span></code></a></p></td>
+<td><p>Symbolic label for a spin degree of freedom.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.utils.indices.IndexOverList" title="qalgebra.utils.indices.IndexOverList"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndexOverList</span></code></a></p></td>
+<td><p>Index over a list of explicit values.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.utils.indices.IndexOverRange" title="qalgebra.utils.indices.IndexOverRange"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndexOverRange</span></code></a></p></td>
+<td><p>Index over the inclusive range between two integers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.utils.indices.IndexOverFockSpace" title="qalgebra.utils.indices.IndexOverFockSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IndexOverFockSpace</span></code></a></p></td>
+<td><p>Index range over the integer indices of a <a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSpace</span></code></a> basis.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api">
+<h3>API<a class="headerlink" href="#api" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IdxSym">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.utils.indices.</span></span><span class="sig-name descname"><span class="pre">IdxSym</span></span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#IdxSym"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.IdxSym" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">sympy.Symbol</span></code></p>
+<p>Index symbol in an indexed sum or product.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code>: The label (<code class="docutils literal notranslate"><span class="pre">str</span></code>) for the symbol. It must be a simple Latin or
+Greek letter, possibly with a subscript, e.g. <code class="docutils literal notranslate"><span class="pre">'i'</span></code>, <code class="docutils literal notranslate"><span class="pre">'mu'</span></code>, <code class="docutils literal notranslate"><span class="pre">'gamma_A'</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">primed</span></code>: Number of prime marks (’) associated with the symbol</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kwargs</span></code>: All further keyword arguments are SymPy assumptions about the
+symbol</p></li>
+</ul>
+<p>The symbol can be used in arbitrary algebraic (SymPy) expressions:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sympy</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">IdxSym</span><span class="p">(</span><span class="s1">'n'</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="go">sqrt(n + 1)</span>
+
+</pre></div>
+</div>
+<p>By default, the symbol is assumed to represent an integer. For an index
+that may also take other values, such as 1/2 or a complex number, remove
+that assumption with <code class="docutils literal notranslate"><span class="pre">integer=None</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">IdxSym</span><span class="p">(</span><span class="s1">'i'</span><span class="p">)</span><span class="o">.</span><span class="n">is_integer</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">IdxSym</span><span class="p">(</span><span class="s1">'i'</span><span class="p">,</span> <span class="n">integer</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span><span class="o">.</span><span class="n">is_integer</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="go">True</span>
+
+</pre></div>
+</div>
+<p>Expressions with the symbol are simplified according to its assumptions.
+For example, the complex conjugate of an integer is the integer itself:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sympy</span><span class="o">.</span><span class="n">conjugate</span><span class="p">(</span><span class="n">IdxSym</span><span class="p">(</span><span class="s1">'i'</span><span class="p">))</span>
+<span class="go">i</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sympy</span><span class="o">.</span><span class="n">conjugate</span><span class="p">(</span><span class="n">IdxSym</span><span class="p">(</span><span class="s1">'i'</span><span class="p">,</span> <span class="n">integer</span><span class="o">=</span><span class="kc">None</span><span class="p">))</span>
+<span class="go">conjugate(i)</span>
+
+</pre></div>
+</div>
+<p>Thus, all values of the index must be compatible with the assumptions, see
+<a class="reference internal" href="#qalgebra.utils.indices.IndexOverList" title="qalgebra.utils.indices.IndexOverList"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndexOverList</span></code></a>. In particular, <code class="docutils literal notranslate"><span class="pre">integer=False</span></code> declares that the
+index is never an integer. It is wrong for an index that takes both integer
+and other values.</p>
+<p>You may also declare the symbol as positive:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">IdxSym</span><span class="p">(</span><span class="s1">'i'</span><span class="p">)</span><span class="o">.</span><span class="n">is_positive</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">IdxSym</span><span class="p">(</span><span class="s1">'i'</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">is_positive</span>
+<span class="go">True</span>
+
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">primed</span></code> parameter is used to automatically create distinguishable
+indices in products of sums, or more generally if the same index occurs in
+an expression with potentially different values:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ascii</span><span class="p">(</span><span class="n">IdxSym</span><span class="p">(</span><span class="s1">'i'</span><span class="p">,</span> <span class="n">primed</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="go">"i''"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">IdxSym</span><span class="p">(</span><span class="s1">'i'</span><span class="p">)</span> <span class="o">==</span> <span class="n">IdxSym</span><span class="p">(</span><span class="s1">'i'</span><span class="p">,</span> <span class="n">primed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="go">False</span>
+
+</pre></div>
+</div>
+<p>It should not be used when creating indices “by hand”.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">name</span></code> is not a simple symbol label, or if
+<code class="docutils literal notranslate"><span class="pre">primed</span> <span class="pre">&lt;</span> <span class="pre">0</span></code></p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">name</span></code> is not a string</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IdxSym.is_finite">
+<span class="sig-name descname"><span class="pre">is_finite</span></span><a class="headerlink" href="#qalgebra.utils.indices.IdxSym.is_finite" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IdxSym.is_Symbol">
+<span class="sig-name descname"><span class="pre">is_Symbol</span></span><a class="headerlink" href="#qalgebra.utils.indices.IdxSym.is_Symbol" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IdxSym.is_symbol">
+<span class="sig-name descname"><span class="pre">is_symbol</span></span><a class="headerlink" href="#qalgebra.utils.indices.IdxSym.is_symbol" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IdxSym.is_Atom">
+<span class="sig-name descname"><span class="pre">is_Atom</span></span><a class="headerlink" href="#qalgebra.utils.indices.IdxSym.is_Atom" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IdxSym.sort_key">
+<span class="sig-name descname"><span class="pre">sort_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#IdxSym.sort_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.IdxSym.sort_key" title="Link to this definition"></a></dt>
+<dd><p>Key for the canonical order of SymPy expressions.</p>
+<p>Extends the key of a <a class="reference external" href="https://docs.sympy.org/latest/modules/core.html#sympy.core.symbol.Symbol" title="(in SymPy v1.14.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Symbol</span></code></a> so that indices
+with the same name are ordered by the number of prime marks.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IdxSym.primed">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">primed</span></span><a class="headerlink" href="#qalgebra.utils.indices.IdxSym.primed" title="Link to this definition"></a></dt>
+<dd><p>Number of prime marks associated with the symbol.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IdxSym.incr_primed">
+<span class="sig-name descname"><span class="pre">incr_primed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">incr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#IdxSym.incr_primed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.IdxSym.incr_primed" title="Link to this definition"></a></dt>
+<dd><p>Return a copy of the index with <code class="docutils literal notranslate"><span class="pre">primed</span></code> incremented by <code class="docutils literal notranslate"><span class="pre">incr</span></code>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IdxSym.prime">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">prime</span></span><a class="headerlink" href="#qalgebra.utils.indices.IdxSym.prime" title="Link to this definition"></a></dt>
+<dd><p>Copy of the index with one additional prime mark.</p>
+<p>This is equivalent to <a class="reference internal" href="#qalgebra.utils.indices.IdxSym.incr_primed" title="qalgebra.utils.indices.IdxSym.incr_primed"><code class="xref py py-meth docutils literal notranslate"><span class="pre">IdxSym.incr_primed()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">incr=1</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IntIndex">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.utils.indices.</span></span><span class="sig-name descname"><span class="pre">IntIndex</span></span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#IntIndex"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.IntIndex" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.utils.indices.SymbolicLabelBase</span></code></p>
+<p>A symbolic label that evaluates to an integer.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">expr</span></code>: SymPy expression for the label. It must contain at least one
+<a class="reference internal" href="#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdxSym</span></code></a>.</p></li>
+</ul>
+<p>The label can be rendered via its <code class="docutils literal notranslate"><span class="pre">substitute</span></code> method:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'i, j'</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">IdxSym</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">idx</span> <span class="o">=</span> <span class="n">IntIndex</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="n">j</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">idx</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">i</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span><span class="p">:</span><span class="mi">1</span><span class="p">})</span>
+<span class="go">2</span>
+
+</pre></div>
+</div>
+<p>An “incomplete” substitution (anything that still leaves a <a class="reference internal" href="#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdxSym</span></code></a>
+in the label expression) will result in another <a class="reference internal" href="#qalgebra.utils.indices.IntIndex" title="qalgebra.utils.indices.IntIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">IntIndex</span></code></a>
+instance:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">idx</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">i</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+<span class="go">IntIndex(Add(IdxSym('j', integer=True), Integer(1)))</span>
+
+</pre></div>
+</div>
+<p>Rendering an expression that does not evaluate to an integer results in a
+<a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>. This includes any expression with a symbol that is not
+an <a class="reference internal" href="#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdxSym</span></code></a>, as its value is unknown.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.FockIndex">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.utils.indices.</span></span><span class="sig-name descname"><span class="pre">FockIndex</span></span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#FockIndex"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.FockIndex" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.utils.indices.IntIndex" title="qalgebra.utils.indices.IntIndex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.utils.indices.IntIndex</span></code></a></p>
+<p>Symbolic index labeling a basis state in a <a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSpace</span></code></a>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">expr</span></code>: SymPy expression for the index. It must contain at least one
+<a class="reference internal" href="#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdxSym</span></code></a>.</p></li>
+</ul>
+<p>Rendering an expression that does not evaluate to an integer results in a
+<a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>. This includes any expression with a symbol that is not
+an <a class="reference internal" href="#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdxSym</span></code></a>, as its value is unknown.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.FockIndex.fock_index">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fock_index</span></span><a class="headerlink" href="#qalgebra.utils.indices.FockIndex.fock_index" title="Link to this definition"></a></dt>
+<dd><p>Expression for the integer index of the basis state.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.StrLabel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.utils.indices.</span></span><span class="sig-name descname"><span class="pre">StrLabel</span></span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#StrLabel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.StrLabel" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.utils.indices.SymbolicLabelBase</span></code></p>
+<p>Symbolic label that evaluates to a string.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">expr</span></code>: SymPy expression for the label. It must contain at least one
+<a class="reference internal" href="#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdxSym</span></code></a>.</p></li>
+</ul>
+<p>For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'i'</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">IdxSym</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">sympy</span><span class="o">.</span><span class="n">IndexedBase</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lbl</span> <span class="o">=</span> <span class="n">StrLabel</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lbl</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">i</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+<span class="go">'A_1'</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.FockLabel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.utils.indices.</span></span><span class="sig-name descname"><span class="pre">FockLabel</span></span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#FockLabel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.FockLabel" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.utils.indices.StrLabel" title="qalgebra.utils.indices.StrLabel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.utils.indices.StrLabel</span></code></a></p>
+<p>Symbolic label that evaluates to the label of a basis state.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">expr</span></code>: SymPy expression for the index of the basis state. It must
+contain at least one <a class="reference internal" href="#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdxSym</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hs</span></code>: The <a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSpace</span></code></a> in which the basis state is defined</p></li>
+</ul>
+<p>This evaluates first to an index, and then to the label for the basis state
+of the Hilbert space for that index:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hs</span> <span class="o">=</span> <span class="n">LocalSpace</span><span class="p">(</span><span class="s1">'tls'</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="p">(</span><span class="s1">'g'</span><span class="p">,</span> <span class="s1">'e'</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'i'</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">IdxSym</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lbl</span> <span class="o">=</span> <span class="n">FockLabel</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lbl</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">i</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span>
+<span class="go">'g'</span>
+
+</pre></div>
+</div>
+<p>An index for which there is no state in <code class="docutils literal notranslate"><span class="pre">hs</span></code> results in an
+<a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#IndexError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">IndexError</span></code></a>. Rendering an expression that does not evaluate to an
+integer results in a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>, as for <a class="reference internal" href="#qalgebra.utils.indices.FockIndex" title="qalgebra.utils.indices.FockIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">FockIndex</span></code></a>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.FockLabel.hs">
+<span class="sig-name descname"><span class="pre">hs</span></span><a class="headerlink" href="#qalgebra.utils.indices.FockLabel.hs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.FockLabel.fock_index">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fock_index</span></span><a class="headerlink" href="#qalgebra.utils.indices.FockLabel.fock_index" title="Link to this definition"></a></dt>
+<dd><p>Expression for the integer index of the basis state.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.FockLabel.substitute">
+<span class="sig-name descname"><span class="pre">substitute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var_map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#FockLabel.substitute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.FockLabel.substitute" title="Link to this definition"></a></dt>
+<dd><p>Substitute in the expression describing the label.</p>
+<p>If the result of the substitution no longer contains any
+<a class="reference internal" href="#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdxSym</span></code></a>, this returns a “rendered” label.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.SpinIndex">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.utils.indices.</span></span><span class="sig-name descname"><span class="pre">SpinIndex</span></span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#SpinIndex"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.SpinIndex" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.utils.indices.StrLabel" title="qalgebra.utils.indices.StrLabel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.utils.indices.StrLabel</span></code></a></p>
+<p>Symbolic label for a spin degree of freedom.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">expr</span></code>: SymPy expression for the spin quantum number. It must contain at
+least one <a class="reference internal" href="#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdxSym</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hs</span></code>: The <a class="reference internal" href="qalgebra.library.spin_algebra.html#qalgebra.library.spin_algebra.SpinSpace" title="qalgebra.library.spin_algebra.SpinSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpinSpace</span></code></a> in which the basis state is defined</p></li>
+</ul>
+<p>This evaluates to the label of the basis state with the given spin quantum
+number. Unless <code class="docutils literal notranslate"><span class="pre">hs</span></code> has a custom <code class="docutils literal notranslate"><span class="pre">basis</span></code>, the label is a string
+representation of an integer or half-integer. For values of, e.g., 1, -1,
+1/2, -1/2, the resulting string is <code class="docutils literal notranslate"><span class="pre">&quot;+1&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;-1&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;+1/2&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;-1/2&quot;</span></code>,
+respectively:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'i'</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">IdxSym</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hs</span> <span class="o">=</span> <span class="n">SpinSpace</span><span class="p">(</span><span class="s1">'s'</span><span class="p">,</span> <span class="n">spin</span><span class="o">=</span><span class="s1">'1/2'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lbl</span> <span class="o">=</span> <span class="n">SpinIndex</span><span class="p">(</span><span class="n">i</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">hs</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lbl</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">i</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+<span class="go">'+1/2'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hs_custom</span> <span class="o">=</span> <span class="n">SpinSpace</span><span class="p">(</span><span class="s1">'s'</span><span class="p">,</span> <span class="n">spin</span><span class="o">=</span><span class="s1">'1/2'</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="p">(</span><span class="s1">'down'</span><span class="p">,</span> <span class="s1">'up'</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">SpinIndex</span><span class="p">(</span><span class="n">i</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">hs_custom</span><span class="p">)</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">i</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+<span class="go">'up'</span>
+
+</pre></div>
+</div>
+<p>A quantum number for which there is no state in <code class="docutils literal notranslate"><span class="pre">hs</span></code> always results in the
+string representation of the number. Rendering an expression that does not
+evaluate to an integer or half-integer results in a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>. This
+includes any expression with a symbol that is not an <a class="reference internal" href="#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdxSym</span></code></a>, as
+its value is unknown.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.SpinIndex.hs">
+<span class="sig-name descname"><span class="pre">hs</span></span><a class="headerlink" href="#qalgebra.utils.indices.SpinIndex.hs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.SpinIndex.fock_index">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fock_index</span></span><a class="headerlink" href="#qalgebra.utils.indices.SpinIndex.fock_index" title="Link to this definition"></a></dt>
+<dd><p>Expression for the (zero-based) integer index of the basis state.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.SpinIndex.substitute">
+<span class="sig-name descname"><span class="pre">substitute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var_map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#SpinIndex.substitute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.SpinIndex.substitute" title="Link to this definition"></a></dt>
+<dd><p>Substitute in the expression describing the label.</p>
+<p>If the result of the substitution no longer contains any
+<a class="reference internal" href="#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdxSym</span></code></a>, this returns a “rendered” label.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverList">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.utils.indices.</span></span><span class="sig-name descname"><span class="pre">IndexOverList</span></span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#IndexOverList"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.IndexOverList" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.utils.indices.IndexRangeBase</span></code></p>
+<p>Index over a list of explicit values.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">index_symbol</span></code>: The <a class="reference internal" href="#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdxSym</span></code></a> iterating over the values</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">values</span></code>: List of values for the index</p></li>
+</ul>
+<p>The values must be compatible with the assumptions of the index symbol. By
+default, an <a class="reference internal" href="#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdxSym</span></code></a> is an integer, and values such as 1/2 or the
+imaginary unit raise an exception. For such values, declare the index with
+<code class="docutils literal notranslate"><span class="pre">integer=None</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">IdxSym</span><span class="p">(</span><span class="s1">'i'</span><span class="p">,</span> <span class="n">integer</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="n">IndexOverList</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">sympy</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">sympy</span><span class="o">.</span><span class="n">I</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+
+</pre></div>
+</div>
+<p>A floating point number with an integer value, such as <code class="docutils literal notranslate"><span class="pre">2.0</span></code>, counts as an
+integer. A symbol <code class="docutils literal notranslate"><span class="pre">x</span></code> without any assumptions is allowed for any index, and
+is taken to fulfill the assumptions of the index. That is, <code class="docutils literal notranslate"><span class="pre">x</span></code> counts as an
+integer if the index is an integer. Substituting <code class="docutils literal notranslate"><span class="pre">x</span></code> with a value that is
+known not to be an integer raises the same exception.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.IndexValueError" title="qalgebra.core.exceptions.IndexValueError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">IndexValueError</span></code></a>: if any of the <code class="docutils literal notranslate"><span class="pre">values</span></code> is known to contradict
+the assumptions of <code class="docutils literal notranslate"><span class="pre">index_symbol</span></code>. This is a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>.</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverList.values">
+<span class="sig-name descname"><span class="pre">values</span></span><a class="headerlink" href="#qalgebra.utils.indices.IndexOverList.values" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverList.free_symbols">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">free_symbols</span></span><a class="headerlink" href="#qalgebra.utils.indices.IndexOverList.free_symbols" title="Link to this definition"></a></dt>
+<dd><p>Set of all free symbols in the values for the index.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverList.iter">
+<span class="sig-name descname"><span class="pre">iter</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#IndexOverList.iter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.IndexOverList.iter" title="Link to this definition"></a></dt>
+<dd><p>Iterate over dicts that map the index symbol to each value.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverList.substitute">
+<span class="sig-name descname"><span class="pre">substitute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var_map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#IndexOverList.substitute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.IndexOverList.substitute" title="Link to this definition"></a></dt>
+<dd><p>Substitute the index symbol, and in any elements of the list of
+values.</p>
+<p>Returns a new <a class="reference internal" href="#qalgebra.utils.indices.IndexOverList" title="qalgebra.utils.indices.IndexOverList"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndexOverList</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverList.piecewise_one">
+<span class="sig-name descname"><span class="pre">piecewise_one</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#IndexOverList.piecewise_one"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.IndexOverList.piecewise_one" title="Link to this definition"></a></dt>
+<dd><p>Value of 1 if <code class="docutils literal notranslate"><span class="pre">expr</span></code> is one of the values in the list, 0 otherwise.</p>
+<p>Returns a <a class="reference external" href="https://docs.sympy.org/latest/modules/functions/elementary.html#sympy.functions.elementary.piecewise.Piecewise" title="(in SymPy v1.14.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Piecewise</span></code></a>
+object.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverRange">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.utils.indices.</span></span><span class="sig-name descname"><span class="pre">IndexOverRange</span></span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#IndexOverRange"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.IndexOverRange" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.utils.indices.IndexRangeBase</span></code></p>
+<p>Index over the inclusive range between two integers.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">index_symbol</span></code>: The <a class="reference internal" href="#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdxSym</span></code></a> iterating over the range</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">start_from</span></code>: Starting value (<code class="docutils literal notranslate"><span class="pre">int</span></code>) for the index</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">to</span></code>: End value (<code class="docutils literal notranslate"><span class="pre">int</span></code>) of the index</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">step</span></code>: Non-zero step width (<code class="docutils literal notranslate"><span class="pre">int</span></code>) by which the index increases, or
+decreases if negative</p></li>
+</ul>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">step</span></code> is zero</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverRange.start_from">
+<span class="sig-name descname"><span class="pre">start_from</span></span><a class="headerlink" href="#qalgebra.utils.indices.IndexOverRange.start_from" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverRange.to">
+<span class="sig-name descname"><span class="pre">to</span></span><a class="headerlink" href="#qalgebra.utils.indices.IndexOverRange.to" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverRange.step">
+<span class="sig-name descname"><span class="pre">step</span></span><a class="headerlink" href="#qalgebra.utils.indices.IndexOverRange.step" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverRange.iter">
+<span class="sig-name descname"><span class="pre">iter</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#IndexOverRange.iter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.IndexOverRange.iter" title="Link to this definition"></a></dt>
+<dd><p>Iterate over dicts that map the index symbol to each value.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverRange.range">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">range</span></span><a class="headerlink" href="#qalgebra.utils.indices.IndexOverRange.range" title="Link to this definition"></a></dt>
+<dd><p>The <a class="reference internal" href="#qalgebra.utils.indices.IndexOverRange.range" title="qalgebra.utils.indices.IndexOverRange.range"><code class="xref py py-class docutils literal notranslate"><span class="pre">range</span></code></a> of index values, including the end value <code class="docutils literal notranslate"><span class="pre">to</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverRange.substitute">
+<span class="sig-name descname"><span class="pre">substitute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var_map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#IndexOverRange.substitute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.IndexOverRange.substitute" title="Link to this definition"></a></dt>
+<dd><p>Substitute the index symbol.</p>
+<p>Returns a new <a class="reference internal" href="#qalgebra.utils.indices.IndexOverRange" title="qalgebra.utils.indices.IndexOverRange"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndexOverRange</span></code></a> with the same limits.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverRange.piecewise_one">
+<span class="sig-name descname"><span class="pre">piecewise_one</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#IndexOverRange.piecewise_one"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.IndexOverRange.piecewise_one" title="Link to this definition"></a></dt>
+<dd><p>Value of 1 if <code class="docutils literal notranslate"><span class="pre">expr</span></code> is one of the values in the range, 0 otherwise.</p>
+<p>Returns a <a class="reference external" href="https://docs.sympy.org/latest/modules/functions/elementary.html#sympy.functions.elementary.piecewise.Piecewise" title="(in SymPy v1.14.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Piecewise</span></code></a>
+object.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverFockSpace">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.utils.indices.</span></span><span class="sig-name descname"><span class="pre">IndexOverFockSpace</span></span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#IndexOverFockSpace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.IndexOverFockSpace" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.utils.indices.IndexRangeBase</span></code></p>
+<p>Index range over the integer indices of a <a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSpace</span></code></a> basis.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">index_symbol</span></code>: The <a class="reference internal" href="#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdxSym</span></code></a> iterating over the range</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hs</span></code>: The <a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSpace</span></code></a> over whose basis to iterate. If its
+dimension is not set, the range is infinite.</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverFockSpace.hs">
+<span class="sig-name descname"><span class="pre">hs</span></span><a class="headerlink" href="#qalgebra.utils.indices.IndexOverFockSpace.hs" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverFockSpace.free_symbols">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">free_symbols</span></span><a class="headerlink" href="#qalgebra.utils.indices.IndexOverFockSpace.free_symbols" title="Link to this definition"></a></dt>
+<dd><p>Set of all free symbols in the label of the Hilbert space.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverFockSpace.iter">
+<span class="sig-name descname"><span class="pre">iter</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#IndexOverFockSpace.iter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.IndexOverFockSpace.iter" title="Link to this definition"></a></dt>
+<dd><p>Iterate over dicts that map the index symbol to each basis index.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverFockSpace.substitute">
+<span class="sig-name descname"><span class="pre">substitute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var_map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#IndexOverFockSpace.substitute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.IndexOverFockSpace.substitute" title="Link to this definition"></a></dt>
+<dd><p>Substitute the index symbol, and the Hilbert space or any symbols in
+its label.</p>
+<p>Returns a new <a class="reference internal" href="#qalgebra.utils.indices.IndexOverFockSpace" title="qalgebra.utils.indices.IndexOverFockSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndexOverFockSpace</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.utils.indices.IndexOverFockSpace.piecewise_one">
+<span class="sig-name descname"><span class="pre">piecewise_one</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/utils/indices.html#IndexOverFockSpace.piecewise_one"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.utils.indices.IndexOverFockSpace.piecewise_one" title="Link to this definition"></a></dt>
+<dd><p>Value of 1 if <code class="docutils literal notranslate"><span class="pre">expr</span></code> is an index in the Fock space, 0 otherwise.</p>
+<p>Returns a <a class="reference external" href="https://docs.sympy.org/latest/modules/functions/elementary.html#sympy.functions.elementary.piecewise.Piecewise" title="(in SymPy v1.14.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Piecewise</span></code></a>
+object.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="qalgebra.utils.containers.html" class="btn btn-neutral float-left" title="qalgebra.utils.containers" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="qalgebra.utils.numeric.html" class="btn btn-neutral float-right" title="qalgebra.utils.numeric" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 02, 2027.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

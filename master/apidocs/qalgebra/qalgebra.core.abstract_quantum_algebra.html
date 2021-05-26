@@ -1,0 +1,975 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>qalgebra.core.abstract_quantum_algebra &mdash; QAlgebra 0.2.0+dev (3ce70b3) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../_static/mycss.css" type="text/css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=4f6a3e49"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/docs-versions-menu.js?v=2187e224"></script>
+      <script>window.MathJax = {"tex": {"macros": {"Re": "\\operatorname{Re}", "Im": "\\operatorname{Im}", "Real": "\\mathbb{R}", "Complex": "\\mathbb{C}", "Integer": "\\mathbb{N}", "tr": "\\operatorname{tr}", "op": ["\\hat{#1}", 1], "Op": ["\\hat{#1}", 1], "bra": ["\\langle#1\\vert", 1], "ket": ["\\vert#1\\rangle", 1], "Bra": ["\\left\\langle#1\\right\\vert", 1], "Ket": ["\\left\\vert#1\\right\\rangle", 1], "Braket": ["\\left\\langle#1 \\middle\\vert #2\\right\\rangle", 2], "ketbra": ["\\vert#1\\rangle\\!\\langle#2\\vert", 2], "dd": "\\mathrm{d}", "identity": "\\mathbf{1}", "Liouville": "\\mathcal{L}", "DynMap": "\\mathcal{E}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="qalgebra.core.algebraic_properties" href="qalgebra.core.algebraic_properties.html" />
+    <link rel="prev" title="qalgebra.core.abstract_algebra" href="qalgebra.core.abstract_algebra.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="../../index.html" class="icon icon-home">
+    QAlgebra
+  </a>
+
+  <div class="version">
+    v0.2.0+dev
+  </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#development">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../symbolic_algebra.html">Symbolic Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../printing.html">The Printing System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../library_structure.html">Library Structure</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../api.html">API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.pattern_matching.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.pattern_matching</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../api.html#algebraic-objects">Algebraic objects</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.abstract_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra</span></code></a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#module-contents">Module Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.algebraic_properties.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.algebraic_properties</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.exceptions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.exceptions</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.hilbert_space_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.indexed_operations.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.indexed_operations</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.matrix_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.matrix_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.operator_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.operator_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.scalar_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.state_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.super_operator_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#library">Library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#toolbox">Toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#printing">Printing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#conversion">Conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#utilities">Utilities</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">QAlgebra</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../../api.html">API</a> &raquo;</li>
+        
+      <li><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra</span></code></li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="module-qalgebra.core.abstract_quantum_algebra">
+<span id="qalgebra-core-abstract-quantum-algebra"></span><h1><a class="reference internal" href="#module-qalgebra.core.abstract_quantum_algebra" title="qalgebra.core.abstract_quantum_algebra"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra</span></code></a><a class="headerlink" href="#module-qalgebra.core.abstract_quantum_algebra" title="Link to this heading"></a></h1>
+<p>Common algebra of “quantum” objects.</p>
+<p>Quantum objects have an associated Hilbert space, and they support (at least
+partially) summation, products, multiplication with a scalar, and adjoints.</p>
+<p>The algebra defined in this module is the superset of the Hilbert space algebra
+of states (augmented by the tensor product), and the C* algebras of operators
+and superoperators.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<section id="classes">
+<h3>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression" title="qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ScalarTimesQuantumExpression</span></code></a></p></td>
+<td><p>Product of a <a class="reference internal" href="qalgebra.core.scalar_algebra.html#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a> and a <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression" title="qalgebra.core.abstract_quantum_algebra.QuantumExpression"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumExpression</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression" title="qalgebra.core.abstract_quantum_algebra.QuantumExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QuantumExpression</span></code></a></p></td>
+<td><p>Base class for expressions associated with a Hilbert space.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumOperation" title="qalgebra.core.abstract_quantum_algebra.QuantumOperation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QuantumOperation</span></code></a></p></td>
+<td><p>Base class for operations on quantum expressions.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumPlus" title="qalgebra.core.abstract_quantum_algebra.QuantumPlus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QuantumPlus</span></code></a></p></td>
+<td><p>General implementation of the addition of quantum expressions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumTimes" title="qalgebra.core.abstract_quantum_algebra.QuantumTimes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QuantumTimes</span></code></a></p></td>
+<td><p>General implementation of the product of quantum expressions.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation" title="qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SingleQuantumOperation</span></code></a></p></td>
+<td><p>Base class for operations on a single quantum expression.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumAdjoint" title="qalgebra.core.abstract_quantum_algebra.QuantumAdjoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QuantumAdjoint</span></code></a></p></td>
+<td><p>Base class for adjoints of quantum expressions.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumSymbol" title="qalgebra.core.abstract_quantum_algebra.QuantumSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QuantumSymbol</span></code></a></p></td>
+<td><p>Symbolic element of an algebra.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum" title="qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QuantumIndexedSum</span></code></a></p></td>
+<td><p>Base class for indexed sums of quantum expressions.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative" title="qalgebra.core.abstract_quantum_algebra.QuantumDerivative"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QuantumDerivative</span></code></a></p></td>
+<td><p>Symbolic partial derivative.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h3>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.Sum" title="qalgebra.core.abstract_quantum_algebra.Sum"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Sum</span></code></a></p></td>
+<td><p>Instantiator for an arbitrary indexed sum.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api">
+<h3>API<a class="headerlink" href="#api" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.abstract_quantum_algebra.</span></span><span class="sig-name descname"><span class="pre">ScalarTimesQuantumExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coeff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">term</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#ScalarTimesQuantumExpression"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">sympy.core.sympify.CantSympify</span></code>, <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression" title="qalgebra.core.abstract_quantum_algebra.QuantumExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumExpression</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Operation" title="qalgebra.core.abstract_algebra.Operation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra.Operation</span></code></a></p>
+<p>Product of a <a class="reference internal" href="qalgebra.core.scalar_algebra.html#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a> and a <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression" title="qalgebra.core.abstract_quantum_algebra.QuantumExpression"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumExpression</span></code></a>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">coeff</span></code>: The scalar coefficient. Any value that is not already a
+<a class="reference internal" href="qalgebra.core.scalar_algebra.html#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a> is converted to a <a class="reference internal" href="qalgebra.core.scalar_algebra.html#qalgebra.core.scalar_algebra.ScalarValue" title="qalgebra.core.scalar_algebra.ScalarValue"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarValue</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">term</span></code>: The quantum expression that is multiplied by <code class="docutils literal notranslate"><span class="pre">coeff</span></code>.</p></li>
+</ul>
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression.create">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coeff</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">term</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#ScalarTimesQuantumExpression.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression.create" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression.coeff">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">coeff</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression.coeff" title="Link to this definition"></a></dt>
+<dd><p>The scalar coefficient, as a <a class="reference internal" href="qalgebra.core.scalar_algebra.html#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression.term">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">term</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression.term" title="Link to this definition"></a></dt>
+<dd><p>The quantum expression that is multiplied by the coefficient.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression.free_symbols">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">free_symbols</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression.free_symbols" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression.space">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression.space" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumExpression">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.abstract_quantum_algebra.</span></span><span class="sig-name descname"><span class="pre">QuantumExpression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumExpression"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra.Expression</span></code></a></p>
+<p>Base class for expressions associated with a Hilbert space.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumExpression.is_zero">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_zero</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression.is_zero" title="Link to this definition"></a></dt>
+<dd><p>Check whether the expression is equal to zero.</p>
+<p>Specifically, this checks whether the expression is equal to the
+neutral element for the addition within the algebra. This does not
+generally imply equality with a scalar zero:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ZeroOperator</span><span class="o">.</span><span class="n">is_zero</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ZeroOperator</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="go">False</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumExpression.space">
+<span class="property"><span class="k"><span class="pre">abstract</span></span><span class="w"> </span><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression.space" title="Link to this definition"></a></dt>
+<dd><p>The <a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.HilbertSpace" title="qalgebra.core.hilbert_space_algebra.HilbertSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">HilbertSpace</span></code></a> associated with the expression.</p>
+<p>For an operator, this is the space on which it acts non-trivially.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumExpression.adjoint">
+<span class="sig-name descname"><span class="pre">adjoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumExpression.adjoint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression.adjoint" title="Link to this definition"></a></dt>
+<dd><p>Return the Hermitian adjoint of the expression.</p>
+<p>For a super-operator, the adjoint is defined by the Hilbert-Schmidt
+inner product, see <a class="reference internal" href="qalgebra.core.super_operator_algebra.html#qalgebra.core.super_operator_algebra.SuperAdjoint" title="qalgebra.core.super_operator_algebra.SuperAdjoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">SuperAdjoint</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumExpression.dag">
+<span class="sig-name descname"><span class="pre">dag</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumExpression.dag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression.dag" title="Link to this definition"></a></dt>
+<dd><p>Alias for <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression.adjoint" title="qalgebra.core.abstract_quantum_algebra.QuantumExpression.adjoint"><code class="xref py py-meth docutils literal notranslate"><span class="pre">QuantumExpression.adjoint()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumExpression.expand">
+<span class="sig-name descname"><span class="pre">expand</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumExpression.expand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression.expand" title="Link to this definition"></a></dt>
+<dd><p>Expand out distributively all products of sums.</p>
+<p>Returns the expanded expression. This does not expand out sums of
+scalar coefficients. You may use
+<a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression.simplify_scalar" title="qalgebra.core.abstract_quantum_algebra.QuantumExpression.simplify_scalar"><code class="xref py py-meth docutils literal notranslate"><span class="pre">QuantumExpression.simplify_scalar()</span></code></a> for this purpose.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumExpression.simplify_scalar">
+<span class="sig-name descname"><span class="pre">simplify_scalar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">sympy.simplify</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumExpression.simplify_scalar"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression.simplify_scalar" title="Link to this definition"></a></dt>
+<dd><p>Simplify all scalar symbolic (SymPy) coefficients by applying <code class="docutils literal notranslate"><span class="pre">func</span></code>
+to them.</p>
+<p>Returns the simplified expression.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumExpression.diff">
+<span class="sig-name descname"><span class="pre">diff</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sym</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">sympy.Symbol</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expand_simplify</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumExpression.diff"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression.diff" title="Link to this definition"></a></dt>
+<dd><p>Differentiate by the scalar parameter <code class="docutils literal notranslate"><span class="pre">sym</span></code>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sym</span></code>: The symbol by which to differentiate.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span></code>: How often to differentiate.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">expand_simplify</span></code>: Whether to expand the result and to simplify its
+scalar coefficients.</p></li>
+</ul>
+<p>Returns the <code class="docutils literal notranslate"><span class="pre">n</span></code>-th derivative. The derivative is trivially zero if
+<code class="docutils literal notranslate"><span class="pre">sym</span></code> is not in <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression.free_symbols" title="qalgebra.core.abstract_algebra.Expression.free_symbols"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Expression.free_symbols</span></code></a>, unless these include
+another element of the same array, see below.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">sym</span></code> is not a SymPy object.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">sym</span></code> is not a symbol, such as the complex
+conjugate <span class="math notranslate nohighlight">\(z^*\)</span> of a symbol, or a function <span class="math notranslate nohighlight">\(f(t)\)</span> that the expression
+depends on. This also applies to an element <span class="math notranslate nohighlight">\(t_1\)</span> if the expression
+contains an indexed sum over <span class="math notranslate nohighlight">\(t_i\)</span>. Call <code class="docutils literal notranslate"><span class="pre">doit</span></code> to write out the sum
+before taking the derivative. Lastly, the derivative with respect to
+the index <span class="math notranslate nohighlight">\(i\)</span> is not defined if a scalar in the expression depends on
+an element <span class="math notranslate nohighlight">\(t_i\)</span>.</p></li>
+</ul>
+<p>The derivative is defined for a real change of the symbol, even if the
+symbol <span class="math notranslate nohighlight">\(z\)</span> may have complex values:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm{d} A}{\mathrm{d} z}
+    \equiv \lim_{\delta \to 0} \frac{A(z + \delta) - A(z)}{\delta};
+\qquad \delta \in \mathbb{R}\]</div>
+<p>Thus, the derivatives of <span class="math notranslate nohighlight">\(z^*\)</span> and of the real part of <span class="math notranslate nohighlight">\(z\)</span> are one, the
+derivative of the imaginary part is zero, and the derivative commutes
+with the adjoint:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">z</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'z'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">((</span><span class="n">sympy</span><span class="o">.</span><span class="n">conjugate</span><span class="p">(</span><span class="n">z</span><span class="p">)</span> <span class="o">*</span> <span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">z</span><span class="p">)))</span>
+<span class="go">A^(0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">((</span><span class="n">z</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">z</span><span class="p">)))</span>
+<span class="go">2*conjugate(z) * A^(0)H</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">assert</span> <span class="p">(</span><span class="n">z</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">z</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">z</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span>
+
+</pre></div>
+</div>
+<p>For an expression that depends only on <span class="math notranslate nohighlight">\(z\)</span>, but not on <span class="math notranslate nohighlight">\(z^*\)</span>, this is
+the usual complex derivative. For the derivatives with respect to the
+real and imaginary part, substitute <span class="math notranslate nohighlight">\(z = a + i b\)</span> with two real symbols
+<span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'a, b'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">expr</span> <span class="o">=</span> <span class="n">z</span> <span class="o">*</span> <span class="n">sympy</span><span class="o">.</span><span class="n">conjugate</span><span class="p">(</span><span class="n">z</span><span class="p">)</span> <span class="o">*</span> <span class="n">A</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">expr</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">z</span><span class="p">:</span> <span class="n">a</span> <span class="o">+</span> <span class="n">sympy</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="n">b</span><span class="p">})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">a</span><span class="p">)))</span>
+<span class="go">2*a * A^(0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">b</span><span class="p">)))</span>
+<span class="go">2*b * A^(0)</span>
+
+</pre></div>
+</div>
+<p>The exception is a symbol <span class="math notranslate nohighlight">\(y\)</span> that was declared as imaginary. SymPy
+replaces <span class="math notranslate nohighlight">\(y^*\)</span> with <span class="math notranslate nohighlight">\(-y\)</span>, so that its derivative is <span class="math notranslate nohighlight">\(-1\)</span>, and the
+derivative of an adjoint is minus the adjoint of the derivative.</p>
+<p>The elements <span class="math notranslate nohighlight">\(t_i\)</span> and <span class="math notranslate nohighlight">\(t_j\)</span> of an
+<a class="reference external" href="https://docs.sympy.org/latest/modules/tensor/indexed.html#sympy.tensor.indexed.IndexedBase" title="(in SymPy v1.14.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndexedBase</span></code></a> are the same symbol if
+<span class="math notranslate nohighlight">\(i = j\)</span>. Thus, the derivative with respect to <span class="math notranslate nohighlight">\(t_j\)</span> includes the
+derivatives with respect to all elements of <span class="math notranslate nohighlight">\(t\)</span> in the expression:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm{d} A}{\mathrm{d} t_j}
+    = \sum_i \delta_{ij} \frac{\partial A}{\partial t_i}\]</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'i, j'</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">IdxSym</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">IndexedBase</span><span class="p">(</span><span class="s1">'t'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">((</span><span class="n">t</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="n">j</span><span class="p">])))</span>
+<span class="go">KroneckerDelta(i, j) * A^(0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A_t</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">t</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">A_t</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">])))</span>
+<span class="go">KroneckerDelta(1, i) * (D_t_i A^(0)(t_i))</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumExpression.series_expand">
+<span class="sig-name descname"><span class="pre">series_expand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">param</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">sympy.Symbol</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">about</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a></span></span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumExpression.series_expand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression.series_expand" title="Link to this definition"></a></dt>
+<dd><p>Expand the expression as a truncated power series in a scalar
+parameter.</p>
+<p>When expanding an expression for a parameter <span class="math notranslate nohighlight">\(x\)</span> about the point <span class="math notranslate nohighlight">\(x_0\)</span>
+up to order <span class="math notranslate nohighlight">\(N\)</span>, the resulting coefficients <span class="math notranslate nohighlight">\((c_0, \dots, c_N)\)</span> fulfill</p>
+<div class="math notranslate nohighlight">
+\[\text{expr}
+    = \sum_{n=0}^{N} c_n (x - x_0)^n + O\left((x - x_0)^{N+1}\right)\]</div>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">param</span></code>: Expansion parameter <span class="math notranslate nohighlight">\(x\)</span>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">about</span></code>: Point <span class="math notranslate nohighlight">\(x_0\)</span> about which to expand, as a scalar.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">order</span></code>: Maximum order <span class="math notranslate nohighlight">\(N \ge 0\)</span> of the expansion.</p></li>
+</ul>
+<p>Returns a tuple of length <code class="docutils literal notranslate"><span class="pre">order</span> <span class="pre">+</span> <span class="pre">1</span></code>, where the entries are the
+expansion coefficients <span class="math notranslate nohighlight">\((c_0, \dots, c_N)\)</span>.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>: if a coefficient of the expression is singular at
+<code class="docutils literal notranslate"><span class="pre">about</span></code>, or if it contains a power such as <span class="math notranslate nohighlight">\((x - x_0)^n\)</span> with a
+symbolic exponent <span class="math notranslate nohighlight">\(n\)</span>. For an indexed sum over such an exponent, call
+<code class="docutils literal notranslate"><span class="pre">doit</span></code> before the expansion. This also applies to a coefficient that
+has different expansions for <span class="math notranslate nohighlight">\(x &lt; x_0\)</span> and <span class="math notranslate nohighlight">\(x &gt; x_0\)</span>, such as <span class="math notranslate nohighlight">\(|x|\)</span>
+about zero, or if SymPy cannot find the expansion.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">param</span></code> is an element <span class="math notranslate nohighlight">\(t_j\)</span> of an
+<a class="reference external" href="https://docs.sympy.org/latest/modules/tensor/indexed.html#sympy.tensor.indexed.IndexedBase" title="(in SymPy v1.14.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndexedBase</span></code></a>, and the expression
+depends on another element <span class="math notranslate nohighlight">\(t_i\)</span> that is the same symbol if <span class="math notranslate nohighlight">\(i = j\)</span>.
+Substitute numbers for the indices before the expansion. This also
+applies to an indexed sum over <span class="math notranslate nohighlight">\(t_i\)</span>. Call <code class="docutils literal notranslate"><span class="pre">doit</span></code> to write out the
+sum.</p></li>
+</ul>
+<p>The expansion coefficients are “type-stable”, in that they share a
+common base class with the original expression. In particular, this
+applies to “zero” coefficients:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">expr</span> <span class="o">=</span> <span class="n">KetSymbol</span><span class="p">(</span><span class="s2">"Psi"</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"t"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">assert</span> <span class="n">expr</span><span class="o">.</span><span class="n">series_expand</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">ZeroKet</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p>As in <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression.diff" title="qalgebra.core.abstract_quantum_algebra.QuantumExpression.diff"><code class="xref py py-meth docutils literal notranslate"><span class="pre">QuantumExpression.diff()</span></code></a>, the distance <span class="math notranslate nohighlight">\(x - x_0\)</span> is real
+for a symbol <span class="math notranslate nohighlight">\(x\)</span> that may have complex values, so that <span class="math notranslate nohighlight">\(c_1\)</span> is the
+derivative at <span class="math notranslate nohighlight">\(x_0\)</span>. This matters if a scalar coefficient contains
+<span class="math notranslate nohighlight">\(x^*\)</span>, or the real or imaginary part of <span class="math notranslate nohighlight">\(x\)</span>, and for any adjoint. If
+<span class="math notranslate nohighlight">\(x\)</span> was declared as <code class="docutils literal notranslate"><span class="pre">real=False</span></code>, such a coefficient cannot be
+expanded:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">expr</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">conjugate</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="n">A</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">assert</span> <span class="n">expr</span><span class="o">.</span><span class="n">series_expand</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">ZeroOperator</span><span class="p">,</span> <span class="n">A</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p>To expand in the real and imaginary part, substitute <span class="math notranslate nohighlight">\(x = a + i b\)</span> with
+two real symbols <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"a, b"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">expr</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">x</span><span class="p">:</span> <span class="n">a</span> <span class="o">+</span> <span class="n">sympy</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="n">b</span><span class="p">})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">assert</span> <span class="n">expr</span><span class="o">.</span><span class="n">series_expand</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="o">-</span><span class="n">sympy</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="n">b</span> <span class="o">*</span> <span class="n">A</span><span class="p">,</span> <span class="n">A</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">assert</span> <span class="n">expr</span><span class="o">.</span><span class="n">series_expand</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">A</span><span class="p">,</span> <span class="o">-</span><span class="n">sympy</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="n">A</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumOperation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.abstract_quantum_algebra.</span></span><span class="sig-name descname"><span class="pre">QuantumOperation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">operands</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumOperation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumOperation" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression" title="qalgebra.core.abstract_quantum_algebra.QuantumExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumExpression</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Operation" title="qalgebra.core.abstract_algebra.Operation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra.Operation</span></code></a></p>
+<p>Base class for operations on quantum expressions.</p>
+<p>These are operations on quantum expressions within the same fundamental
+set.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumOperation.space">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumOperation.space" title="Link to this definition"></a></dt>
+<dd><p>Hilbert space of the operation result.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumPlus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.abstract_quantum_algebra.</span></span><span class="sig-name descname"><span class="pre">QuantumPlus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">operands</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumPlus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumPlus" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumOperation" title="qalgebra.core.abstract_quantum_algebra.QuantumOperation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumOperation</span></code></a></p>
+<p>General implementation of the addition of quantum expressions.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumPlus.order_key">
+<span class="sig-name descname"><span class="pre">order_key</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumPlus.order_key" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumTimes">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.abstract_quantum_algebra.</span></span><span class="sig-name descname"><span class="pre">QuantumTimes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">operands</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumTimes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumTimes" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumOperation" title="qalgebra.core.abstract_quantum_algebra.QuantumOperation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumOperation</span></code></a></p>
+<p>General implementation of the product of quantum expressions.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumTimes.order_key">
+<span class="sig-name descname"><span class="pre">order_key</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumTimes.order_key" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumTimes.factor_for_space">
+<span class="sig-name descname"><span class="pre">factor_for_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spc</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumTimes.factor_for_space"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumTimes.factor_for_space" title="Link to this definition"></a></dt>
+<dd><p>Factor the product with respect to the given Hilbert space <code class="docutils literal notranslate"><span class="pre">spc</span></code>.</p>
+<p>Returns a tuple of two products that, multiplied in this order, are
+equal to the original product. The first product contains the operands
+whose Hilbert space overlaps with <code class="docutils literal notranslate"><span class="pre">spc</span></code>, and the second product
+contains the remaining operands, which are disjunct from it. However,
+an operand also remains in the first product if it does not commute
+with everything to its right in that product. For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">LocalSpace</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">LocalSpace</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">A</span> <span class="o">*</span> <span class="n">B</span><span class="p">)</span><span class="o">.</span><span class="n">factor_for_space</span><span class="p">(</span><span class="n">LocalSpace</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="o">==</span> <span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">B</span> <span class="o">*</span> <span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">factor_for_space</span><span class="p">(</span><span class="n">LocalSpace</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="o">==</span> <span class="p">(</span><span class="n">B</span> <span class="o">*</span> <span class="n">A</span><span class="p">,</span> <span class="n">II</span><span class="p">)</span>
+<span class="go">True</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.abstract_quantum_algebra.</span></span><span class="sig-name descname"><span class="pre">SingleQuantumOperation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">op</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#SingleQuantumOperation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumOperation" title="qalgebra.core.abstract_quantum_algebra.QuantumOperation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumOperation</span></code></a></p>
+<p>Base class for operations on a single quantum expression.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation.operand">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">operand</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation.operand" title="Link to this definition"></a></dt>
+<dd><p>The expression that the operation acts on.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumAdjoint">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.abstract_quantum_algebra.</span></span><span class="sig-name descname"><span class="pre">QuantumAdjoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">op</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumAdjoint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumAdjoint" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation" title="qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation</span></code></a></p>
+<p>Base class for adjoints of quantum expressions.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumSymbol">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.abstract_quantum_algebra.</span></span><span class="sig-name descname"><span class="pre">QuantumSymbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">sym_args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumSymbol"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumSymbol" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression" title="qalgebra.core.abstract_quantum_algebra.QuantumExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumExpression</span></code></a></p>
+<p>Symbolic element of an algebra.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">label</span></code>: Label for the symbol, as a string or a symbolic label such as
+<a class="reference internal" href="qalgebra.utils.indices.html#qalgebra.utils.indices.StrLabel" title="qalgebra.utils.indices.StrLabel"><code class="xref py py-class docutils literal notranslate"><span class="pre">StrLabel</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sym_args</span></code>: Optional scalar arguments. With zero <code class="docutils literal notranslate"><span class="pre">sym_args</span></code>, the
+resulting symbol is a constant. With one or more <code class="docutils literal notranslate"><span class="pre">sym_args</span></code>, it becomes a
+function.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hs</span></code>: The <a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.HilbertSpace" title="qalgebra.core.hilbert_space_algebra.HilbertSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">HilbertSpace</span></code></a> associated with the symbol. If a string
+or an integer, an implicit (sub-)instance of <a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.LocalSpace" title="qalgebra.core.hilbert_space_algebra.LocalSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSpace</span></code></a> with a
+corresponding label will be created, or, for a tuple of strings or
+integers, a <a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.ProductSpace" title="qalgebra.core.hilbert_space_algebra.ProductSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProductSpace</span></code></a>. The type of the implicit Hilbert
+space is set by <a class="reference internal" href="qalgebra.html#qalgebra.init_algebra" title="qalgebra.init_algebra"><code class="xref py py-func docutils literal notranslate"><span class="pre">init_algebra()</span></code></a>.</p></li>
+</ul>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumSymbol.label">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">label</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumSymbol.label" title="Link to this definition"></a></dt>
+<dd><p>Label of the symbol.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumSymbol.args">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">args</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumSymbol.args" title="Link to this definition"></a></dt>
+<dd><p>Tuple of positional arguments, consisting of the label and possible
+<code class="docutils literal notranslate"><span class="pre">sym_args</span></code>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumSymbol.kwargs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">kwargs</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumSymbol.kwargs" title="Link to this definition"></a></dt>
+<dd><p>Dict of keyword arguments, containing only <code class="docutils literal notranslate"><span class="pre">hs</span></code>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumSymbol.sym_args">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sym_args</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumSymbol.sym_args" title="Link to this definition"></a></dt>
+<dd><p>Tuple of <a class="reference internal" href="qalgebra.core.scalar_algebra.html#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a> arguments of the symbol.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumSymbol.space">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumSymbol.space" title="Link to this definition"></a></dt>
+<dd><p>The Hilbert space associated with the symbol.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumSymbol.free_symbols">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">free_symbols</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumSymbol.free_symbols" title="Link to this definition"></a></dt>
+<dd><p>Set of free SymPy symbols contained within the expression.</p>
+<p>These are all the symbols with respect to which the expression has a
+non-zero derivative, see <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression.diff" title="qalgebra.core.abstract_quantum_algebra.QuantumExpression.diff"><code class="xref py py-meth docutils literal notranslate"><span class="pre">QuantumExpression.diff()</span></code></a>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.abstract_quantum_algebra.</span></span><span class="sig-name descname"><span class="pre">QuantumIndexedSum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">term</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">ranges</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumIndexedSum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.indexed_operations.html#qalgebra.core.indexed_operations.IndexedSum" title="qalgebra.core.indexed_operations.IndexedSum"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.indexed_operations.IndexedSum</span></code></a>, <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation" title="qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation</span></code></a></p>
+<p>Base class for indexed sums of quantum expressions.</p>
+<p>The derivative and the series expansion with respect to a symbol in the
+values of an <a class="reference internal" href="qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverList" title="qalgebra.utils.indices.IndexOverList"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndexOverList</span></code></a> write out the sum for that index. If
+this is not possible because the index is part of a label, the derivative
+remains unevaluated.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum.space">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum.space" title="Link to this definition"></a></dt>
+<dd><p>The Hilbert space of the sum’s term.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumDerivative">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.abstract_quantum_algebra.</span></span><span class="sig-name descname"><span class="pre">QuantumDerivative</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">op</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumDerivative"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation" title="qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation</span></code></a></p>
+<p>Symbolic partial derivative.</p>
+<p>This is the derivative</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial^n}{\partial x_1^{n_1} \dots \partial x_N^{n_N}}
+    A(x_1, \dots, x_N); \qquad
+\text{with} \quad n = \sum_i n_i\]</div>
+<p>or, if <code class="docutils literal notranslate"><span class="pre">vals</span></code> is given, a symbolic representation of the derivative
+(partially) evaluated at a specific point:</p>
+<div class="math notranslate nohighlight">
+\[\left.\frac{\partial^n}{\partial x_1^{n_1} \dots \partial x_N^{n_N}}
+    A(x_1, \dots, x_N) \right\vert_{x_1=v_1, \dots}\]</div>
+<p>The derivative is taken before the evaluation, so a value <span class="math notranslate nohighlight">\(v_i\)</span> may contain
+any of the symbols <span class="math notranslate nohighlight">\(x_1, \dots, x_N\)</span>. The expression <span class="math notranslate nohighlight">\(A\)</span> may also depend on
+symbols other than those of the derivative, and these can be evaluated as
+well.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">op</span></code>: The <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression" title="qalgebra.core.abstract_quantum_algebra.QuantumExpression"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumExpression</span></code></a> <span class="math notranslate nohighlight">\(A(x_1, \dots, x_N)\)</span> of which to
+take the derivative.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">derivs</span></code>: A dictionary that maps symbols <span class="math notranslate nohighlight">\(x_i\)</span> to the order <span class="math notranslate nohighlight">\(n_i\)</span> of the
+derivative with respect to that symbol.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vals</span></code>: If not None, a dictionary that maps symbols <span class="math notranslate nohighlight">\(x_i\)</span> to values <span class="math notranslate nohighlight">\(v_i\)</span>
+for the point at which the derivative should be evaluated. The symbols
+may be any symbols of the derivative, and any symbols that <code class="docutils literal notranslate"><span class="pre">op</span></code> depends
+on.</p></li>
+</ul>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">vals</span></code> contains a symbol that <code class="docutils literal notranslate"><span class="pre">op</span></code> does not depend
+on, if the order of the derivative with respect to a symbol is not
+positive, or if a symbol in <code class="docutils literal notranslate"><span class="pre">derivs</span></code> is a SymPy expression by which one
+cannot differentiate, such as <span class="math notranslate nohighlight">\(x^*\)</span>.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a>: if a symbol in <code class="docutils literal notranslate"><span class="pre">derivs</span></code> is not a SymPy object.</p></li>
+</ul>
+<p>For a symbol that is not known to be real, the derivative is defined for a
+real change of the symbol, see <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression.diff" title="qalgebra.core.abstract_quantum_algebra.QuantumExpression.diff"><code class="xref py py-meth docutils literal notranslate"><span class="pre">QuantumExpression.diff()</span></code></a>. Unlike in
+that method, the elements <span class="math notranslate nohighlight">\(t_i\)</span> and <span class="math notranslate nohighlight">\(t_j\)</span> of an array are independent, so
+that the derivative of <span class="math notranslate nohighlight">\(A(t_i, t_j)\)</span> with respect to <span class="math notranslate nohighlight">\(t_j\)</span> is only with
+respect to the second argument, even if <span class="math notranslate nohighlight">\(i = j\)</span>.</p>
+<p>A <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative" title="qalgebra.core.abstract_quantum_algebra.QuantumDerivative"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumDerivative</span></code></a> is intended to be instantiated only inside
+the <code class="docutils literal notranslate"><span class="pre">_diff</span></code> method to which <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression.diff" title="qalgebra.core.abstract_quantum_algebra.QuantumExpression.diff"><code class="xref py py-meth docutils literal notranslate"><span class="pre">QuantumExpression.diff()</span></code></a> delegates, for
+expressions that depend on scalar arguments in an implicit way. Generally,
+if a derivative can be calculated explicitly, the explicit form is
+preferred over the abstract <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative" title="qalgebra.core.abstract_quantum_algebra.QuantumDerivative"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumDerivative</span></code></a>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumDerivative.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumDerivative.create">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">op</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumDerivative.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative.create" title="Link to this definition"></a></dt>
+<dd><p>Instantiate the derivative.</p>
+<p>This is done by repeatedly calling the <code class="docutils literal notranslate"><span class="pre">_diff</span></code> method of the
+<a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumExpression" title="qalgebra.core.abstract_quantum_algebra.QuantumExpression"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumExpression</span></code></a> <code class="docutils literal notranslate"><span class="pre">op</span></code> and evaluating the result at the given
+<code class="docutils literal notranslate"><span class="pre">vals</span></code>. The arguments are the same as for the direct instantiation of
+<a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative" title="qalgebra.core.abstract_quantum_algebra.QuantumDerivative"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumDerivative</span></code></a>.</p>
+<p>Any value for a symbol that is not a symbol of the derivative is
+inserted in <code class="docutils literal notranslate"><span class="pre">op</span></code>, unless the value contains a symbol of the derivative.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumDerivative.kwargs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">kwargs</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative.kwargs" title="Link to this definition"></a></dt>
+<dd><p>Keyword arguments for the instantiation of the derivative.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumDerivative.minimal_kwargs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">minimal_kwargs</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative.minimal_kwargs" title="Link to this definition"></a></dt>
+<dd><p>Minimal keyword arguments for the instantiation of the derivative
+(excluding defaults).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumDerivative.evaluate_at">
+<span class="sig-name descname"><span class="pre">evaluate_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vals</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumDerivative.evaluate_at"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative.evaluate_at" title="Link to this definition"></a></dt>
+<dd><p>Evaluate the derivative at a specific point.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">vals</span></code>: A dictionary that maps symbols to values. The symbols may be
+any symbols of the derivative, and any symbols that the operand
+depends on. The values are combined with any values at which the
+derivative is already evaluated, but not inserted in them.</p></li>
+</ul>
+<p>Returns the evaluated derivative. Any value for a symbol that is not a
+symbol of the derivative is inserted in the operand, unless the value
+contains a symbol of the derivative:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'x, y'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dA</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">dA</span><span class="o">.</span><span class="n">evaluate_at</span><span class="p">({</span><span class="n">x</span><span class="p">:</span> <span class="mi">1</span><span class="p">})))</span>
+<span class="go">D_x A^(0)(x, y) |_(x=1)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">dA</span><span class="o">.</span><span class="n">evaluate_at</span><span class="p">({</span><span class="n">y</span><span class="p">:</span> <span class="mi">1</span><span class="p">})))</span>
+<span class="go">D_x A^(0)(x, 1)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">dA</span><span class="o">.</span><span class="n">evaluate_at</span><span class="p">({</span><span class="n">y</span><span class="p">:</span> <span class="n">x</span><span class="p">})))</span>
+<span class="go">D_x A^(0)(x, y) |_(y=x)</span>
+
+</pre></div>
+</div>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>: if the derivative does not depend on one of the
+symbols in <code class="docutils literal notranslate"><span class="pre">vals</span></code>.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumDerivative.derivs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">derivs</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative.derivs" title="Link to this definition"></a></dt>
+<dd><p>Mapping of symbols to the order of the derivative with respect to
+that symbol.</p>
+<p>Keys are ordered alphanumerically.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumDerivative.syms">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">syms</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative.syms" title="Link to this definition"></a></dt>
+<dd><p>Set of symbols with respect to which the derivative is taken.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumDerivative.vals">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">vals</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative.vals" title="Link to this definition"></a></dt>
+<dd><p>Mapping of symbols to values for which the derivative is to be
+evaluated.</p>
+<p>Keys are ordered alphanumerically.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumDerivative.free_symbols">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">free_symbols</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative.free_symbols" title="Link to this definition"></a></dt>
+<dd><p>Set of free SymPy symbols contained within the expression.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumDerivative.bound_symbols">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bound_symbols</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative.bound_symbols" title="Link to this definition"></a></dt>
+<dd><p>Set of SymPy symbols that are eliminated by evaluation.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumDerivative.n">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">n</span></span><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative.n" title="Link to this definition"></a></dt>
+<dd><p>The total order of the derivative.</p>
+<p>This is the sum of the order values in
+<a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative.derivs" title="qalgebra.core.abstract_quantum_algebra.QuantumDerivative.derivs"><code class="xref py py-attr docutils literal notranslate"><span class="pre">QuantumDerivative.derivs</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.QuantumDerivative.substitute">
+<span class="sig-name descname"><span class="pre">substitute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var_map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#QuantumDerivative.substitute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.QuantumDerivative.substitute" title="Link to this definition"></a></dt>
+<dd><p>Substitute sub-expressions.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">var_map</span></code>: Dictionary with entries of the form <code class="docutils literal notranslate"><span class="pre">{expr:</span> <span class="pre">substitution}</span></code>.</p></li>
+</ul>
+<p>The result is the same as for a substitution after the derivative was
+taken. Replacing a symbol of the derivative with a value evaluates the
+derivative at that value, and so does replacing any other symbol with a
+value that contains a symbol of the derivative. A new symbol replaces a
+symbol of the derivative throughout:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'x, y, z'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dA</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">dA</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">x</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="mi">2</span><span class="p">})))</span>
+<span class="go">D_x A^(0)(x, 2) |_(x=1)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">dA</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">y</span><span class="p">:</span> <span class="n">x</span><span class="p">})))</span>
+<span class="go">D_x A^(0)(x, y) |_(y=x)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">dA</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">x</span><span class="p">:</span> <span class="n">z</span><span class="p">})))</span>
+<span class="go">D_z A^(0)(z, y)</span>
+
+</pre></div>
+</div>
+<p>This also applies to an entry for a compound SymPy expression. If its
+value contains a symbol of the derivative, a new symbol takes the place
+of the expression:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">f</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">Function</span><span class="p">(</span><span class="s1">'f'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">expr</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">),</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">):</span> <span class="mi">2</span><span class="p">})))</span>
+<span class="go">D_x A^(0)(x, 2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">):</span> <span class="n">x</span><span class="p">})))</span>
+<span class="go">D_x A^(0)(x, xi) |_(xi=x)</span>
+
+</pre></div>
+</div>
+<p>The exception is an entry for a compound quantum expression, or for a
+SymPy expression that contains a symbol of the derivative. This
+replaces the expression inside of the operand, before the derivative is
+taken:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">B</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">dA</span><span class="o">.</span><span class="n">substitute</span><span class="p">({</span><span class="n">A</span><span class="p">:</span> <span class="n">x</span> <span class="o">*</span> <span class="n">B</span><span class="p">})))</span>
+<span class="go">B^(0)(x) + x * (D_x B^(0)(x))</span>
+
+</pre></div>
+</div>
+<p>Returns the expression that results from the substitution.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.core.abstract_quantum_algebra.Sum">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.core.abstract_quantum_algebra.</span></span><span class="sig-name descname"><span class="pre">Sum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/abstract_quantum_algebra.html#Sum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.abstract_quantum_algebra.Sum" title="Link to this definition"></a></dt>
+<dd><p>Instantiator for an arbitrary indexed sum.</p>
+<p>This returns a function that instantiates the appropriate
+<a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum" title="qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumIndexedSum</span></code></a> subclass for a given term expression. It is the
+preferred way to “manually” create indexed sum expressions, closely
+resembling the normal mathematical notation for sums.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">idx</span></code>: The index symbol over which the sum runs, as an <a class="reference internal" href="qalgebra.utils.indices.html#qalgebra.utils.indices.IdxSym" title="qalgebra.utils.indices.IdxSym"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdxSym</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">args</span></code>: Arguments that describe the values over which <code class="docutils literal notranslate"><span class="pre">idx</span></code> runs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kwargs</span></code>: Keyword arguments, used in addition to <code class="docutils literal notranslate"><span class="pre">args</span></code>.</p></li>
+</ul>
+<p>Returns an instantiator function that takes an arbitrary <code class="docutils literal notranslate"><span class="pre">term</span></code> that should
+generally contain the <code class="docutils literal notranslate"><span class="pre">idx</span></code> symbol, and returns an indexed sum over that
+<code class="docutils literal notranslate"><span class="pre">term</span></code> with the index range specified by the original <code class="docutils literal notranslate"><span class="pre">args</span></code> and <code class="docutils literal notranslate"><span class="pre">kwargs</span></code>.</p>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">args</span></code> does not match any of the supported
+specifications of an index range.</p></li>
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.IndexValueError" title="qalgebra.core.exceptions.IndexValueError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">IndexValueError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">args</span></code> is a tuple or list with a value that
+contradicts the assumptions of <code class="docutils literal notranslate"><span class="pre">idx</span></code>, e.g. a value of 1/2 for an integer
+index. This is a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>. It is raised by the instantiator
+function.</p></li>
+</ul>
+<p>There is considerable flexibility to specify concise <code class="docutils literal notranslate"><span class="pre">args</span></code> for a variety
+of index ranges. Assume the following setup:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">IdxSym</span><span class="p">(</span><span class="s1">'i'</span><span class="p">);</span> <span class="n">j</span> <span class="o">=</span> <span class="n">IdxSym</span><span class="p">(</span><span class="s1">'j'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ket_i</span> <span class="o">=</span> <span class="n">BasisKet</span><span class="p">(</span><span class="n">FockIndex</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ket_j</span> <span class="o">=</span> <span class="n">BasisKet</span><span class="p">(</span><span class="n">FockIndex</span><span class="p">(</span><span class="n">j</span><span class="p">),</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hs0</span> <span class="o">=</span> <span class="n">LocalSpace</span><span class="p">(</span><span class="s1">'0'</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p>Giving <code class="docutils literal notranslate"><span class="pre">i</span></code> as the only argument will sum over the indices of the basis
+states of the Hilbert space of <code class="docutils literal notranslate"><span class="pre">term</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">Sum</span><span class="p">(</span><span class="n">i</span><span class="p">)(</span><span class="n">ket_i</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unicode</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">'∑_{i ∈ ℌ₀} |i⟩⁽⁰⁾'</span>
+
+</pre></div>
+</div>
+<p>You may also specify a Hilbert space manually:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Sum</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">hs0</span><span class="p">)(</span><span class="n">ket_i</span><span class="p">)</span> <span class="o">==</span> <span class="n">Sum</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs0</span><span class="p">)(</span><span class="n">ket_i</span><span class="p">)</span> <span class="o">==</span> <span class="n">s</span>
+<span class="go">True</span>
+
+</pre></div>
+</div>
+<p>Note that using <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.Sum" title="qalgebra.core.abstract_quantum_algebra.Sum"><code class="xref py py-func docutils literal notranslate"><span class="pre">Sum()</span></code></a> is much more readable than the equivalent
+“manual” instantiation:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">==</span> <span class="n">KetIndexedSum</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">ket_i</span><span class="p">,</span> <span class="n">ranges</span><span class="o">=</span><span class="p">(</span><span class="n">IndexOverFockSpace</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs0</span><span class="p">),))</span>
+<span class="go">True</span>
+
+</pre></div>
+</div>
+<p>By nesting calls to <a class="reference internal" href="#qalgebra.core.abstract_quantum_algebra.Sum" title="qalgebra.core.abstract_quantum_algebra.Sum"><code class="xref py py-func docutils literal notranslate"><span class="pre">Sum()</span></code></a>, you can instantiate sums running over
+multiple indices:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">unicode</span><span class="p">(</span> <span class="n">Sum</span><span class="p">(</span><span class="n">i</span><span class="p">)(</span><span class="n">Sum</span><span class="p">(</span><span class="n">j</span><span class="p">)(</span><span class="n">ket_i</span> <span class="o">*</span> <span class="n">ket_j</span><span class="o">.</span><span class="n">dag</span><span class="p">()))</span> <span class="p">)</span>
+<span class="go">'∑_{i,j ∈ ℌ₀} |i⟩⟨j|⁽⁰⁾'</span>
+
+</pre></div>
+</div>
+<p>Giving two integers in addition to the index <code class="docutils literal notranslate"><span class="pre">i</span></code> in <code class="docutils literal notranslate"><span class="pre">args</span></code>, the index will
+run between the two values:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">unicode</span><span class="p">(</span> <span class="n">Sum</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">)(</span><span class="n">ket_i</span><span class="p">)</span> <span class="p">)</span>
+<span class="go">'∑_{i=1}^{10} |i⟩⁽⁰⁾'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Sum</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">)(</span><span class="n">ket_i</span><span class="p">)</span> <span class="o">==</span> <span class="n">Sum</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="mi">10</span><span class="p">)(</span><span class="n">ket_i</span><span class="p">)</span>
+<span class="go">True</span>
+
+</pre></div>
+</div>
+<p>You may also include an optional step width, either as a third integer or
+using the <code class="docutils literal notranslate"><span class="pre">step</span></code> keyword argument.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1">#unicode( Sum(i, 1, 10, step=2)(ket_i) ) # TODO</span>
+
+</pre></div>
+</div>
+<p>Lastly, by passing a tuple or list of values, the index will run over all
+the elements in that tuple or list:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">unicode</span><span class="p">(</span> <span class="n">Sum</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))(</span><span class="n">ket_i</span><span class="p">)</span> <span class="p">)</span>
+<span class="go">'∑_{i ∈ {1,2,3}} |i⟩⁽⁰⁾'</span>
+
+</pre></div>
+</div>
+<p>The values may also be symbols, or any other SymPy expression. By default,
+the index is an integer, so its values must be integers, too, and a symbol
+without any assumptions counts as an integer. For example, the adjoint does
+not conjugate the value <code class="docutils literal notranslate"><span class="pre">x</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="n">symbols</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ascii</span><span class="p">(</span> <span class="n">Sum</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">2</span><span class="p">))(</span><span class="n">i</span> <span class="o">*</span> <span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span><span class="o">.</span><span class="n">doit</span><span class="p">()</span> <span class="p">)</span>
+<span class="go">'(x + 2) * A^(0)H'</span>
+
+</pre></div>
+</div>
+<p>If the values are not integers, or if a symbol may stand for something
+other than an integer, declare the index with <code class="docutils literal notranslate"><span class="pre">integer=None</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">IdxSym</span><span class="p">(</span><span class="s1">'i'</span><span class="p">,</span> <span class="n">integer</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ascii</span><span class="p">(</span> <span class="n">Sum</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">2</span><span class="p">))(</span><span class="n">i</span> <span class="o">*</span> <span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span><span class="o">.</span><span class="n">doit</span><span class="p">()</span> <span class="p">)</span>
+<span class="go">'(conjugate(x) + 2) * A^(0)H'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ascii</span><span class="p">(</span> <span class="n">Sum</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">sympy</span><span class="o">.</span><span class="n">I</span><span class="p">,</span> <span class="mi">2</span><span class="p">))(</span><span class="n">i</span> <span class="o">*</span> <span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span><span class="o">.</span><span class="n">doit</span><span class="p">()</span> <span class="p">)</span>
+<span class="go">'(2 - I) * A^(0)H'</span>
+
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverList" title="qalgebra.utils.indices.IndexOverList"><code class="xref py py-class docutils literal notranslate"><span class="pre">IndexOverList</span></code></a> for details.</p>
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="qalgebra.core.abstract_algebra.html" class="btn btn-neutral float-left" title="qalgebra.core.abstract_algebra" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="qalgebra.core.algebraic_properties.html" class="btn btn-neutral float-right" title="qalgebra.core.algebraic_properties" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 02, 2027.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

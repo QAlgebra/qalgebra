@@ -1,0 +1,254 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>qalgebra.convert.to_sympy_matrix &mdash; QAlgebra 0.2.0+dev (3ce70b3) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../_static/mycss.css" type="text/css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=4f6a3e49"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/docs-versions-menu.js?v=2187e224"></script>
+      <script>window.MathJax = {"tex": {"macros": {"Re": "\\operatorname{Re}", "Im": "\\operatorname{Im}", "Real": "\\mathbb{R}", "Complex": "\\mathbb{C}", "Integer": "\\mathbb{N}", "tr": "\\operatorname{tr}", "op": ["\\hat{#1}", 1], "Op": ["\\hat{#1}", 1], "bra": ["\\langle#1\\vert", 1], "ket": ["\\vert#1\\rangle", 1], "Bra": ["\\left\\langle#1\\right\\vert", 1], "Ket": ["\\left\\vert#1\\right\\rangle", 1], "Braket": ["\\left\\langle#1 \\middle\\vert #2\\right\\rangle", 2], "ketbra": ["\\vert#1\\rangle\\!\\langle#2\\vert", 2], "dd": "\\mathrm{d}", "identity": "\\mathbf{1}", "Liouville": "\\mathcal{L}", "DynMap": "\\mathcal{E}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="qalgebra.utils" href="qalgebra.utils.html" />
+    <link rel="prev" title="qalgebra.convert.to_qutip" href="qalgebra.convert.to_qutip.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="../../index.html" class="icon icon-home">
+    QAlgebra
+  </a>
+
+  <div class="version">
+    v0.2.0+dev
+  </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#development">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../symbolic_algebra.html">Symbolic Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../printing.html">The Printing System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../library_structure.html">Library Structure</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../api.html">API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.pattern_matching.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.pattern_matching</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#algebraic-objects">Algebraic objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#library">Library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#toolbox">Toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#printing">Printing</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../api.html#conversion">Conversion</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.convert.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.convert</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.convert.to_qutip.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.convert.to_qutip</span></code></a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.convert.to_sympy_matrix</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#module-contents">Module Contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#utilities">Utilities</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">QAlgebra</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../../api.html">API</a> &raquo;</li>
+        
+      <li><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.convert.to_sympy_matrix</span></code></li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="module-qalgebra.convert.to_sympy_matrix">
+<span id="qalgebra-convert-to-sympy-matrix"></span><h1><a class="reference internal" href="#module-qalgebra.convert.to_sympy_matrix" title="qalgebra.convert.to_sympy_matrix"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.convert.to_sympy_matrix</span></code></a><a class="headerlink" href="#module-qalgebra.convert.to_sympy_matrix" title="Link to this heading"></a></h1>
+<p>Conversion of QAlgebra expressions to SymPy matrices.</p>
+<p>For small Hilbert spaces, this facilitates some analytic treatments, such as
+decomposition into a basis.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<section id="functions">
+<h3>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.convert.to_sympy_matrix.convert_to_sympy_matrix" title="qalgebra.convert.to_sympy_matrix.convert_to_sympy_matrix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">convert_to_sympy_matrix</span></code></a></p></td>
+<td><p>Convert a QAlgebra expression to an explicit SymPy matrix.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api">
+<h3>API<a class="headerlink" href="#api" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.convert.to_sympy_matrix.convert_to_sympy_matrix">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.convert.to_sympy_matrix.</span></span><span class="sig-name descname"><span class="pre">convert_to_sympy_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">full_space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/convert/to_sympy_matrix.html#convert_to_sympy_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.convert.to_sympy_matrix.convert_to_sympy_matrix" title="Link to this definition"></a></dt>
+<dd><p>Convert a QAlgebra expression to an explicit SymPy matrix.</p>
+<p>Returns an <span class="math notranslate nohighlight">\(n \times n\)</span> instance of <code class="docutils literal notranslate"><span class="pre">sympy.Matrix</span></code>, where <span class="math notranslate nohighlight">\(n\)</span> is the
+dimension of <code class="docutils literal notranslate"><span class="pre">full_space</span></code>. The entries of the matrix may contain symbols.
+As an exception, the <a class="reference internal" href="qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.ZeroOperator" title="qalgebra.core.operator_algebra.ZeroOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZeroOperator</span></code></a> is converted to the number 0.</p>
+<p>A <a class="reference internal" href="qalgebra.core.scalar_algebra.html#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a> is converted to its value times the identity in
+<code class="docutils literal notranslate"><span class="pre">full_space</span></code>. Like for the <a class="reference internal" href="qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.IdentityOperator" title="qalgebra.core.operator_algebra.IdentityOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IdentityOperator</span></code></a>, this is a
+<span class="math notranslate nohighlight">\(1 \times 1\)</span> matrix if <code class="docutils literal notranslate"><span class="pre">full_space</span></code> is not given. States cannot be
+converted. This includes any <a class="reference internal" href="qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.BraKet" title="qalgebra.core.state_algebra.BraKet"><code class="xref py py-class docutils literal notranslate"><span class="pre">BraKet</span></code></a>, on its own or in the
+coefficient of an operator.</p>
+<p>The rows and columns follow the order of the basis states in the Hilbert
+space. For a <a class="reference internal" href="qalgebra.library.spin_algebra.html#qalgebra.library.spin_algebra.SpinSpace" title="qalgebra.library.spin_algebra.SpinSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpinSpace</span></code></a> with spin <span class="math notranslate nohighlight">\(s\)</span>, this is the order from the
+lowest to the highest level: the diagonal of <a class="reference internal" href="qalgebra.library.spin_algebra.html#qalgebra.library.spin_algebra.Jz" title="qalgebra.library.spin_algebra.Jz"><code class="xref py py-class docutils literal notranslate"><span class="pre">Jz</span></code></a> runs from <span class="math notranslate nohighlight">\(-s\)</span> to
+<span class="math notranslate nohighlight">\(+s\)</span>.</p>
+<p>The matrices of <a class="reference internal" href="qalgebra.library.fock_operators.html#qalgebra.library.fock_operators.Displace" title="qalgebra.library.fock_operators.Displace"><code class="xref py py-class docutils literal notranslate"><span class="pre">Displace</span></code></a> and <a class="reference internal" href="qalgebra.library.fock_operators.html#qalgebra.library.fock_operators.Squeeze" title="qalgebra.library.fock_operators.Squeeze"><code class="xref py py-class docutils literal notranslate"><span class="pre">Squeeze</span></code></a> are the matrix
+exponentials of their truncated generators. For a numerical amplitude that
+includes a floating point number, the entries are floating point numbers
+with the precision of the amplitude. For any other amplitude, e.g., an
+integer, a <code class="docutils literal notranslate"><span class="pre">sympy.Rational</span></code>, or a symbol, the entries are analytic
+expressions. Calculating these is only feasible for small Hilbert spaces:
+for <a class="reference internal" href="qalgebra.library.fock_operators.html#qalgebra.library.fock_operators.Displace" title="qalgebra.library.fock_operators.Displace"><code class="xref py py-class docutils literal notranslate"><span class="pre">Displace</span></code></a> with an integer amplitude, it takes several seconds
+for dimension 5, and more than a minute for dimension 6.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">expr</span></code>: A QAlgebra expression</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">full_space</span></code>: The <a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html#qalgebra.core.hilbert_space_algebra.HilbertSpace" title="qalgebra.core.hilbert_space_algebra.HilbertSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">HilbertSpace</span></code></a> in which <code class="docutils literal notranslate"><span class="pre">expr</span></code> is defined. If
+not given, <code class="docutils literal notranslate"><span class="pre">expr.space</span></code> is used. The Hilbert space must have a
+well-defined basis.</p></li>
+</ul>
+<p>Raises:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.BasisNotSetError" title="qalgebra.core.exceptions.BasisNotSetError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BasisNotSetError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">full_space</span></code> does not have a defined basis</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">expr</span></code> is not in <code class="docutils literal notranslate"><span class="pre">full_space</span></code>, or if <code class="docutils literal notranslate"><span class="pre">expr</span></code> cannot
+be converted</p></li>
+<li><p><a class="reference internal" href="qalgebra.core.exceptions.html#qalgebra.core.exceptions.InfiniteSumError" title="qalgebra.core.exceptions.InfiniteSumError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">InfiniteSumError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">expr</span></code> contains an indexed sum with
+infinitely many terms, or with too many terms to write out</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#NotImplementedError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">NotImplementedError</span></code></a>: if <code class="docutils literal notranslate"><span class="pre">expr</span></code> contains a <a class="reference internal" href="qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.PseudoInverse" title="qalgebra.core.operator_algebra.PseudoInverse"><code class="xref py py-class docutils literal notranslate"><span class="pre">PseudoInverse</span></code></a>
+or <a class="reference internal" href="qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.NullSpaceProjector" title="qalgebra.core.operator_algebra.NullSpaceProjector"><code class="xref py py-class docutils literal notranslate"><span class="pre">NullSpaceProjector</span></code></a>, or if SymPy cannot calculate the matrix
+exponential for <a class="reference internal" href="qalgebra.library.fock_operators.html#qalgebra.library.fock_operators.Displace" title="qalgebra.library.fock_operators.Displace"><code class="xref py py-class docutils literal notranslate"><span class="pre">Displace</span></code></a> or <a class="reference internal" href="qalgebra.library.fock_operators.html#qalgebra.library.fock_operators.Squeeze" title="qalgebra.library.fock_operators.Squeeze"><code class="xref py py-class docutils literal notranslate"><span class="pre">Squeeze</span></code></a>, e.g., for a
+symbolic amplitude in a Hilbert space with a large dimension</p></li>
+</ul>
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="qalgebra.convert.to_qutip.html" class="btn btn-neutral float-left" title="qalgebra.convert.to_qutip" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="qalgebra.utils.html" class="btn btn-neutral float-right" title="qalgebra.utils" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 02, 2027.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

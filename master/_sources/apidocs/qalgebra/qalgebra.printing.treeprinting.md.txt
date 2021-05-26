@@ -1,0 +1,9 @@
+# {py:mod}`qalgebra.printing.treeprinting`
+
+```{py:module} qalgebra.printing.treeprinting
+```
+
+```{autodoc2-docstring} qalgebra.printing.treeprinting
+:parser: myst
+:allowtitles:
+```

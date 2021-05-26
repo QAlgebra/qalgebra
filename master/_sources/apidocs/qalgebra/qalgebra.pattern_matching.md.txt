@@ -1,0 +1,192 @@
+# {py:mod}`qalgebra.pattern_matching`
+
+```{py:module} qalgebra.pattern_matching
+```
+
+```{autodoc2-docstring} qalgebra.pattern_matching
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`MatchDict <qalgebra.pattern_matching.MatchDict>`
+  - ```{autodoc2-docstring} qalgebra.pattern_matching.MatchDict
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`Pattern <qalgebra.pattern_matching.Pattern>`
+  - ```{autodoc2-docstring} qalgebra.pattern_matching.Pattern
+    :parser: myst
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`match_pattern <qalgebra.pattern_matching.match_pattern>`
+  - ```{autodoc2-docstring} qalgebra.pattern_matching.match_pattern
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`pattern <qalgebra.pattern_matching.pattern>`
+  - ```{autodoc2-docstring} qalgebra.pattern_matching.pattern
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`pattern_head <qalgebra.pattern_matching.pattern_head>`
+  - ```{autodoc2-docstring} qalgebra.pattern_matching.pattern_head
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`wc <qalgebra.pattern_matching.wc>`
+  - ```{autodoc2-docstring} qalgebra.pattern_matching.wc
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} MatchDict(*args)
+:canonical: qalgebra.pattern_matching.MatchDict
+
+Bases: {py:obj}`collections.OrderedDict`
+
+```{autodoc2-docstring} qalgebra.pattern_matching.MatchDict
+:parser: myst
+```
+
+````{py:method} update(*others)
+:canonical: qalgebra.pattern_matching.MatchDict.update
+
+```{autodoc2-docstring} qalgebra.pattern_matching.MatchDict.update
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} Pattern(head=None, args=None, kwargs=None, *, mode=1, wc_name=None, conditions=None)
+:canonical: qalgebra.pattern_matching.Pattern
+
+```{autodoc2-docstring} qalgebra.pattern_matching.Pattern
+:parser: myst
+```
+
+````{py:attribute} single
+:canonical: qalgebra.pattern_matching.Pattern.single
+
+```{autodoc2-docstring} qalgebra.pattern_matching.Pattern.single
+:parser: myst
+```
+
+````
+
+````{py:attribute} one_or_more
+:canonical: qalgebra.pattern_matching.Pattern.one_or_more
+
+```{autodoc2-docstring} qalgebra.pattern_matching.Pattern.one_or_more
+:parser: myst
+```
+
+````
+
+````{py:attribute} zero_or_more
+:canonical: qalgebra.pattern_matching.Pattern.zero_or_more
+
+```{autodoc2-docstring} qalgebra.pattern_matching.Pattern.zero_or_more
+:parser: myst
+```
+
+````
+
+````{py:method} extended_arg_patterns()
+:canonical: qalgebra.pattern_matching.Pattern.extended_arg_patterns
+
+```{autodoc2-docstring} qalgebra.pattern_matching.Pattern.extended_arg_patterns
+:parser: myst
+```
+
+````
+
+````{py:method} match(expr) -> qalgebra.pattern_matching.MatchDict
+:canonical: qalgebra.pattern_matching.Pattern.match
+
+```{autodoc2-docstring} qalgebra.pattern_matching.Pattern.match
+:parser: myst
+```
+
+````
+
+````{py:method} findall(expr)
+:canonical: qalgebra.pattern_matching.Pattern.findall
+
+```{autodoc2-docstring} qalgebra.pattern_matching.Pattern.findall
+:parser: myst
+```
+
+````
+
+````{py:method} finditer(expr)
+:canonical: qalgebra.pattern_matching.Pattern.finditer
+
+```{autodoc2-docstring} qalgebra.pattern_matching.Pattern.finditer
+:parser: myst
+```
+
+````
+
+````{py:property} wc_names
+:canonical: qalgebra.pattern_matching.Pattern.wc_names
+
+```{autodoc2-docstring} qalgebra.pattern_matching.Pattern.wc_names
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:function} match_pattern(expr_or_pattern: object, expr: object) -> qalgebra.pattern_matching.MatchDict
+:canonical: qalgebra.pattern_matching.match_pattern
+
+```{autodoc2-docstring} qalgebra.pattern_matching.match_pattern
+:parser: myst
+```
+````
+
+````{py:function} pattern(head, *args, mode=1, wc_name=None, conditions=None, **kwargs) -> qalgebra.pattern_matching.Pattern
+:canonical: qalgebra.pattern_matching.pattern
+
+```{autodoc2-docstring} qalgebra.pattern_matching.pattern
+:parser: myst
+```
+````
+
+````{py:function} pattern_head(*args, conditions=None, wc_name=None, **kwargs) -> qalgebra.pattern_matching.Pattern
+:canonical: qalgebra.pattern_matching.pattern_head
+
+```{autodoc2-docstring} qalgebra.pattern_matching.pattern_head
+:parser: myst
+```
+````
+
+````{py:function} wc(name_mode='_', head=None, args=None, kwargs=None, *, conditions=None) -> qalgebra.pattern_matching.Pattern
+:canonical: qalgebra.pattern_matching.wc
+
+```{autodoc2-docstring} qalgebra.pattern_matching.wc
+:parser: myst
+```
+````

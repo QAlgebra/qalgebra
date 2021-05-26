@@ -1,0 +1,526 @@
+# {py:mod}`qalgebra.core.abstract_quantum_algebra`
+
+```{py:module} qalgebra.core.abstract_quantum_algebra
+```
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`ScalarTimesQuantumExpression <qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression>`
+  - ```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`QuantumExpression <qalgebra.core.abstract_quantum_algebra.QuantumExpression>`
+  - ```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumExpression
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`QuantumOperation <qalgebra.core.abstract_quantum_algebra.QuantumOperation>`
+  - ```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumOperation
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`QuantumPlus <qalgebra.core.abstract_quantum_algebra.QuantumPlus>`
+  - ```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumPlus
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`QuantumTimes <qalgebra.core.abstract_quantum_algebra.QuantumTimes>`
+  - ```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumTimes
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`SingleQuantumOperation <qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation>`
+  - ```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`QuantumAdjoint <qalgebra.core.abstract_quantum_algebra.QuantumAdjoint>`
+  - ```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumAdjoint
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`QuantumSymbol <qalgebra.core.abstract_quantum_algebra.QuantumSymbol>`
+  - ```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumSymbol
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`QuantumIndexedSum <qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum>`
+  - ```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`QuantumDerivative <qalgebra.core.abstract_quantum_algebra.QuantumDerivative>`
+  - ```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumDerivative
+    :parser: myst
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Sum <qalgebra.core.abstract_quantum_algebra.Sum>`
+  - ```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.Sum
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} ScalarTimesQuantumExpression(coeff, term)
+:canonical: qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression
+
+Bases: {py:obj}`sympy.core.sympify.CantSympify`, {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumExpression`, {py:obj}`qalgebra.core.abstract_algebra.Operation`
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression
+:parser: myst
+```
+
+````{py:method} create(coeff, term)
+:canonical: qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression.create
+:classmethod:
+
+````
+
+````{py:property} coeff
+:canonical: qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression.coeff
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression.coeff
+:parser: myst
+```
+
+````
+
+````{py:property} term
+:canonical: qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression.term
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression.term
+:parser: myst
+```
+
+````
+
+````{py:property} free_symbols
+:canonical: qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression.free_symbols
+
+````
+
+````{py:property} space
+:canonical: qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression.space
+
+````
+
+`````
+
+`````{py:class} QuantumExpression(*args, **kwargs)
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumExpression
+
+Bases: {py:obj}`qalgebra.core.abstract_algebra.Expression`
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumExpression
+:parser: myst
+```
+
+````{py:property} is_zero
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumExpression.is_zero
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumExpression.is_zero
+:parser: myst
+```
+
+````
+
+````{py:property} space
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumExpression.space
+:abstractmethod:
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumExpression.space
+:parser: myst
+```
+
+````
+
+````{py:method} adjoint()
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumExpression.adjoint
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumExpression.adjoint
+:parser: myst
+```
+
+````
+
+````{py:method} dag()
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumExpression.dag
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumExpression.dag
+:parser: myst
+```
+
+````
+
+````{py:method} expand()
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumExpression.expand
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumExpression.expand
+:parser: myst
+```
+
+````
+
+````{py:method} simplify_scalar(func=sympy.simplify)
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumExpression.simplify_scalar
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumExpression.simplify_scalar
+:parser: myst
+```
+
+````
+
+````{py:method} diff(sym: sympy.Symbol, n: int = 1, expand_simplify: bool = True)
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumExpression.diff
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumExpression.diff
+:parser: myst
+```
+
+````
+
+````{py:method} series_expand(param: sympy.Symbol, about, order: int) -> tuple
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumExpression.series_expand
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumExpression.series_expand
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} QuantumOperation(*operands, **kwargs)
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumOperation
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumExpression`, {py:obj}`qalgebra.core.abstract_algebra.Operation`
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumOperation
+:parser: myst
+```
+
+````{py:property} space
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumOperation.space
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumOperation.space
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} QuantumPlus(*operands, **kwargs)
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumPlus
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumOperation`
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumPlus
+:parser: myst
+```
+
+````{py:attribute} order_key
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumPlus.order_key
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumPlus.order_key
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} QuantumTimes(*operands, **kwargs)
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumTimes
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumOperation`
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumTimes
+:parser: myst
+```
+
+````{py:attribute} order_key
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumTimes.order_key
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumTimes.order_key
+:parser: myst
+```
+
+````
+
+````{py:method} factor_for_space(spc)
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumTimes.factor_for_space
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumTimes.factor_for_space
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} SingleQuantumOperation(op, **kwargs)
+:canonical: qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumOperation`
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation
+:parser: myst
+```
+
+````{py:property} operand
+:canonical: qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation.operand
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation.operand
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:class} QuantumAdjoint(op, **kwargs)
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumAdjoint
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation`
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumAdjoint
+:parser: myst
+```
+
+````
+
+`````{py:class} QuantumSymbol(label, *sym_args, hs)
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumSymbol
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.QuantumExpression`
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumSymbol
+:parser: myst
+```
+
+````{py:property} label
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumSymbol.label
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumSymbol.label
+:parser: myst
+```
+
+````
+
+````{py:property} args
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumSymbol.args
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumSymbol.args
+:parser: myst
+```
+
+````
+
+````{py:property} kwargs
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumSymbol.kwargs
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumSymbol.kwargs
+:parser: myst
+```
+
+````
+
+````{py:property} sym_args
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumSymbol.sym_args
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumSymbol.sym_args
+:parser: myst
+```
+
+````
+
+````{py:property} space
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumSymbol.space
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumSymbol.space
+:parser: myst
+```
+
+````
+
+````{py:property} free_symbols
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumSymbol.free_symbols
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumSymbol.free_symbols
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} QuantumIndexedSum(term, *, ranges)
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum
+
+Bases: {py:obj}`qalgebra.core.indexed_operations.IndexedSum`, {py:obj}`qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation`
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum
+:parser: myst
+```
+
+````{py:property} space
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum.space
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum.space
+:parser: myst
+```
+
+````
+
+`````
+
+`````{py:class} QuantumDerivative(op, *, derivs, vals=None)
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumDerivative
+
+Bases: {py:obj}`qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation`
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumDerivative
+:parser: myst
+```
+
+````{py:attribute} simplifications
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumDerivative.simplifications
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumDerivative.simplifications
+:parser: myst
+```
+
+````
+
+````{py:method} create(op, *, derivs, vals=None)
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumDerivative.create
+:classmethod:
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumDerivative.create
+:parser: myst
+```
+
+````
+
+````{py:property} kwargs
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumDerivative.kwargs
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumDerivative.kwargs
+:parser: myst
+```
+
+````
+
+````{py:property} minimal_kwargs
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumDerivative.minimal_kwargs
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumDerivative.minimal_kwargs
+:parser: myst
+```
+
+````
+
+````{py:method} evaluate_at(vals)
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumDerivative.evaluate_at
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumDerivative.evaluate_at
+:parser: myst
+```
+
+````
+
+````{py:property} derivs
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumDerivative.derivs
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumDerivative.derivs
+:parser: myst
+```
+
+````
+
+````{py:property} syms
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumDerivative.syms
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumDerivative.syms
+:parser: myst
+```
+
+````
+
+````{py:property} vals
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumDerivative.vals
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumDerivative.vals
+:parser: myst
+```
+
+````
+
+````{py:property} free_symbols
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumDerivative.free_symbols
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumDerivative.free_symbols
+:parser: myst
+```
+
+````
+
+````{py:property} bound_symbols
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumDerivative.bound_symbols
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumDerivative.bound_symbols
+:parser: myst
+```
+
+````
+
+````{py:property} n
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumDerivative.n
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumDerivative.n
+:parser: myst
+```
+
+````
+
+````{py:method} substitute(var_map)
+:canonical: qalgebra.core.abstract_quantum_algebra.QuantumDerivative.substitute
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.QuantumDerivative.substitute
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:function} Sum(idx, *args, **kwargs)
+:canonical: qalgebra.core.abstract_quantum_algebra.Sum
+
+```{autodoc2-docstring} qalgebra.core.abstract_quantum_algebra.Sum
+:parser: myst
+```
+````

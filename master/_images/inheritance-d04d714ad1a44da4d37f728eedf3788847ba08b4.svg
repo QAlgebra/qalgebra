@@ -1,0 +1,434 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="1090pt" height="453pt" viewBox="0.00 0.00 1090.00 453.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 448.75)">
+<ns0:title>inheritancef8ddef74b2</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>CantSympify</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:title="Mix in this trait to a class to disallow sympification of its instances.">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="313.62,-345.75 235.38,-345.75 235.38,-325 313.62,-325 313.62,-345.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="274.5" y="-332.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CantSympify</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node17" class="node">
+<ns0:title>ScalarTimesQuantumExpression</ns0:title>
+<ns0:g id="a_node17"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression" ns1:title="Product of a {class}`.Scalar` and a {class}`.QuantumExpression`." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="560.25,-345.75 386,-345.75 386,-325 560.25,-325 560.25,-345.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="473.12" y="-332.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">ScalarTimesQuantumExpression</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge15" class="edge">
+<ns0:title>CantSympify-&gt;ScalarTimesQuantumExpression</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M313.88,-335.38C332.67,-335.38 356.2,-335.38 379.31,-335.38" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="380.06,-337.13 385.06,-335.38 380.06,-333.63 380.06,-337.13" />
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>DisjunctCommutativeHSOrder</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:title="Auxiliary class with the order relation for operator products.">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="163,-384.75 0,-384.75 0,-364 163,-364 163,-384.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="81.5" y="-371.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">DisjunctCommutativeHSOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node20" class="node">
+<ns0:title>SuperCommutativeHSOrder</ns0:title>
+<ns0:g id="a_node20"><ns0:a ns1:title="Ordering class that acts like `DisjunctCommutativeHSOrder`, but also">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="350,-384.75 199,-384.75 199,-364 350,-364 350,-384.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="274.5" y="-371.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SuperCommutativeHSOrder</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge23" class="edge">
+<ns0:title>DisjunctCommutativeHSOrder-&gt;SuperCommutativeHSOrder</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M163.22,-374.38C172.83,-374.38 182.64,-374.38 192.25,-374.38" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="192.78,-376.13 197.78,-374.38 192.78,-372.63 192.78,-376.13" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>Expression</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression" ns1:title="Base class for all QAlgebra expressions." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="116.12,-230.75 46.88,-230.75 46.88,-210 116.12,-210 116.12,-230.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="81.5" y="-217.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Expression</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>Operation</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Operation" ns1:title="Base class for &quot;operations&quot;." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="306.5,-201.75 242.5,-201.75 242.5,-181 306.5,-181 306.5,-201.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="274.5" y="-188.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Operation</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>Expression-&gt;Operation</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M116.21,-215.26C149.68,-210.18 200.9,-202.4 235.73,-197.11" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="236.6,-198.75 241.28,-196.27 236.08,-195.29 236.6,-198.75" />
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>QuantumExpression</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumExpression" ns1:title="Base class for expressions associated with a Hilbert space." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="331.62,-249.75 217.38,-249.75 217.38,-229 331.62,-229 331.62,-249.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="274.5" y="-236.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuantumExpression</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>Expression-&gt;QuantumExpression</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M116.21,-223.73C142.31,-226.32 179.21,-230 210.71,-233.13" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="211.03,-234.92 216.18,-233.67 211.38,-231.44 211.03,-234.92" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>QuantumOperation</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumOperation" ns1:title="Base class for operations on quantum expressions." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="527.62,-137.75 418.62,-137.75 418.62,-117 527.62,-117 527.62,-137.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="473.12" y="-124.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuantumOperation</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>Operation-&gt;QuantumOperation</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M305.88,-180.58C328.02,-172.8 358.78,-162.16 386,-153.38 399.92,-148.88 415.18,-144.2 428.94,-140.06" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="430.14,-141.53 434.42,-138.42 429.13,-138.18 430.14,-141.53" />
+</ns0:g>
+
+<ns0:g id="node14" class="node">
+<ns0:title>SPost</ns0:title>
+<ns0:g id="a_node14"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.super_operator_algebra.html#qalgebra.core.super_operator_algebra.SPost" ns1:title="Linear post-multiplication operator." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="702.88,-215.75 648.88,-215.75 648.88,-195 702.88,-195 702.88,-215.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="675.88" y="-202.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SPost</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge12" class="edge">
+<ns0:title>Operation-&gt;SPost</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M306.84,-192.47C381.06,-195.08 567.01,-201.59 642.38,-204.24" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="642.65,-206 647.71,-204.42 642.78,-202.5 642.65,-206" />
+</ns0:g>
+
+<ns0:g id="node16" class="node">
+<ns0:title>SPre</ns0:title>
+<ns0:g id="a_node16"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.super_operator_algebra.html#qalgebra.core.super_operator_algebra.SPre" ns1:title="Linear pre-multiplication operator." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="702.88,-176.75 648.88,-176.75 648.88,-156 702.88,-156 702.88,-176.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="675.88" y="-163.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SPre</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge14" class="edge">
+<ns0:title>Operation-&gt;SPre</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M306.84,-189.41C381.06,-184.77 567.01,-173.13 642.38,-168.41" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="642.83,-170.13 647.71,-168.08 642.61,-166.64 642.83,-170.13" />
+</ns0:g>
+
+<ns0:g id="edge17" class="edge">
+<ns0:title>Operation-&gt;ScalarTimesQuantumExpression</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M306.68,-197.32C321.46,-201.55 338.37,-208.64 350,-220.38 381.78,-252.45 352.01,-285.66 386,-315.38 388.6,-317.65 391.41,-319.68 394.37,-321.48" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="393.96,-323.26 399.19,-324.14 395.65,-320.19 393.96,-323.26" />
+</ns0:g>
+
+<ns0:g id="node25" class="node">
+<ns0:title>SuperOperatorTimesOperator</ns0:title>
+<ns0:g id="a_node25"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.super_operator_algebra.html#qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator" ns1:title="Application of a super-operator to an operator." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="755.5,-20.75 596.25,-20.75 596.25,0 755.5,0 755.5,-20.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="675.88" y="-7.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SuperOperatorTimesOperator</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge34" class="edge">
+<ns0:title>Operation-&gt;SuperOperatorTimesOperator</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M280.98,-180.63C294.73,-154.88 333.38,-89.57 386,-59.38 448.06,-23.76 529.14,-12.49 589.6,-9.57" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="590.08,-11.3 595,-9.33 589.93,-7.8 590.08,-11.3" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>Operator</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.Operator" ns1:title="Base class for all quantum operators." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="502.5,-88.75 443.75,-88.75 443.75,-68 502.5,-68 502.5,-88.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="473.12" y="-75.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Operator</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge33" class="edge">
+<ns0:title>Operator-&gt;SuperOperatorTimesOperator</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M499.05,-67.51C523.5,-57.11 561.99,-41.42 596.25,-30.38 604.56,-27.7 613.45,-25.14 622.15,-22.81" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="623.33,-24.31 627.72,-21.35 622.44,-20.93 623.33,-24.31" />
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>QuantumExpression-&gt;Operator</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M321.38,-228.57C331.85,-224.32 342.18,-218.45 350,-210.38 383.45,-175.84 351.94,-142.3 386,-108.38 399.69,-94.74 419.89,-87.29 437.29,-83.22" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="438.3,-84.8 442.82,-82.03 437.56,-81.37 438.3,-84.8" />
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>QuantumExpression-&gt;QuantumOperation</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M307.74,-228.63C321.12,-223.72 336.61,-217.42 350,-210.38 388.81,-189.97 430.29,-159.77 453.53,-141.98" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="454.99,-143.07 457.89,-138.63 452.86,-140.29 454.99,-143.07" />
+</ns0:g>
+
+<ns0:g id="node12" class="node">
+<ns0:title>QuantumSymbol</ns0:title>
+<ns0:g id="a_node12"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumSymbol" ns1:title="Symbolic element of an algebra." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="522,-306.75 424.25,-306.75 424.25,-286 522,-286 522,-306.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="473.12" y="-293.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuantumSymbol</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge9" class="edge">
+<ns0:title>QuantumExpression-&gt;QuantumSymbol</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M305.28,-250.2C327.38,-258.03 358.36,-268.56 386,-276.38 396.25,-279.27 407.27,-282.07 417.89,-284.61" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="418.08,-286.45 423.35,-285.9 418.88,-283.04 418.08,-286.45" />
+</ns0:g>
+
+<ns0:g id="node15" class="node">
+<ns0:title>SuperOperator</ns0:title>
+<ns0:g id="a_node15"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.super_operator_algebra.html#qalgebra.core.super_operator_algebra.SuperOperator" ns1:title="Base class for super-operators." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="516.38,-267.75 429.88,-267.75 429.88,-247 516.38,-247 516.38,-267.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="473.12" y="-254.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SuperOperator</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge24" class="edge">
+<ns0:title>QuantumExpression-&gt;SuperOperator</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M332.11,-244.56C361.01,-247.2 395.81,-250.39 423.49,-252.92" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="423.75,-254.7 428.89,-253.42 424.07,-251.22 423.75,-254.7" />
+</ns0:g>
+
+<ns0:g id="edge16" class="edge">
+<ns0:title>QuantumExpression-&gt;ScalarTimesQuantumExpression</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M287.82,-250.2C307.3,-266.73 347.01,-298.18 386,-315.38 392.47,-318.23 399.41,-320.71 406.43,-322.84" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="406.32,-324.64 411.61,-324.35 407.3,-321.28 406.32,-324.64" />
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>QuantumAdjoint</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumAdjoint" ns1:title="Base class for adjoints of quantum expressions." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="897.5,-135.75 802,-135.75 802,-115 897.5,-115 897.5,-135.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="849.75" y="-122.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuantumAdjoint</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node19" class="node">
+<ns0:title>SuperAdjoint</ns0:title>
+<ns0:g id="a_node19"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.super_operator_algebra.html#qalgebra.core.super_operator_algebra.SuperAdjoint" ns1:title="Adjoint of a super-operator." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="1051.88,-275.75 973.62,-275.75 973.62,-255 1051.88,-255 1051.88,-275.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="1012.75" y="-262.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SuperAdjoint</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge21" class="edge">
+<ns0:title>QuantumAdjoint-&gt;SuperAdjoint</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M871.73,-136.11C882.94,-142.26 896.73,-150.52 908,-159.38 943.99,-187.66 980.02,-227.77 998.68,-249.65" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="997.77,-251.28 1002.34,-253.96 1000.44,-249.02 997.77,-251.28" />
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>SingleQuantumOperation</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation" ns1:title="Base class for operations on a single quantum expression." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="745.38,-59.75 606.38,-59.75 606.38,-39 745.38,-39 745.38,-59.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="675.88" y="-46.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SingleQuantumOperation</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>SingleQuantumOperation-&gt;QuantumAdjoint</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M728.34,-60.16C737.54,-62.74 746.92,-65.8 755.5,-69.38 782.2,-80.5 810.33,-98.36 828.62,-110.91" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="828.24,-112.78 833.35,-114.19 830.24,-109.9 828.24,-112.78" />
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>QuantumDerivative</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumDerivative" ns1:title="Symbolic partial derivative." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="905.75,-67.75 793.75,-67.75 793.75,-47 905.75,-47 905.75,-67.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="849.75" y="-54.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuantumDerivative</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>SingleQuantumOperation-&gt;QuantumDerivative</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M745.79,-52.58C759.36,-53.21 773.51,-53.87 786.83,-54.49" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="787.46,-56.27 792.53,-54.76 787.62,-52.78 787.46,-56.27" />
+</ns0:g>
+
+<ns0:g id="node21" class="node">
+<ns0:title>SuperOperatorDerivative</ns0:title>
+<ns0:g id="a_node21"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.super_operator_algebra.html#qalgebra.core.super_operator_algebra.SuperOperatorDerivative" ns1:title="Symbolic partial derivative of a super-operator." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="1081.5,-144.75 944,-144.75 944,-124 1081.5,-124 1081.5,-144.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="1012.75" y="-131.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SuperOperatorDerivative</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge25" class="edge">
+<ns0:title>QuantumDerivative-&gt;SuperOperatorDerivative</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M873.48,-68.24C902.36,-82.06 952.23,-105.91 983.52,-120.87" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="983.19,-122.66 988.46,-123.23 984.7,-119.5 983.19,-122.66" />
+</ns0:g>
+
+<ns0:g id="edge20" class="edge">
+<ns0:title>QuantumOperation-&gt;SingleQuantumOperation</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M513.86,-116.53C528.86,-111.67 545.78,-105.24 560.25,-97.38 578.06,-87.69 578.04,-78.28 596.25,-69.38 601.85,-66.64 607.86,-64.25 613.98,-62.17" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="615.17,-63.62 619.39,-60.42 614.1,-60.29 615.17,-63.62" />
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>QuantumPlus</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumPlus" ns1:title="General implementation of the addition of quantum expressions." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="716.5,-98.75 635.25,-98.75 635.25,-78 716.5,-78 716.5,-98.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="675.88" y="-85.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuantumPlus</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge8" class="edge">
+<ns0:title>QuantumOperation-&gt;QuantumPlus</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M527.92,-116.92C559.37,-110.81 598.65,-103.18 628.68,-97.35" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="629.63,-98.95 634.2,-96.28 628.96,-95.51 629.63,-98.95" />
+</ns0:g>
+
+<ns0:g id="node13" class="node">
+<ns0:title>QuantumTimes</ns0:title>
+<ns0:g id="a_node13"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumTimes" ns1:title="General implementation of the product of quantum expressions." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="721.38,-137.75 630.38,-137.75 630.38,-117 721.38,-117 721.38,-137.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="675.88" y="-124.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuantumTimes</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge10" class="edge">
+<ns0:title>QuantumOperation-&gt;QuantumTimes</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M527.92,-127.38C557.62,-127.38 594.3,-127.38 623.58,-127.38" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="624.34,-129.13 629.34,-127.38 624.34,-125.63 624.34,-129.13" />
+</ns0:g>
+
+<ns0:g id="node22" class="node">
+<ns0:title>SuperOperatorPlus</ns0:title>
+<ns0:g id="a_node22"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.super_operator_algebra.html#qalgebra.core.super_operator_algebra.SuperOperatorPlus" ns1:title="A sum of super-operators." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="903.12,-188.75 796.38,-188.75 796.38,-168 903.12,-168 903.12,-188.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="849.75" y="-175.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SuperOperatorPlus</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge27" class="edge">
+<ns0:title>QuantumPlus-&gt;SuperOperatorPlus</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M716.85,-94.21C729.75,-97.2 743.75,-101.69 755.5,-108.38 775.17,-119.56 773.63,-130.49 791.5,-144.38 801.05,-151.8 812.36,-158.83 822.39,-164.55" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="821.93,-166.31 827.15,-167.22 823.64,-163.25 821.93,-166.31" />
+</ns0:g>
+
+<ns0:g id="node23" class="node">
+<ns0:title>SuperOperatorSymbol</ns0:title>
+<ns0:g id="a_node23"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.super_operator_algebra.html#qalgebra.core.super_operator_algebra.SuperOperatorSymbol" ns1:title="Symbolic super-operator." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="737.5,-405.75 614.25,-405.75 614.25,-385 737.5,-385 737.5,-405.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="675.88" y="-392.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SuperOperatorSymbol</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge29" class="edge">
+<ns0:title>QuantumSymbol-&gt;SuperOperatorSymbol</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M522.41,-300.92C535.54,-303.86 549.18,-308.64 560.25,-316.38 584.2,-333.1 572.88,-353.84 596.25,-371.38 602.05,-375.72 608.64,-379.29 615.48,-382.22" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="615.28,-384.02 620.57,-384.25 616.57,-380.77 615.28,-384.02" />
+</ns0:g>
+
+<ns0:g id="node24" class="node">
+<ns0:title>SuperOperatorTimes</ns0:title>
+<ns0:g id="a_node24"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.super_operator_algebra.html#qalgebra.core.super_operator_algebra.SuperOperatorTimes" ns1:title="Product of super-operators." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="908,-234.75 791.5,-234.75 791.5,-214 908,-214 908,-234.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="849.75" y="-221.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SuperOperatorTimes</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge31" class="edge">
+<ns0:title>QuantumTimes-&gt;SuperOperatorTimes</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M721.6,-133.1C733.33,-136.06 745.49,-140.56 755.5,-147.38 778.13,-162.79 770.45,-179.87 791.5,-197.38 797.83,-202.64 805.36,-207.13 812.84,-210.86" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="812.58,-212.67 817.85,-213.23 814.08,-209.51 812.58,-212.67" />
+</ns0:g>
+
+<ns0:g id="edge11" class="edge">
+<ns0:title>SuperOperator-&gt;SPost</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M515.72,-246.6C553.35,-236.85 607.98,-222.7 642.46,-213.77" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="643.52,-215.31 647.92,-212.36 642.64,-211.92 643.52,-215.31" />
+</ns0:g>
+
+<ns0:g id="edge13" class="edge">
+<ns0:title>SuperOperator-&gt;SPre</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M489.22,-246.73C511.61,-231.39 555.38,-203.07 596.25,-186.38 610.97,-180.36 627.99,-175.76 642.43,-172.5" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="643.19,-174.13 647.7,-171.35 642.44,-170.71 643.19,-174.13" />
+</ns0:g>
+
+<ns0:g id="node18" class="node">
+<ns0:title>ScalarTimesSuperOperator</ns0:title>
+<ns0:g id="a_node18"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.super_operator_algebra.html#qalgebra.core.super_operator_algebra.ScalarTimesSuperOperator" ns1:title="Product of a {class}`.Scalar` and a {class}`.SuperOperator`." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="749.12,-444.75 602.62,-444.75 602.62,-424 749.12,-424 749.12,-444.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="675.88" y="-431.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">ScalarTimesSuperOperator</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge18" class="edge">
+<ns0:title>SuperOperator-&gt;ScalarTimesSuperOperator</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M516.6,-258.32C532.12,-260.76 548.69,-266.14 560.25,-277.38 605.4,-321.25 551.56,-370.03 596.25,-414.38 598.45,-416.55 600.85,-418.51 603.39,-420.26" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="603,-422.06 608.18,-423.17 604.82,-419.08 603,-422.06" />
+</ns0:g>
+
+<ns0:g id="edge22" class="edge">
+<ns0:title>SuperOperator-&gt;SuperAdjoint</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M516.67,-260.67C531.5,-263.45 547.58,-268.45 560.25,-277.38 584.44,-294.42 570.28,-319.2 596.25,-333.38 717.86,-399.77 775.23,-373.01 908,-333.38 942.81,-322.98 976.8,-296.76 995.93,-280.08" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="997.32,-281.19 999.9,-276.56 995,-278.57 997.32,-281.19" />
+</ns0:g>
+
+<ns0:g id="edge26" class="edge">
+<ns0:title>SuperOperator-&gt;SuperOperatorDerivative</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M516.66,-268.12C598.5,-286.31 781,-314.68 908,-243.38 949.55,-220.05 984.55,-174.64 1001.25,-150.45" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="1003.12,-150.81 1004.48,-145.69 1000.23,-148.84 1003.12,-150.81" />
+</ns0:g>
+
+<ns0:g id="edge28" class="edge">
+<ns0:title>SuperOperator-&gt;SuperOperatorPlus</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M516.6,-257.21C572.58,-255.92 673.54,-249.84 755.5,-224.38 772.78,-219.01 775.31,-213.46 791.5,-205.38 800.53,-200.86 810.46,-196.11 819.47,-191.88" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="820.77,-193.2 824.55,-189.49 819.28,-190.03 820.77,-193.2" />
+</ns0:g>
+
+<ns0:g id="edge30" class="edge">
+<ns0:title>SuperOperator-&gt;SuperOperatorSymbol</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M516.87,-259.14C532.06,-261.72 548.33,-266.99 560.25,-277.38 593.98,-306.76 563.54,-340.86 596.25,-371.38 600.79,-375.61 606.06,-379.1 611.67,-381.97" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="611.44,-383.79 616.71,-384.33 612.92,-380.62 611.44,-383.79" />
+</ns0:g>
+
+<ns0:g id="edge32" class="edge">
+<ns0:title>SuperOperator-&gt;SuperOperatorTimes</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M516.45,-261.8C571.85,-266.59 671.73,-271.76 755.5,-257.38 777.55,-253.59 801.31,-245.11 819.32,-237.7" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="820.57,-239.07 824.5,-235.52 819.22,-235.84 820.57,-239.07" />
+</ns0:g>
+
+<ns0:g id="edge19" class="edge">
+<ns0:title>ScalarTimesQuantumExpression-&gt;ScalarTimesSuperOperator</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M487.57,-346.2C509.21,-363.11 553.67,-395.78 596.25,-414.38 602.7,-417.19 609.64,-419.67 616.61,-421.84" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="616.46,-423.62 621.75,-423.37 617.46,-420.27 616.46,-423.62" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

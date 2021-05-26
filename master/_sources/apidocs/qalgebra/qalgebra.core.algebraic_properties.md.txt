@@ -1,0 +1,9 @@
+# {py:mod}`qalgebra.core.algebraic_properties`
+
+```{py:module} qalgebra.core.algebraic_properties
+```
+
+```{autodoc2-docstring} qalgebra.core.algebraic_properties
+:parser: myst
+:allowtitles:
+```

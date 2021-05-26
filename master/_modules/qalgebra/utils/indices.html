@@ -1,140 +1,85 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../../">
 <head>
-  <meta charset="utf-8">
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <title>qalgebra.utils.indices &mdash; QAlgebra 0.2.0+dev (84ee789) documentation</title>
-  
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>qalgebra.utils.indices &mdash; QAlgebra 0.2.0+dev (3ce70b3) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../../_static/mycss.css" type="text/css" />
 
   
-  <link rel="stylesheet" href="../../../_static/css/theme.css" type="text/css" />
-  <link rel="stylesheet" href="../../../_static/pygments.css" type="text/css" />
-  <link rel="stylesheet" href="../../../_static/copybutton.css" type="text/css" />
-  <link rel="stylesheet" href="../../../_static/mycss.css" type="text/css" />
-
-  
-  
-  
-  
-
-  
-  <!--[if lt IE 9]>
-    <script src="../../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
-  
-    
-      <script type="text/javascript" id="documentation_options" data-url_root="../../../" src="../../../_static/documentation_options.js"></script>
-        <script src="../../../_static/jquery.js"></script>
-        <script src="../../../_static/underscore.js"></script>
-        <script src="../../../_static/doctools.js"></script>
-        <script src="../../../_static/clipboard.min.js"></script>
-        <script src="../../../_static/copybutton.js"></script>
-        <script src="../../../_static/doctr-versions-menu.js"></script>
-        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-        <script async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js"></script>
-        <script type="text/x-mathjax-config">MathJax.Hub.Config({"extensions": ["tex2jax.js"], "jax": ["input/TeX", "output/SVG"], "TeX": {"extensions": ["AMSmath.js", "AMSsymbols.js"], "Macros": {"tr": ["{\\operatorname{tr}}", 0], "Tr": ["{\\operatorname{tr}}", 0], "diag": ["{\\operatorname{diag}}", 0], "abs": ["{\\operatorname{abs}}", 0], "pop": ["{\\operatorname{pop}}", 0], "SLH": ["{\\operatorname{SLH}}", 0], "aux": ["{\\text{aux}}", 0], "opt": ["{\\text{opt}}", 0], "tgt": ["{\\text{tgt}}", 0], "init": ["{\\text{init}}", 0], "lab": ["{\\text{lab}}", 0], "rwa": ["{\\text{rwa}}", 0], "fwhm": ["{\\text{fwhm}}", 0], "bra": ["{\\langle#1\\vert}", 1], "ket": ["{\\vert#1\\rangle}", 1], "Bra": ["{\\left\\langle#1\\right\\vert}", 1], "Braket": ["{\\left\\langle #1\\vphantom{#2} \\mid #2\\vphantom{#1}\\right\\rangle}", 2], "Ket": ["{\\left\\vert#1\\right\\rangle}", 1], "mat": ["{\\mathbf{#1}}", 1], "op": ["{\\hat{#1}}", 1], "Op": ["{\\hat{#1}}", 1], "dd": ["{\\,\\text{d}}", 0], "daggered": ["{^{\\dagger}}", 0], "transposed": ["{^{\\text{T}}}", 0], "Liouville": ["{\\mathcal{L}}", 0], "DynMap": ["{\\mathcal{E}}", 0], "identity": ["{\\mathbf{1}}", 0], "Norm": ["{\\lVert#1\\rVert}", 1], "Abs": ["{\\left\\vert#1\\right\\vert}", 1], "avg": ["{\\langle#1\\rangle}", 1], "Avg": ["{\\left\\langle#1\\right\\rangle}", 1], "AbsSq": ["{\\left\\vert#1\\right\\vert^2}", 1], "Re": ["{\\operatorname{Re}}", 0], "Im": ["{\\operatorname{Im}}", 0], "Real": ["{\\mathbb{R}}", 0], "Complex": ["{\\mathbb{C}}", 0], "Integer": ["{\\mathbb{N}}", 0]}}, "tex2jax": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "ignoreClass": "document", "processClass": "math|output_area"}})</script>
-    
-    <script type="text/javascript" src="../../../_static/js/theme.js"></script>
-
-    
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=4f6a3e49"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/docs-versions-menu.js?v=2187e224"></script>
+    <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
 </head>
 
-<body class="wy-body-for-nav">
-
-   
+<body class="wy-body-for-nav"> 
   <div class="wy-grid-for-nav">
-    
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
-          
+  <a href="../../../index.html" class="icon icon-home">
+    QAlgebra
+  </a>
 
-          
-            <a href="../../../index.html" class="icon icon-home" alt="Documentation Home"> QAlgebra
-          
-
-          
-          </a>
-
-          
-            
-            
-              <div class="version">
-                0.2.0+dev
-              </div>
-            
-          
-
-          
+  <div class="version">
+    v0.2.0+dev
+  </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" />
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
-
-          
-        </div>
-
-        
-        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
-          
-            
-            
-              
-            
-            
-              <p class="caption"><span class="caption-text">Getting Started</span></p>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../readme.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../readme.html#development">Development</a></li>
 </ul>
-<p class="caption"><span class="caption-text">Quantum Algebra</span></p>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../symbolic_algebra.html">Symbolic Algebra</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../printing.html">The Printing System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../library_structure.html">Library Structure</a></li>
 </ul>
-<p class="caption"><span class="caption-text">Development</span></p>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../contributing.html">Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../authors.html">Credits</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html">History</a></li>
-</ul>
-<p class="caption"><span class="caption-text">Reference</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../library_structure.html">Library Structure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../API/qalgebra.html">API of the QAlgebra package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Changelog</a></li>
 </ul>
 
-            
-          
         </div>
-        
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-
-      
-      <nav class="wy-nav-top" aria-label="top navigation">
-        
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="../../../index.html">QAlgebra</a>
-        
       </nav>
 
-
       <div class="wy-nav-content">
-        
         <div class="rst-content">
-        
           
 
 
@@ -181,133 +126,236 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-            
+             
   <h1>Source code for qalgebra.utils.indices</h1><div class="highlight"><pre>
-<span></span><span class="kn">import</span> <span class="nn">re</span>
-<span class="kn">from</span> <span class="nn">abc</span> <span class="kn">import</span> <span class="n">ABCMeta</span><span class="p">,</span> <span class="n">abstractmethod</span>
+<span></span><span class="sd">"""Symbolic indices, labels, and index ranges for indexed sums."""</span>
 
-<span class="kn">import</span> <span class="nn">attr</span>
-<span class="kn">import</span> <span class="nn">sympy</span>
-<span class="kn">from</span> <span class="nn">sympy</span> <span class="kn">import</span> <span class="n">Piecewise</span>
-<span class="kn">from</span> <span class="nn">sympy.core.cache</span> <span class="kn">import</span> <span class="n">cacheit</span> <span class="k">as</span> <span class="n">sympy_cacheit</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABCMeta</span><span class="p">,</span> <span class="n">abstractmethod</span>
 
-<span class="kn">from</span> <span class="nn">._attrs</span> <span class="kn">import</span> <span class="n">immutable_attribs</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">attr</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Piecewise</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sympy.core.cache</span><span class="w"> </span><span class="kn">import</span> <span class="n">cacheit</span> <span class="k">as</span> <span class="n">sympy_cacheit</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">IndexValueError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._attrs</span><span class="w"> </span><span class="kn">import</span> <span class="n">immutable_attribs</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;IdxSym&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;IntIndex&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;FockIndex&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;StrLabel&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;FockLabel&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;SpinIndex&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;IndexOverList&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;IndexOverRange&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;IndexOverFockSpace&#39;</span><span class="p">,</span>
+    <span class="s1">'IdxSym'</span><span class="p">,</span>
+    <span class="s1">'IntIndex'</span><span class="p">,</span>
+    <span class="s1">'FockIndex'</span><span class="p">,</span>
+    <span class="s1">'StrLabel'</span><span class="p">,</span>
+    <span class="s1">'FockLabel'</span><span class="p">,</span>
+    <span class="s1">'SpinIndex'</span><span class="p">,</span>
+    <span class="s1">'IndexOverList'</span><span class="p">,</span>
+    <span class="s1">'IndexOverRange'</span><span class="p">,</span>
+    <span class="s1">'IndexOverFockSpace'</span><span class="p">,</span>
 <span class="p">]</span>
 
 <span class="n">__private__</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;yield_from_ranges&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;SymbolicLabelBase&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;IndexRangeBase&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;product&#39;</span><span class="p">,</span>
+    <span class="s1">'yield_from_ranges'</span><span class="p">,</span>
+    <span class="s1">'SymbolicLabelBase'</span><span class="p">,</span>
+    <span class="s1">'IndexRangeBase'</span><span class="p">,</span>
+    <span class="s1">'product'</span><span class="p">,</span>
 <span class="p">]</span>
 
 
 <span class="c1"># support routines</span>
 
 
-<span class="k">def</span> <span class="nf">_merge_dicts</span><span class="p">(</span><span class="o">*</span><span class="n">dicts</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Given any number of dicts, shallow copy and merge into a new dict&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_merge_dicts</span><span class="p">(</span><span class="o">*</span><span class="n">dicts</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Given any number of dicts, shallow copy and merge into a new dict."""</span>
     <span class="n">result</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">dictionary</span> <span class="ow">in</span> <span class="n">dicts</span><span class="p">:</span>
         <span class="n">result</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">dictionary</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">result</span>
 
 
-<div class="viewcode-block" id="product"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.product">[docs]</a><span class="k">def</span> <span class="nf">product</span><span class="p">(</span><span class="o">*</span><span class="n">generators</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Cartesian product akin to :func:`itertools.product`, but accepting</span>
-<span class="sd">    generator functions</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">product</span><span class="p">(</span><span class="o">*</span><span class="n">generators</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Cartesian product that accepts generator functions.</span>
 
-<span class="sd">    Unlike :func:`itertools.product` this function does not convert the input</span>
+<span class="sd">    Unlike {func}`itertools.product`, this function does not convert the input</span>
 <span class="sd">    iterables into tuples. Thus, it can handle large or infinite inputs. As a</span>
-<span class="sd">    drawback, however, it only works with &quot;restartable&quot; iterables (something</span>
-<span class="sd">    that :func:`iter` can repeatably turn into an iterator, or a generator</span>
-<span class="sd">    function (but not the generator iterator that is returned by that</span>
-<span class="sd">    generator function)</span>
+<span class="sd">    drawback, however, it only works with "restartable" iterables: something</span>
+<span class="sd">    that {func}`iter` can repeatedly turn into an iterator, or a generator</span>
+<span class="sd">    function (but not the generator iterator that is returned by that generator</span>
+<span class="sd">    function).</span>
 
-<span class="sd">    Args:</span>
-<span class="sd">        generators: list of restartable iterators or generator functions</span>
-<span class="sd">        repeat: number of times `generators` should be repeated</span>
+<span class="sd">    Arguments:</span>
 
-<span class="sd">    Adapted from https://stackoverflow.com/q/12093364/</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    - `generators`: Restartable iterables or generator functions</span>
+<span class="sd">    - `repeat`: Number of times `generators` should be repeated</span>
+
+<span class="sd">    Adapted from &lt;https://stackoverflow.com/q/12093364/&gt;.</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">generators</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">yield</span> <span class="p">()</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">generators</span> <span class="o">=</span> <span class="n">generators</span> <span class="o">*</span> <span class="n">repeat</span>
         <span class="n">it</span> <span class="o">=</span> <span class="n">generators</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">it</span><span class="p">()</span> <span class="k">if</span> <span class="n">callable</span><span class="p">(</span><span class="n">it</span><span class="p">)</span> <span class="k">else</span> <span class="nb">iter</span><span class="p">(</span><span class="n">it</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">it</span><span class="p">()</span> <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">it</span><span class="p">)</span> <span class="k">else</span> <span class="nb">iter</span><span class="p">(</span><span class="n">it</span><span class="p">):</span>
             <span class="k">for</span> <span class="n">items</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span><span class="o">*</span><span class="n">generators</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>
-                <span class="k">yield</span> <span class="p">(</span><span class="n">item</span><span class="p">,)</span> <span class="o">+</span> <span class="n">items</span></div>
+                <span class="k">yield</span> <span class="p">(</span><span class="n">item</span><span class="p">,)</span> <span class="o">+</span> <span class="n">items</span>
 
 
-<div class="viewcode-block" id="yield_from_ranges"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.yield_from_ranges">[docs]</a><span class="k">def</span> <span class="nf">yield_from_ranges</span><span class="p">(</span><span class="n">ranges</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">yield_from_ranges</span><span class="p">(</span><span class="n">ranges</span><span class="p">):</span>
     <span class="n">range_iters</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">index_range</span> <span class="ow">in</span> <span class="n">ranges</span><span class="p">:</span>
-        <span class="k">assert</span> <span class="n">callable</span><span class="p">(</span><span class="n">index_range</span><span class="o">.</span><span class="n">iter</span><span class="p">)</span>
-        <span class="c1"># index_range.iter must be a generator (so that it&#39;s restartable),</span>
+        <span class="k">assert</span> <span class="nb">callable</span><span class="p">(</span><span class="n">index_range</span><span class="o">.</span><span class="n">iter</span><span class="p">)</span>
+        <span class="c1"># index_range.iter must be a generator (so that it's restartable),</span>
         <span class="c1"># *not* an iterator, which would be index_range.iter()</span>
         <span class="n">range_iters</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">index_range</span><span class="o">.</span><span class="n">iter</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">dicts</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span><span class="o">*</span><span class="n">range_iters</span><span class="p">):</span>
-        <span class="k">yield</span> <span class="n">_merge_dicts</span><span class="p">(</span><span class="o">*</span><span class="n">dicts</span><span class="p">)</span></div>
+        <span class="k">yield</span> <span class="n">_merge_dicts</span><span class="p">(</span><span class="o">*</span><span class="n">dicts</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="IdxSym"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IdxSym">[docs]</a><span class="k">class</span> <span class="nc">IdxSym</span><span class="p">(</span><span class="n">sympy</span><span class="o">.</span><span class="n">Symbol</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Index symbol in an indexed sum or product.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_int_value</span><span class="p">(</span><span class="n">expr</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert the SymPy expression `expr` to an `int`.</span>
 
-<span class="sd">    Args:</span>
-<span class="sd">        name (str): The label for the symbol. It must be a simple Latin or</span>
-<span class="sd">            Greek letter, possibly with a subscript, e.g. ``&#39;i&#39;``, ``&#39;mu&#39;``,</span>
-<span class="sd">            ``&#39;gamma_A&#39;``</span>
-<span class="sd">        primed (int): Number of prime marks (&#39;) associated with the symbol</span>
+<span class="sd">    Raises a `ValueError` if `expr` is not an integer, or if it has no known</span>
+<span class="sd">    value, e.g. because it contains a symbol. A floating point number may</span>
+<span class="sd">    deviate from an integer by a rounding error.</span>
+<span class="sd">    """</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">expr</span><span class="o">.</span><span class="n">is_integer</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+        <span class="n">int_val</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
+        <span class="n">is_int</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">expr</span> <span class="o">-</span> <span class="n">int_val</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">1e-10</span>
+    <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>  <span class="c1"># symbolic, complex, or infinite</span>
+        <span class="n">is_int</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_int</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"index must evaluate to an integer, not </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="n">expr</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">int_val</span>
 
-<span class="sd">    Notes:</span>
 
-<span class="sd">        The symbol can be used in arbitrary algebraic (sympy) expressions::</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_subs</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Apply the substitutions in `var_map` to the SymPy object `expr`.</span>
 
-<span class="sd">            &gt;&gt;&gt; sympy.sqrt(IdxSym(&#39;n&#39;) + 1)</span>
-<span class="sd">            sqrt(n + 1)</span>
+<span class="sd">    Unlike in `expr.subs(var_map)`, the substitutions are simultaneous: no</span>
+<span class="sd">    entry applies to the replacement in another entry. Any key in `var_map`</span>
+<span class="sd">    that is not a SymPy object is ignored.</span>
+<span class="sd">    """</span>
+    <span class="n">var_map</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="ow">in</span> <span class="n">var_map</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">sympy</span><span class="o">.</span><span class="n">Basic</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_has_chained_entries</span><span class="p">(</span><span class="n">var_map</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">expr</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">var_map</span><span class="p">)</span>
+    <span class="c1"># The option `simultaneous=True` of `subs` gives wrong results for</span>
+    <span class="c1"># derivatives, and fails for some types. We get the semantics of a normal</span>
+    <span class="c1"># `subs` by going through a unique symbol for each key</span>
+    <span class="n">placeholders</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">_placeholder</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">var_map</span><span class="p">}</span>
+    <span class="k">return</span> <span class="n">expr</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">placeholders</span><span class="p">)</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span>
+        <span class="p">{</span><span class="n">placeholders</span><span class="p">[</span><span class="n">key</span><span class="p">]:</span> <span class="n">val</span> <span class="k">for</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">val</span><span class="p">)</span> <span class="ow">in</span> <span class="n">var_map</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="p">)</span>
 
-<span class="sd">        By default, the symbol is assumed to represent an integer. If this is</span>
-<span class="sd">        not the case, you can instantiate explicitly as a non-integer::</span>
 
-<span class="sd">            &gt;&gt;&gt; IdxSym(&#39;i&#39;).is_integer</span>
-<span class="sd">            True</span>
-<span class="sd">            &gt;&gt;&gt; IdxSym(&#39;i&#39;, integer=False).is_integer</span>
-<span class="sd">            False</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_placeholder</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A unique symbol that can take the place of `key` in an expression"""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">sympy</span><span class="o">.</span><span class="n">Symbol</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">sympy</span><span class="o">.</span><span class="n">Dummy</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">key</span><span class="o">.</span><span class="n">assumptions0</span><span class="p">)</span>
+    <span class="n">dummy</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">Dummy</span><span class="p">(</span><span class="n">commutative</span><span class="o">=</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">is_commutative</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">False</span><span class="p">))</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">sympy</span><span class="o">.</span><span class="n">IndexedBase</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">sympy</span><span class="o">.</span><span class="n">IndexedBase</span><span class="p">(</span><span class="n">dummy</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">key</span><span class="o">.</span><span class="n">is_Matrix</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">sympy</span><span class="o">.</span><span class="n">MatrixSymbol</span><span class="p">(</span><span class="n">dummy</span><span class="p">,</span> <span class="o">*</span><span class="n">key</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">dummy</span>
 
-<span class="sd">        You may also declare the symbol as positive::</span>
 
-<span class="sd">            &gt;&gt;&gt; IdxSym(&#39;i&#39;).is_positive</span>
-<span class="sd">            &gt;&gt;&gt; IdxSym(&#39;i&#39;, positive=True).is_positive</span>
-<span class="sd">            True</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_has_chained_entries</span><span class="p">(</span><span class="n">var_map</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Whether any key in `var_map` might occur in the value for another key"""</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">var_map</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">var_map</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">free_symbols</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># e.g., a number</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">for</span> <span class="n">other_key</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">var_map</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">val_symbols</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="s1">'free_symbols'</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="o">!=</span> <span class="n">other_key</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">key</span><span class="o">.</span><span class="n">free_symbols</span><span class="o">.</span><span class="n">isdisjoint</span><span class="p">(</span>
+                <span class="n">val_symbols</span>
+            <span class="p">):</span>
+                <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="kc">False</span>
 
-<span class="sd">        The `primed` parameter is used to automatically create distinguishable</span>
-<span class="sd">        indices in products of sums, or more generally if the same index occurs</span>
-<span class="sd">        in an expression with potentially differnt values::</span>
 
-<span class="sd">            &gt;&gt;&gt; ascii(IdxSym(&#39;i&#39;, primed=2))</span>
-<span class="sd">            &quot;i&#39;&#39;&quot;</span>
-<span class="sd">            &gt;&gt;&gt; IdxSym(&#39;i&#39;) == IdxSym(&#39;i&#39;, primed=1)</span>
-<span class="sd">            False</span>
+<div class="viewcode-block" id="IdxSym">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IdxSym">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">IdxSym</span><span class="p">(</span><span class="n">sympy</span><span class="o">.</span><span class="n">Symbol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Index symbol in an indexed sum or product.</span>
 
-<span class="sd">        It should not be used when creating indices &quot;by hand&quot;</span>
+<span class="sd">    Arguments:</span>
+
+<span class="sd">    - `name`: The label (`str`) for the symbol. It must be a simple Latin or</span>
+<span class="sd">      Greek letter, possibly with a subscript, e.g. `'i'`, `'mu'`, `'gamma_A'`.</span>
+<span class="sd">    - `primed`: Number of prime marks (') associated with the symbol</span>
+<span class="sd">    - `kwargs`: All further keyword arguments are SymPy assumptions about the</span>
+<span class="sd">      symbol</span>
+
+<span class="sd">    The symbol can be used in arbitrary algebraic (SymPy) expressions:</span>
+
+<span class="sd">    ```python</span>
+<span class="sd">    &gt;&gt;&gt; sympy.sqrt(IdxSym('n') + 1)</span>
+<span class="sd">    sqrt(n + 1)</span>
+
+<span class="sd">    ```</span>
+
+<span class="sd">    By default, the symbol is assumed to represent an integer. For an index</span>
+<span class="sd">    that may also take other values, such as 1/2 or a complex number, remove</span>
+<span class="sd">    that assumption with `integer=None`:</span>
+
+<span class="sd">    ```python</span>
+<span class="sd">    &gt;&gt;&gt; IdxSym('i').is_integer</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; IdxSym('i', integer=None).is_integer is None</span>
+<span class="sd">    True</span>
+
+<span class="sd">    ```</span>
+
+<span class="sd">    Expressions with the symbol are simplified according to its assumptions.</span>
+<span class="sd">    For example, the complex conjugate of an integer is the integer itself:</span>
+
+<span class="sd">    ```python</span>
+<span class="sd">    &gt;&gt;&gt; sympy.conjugate(IdxSym('i'))</span>
+<span class="sd">    i</span>
+<span class="sd">    &gt;&gt;&gt; sympy.conjugate(IdxSym('i', integer=None))</span>
+<span class="sd">    conjugate(i)</span>
+
+<span class="sd">    ```</span>
+
+<span class="sd">    Thus, all values of the index must be compatible with the assumptions, see</span>
+<span class="sd">    {class}`.IndexOverList`. In particular, `integer=False` declares that the</span>
+<span class="sd">    index is never an integer. It is wrong for an index that takes both integer</span>
+<span class="sd">    and other values.</span>
+
+<span class="sd">    You may also declare the symbol as positive:</span>
+
+<span class="sd">    ```python</span>
+<span class="sd">    &gt;&gt;&gt; IdxSym('i').is_positive</span>
+<span class="sd">    &gt;&gt;&gt; IdxSym('i', positive=True).is_positive</span>
+<span class="sd">    True</span>
+
+<span class="sd">    ```</span>
+
+<span class="sd">    The `primed` parameter is used to automatically create distinguishable</span>
+<span class="sd">    indices in products of sums, or more generally if the same index occurs in</span>
+<span class="sd">    an expression with potentially different values:</span>
+
+<span class="sd">    ```python</span>
+<span class="sd">    &gt;&gt;&gt; ascii(IdxSym('i', primed=2))</span>
+<span class="sd">    "i''"</span>
+<span class="sd">    &gt;&gt;&gt; IdxSym('i') == IdxSym('i', primed=1)</span>
+<span class="sd">    False</span>
+
+<span class="sd">    ```</span>
+
+<span class="sd">    It should not be used when creating indices "by hand".</span>
 
 <span class="sd">    Raises:</span>
-<span class="sd">        ValueError: if `name` is not a simple symbol label, or if primed &lt; 0</span>
-<span class="sd">        TypeError: if `name` is not a string</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+
+<span class="sd">    - {exc}`ValueError`: if `name` is not a simple symbol label, or if</span>
+<span class="sd">      `primed &lt; 0`</span>
+<span class="sd">    - {exc}`TypeError`: if `name` is not a string</span>
+<span class="sd">    """</span>
 
     <span class="n">is_finite</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">is_Symbol</span> <span class="o">=</span> <span class="kc">True</span>
@@ -315,396 +363,680 @@
     <span class="n">is_Atom</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">_diff_wrt</span> <span class="o">=</span> <span class="kc">True</span>
 
-    <span class="n">_rx_name</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s1">&#39;^[A-Za-z]+(_[A-Za-z0-9().,+-]+)?$&#39;</span><span class="p">)</span>
+    <span class="n">_rx_name</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s1">'^[A-Za-z]+(_[A-Za-z0-9().,+-]+)?$'</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">__new_stage2__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">primed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">__new_stage2__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">primed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="c1"># remove: start, stop, points</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_rx_name</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;name &#39;</span><span class="si">%s</span><span class="s2">&#39; does not match pattern &#39;</span><span class="si">%s</span><span class="s2">&#39;&quot;</span>
+                <span class="s2">"name '</span><span class="si">%s</span><span class="s2">' does not match pattern '</span><span class="si">%s</span><span class="s2">'"</span>
                 <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_rx_name</span><span class="o">.</span><span class="n">pattern</span><span class="p">)</span>
             <span class="p">)</span>
         <span class="n">primed</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">primed</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">primed</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;`primed` must be an integer &gt;= 0&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="s1">&#39;integer&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-            <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;integer&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"`primed` must be an integer &gt;= 0"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s1">'integer'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="s1">'integer'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="n">obj</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__xnew__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="n">obj</span><span class="o">.</span><span class="n">params</span> <span class="o">=</span> <span class="p">(</span><span class="n">primed</span><span class="p">,)</span>
         <span class="n">obj</span><span class="o">.</span><span class="n">_primed</span> <span class="o">=</span> <span class="n">primed</span>
         <span class="k">return</span> <span class="n">obj</span>
 
-    <span class="k">def</span> <span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">primed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">primed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="n">obj</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">__xnew_cached_</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">primed</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">obj</span>
 
     <span class="n">__xnew__</span> <span class="o">=</span> <span class="nb">staticmethod</span><span class="p">(</span><span class="n">__new_stage2__</span><span class="p">)</span>
     <span class="n">__xnew_cached_</span> <span class="o">=</span> <span class="nb">staticmethod</span><span class="p">(</span><span class="n">sympy_cacheit</span><span class="p">(</span><span class="n">__new_stage2__</span><span class="p">))</span>
 
-    <span class="k">def</span> <span class="nf">_hashable_content</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_hashable_content</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="p">(</span><span class="n">sympy</span><span class="o">.</span><span class="n">Symbol</span><span class="o">.</span><span class="n">_hashable_content</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">)</span>
 
+<div class="viewcode-block" id="IdxSym.sort_key">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IdxSym.sort_key">[docs]</a>
+    <span class="nd">@sympy_cacheit</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sort_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Key for the canonical order of SymPy expressions.</span>
+
+<span class="sd">        Extends the key of a {class}`~sympy.core.symbol.Symbol` so that indices</span>
+<span class="sd">        with the same name are ordered by the number of prime marks.</span>
+<span class="sd">        """</span>
+        <span class="n">cls_key</span><span class="p">,</span> <span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">args</span><span class="p">),</span> <span class="n">exp_key</span><span class="p">,</span> <span class="n">coeff</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">sort_key</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">cls_key</span><span class="p">,</span> <span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">args</span> <span class="o">+</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_primed</span><span class="p">,)),</span> <span class="n">exp_key</span><span class="p">,</span> <span class="n">coeff</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__getnewargs_ex__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># SymPy uses this for copying and pickling</span>
+        <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__getnewargs_ex__</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">args</span><span class="p">,</span> <span class="p">{</span><span class="o">**</span><span class="n">kwargs</span><span class="p">,</span> <span class="s1">'primed'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_primed</span><span class="p">}</span>
+
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">primed</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">primed</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Number of prime marks associated with the symbol."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_primed</span>
 
-<div class="viewcode-block" id="IdxSym.incr_primed"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IdxSym.incr_primed">[docs]</a>    <span class="k">def</span> <span class="nf">incr_primed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">incr</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Return a copy of the index with an incremented :attr:`primed`&quot;&quot;&quot;</span>
+<div class="viewcode-block" id="IdxSym.incr_primed">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IdxSym.incr_primed">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">incr_primed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">incr</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return a copy of the index with `primed` incremented by `incr`."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
             <span class="n">primed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_primed</span> <span class="o">+</span> <span class="n">incr</span><span class="p">,</span>
-            <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">_assumptions</span><span class="o">.</span><span class="n">generator</span>
+            <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">_assumptions_orig</span><span class="p">,</span>
         <span class="p">)</span></div>
 
+
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">prime</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;equivalent to :meth:`incr_primed` with ``incr=1``&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">prime</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Copy of the index with one additional prime mark.</span>
+
+<span class="sd">        This is equivalent to {meth}`.IdxSym.incr_primed` with `incr=1`.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">incr_primed</span><span class="p">(</span><span class="n">incr</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">_sympystr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">printer</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">printer</span><span class="o">.</span><span class="n">_print_Symbol</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;&#39;&quot;</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">primed</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_sympystr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">printer</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">printer</span><span class="o">.</span><span class="n">_print_Symbol</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"'"</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">primed</span>
 
-    <span class="k">def</span> <span class="nf">_sympyrepr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">printer</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_sympyrepr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">printer</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
         <span class="n">res</span> <span class="o">=</span> <span class="n">printer</span><span class="o">.</span><span class="n">_print_Symbol</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">primed</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">res</span> <span class="o">=</span> <span class="n">res</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;, primed=</span><span class="si">%d</span><span class="s2">)&quot;</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">primed</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">res</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="s2">", primed=</span><span class="si">%d</span><span class="s2">)"</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">primed</span>
         <span class="k">return</span> <span class="n">res</span>
 
-    <span class="k">def</span> <span class="nf">_pretty</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">printer</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_pretty</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">printer</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
         <span class="n">res</span> <span class="o">=</span> <span class="n">printer</span><span class="o">.</span><span class="n">_print_Symbol</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">res</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span>
-            <span class="n">res</span><span class="o">.</span><span class="n">s</span> <span class="o">+</span> <span class="s2">&quot;&#39;&quot;</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">primed</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">baseline</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">binding</span>
+            <span class="n">res</span><span class="o">.</span><span class="n">s</span> <span class="o">+</span> <span class="s2">"'"</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">primed</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">baseline</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">binding</span>
         <span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">_latex</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">printer</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_latex</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">printer</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
         <span class="n">res</span> <span class="o">=</span> <span class="n">printer</span><span class="o">.</span><span class="n">_print_Symbol</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">primed</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">res</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">&#39;{</span><span class="si">%s</span><span class="s1">^{</span><span class="si">%s</span><span class="s1">}}&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="sa">r</span><span class="s1">&#39;\prime&#39;</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">primed</span><span class="p">)</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'{</span><span class="si">%s</span><span class="s1">^{</span><span class="si">%s</span><span class="s1">}}'</span> <span class="o">%</span> <span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="sa">r</span><span class="s1">'\prime'</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">primed</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">res</span></div>
+
 
 
 <span class="c1"># Classes for symbolic labels</span>
 
 
-<div class="viewcode-block" id="SymbolicLabelBase"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.SymbolicLabelBase">[docs]</a><span class="nd">@immutable_attribs</span>
-<span class="k">class</span> <span class="nc">SymbolicLabelBase</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">ABCMeta</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Base class for symbolic labels</span>
+<span class="nd">@immutable_attribs</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SymbolicLabelBase</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">ABCMeta</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Base class for symbolic labels.</span>
 
 <span class="sd">    A symbolic label is a SymPy expression that contains one or more</span>
-<span class="sd">    :class:`IdxSym`, and can be rendered into an integer or string label by</span>
-<span class="sd">    substituting integer values for each :class:`IdxSym`.</span>
+<span class="sd">    {class}`.IdxSym`, and can be rendered into an integer or string label by</span>
+<span class="sd">    substituting integer values for each {class}`.IdxSym`.</span>
 
-<span class="sd">    See :class:`IntIndex` for an example.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    See {class}`.IntIndex` for an example.</span>
+<span class="sd">    """</span>
 
     <span class="n">expr</span> <span class="o">=</span> <span class="n">attr</span><span class="o">.</span><span class="n">ib</span><span class="p">()</span>
 
     <span class="nd">@expr</span><span class="o">.</span><span class="n">validator</span>
-    <span class="k">def</span> <span class="nf">_validate_expr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate_expr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">sympy</span><span class="o">.</span><span class="n">Basic</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;expr must be a sympy formula&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"expr must be a sympy formula"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_has_idx_syms</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;expr must contain at least one IdxSym&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"expr must contain at least one IdxSym"</span><span class="p">)</span>
 
     <span class="nd">@staticmethod</span>
-    <span class="k">def</span> <span class="nf">_has_idx_syms</span><span class="p">(</span><span class="n">expr</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_has_idx_syms</span><span class="p">(</span><span class="n">expr</span><span class="p">):</span>
         <span class="k">return</span> <span class="nb">any</span><span class="p">([</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">sym</span><span class="p">,</span> <span class="n">IdxSym</span><span class="p">)</span> <span class="k">for</span> <span class="n">sym</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">free_symbols</span><span class="p">])</span>
 
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">_render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Render `expr` into a a label. It can be assumed that `expr` does not</span>
-<span class="sd">        contain any :class:`IdxSym`&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Render `expr` into a label.</span>
+
+<span class="sd">        It can be assumed that `expr` does not contain any {class}`.IdxSym`.</span>
+<span class="sd">        """</span>
         <span class="k">pass</span>
 
-<div class="viewcode-block" id="SymbolicLabelBase.substitute"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.SymbolicLabelBase.substitute">[docs]</a>    <span class="k">def</span> <span class="nf">substitute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Substitute in the expression describing the label.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_substitute_expr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Apply `var_map` to `expr`, and check the type of the result."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">qalgebra.core.abstract_algebra</span><span class="w"> </span><span class="kn">import</span> <span class="n">substitute</span>
+
+        <span class="n">new_expr</span> <span class="o">=</span> <span class="n">substitute</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">expr</span><span class="p">,</span> <span class="n">var_map</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">new_expr</span><span class="p">,</span> <span class="n">sympy</span><span class="o">.</span><span class="n">Basic</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Cannot substitute in the label </span><span class="si">%s</span><span class="s2">: the result </span><span class="si">%s</span><span class="s2"> is not a "</span>
+                <span class="s2">"SymPy expression"</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">expr</span><span class="p">,</span> <span class="n">new_expr</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">new_expr</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">substitute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Substitute in the expression describing the label.</span>
 
 <span class="sd">        If the result of the substitution no longer contains any</span>
-<span class="sd">        :class:`IdxSym`, this returns a &quot;rendered&quot; label.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">new_expr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">expr</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">var_map</span><span class="p">)</span>
+<span class="sd">        {class}`.IdxSym`, this returns a "rendered" label.</span>
+
+<span class="sd">        Raises:</span>
+
+<span class="sd">        - {exc}`ValueError`: if the result is not a valid label, e.g. because</span>
+<span class="sd">          the replacement for a symbol in the label is a {class}`.BraKet`.</span>
+<span class="sd">        """</span>
+        <span class="n">new_expr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_substitute_expr</span><span class="p">(</span><span class="n">var_map</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_has_idx_syms</span><span class="p">(</span><span class="n">new_expr</span><span class="p">):</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="n">expr</span><span class="o">=</span><span class="n">new_expr</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_render</span><span class="p">(</span><span class="n">new_expr</span><span class="p">)</span></div>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_render</span><span class="p">(</span><span class="n">new_expr</span><span class="p">)</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">free_symbols</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Free symbols in the expression describing the label&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expr</span><span class="o">.</span><span class="n">free_symbols</span></div>
+    <span class="k">def</span><span class="w"> </span><span class="nf">free_symbols</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Free symbols in the expression describing the label."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expr</span><span class="o">.</span><span class="n">free_symbols</span>
 
 
-<div class="viewcode-block" id="IntIndex"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IntIndex">[docs]</a><span class="k">class</span> <span class="nc">IntIndex</span><span class="p">(</span><span class="n">SymbolicLabelBase</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;A symbolic label that evaluates to an integer.</span>
+<div class="viewcode-block" id="IntIndex">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IntIndex">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">IntIndex</span><span class="p">(</span><span class="n">SymbolicLabelBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A symbolic label that evaluates to an integer.</span>
 
-<span class="sd">    The label can be rendered via :meth:`~.Expression.substitute`::</span>
+<span class="sd">    Arguments:</span>
 
-<span class="sd">        &gt;&gt;&gt; i, j = symbols(&#39;i, j&#39;, cls=IdxSym)</span>
-<span class="sd">        &gt;&gt;&gt; idx = IntIndex(i+j)</span>
-<span class="sd">        &gt;&gt;&gt; idx.substitute({i: 1, j:1})</span>
-<span class="sd">        2</span>
+<span class="sd">    - `expr`: SymPy expression for the label. It must contain at least one</span>
+<span class="sd">      {class}`.IdxSym`.</span>
 
-<span class="sd">    An &quot;incomplete&quot; substitution (anything that still leaves a :class:`IdxSym`</span>
-<span class="sd">    in the label expression) will result in another :class:`IntIndex`</span>
-<span class="sd">    instance::</span>
+<span class="sd">    The label can be rendered via its `substitute` method:</span>
 
-<span class="sd">        &gt;&gt;&gt; idx.substitute({i: 1})</span>
-<span class="sd">        IntIndex(Add(IdxSym(&#39;j&#39;, integer=True), Integer(1)))</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    ```python</span>
+<span class="sd">    &gt;&gt;&gt; i, j = symbols('i, j', cls=IdxSym)</span>
+<span class="sd">    &gt;&gt;&gt; idx = IntIndex(i+j)</span>
+<span class="sd">    &gt;&gt;&gt; idx.substitute({i: 1, j:1})</span>
+<span class="sd">    2</span>
 
-    <span class="k">def</span> <span class="fm">__mul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+<span class="sd">    ```</span>
+
+<span class="sd">    An "incomplete" substitution (anything that still leaves a {class}`.IdxSym`</span>
+<span class="sd">    in the label expression) will result in another {class}`.IntIndex`</span>
+<span class="sd">    instance:</span>
+
+<span class="sd">    ```python</span>
+<span class="sd">    &gt;&gt;&gt; idx.substitute({i: 1})</span>
+<span class="sd">    IntIndex(Add(IdxSym('j', integer=True), Integer(1)))</span>
+
+<span class="sd">    ```</span>
+
+<span class="sd">    Rendering an expression that does not evaluate to an integer results in a</span>
+<span class="sd">    {exc}`ValueError`. This includes any expression with a symbol that is not</span>
+<span class="sd">    an {class}`.IdxSym`, as its value is unknown.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__mul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">other</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">expr</span>
 
-    <span class="k">def</span> <span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expr</span> <span class="o">+</span> <span class="n">other</span>
 
-    <span class="k">def</span> <span class="nf">_render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
-        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span></div>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_int_value</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="FockIndex"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.FockIndex">[docs]</a><span class="k">class</span> <span class="nc">FockIndex</span><span class="p">(</span><span class="n">IntIndex</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Symbolic index labeling a basis state in a :class:`.LocalSpace`&quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="FockIndex">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.FockIndex">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FockIndex</span><span class="p">(</span><span class="n">IntIndex</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Symbolic index labeling a basis state in a {class}`.LocalSpace`.</span>
+
+<span class="sd">    Arguments:</span>
+
+<span class="sd">    - `expr`: SymPy expression for the index. It must contain at least one</span>
+<span class="sd">      {class}`.IdxSym`.</span>
+
+<span class="sd">    Rendering an expression that does not evaluate to an integer results in a</span>
+<span class="sd">    {exc}`ValueError`. This includes any expression with a symbol that is not</span>
+<span class="sd">    an {class}`.IdxSym`, as its value is unknown.</span>
+<span class="sd">    """</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">fock_index</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fock_index</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Expression for the integer index of the basis state."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expr</span></div>
 
 
-<div class="viewcode-block" id="StrLabel"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.StrLabel">[docs]</a><span class="k">class</span> <span class="nc">StrLabel</span><span class="p">(</span><span class="n">SymbolicLabelBase</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Symbolic label that evaluates to a string</span>
 
-<span class="sd">    Example:</span>
-<span class="sd">        &gt;&gt;&gt; i = symbols(&#39;i&#39;, cls=IdxSym)</span>
-<span class="sd">        &gt;&gt;&gt; A = symbols(&#39;A&#39;, cls=sympy.IndexedBase)</span>
-<span class="sd">        &gt;&gt;&gt; lbl = StrLabel(A[i])</span>
-<span class="sd">        &gt;&gt;&gt; lbl.substitute({i: 1})</span>
-<span class="sd">        &#39;A_1&#39;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<div class="viewcode-block" id="StrLabel">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.StrLabel">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">StrLabel</span><span class="p">(</span><span class="n">SymbolicLabelBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Symbolic label that evaluates to a string.</span>
 
-    <span class="k">def</span> <span class="nf">_render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
-        <span class="kn">from</span> <span class="nn">qalgebra.printing.sympy</span> <span class="kn">import</span> <span class="n">SympyStrPrinter</span>
+<span class="sd">    Arguments:</span>
+
+<span class="sd">    - `expr`: SymPy expression for the label. It must contain at least one</span>
+<span class="sd">      {class}`.IdxSym`.</span>
+
+<span class="sd">    For example:</span>
+
+<span class="sd">    ```python</span>
+<span class="sd">    &gt;&gt;&gt; i = symbols('i', cls=IdxSym)</span>
+<span class="sd">    &gt;&gt;&gt; A = symbols('A', cls=sympy.IndexedBase)</span>
+<span class="sd">    &gt;&gt;&gt; lbl = StrLabel(A[i])</span>
+<span class="sd">    &gt;&gt;&gt; lbl.substitute({i: 1})</span>
+<span class="sd">    'A_1'</span>
+
+<span class="sd">    ```</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">qalgebra.printing.sympy</span><span class="w"> </span><span class="kn">import</span> <span class="n">SympyStrPrinter</span>
 
         <span class="k">return</span> <span class="n">SympyStrPrinter</span><span class="p">()</span><span class="o">.</span><span class="n">doprint</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="FockLabel"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.FockLabel">[docs]</a><span class="nd">@immutable_attribs</span>
-<span class="k">class</span> <span class="nc">FockLabel</span><span class="p">(</span><span class="n">StrLabel</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Symbolic label that evaluates to the label of a basis state</span>
+
+<div class="viewcode-block" id="FockLabel">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.FockLabel">[docs]</a>
+<span class="nd">@immutable_attribs</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FockLabel</span><span class="p">(</span><span class="n">StrLabel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Symbolic label that evaluates to the label of a basis state.</span>
+
+<span class="sd">    Arguments:</span>
+
+<span class="sd">    - `expr`: SymPy expression for the index of the basis state. It must</span>
+<span class="sd">      contain at least one {class}`.IdxSym`.</span>
+<span class="sd">    - `hs`: The {class}`.LocalSpace` in which the basis state is defined</span>
 
 <span class="sd">    This evaluates first to an index, and then to the label for the basis state</span>
-<span class="sd">    of the Hilbert space for that index::</span>
+<span class="sd">    of the Hilbert space for that index:</span>
 
-<span class="sd">        &gt;&gt;&gt; hs = LocalSpace(&#39;tls&#39;, basis=(&#39;g&#39;, &#39;e&#39;))</span>
-<span class="sd">        &gt;&gt;&gt; i = symbols(&#39;i&#39;, cls=IdxSym)</span>
-<span class="sd">        &gt;&gt;&gt; lbl = FockLabel(i, hs=hs)</span>
-<span class="sd">        &gt;&gt;&gt; lbl.substitute({i: 0})</span>
-<span class="sd">        &#39;g&#39;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    ```python</span>
+<span class="sd">    &gt;&gt;&gt; hs = LocalSpace('tls', basis=('g', 'e'))</span>
+<span class="sd">    &gt;&gt;&gt; i = symbols('i', cls=IdxSym)</span>
+<span class="sd">    &gt;&gt;&gt; lbl = FockLabel(i, hs=hs)</span>
+<span class="sd">    &gt;&gt;&gt; lbl.substitute({i: 0})</span>
+<span class="sd">    'g'</span>
+
+<span class="sd">    ```</span>
+
+<span class="sd">    An index for which there is no state in `hs` results in an</span>
+<span class="sd">    {exc}`IndexError`. Rendering an expression that does not evaluate to an</span>
+<span class="sd">    integer results in a {exc}`ValueError`, as for {class}`.FockIndex`.</span>
+<span class="sd">    """</span>
 
     <span class="n">hs</span> <span class="o">=</span> <span class="n">attr</span><span class="o">.</span><span class="n">ib</span><span class="p">()</span>
 
-    <span class="k">def</span> <span class="nf">_render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
-        <span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">basis_labels</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">_int_value</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+        <span class="n">labels</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">basis_labels</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">IndexError</span><span class="p">(</span>
+                <span class="s2">"index </span><span class="si">%d</span><span class="s2"> out of range for basis </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">labels</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">fock_index</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fock_index</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Expression for the integer index of the basis state."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expr</span>
 
-<div class="viewcode-block" id="FockLabel.substitute"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.FockLabel.substitute">[docs]</a>    <span class="k">def</span> <span class="nf">substitute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Substitute in the expression describing the label.</span>
+<div class="viewcode-block" id="FockLabel.substitute">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.FockLabel.substitute">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">substitute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Substitute in the expression describing the label.</span>
 
 <span class="sd">        If the result of the substitution no longer contains any</span>
-<span class="sd">        :class:`IdxSym`, this returns a &quot;rendered&quot; label.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">new_expr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">expr</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">var_map</span><span class="p">)</span>
+<span class="sd">        {class}`.IdxSym`, this returns a "rendered" label.</span>
+<span class="sd">        """</span>
+        <span class="n">new_expr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_substitute_expr</span><span class="p">(</span><span class="n">var_map</span><span class="p">)</span>
         <span class="n">new_hs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">substitute</span><span class="p">(</span><span class="n">var_map</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_has_idx_syms</span><span class="p">(</span><span class="n">new_expr</span><span class="p">):</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="n">expr</span><span class="o">=</span><span class="n">new_expr</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">new_hs</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_render</span><span class="p">(</span><span class="n">new_expr</span><span class="p">)</span></div></div>
+            <span class="k">return</span> <span class="n">attr</span><span class="o">.</span><span class="n">evolve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">new_hs</span><span class="p">)</span><span class="o">.</span><span class="n">_render</span><span class="p">(</span><span class="n">new_expr</span><span class="p">)</span></div>
+</div>
 
 
-<div class="viewcode-block" id="SpinIndex"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.SpinIndex">[docs]</a><span class="nd">@immutable_attribs</span>
-<span class="k">class</span> <span class="nc">SpinIndex</span><span class="p">(</span><span class="n">StrLabel</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Symbolic label for a spin degree of freedom</span>
 
-<span class="sd">    This evaluates to a string representation of an integer or half-integer.</span>
-<span class="sd">    For values of e.g.  1, -1, 1/2, -1/2, the rendered resulting string is</span>
-<span class="sd">    &quot;+1&quot;, &quot;-1&quot;, &quot;+1/2&quot;, &quot;-1/2&quot;, respectively (in agreement with the convention</span>
-<span class="sd">    for the basis labels in a spin degree of freedom)</span>
+<div class="viewcode-block" id="SpinIndex">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.SpinIndex">[docs]</a>
+<span class="nd">@immutable_attribs</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SpinIndex</span><span class="p">(</span><span class="n">StrLabel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Symbolic label for a spin degree of freedom.</span>
 
-<span class="sd">        &gt;&gt;&gt; i = symbols(&#39;i&#39;, cls=IdxSym)</span>
-<span class="sd">        &gt;&gt;&gt; hs = SpinSpace(&#39;s&#39;, spin=&#39;1/2&#39;)</span>
-<span class="sd">        &gt;&gt;&gt; lbl = SpinIndex(i/2, hs)</span>
-<span class="sd">        &gt;&gt;&gt; lbl.substitute({i: 1})</span>
-<span class="sd">        &#39;+1/2&#39;</span>
+<span class="sd">    Arguments:</span>
 
-<span class="sd">    Rendering an expression that is not integer or half-integer valued results</span>
-<span class="sd">    in a :exc:`ValueError`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    - `expr`: SymPy expression for the spin quantum number. It must contain at</span>
+<span class="sd">      least one {class}`.IdxSym`.</span>
+<span class="sd">    - `hs`: The {class}`.SpinSpace` in which the basis state is defined</span>
+
+<span class="sd">    This evaluates to the label of the basis state with the given spin quantum</span>
+<span class="sd">    number. Unless `hs` has a custom `basis`, the label is a string</span>
+<span class="sd">    representation of an integer or half-integer. For values of, e.g., 1, -1,</span>
+<span class="sd">    1/2, -1/2, the resulting string is `"+1"`, `"-1"`, `"+1/2"`, `"-1/2"`,</span>
+<span class="sd">    respectively:</span>
+
+<span class="sd">    ```python</span>
+<span class="sd">    &gt;&gt;&gt; i = symbols('i', cls=IdxSym)</span>
+<span class="sd">    &gt;&gt;&gt; hs = SpinSpace('s', spin='1/2')</span>
+<span class="sd">    &gt;&gt;&gt; lbl = SpinIndex(i/2, hs)</span>
+<span class="sd">    &gt;&gt;&gt; lbl.substitute({i: 1})</span>
+<span class="sd">    '+1/2'</span>
+<span class="sd">    &gt;&gt;&gt; hs_custom = SpinSpace('s', spin='1/2', basis=('down', 'up'))</span>
+<span class="sd">    &gt;&gt;&gt; SpinIndex(i/2, hs_custom).substitute({i: 1})</span>
+<span class="sd">    'up'</span>
+
+<span class="sd">    ```</span>
+
+<span class="sd">    A quantum number for which there is no state in `hs` always results in the</span>
+<span class="sd">    string representation of the number. Rendering an expression that does not</span>
+<span class="sd">    evaluate to an integer or half-integer results in a {exc}`ValueError`. This</span>
+<span class="sd">    includes any expression with a symbol that is not an {class}`.IdxSym`, as</span>
+<span class="sd">    its value is unknown.</span>
+<span class="sd">    """</span>
 
     <span class="n">hs</span> <span class="o">=</span> <span class="n">attr</span><span class="o">.</span><span class="n">ib</span><span class="p">()</span>
 
     <span class="nd">@hs</span><span class="o">.</span><span class="n">validator</span>
-    <span class="k">def</span> <span class="nf">_validate_hs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-        <span class="kn">from</span> <span class="nn">qalgebra.library.spin_algebra</span> <span class="kn">import</span> <span class="n">SpinSpace</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate_hs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">qalgebra.library.spin_algebra</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpinSpace</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">SpinSpace</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;hs must be a SpinSpace instance&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"hs must be a SpinSpace instance"</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">_render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_static_render</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_static_render</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>  <span class="c1"># also checks `expr`</span>
+        <span class="n">index</span> <span class="o">=</span> <span class="n">expr</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">spin</span>
+        <span class="k">if</span> <span class="n">index</span><span class="o">.</span><span class="n">is_integer</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">dimension</span><span class="p">:</span>
+            <span class="n">label</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">basis_labels</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">index</span><span class="p">)]</span>
+        <span class="k">return</span> <span class="n">label</span>
 
     <span class="nd">@staticmethod</span>
-    <span class="k">def</span> <span class="nf">_static_render</span><span class="p">(</span><span class="n">expr</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">expr</span><span class="o">.</span><span class="n">is_integer</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_static_render</span><span class="p">(</span><span class="n">expr</span><span class="p">):</span>
+        <span class="c1"># A symbol may be declared as an integer, but its value is unknown</span>
+        <span class="k">if</span> <span class="n">expr</span><span class="o">.</span><span class="n">is_number</span> <span class="ow">and</span> <span class="n">expr</span><span class="o">.</span><span class="n">is_integer</span><span class="p">:</span>
             <span class="n">int_val</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">int_val</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="k">return</span> <span class="s2">&quot;+&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">int_val</span><span class="p">)</span>
+                <span class="k">return</span> <span class="s2">"+"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">int_val</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">int_val</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>  <span class="c1"># half-integer</span>
             <span class="n">numer</span><span class="p">,</span> <span class="n">denom</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">as_numer_denom</span><span class="p">()</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">numer</span><span class="o">.</span><span class="n">is_integer</span> <span class="ow">and</span> <span class="n">denom</span> <span class="o">==</span> <span class="mi">2</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">is_number</span> <span class="ow">and</span> <span class="n">numer</span><span class="o">.</span><span class="n">is_integer</span> <span class="ow">and</span> <span class="n">denom</span> <span class="o">==</span> <span class="mi">2</span><span class="p">):</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="s2">&quot;SpinIndex must evaluate to an integer or &quot;</span>
-                    <span class="s2">&quot;half-integer, not </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+                    <span class="s2">"SpinIndex must evaluate to an integer or "</span>
+                    <span class="s2">"half-integer, not </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
                 <span class="p">)</span>
             <span class="k">if</span> <span class="n">numer</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="k">return</span> <span class="s2">&quot;+</span><span class="si">%d</span><span class="s2">/</span><span class="si">%d</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">numer</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">denom</span><span class="p">))</span>
+                <span class="k">return</span> <span class="s2">"+</span><span class="si">%d</span><span class="s2">/</span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">numer</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">denom</span><span class="p">))</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">return</span> <span class="s2">&quot;</span><span class="si">%d</span><span class="s2">/</span><span class="si">%d</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">numer</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">denom</span><span class="p">))</span>
+                <span class="k">return</span> <span class="s2">"</span><span class="si">%d</span><span class="s2">/</span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">numer</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">denom</span><span class="p">))</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">fock_index</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fock_index</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Expression for the (zero-based) integer index of the basis state."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expr</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">spin</span>
 
-<div class="viewcode-block" id="SpinIndex.substitute"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.SpinIndex.substitute">[docs]</a>    <span class="k">def</span> <span class="nf">substitute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Substitute in the expression describing the label.</span>
+<div class="viewcode-block" id="SpinIndex.substitute">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.SpinIndex.substitute">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">substitute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Substitute in the expression describing the label.</span>
 
 <span class="sd">        If the result of the substitution no longer contains any</span>
-<span class="sd">        :class:`IdxSym`, this returns a &quot;rendered&quot; label.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">new_expr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">expr</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">var_map</span><span class="p">)</span>
+<span class="sd">        {class}`.IdxSym`, this returns a "rendered" label.</span>
+<span class="sd">        """</span>
+        <span class="n">new_expr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_substitute_expr</span><span class="p">(</span><span class="n">var_map</span><span class="p">)</span>
         <span class="n">new_hs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">substitute</span><span class="p">(</span><span class="n">var_map</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_has_idx_syms</span><span class="p">(</span><span class="n">new_expr</span><span class="p">):</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="n">expr</span><span class="o">=</span><span class="n">new_expr</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">new_hs</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_render</span><span class="p">(</span><span class="n">new_expr</span><span class="p">)</span></div></div>
+            <span class="k">return</span> <span class="n">attr</span><span class="o">.</span><span class="n">evolve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">new_hs</span><span class="p">)</span><span class="o">.</span><span class="n">_render</span><span class="p">(</span><span class="n">new_expr</span><span class="p">)</span></div>
+</div>
+
 
 
 <span class="c1"># Index Ranges</span>
 
 
-<div class="viewcode-block" id="IndexRangeBase"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexRangeBase">[docs]</a><span class="nd">@immutable_attribs</span>
-<span class="k">class</span> <span class="nc">IndexRangeBase</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">ABCMeta</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Base class for index ranges</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_index_value</span><span class="p">(</span><span class="n">index_symbol</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Check that `val` does not contradict the assumptions of `index_symbol`.</span>
+
+<span class="sd">    Raises an `IndexValueError` if it does. Values that are not SymPy objects,</span>
+<span class="sd">    such as string labels, are not checked.</span>
+<span class="sd">    """</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">num</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">sympify</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">sympy</span><span class="o">.</span><span class="n">SympifyError</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">assumptions</span> <span class="o">=</span> <span class="n">index_symbol</span><span class="o">.</span><span class="n">_assumptions_orig</span>
+    <span class="n">wrong</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">assumptions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="s1">'is_'</span> <span class="o">+</span> <span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s1">'integer'</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="n">sympy</span><span class="o">.</span><span class="n">Float</span><span class="p">):</span>
+            <span class="c1"># as in `_int_value`, allow for a rounding error</span>
+            <span class="n">actual</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">num</span> <span class="o">-</span> <span class="nb">round</span><span class="p">(</span><span class="n">num</span><span class="p">))</span> <span class="o">&lt;=</span> <span class="mf">1e-10</span><span class="p">)</span>
+        <span class="k">if</span> <span class="kc">None</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">actual</span><span class="p">)</span> <span class="ow">and</span> <span class="n">actual</span> <span class="o">!=</span> <span class="n">expected</span><span class="p">:</span>
+            <span class="n">wrong</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">wrong</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">_format</span><span class="p">(</span><span class="n">kwargs</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2">=</span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+
+        <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="s2">"The value </span><span class="si">%s</span><span class="s2"> of the index </span><span class="si">%s</span><span class="s2"> contradicts its declaration with "</span>
+            <span class="s2">"</span><span class="si">%s</span><span class="s2">. Declare the index as IdxSym('</span><span class="si">%s</span><span class="s2">', </span><span class="si">%s</span><span class="s2">)"</span>
+            <span class="o">%</span> <span class="p">(</span>
+                <span class="n">val</span><span class="p">,</span>
+                <span class="n">index_symbol</span><span class="p">,</span>
+                <span class="n">_format</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="n">assumptions</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">wrong</span><span class="p">}),</span>
+                <span class="n">index_symbol</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                <span class="n">_format</span><span class="p">({</span><span class="o">**</span><span class="n">assumptions</span><span class="p">,</span> <span class="o">**</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">wrong</span><span class="p">)}),</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">raise</span> <span class="n">IndexValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+
+
+<span class="nd">@immutable_attribs</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">IndexRangeBase</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">ABCMeta</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Base class for index ranges.</span>
 
 <span class="sd">    Index ranges occur in indexed sums or products.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">index_symbol</span> <span class="o">=</span> <span class="n">attr</span><span class="o">.</span><span class="n">ib</span><span class="p">(</span><span class="n">validator</span><span class="o">=</span><span class="n">attr</span><span class="o">.</span><span class="n">validators</span><span class="o">.</span><span class="n">instance_of</span><span class="p">(</span><span class="n">IdxSym</span><span class="p">))</span>
 
-<div class="viewcode-block" id="IndexRangeBase.iter"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexRangeBase.iter">[docs]</a>    <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">iter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">iter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="c1"># this should *not* be a property: for `product`, we need to pass a</span>
         <span class="c1"># generator function, i.e. IndexRangeBase.iter, not</span>
         <span class="c1"># IndexRangeBase.iter()</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div>
-
-    <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span>
 
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="fm">__contains__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span>
 
-<div class="viewcode-block" id="IndexRangeBase.substitute"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexRangeBase.substitute">[docs]</a>    <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">substitute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__contains__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span>
 
-<div class="viewcode-block" id="IndexRangeBase.piecewise_one"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexRangeBase.piecewise_one">[docs]</a>    <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">piecewise_one</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
-        <span class="sd">&quot;&quot;&quot;Value of 1 for all index values in the range, 0 otherwise</span>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">substitute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span>
 
-<span class="sd">        A :class:`~sympy.functions.elementary.piecewise.Piecewise` object that</span>
-<span class="sd">        is 1 for any value of `expr` in the range of possible index values,</span>
-<span class="sd">        and 0 otherwise.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span></div></div>
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">free_symbols</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Set of all free symbols in the specification of the range."""</span>
+        <span class="k">return</span> <span class="nb">set</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_substitute_index_symbol</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
+        <span class="c1"># The index symbol is bound: it can be renamed, but it can't have a</span>
+        <span class="c1"># value</span>
+        <span class="n">new</span> <span class="o">=</span> <span class="n">var_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">index_symbol</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">new</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">new</span><span class="p">,</span> <span class="n">IdxSym</span><span class="p">)</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">index_symbol</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_substitute_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Like `substitute`, but always keep the index symbol."""</span>
+        <span class="k">return</span> <span class="n">attr</span><span class="o">.</span><span class="n">evolve</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">substitute</span><span class="p">(</span><span class="n">var_map</span><span class="p">),</span> <span class="n">index_symbol</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">index_symbol</span>
+        <span class="p">)</span>
+
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">piecewise_one</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Value of 1 for all index values in the range, 0 otherwise.</span>
+
+<span class="sd">        A {class}`~sympy.functions.elementary.piecewise.Piecewise` object that</span>
+<span class="sd">        is 1 for any value of `expr` in the range of possible index values, and</span>
+<span class="sd">        0 otherwise.</span>
+<span class="sd">        """</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">()</span>
 
 
-<div class="viewcode-block" id="IndexOverList"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverList">[docs]</a><span class="nd">@immutable_attribs</span>
-<span class="k">class</span> <span class="nc">IndexOverList</span><span class="p">(</span><span class="n">IndexRangeBase</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Index over a list of explicit values</span>
+<div class="viewcode-block" id="IndexOverList">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverList">[docs]</a>
+<span class="nd">@immutable_attribs</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">IndexOverList</span><span class="p">(</span><span class="n">IndexRangeBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Index over a list of explicit values.</span>
 
-<span class="sd">    Args:</span>
-<span class="sd">        index_symbol (IdxSym): The symbol iterating over the value</span>
-<span class="sd">        values (list): List of values for the index</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    Arguments:</span>
+
+<span class="sd">    - `index_symbol`: The {class}`.IdxSym` iterating over the values</span>
+<span class="sd">    - `values`: List of values for the index</span>
+
+<span class="sd">    The values must be compatible with the assumptions of the index symbol. By</span>
+<span class="sd">    default, an {class}`.IdxSym` is an integer, and values such as 1/2 or the</span>
+<span class="sd">    imaginary unit raise an exception. For such values, declare the index with</span>
+<span class="sd">    `integer=None`:</span>
+
+<span class="sd">    ```python</span>
+<span class="sd">    &gt;&gt;&gt; i = IdxSym('i', integer=None)</span>
+<span class="sd">    &gt;&gt;&gt; r = IndexOverList(i, (sympy.Rational(1, 2), sympy.I, 2))</span>
+
+<span class="sd">    ```</span>
+
+<span class="sd">    A floating point number with an integer value, such as `2.0`, counts as an</span>
+<span class="sd">    integer. A symbol `x` without any assumptions is allowed for any index, and</span>
+<span class="sd">    is taken to fulfill the assumptions of the index. That is, `x` counts as an</span>
+<span class="sd">    integer if the index is an integer. Substituting `x` with a value that is</span>
+<span class="sd">    known not to be an integer raises the same exception.</span>
+
+<span class="sd">    Raises:</span>
+
+<span class="sd">    - {exc}`.IndexValueError`: if any of the `values` is known to contradict</span>
+<span class="sd">      the assumptions of `index_symbol`. This is a {exc}`ValueError`.</span>
+<span class="sd">    """</span>
 
     <span class="n">values</span> <span class="o">=</span> <span class="n">attr</span><span class="o">.</span><span class="n">ib</span><span class="p">(</span><span class="n">converter</span><span class="o">=</span><span class="nb">tuple</span><span class="p">)</span>
 
-<div class="viewcode-block" id="IndexOverList.iter"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverList.iter">[docs]</a>    <span class="k">def</span> <span class="nf">iter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="nd">@values</span><span class="o">.</span><span class="n">validator</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
+            <span class="n">_check_index_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">index_symbol</span><span class="p">,</span> <span class="n">val</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">free_symbols</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Set of all free symbols in the values for the index."""</span>
+        <span class="k">return</span> <span class="nb">set</span><span class="p">()</span><span class="o">.</span><span class="n">union</span><span class="p">(</span>
+            <span class="o">*</span><span class="p">[</span><span class="nb">getattr</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="s1">'free_symbols'</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span> <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">]</span>
+        <span class="p">)</span>
+
+<div class="viewcode-block" id="IndexOverList.iter">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverList.iter">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">iter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Iterate over dicts that map the index symbol to each value."""</span>
         <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">:</span>
             <span class="k">yield</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">index_symbol</span><span class="p">:</span> <span class="n">val</span><span class="p">}</span></div>
 
-    <span class="k">def</span> <span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="fm">__contains__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__contains__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">val</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span>
 
-<div class="viewcode-block" id="IndexOverList.substitute"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverList.substitute">[docs]</a>    <span class="k">def</span> <span class="nf">substitute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
-        <span class="n">new_index_symbol</span> <span class="o">=</span> <span class="n">var_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">index_symbol</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">index_symbol</span><span class="p">)</span>
-        <span class="n">new_values</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
-            <span class="p">[</span><span class="n">var_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">element</span><span class="p">)</span> <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">]</span>
-        <span class="p">)</span>
+<div class="viewcode-block" id="IndexOverList.substitute">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverList.substitute">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">substitute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Substitute the index symbol, and in any elements of the list of</span>
+<span class="sd">        values.</span>
+
+<span class="sd">        Returns a new {class}`.IndexOverList`.</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">qalgebra.core.abstract_algebra</span><span class="w"> </span><span class="kn">import</span> <span class="n">substitute</span>
+
+        <span class="n">new_index_symbol</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_substitute_index_symbol</span><span class="p">(</span><span class="n">var_map</span><span class="p">)</span>
+        <span class="n">new_values</span> <span class="o">=</span> <span class="n">substitute</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">var_map</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="n">index_symbol</span><span class="o">=</span><span class="n">new_index_symbol</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="n">new_values</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="IndexOverList.piecewise_one"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverList.piecewise_one">[docs]</a>    <span class="k">def</span> <span class="nf">piecewise_one</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_substitute_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">qalgebra.core.abstract_algebra</span><span class="w"> </span><span class="kn">import</span> <span class="n">substitute</span>
+
+        <span class="k">return</span> <span class="n">attr</span><span class="o">.</span><span class="n">evolve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="n">substitute</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">var_map</span><span class="p">))</span>
+
+<div class="viewcode-block" id="IndexOverList.piecewise_one">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverList.piecewise_one">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">piecewise_one</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Value of 1 if `expr` is one of the values in the list, 0 otherwise.</span>
+
+<span class="sd">        Returns a {class}`~sympy.functions.elementary.piecewise.Piecewise`</span>
+<span class="sd">        object.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">Piecewise</span><span class="p">(</span>
             <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">sympy</span><span class="o">.</span><span class="n">FiniteSet</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">)</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">expr</span><span class="p">)),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
-        <span class="p">)</span></div></div>
+        <span class="p">)</span></div>
+</div>
 
 
-<div class="viewcode-block" id="IndexOverRange"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverRange">[docs]</a><span class="nd">@immutable_attribs</span>
-<span class="k">class</span> <span class="nc">IndexOverRange</span><span class="p">(</span><span class="n">IndexRangeBase</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Index over the inclusive range between two integers</span>
 
-<span class="sd">    Args:</span>
-<span class="sd">        index_symbol (IdxSym): The symbol iterating over the range</span>
-<span class="sd">        start_from (int): Starting value for the index</span>
-<span class="sd">        to (int): End value of the index</span>
-<span class="sd">        step (int): Step width by which index increases</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<div class="viewcode-block" id="IndexOverRange">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverRange">[docs]</a>
+<span class="nd">@immutable_attribs</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">IndexOverRange</span><span class="p">(</span><span class="n">IndexRangeBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Index over the inclusive range between two integers.</span>
+
+<span class="sd">    Arguments:</span>
+
+<span class="sd">    - `index_symbol`: The {class}`.IdxSym` iterating over the range</span>
+<span class="sd">    - `start_from`: Starting value (`int`) for the index</span>
+<span class="sd">    - `to`: End value (`int`) of the index</span>
+<span class="sd">    - `step`: Non-zero step width (`int`) by which the index increases, or</span>
+<span class="sd">      decreases if negative</span>
+
+<span class="sd">    Raises:</span>
+
+<span class="sd">    - {exc}`ValueError`: if `step` is zero</span>
+<span class="sd">    """</span>
 
     <span class="n">start_from</span> <span class="o">=</span> <span class="n">attr</span><span class="o">.</span><span class="n">ib</span><span class="p">(</span><span class="n">validator</span><span class="o">=</span><span class="n">attr</span><span class="o">.</span><span class="n">validators</span><span class="o">.</span><span class="n">instance_of</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span>
     <span class="n">to</span> <span class="o">=</span> <span class="n">attr</span><span class="o">.</span><span class="n">ib</span><span class="p">(</span><span class="n">validator</span><span class="o">=</span><span class="n">attr</span><span class="o">.</span><span class="n">validators</span><span class="o">.</span><span class="n">instance_of</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span>
     <span class="n">step</span> <span class="o">=</span> <span class="n">attr</span><span class="o">.</span><span class="n">ib</span><span class="p">(</span><span class="n">validator</span><span class="o">=</span><span class="n">attr</span><span class="o">.</span><span class="n">validators</span><span class="o">.</span><span class="n">instance_of</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
-<div class="viewcode-block" id="IndexOverRange.iter"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverRange.iter">[docs]</a>    <span class="k">def</span> <span class="nf">iter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="nd">@step</span><span class="o">.</span><span class="n">validator</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate_step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attribute</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"step must not be zero"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="IndexOverRange.iter">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverRange.iter">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">iter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Iterate over dicts that map the index symbol to each value."""</span>
         <span class="k">for</span> <span class="n">ind</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">range</span><span class="p">:</span>
             <span class="k">yield</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">index_symbol</span><span class="p">:</span> <span class="n">ind</span><span class="p">}</span></div>
 
+
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">range</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">range</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The {class}`range` of index values, including the end value `to`."""</span>
         <span class="k">return</span> <span class="nb">range</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">start_from</span><span class="p">,</span>
             <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">step</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="p">,</span>
         <span class="p">)</span>
 
-    <span class="k">def</span> <span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">range</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="fm">__contains__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__contains__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">val</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">range</span>
 
-<div class="viewcode-block" id="IndexOverRange.substitute"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverRange.substitute">[docs]</a>    <span class="k">def</span> <span class="nf">substitute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
-        <span class="n">new_index_symbol</span> <span class="o">=</span> <span class="n">var_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">index_symbol</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">index_symbol</span><span class="p">)</span>
+<div class="viewcode-block" id="IndexOverRange.substitute">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverRange.substitute">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">substitute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Substitute the index symbol.</span>
+
+<span class="sd">        Returns a new {class}`.IndexOverRange` with the same limits.</span>
+<span class="sd">        """</span>
+        <span class="n">new_index_symbol</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_substitute_index_symbol</span><span class="p">(</span><span class="n">var_map</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span>
             <span class="n">index_symbol</span><span class="o">=</span><span class="n">new_index_symbol</span><span class="p">,</span>
             <span class="n">start_from</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">start_from</span><span class="p">,</span>
@@ -712,26 +1044,47 @@
             <span class="n">step</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="p">,</span>
         <span class="p">)</span></div>
 
-<div class="viewcode-block" id="IndexOverRange.piecewise_one"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverRange.piecewise_one">[docs]</a>    <span class="k">def</span> <span class="nf">piecewise_one</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
+
+<div class="viewcode-block" id="IndexOverRange.piecewise_one">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverRange.piecewise_one">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">piecewise_one</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Value of 1 if `expr` is one of the values in the range, 0 otherwise.</span>
+
+<span class="sd">        Returns a {class}`~sympy.functions.elementary.piecewise.Piecewise`</span>
+<span class="sd">        object.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">Piecewise</span><span class="p">(</span>
             <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">sympy</span><span class="o">.</span><span class="n">FiniteSet</span><span class="p">(</span><span class="o">*</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">range</span><span class="p">))</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">expr</span><span class="p">)),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
-        <span class="p">)</span></div></div>
+        <span class="p">)</span></div>
+</div>
 
 
-<div class="viewcode-block" id="IndexOverFockSpace"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverFockSpace">[docs]</a><span class="nd">@immutable_attribs</span>
-<span class="k">class</span> <span class="nc">IndexOverFockSpace</span><span class="p">(</span><span class="n">IndexRangeBase</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Index range over the integer indices of a :class:`.LocalSpace` basis</span>
 
-<span class="sd">    Args:</span>
-<span class="sd">        index_symbol (IdxSym): The symbol iterating over the range</span>
-<span class="sd">        hs (.LocalSpace): Hilbert space over whose basis to iterate</span>
+<div class="viewcode-block" id="IndexOverFockSpace">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverFockSpace">[docs]</a>
+<span class="nd">@immutable_attribs</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">IndexOverFockSpace</span><span class="p">(</span><span class="n">IndexRangeBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Index range over the integer indices of a {class}`.LocalSpace` basis.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    Arguments:</span>
+
+<span class="sd">    - `index_symbol`: The {class}`.IdxSym` iterating over the range</span>
+<span class="sd">    - `hs`: The {class}`.LocalSpace` over whose basis to iterate. If its</span>
+<span class="sd">      dimension is not set, the range is infinite.</span>
+<span class="sd">    """</span>
 
     <span class="n">hs</span> <span class="o">=</span> <span class="n">attr</span><span class="o">.</span><span class="n">ib</span><span class="p">()</span>
     <span class="c1"># TODO: assert that hs is indeed a LocalSpace</span>
 
-<div class="viewcode-block" id="IndexOverFockSpace.iter"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverFockSpace.iter">[docs]</a>    <span class="k">def</span> <span class="nf">iter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">free_symbols</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Set of all free symbols in the label of the Hilbert space."""</span>
+        <span class="k">return</span> <span class="nb">set</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="p">,</span> <span class="s1">'free_symbols'</span><span class="p">,</span> <span class="nb">set</span><span class="p">()))</span>
+
+<div class="viewcode-block" id="IndexOverFockSpace.iter">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverFockSpace.iter">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">iter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Iterate over dicts that map the index symbol to each basis index."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">_dimension</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
             <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
@@ -741,77 +1094,84 @@
             <span class="k">for</span> <span class="n">ind</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">dimension</span><span class="p">):</span>
                 <span class="k">yield</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">index_symbol</span><span class="p">:</span> <span class="n">ind</span><span class="p">}</span></div>
 
-    <span class="k">def</span> <span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">_dimension</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                <span class="s2">"The range of </span><span class="si">%s</span><span class="s2"> over the basis of </span><span class="si">%s</span><span class="s2"> is infinite: the "</span>
+                <span class="s2">"Hilbert space has no dimension"</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">index_symbol</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="p">)</span>
+            <span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">_dimension</span>
 
-    <span class="k">def</span> <span class="fm">__contains__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__contains__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">_dimension</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">val</span> <span class="o">&gt;=</span> <span class="mi">0</span>
+            <span class="n">in_bounds</span> <span class="o">=</span> <span class="n">val</span> <span class="o">&gt;=</span> <span class="mi">0</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">val</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">dimension</span>
+            <span class="n">in_bounds</span> <span class="o">=</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">val</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">dimension</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">in_bounds</span> <span class="ow">and</span> <span class="n">val</span> <span class="o">%</span> <span class="mi">1</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
 
-<div class="viewcode-block" id="IndexOverFockSpace.substitute"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverFockSpace.substitute">[docs]</a>    <span class="k">def</span> <span class="nf">substitute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
-        <span class="n">new_index_symbol</span> <span class="o">=</span> <span class="n">var_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">index_symbol</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">index_symbol</span><span class="p">)</span>
-        <span class="n">new_hs</span> <span class="o">=</span> <span class="n">var_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="p">)</span>
+<div class="viewcode-block" id="IndexOverFockSpace.substitute">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverFockSpace.substitute">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">substitute</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Substitute the index symbol, and the Hilbert space or any symbols in</span>
+<span class="sd">        its label.</span>
+
+<span class="sd">        Returns a new {class}`.IndexOverFockSpace`.</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">qalgebra.core.abstract_algebra</span><span class="w"> </span><span class="kn">import</span> <span class="n">substitute</span>
+
+        <span class="n">new_index_symbol</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_substitute_index_symbol</span><span class="p">(</span><span class="n">var_map</span><span class="p">)</span>
+        <span class="n">new_hs</span> <span class="o">=</span> <span class="n">substitute</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="p">,</span> <span class="n">var_map</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="p">(</span><span class="n">index_symbol</span><span class="o">=</span><span class="n">new_index_symbol</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">new_hs</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="IndexOverFockSpace.piecewise_one"><a class="viewcode-back" href="../../../API/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverFockSpace.piecewise_one">[docs]</a>    <span class="k">def</span> <span class="nf">piecewise_one</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
+
+<div class="viewcode-block" id="IndexOverFockSpace.piecewise_one">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverFockSpace.piecewise_one">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">piecewise_one</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Value of 1 if `expr` is an index in the Fock space, 0 otherwise.</span>
+
+<span class="sd">        Returns a {class}`~sympy.functions.elementary.piecewise.Piecewise`</span>
+<span class="sd">        object.</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">_dimension</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">to_val</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">oo</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">to_val</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">dimension</span>
-        <span class="k">return</span> <span class="n">Piecewise</span><span class="p">(</span>
-            <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">sympy</span><span class="o">.</span><span class="n">Interval</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">to_val</span><span class="p">)</span><span class="o">.</span><span class="n">as_relational</span><span class="p">(</span><span class="n">expr</span><span class="p">)),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
-        <span class="p">)</span></div></div>
+            <span class="n">to_val</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hs</span><span class="o">.</span><span class="n">dimension</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="n">in_bounds</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">Interval</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">to_val</span><span class="p">)</span><span class="o">.</span><span class="n">as_relational</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+        <span class="c1"># The second condition is trivial if `expr` is known to be an integer</span>
+        <span class="n">is_integer</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">Eq</span><span class="p">(</span><span class="n">sympy</span><span class="o">.</span><span class="n">Mod</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Piecewise</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="n">sympy</span><span class="o">.</span><span class="n">And</span><span class="p">(</span><span class="n">in_bounds</span><span class="p">,</span> <span class="n">is_integer</span><span class="p">)),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">True</span><span class="p">))</span></div>
+</div>
+
 </pre></div>
 
            </div>
-           
           </div>
           <footer>
-  
 
   <hr/>
 
   <div role="contentinfo">
-    <p>
-        
-        &copy; Copyright 2020, Michael Goerz
-      <span class="lastupdated">
-        Last updated on Dec 31, 2020.
-      </span>
-
-    </p>
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 02, 2027.
+      </span></p>
   </div>
-    
-    
-    
-    Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a
-    
-    <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a>
-    
-    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
 
 </footer>
-
         </div>
       </div>
-
     </section>
-
   </div>
-  
-
-  <script type="text/javascript">
+  <script>
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script>
-
-  
-  
-    
-   
+  </script> 
 
 </body>
 </html>

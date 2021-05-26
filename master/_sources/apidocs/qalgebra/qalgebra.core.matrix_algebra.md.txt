@@ -1,0 +1,301 @@
+# {py:mod}`qalgebra.core.matrix_algebra`
+
+```{py:module} qalgebra.core.matrix_algebra
+```
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Matrix <qalgebra.core.matrix_algebra.Matrix>`
+  - ```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix
+    :parser: myst
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`block_matrix <qalgebra.core.matrix_algebra.block_matrix>`
+  - ```{autodoc2-docstring} qalgebra.core.matrix_algebra.block_matrix
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`diagm <qalgebra.core.matrix_algebra.diagm>`
+  - ```{autodoc2-docstring} qalgebra.core.matrix_algebra.diagm
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`hstackm <qalgebra.core.matrix_algebra.hstackm>`
+  - ```{autodoc2-docstring} qalgebra.core.matrix_algebra.hstackm
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`identity_matrix <qalgebra.core.matrix_algebra.identity_matrix>`
+  - ```{autodoc2-docstring} qalgebra.core.matrix_algebra.identity_matrix
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`vstackm <qalgebra.core.matrix_algebra.vstackm>`
+  - ```{autodoc2-docstring} qalgebra.core.matrix_algebra.vstackm
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`zerosm <qalgebra.core.matrix_algebra.zerosm>`
+  - ```{autodoc2-docstring} qalgebra.core.matrix_algebra.zerosm
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} Matrix(m)
+:canonical: qalgebra.core.matrix_algebra.Matrix
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix
+:parser: myst
+```
+
+````{py:attribute} matrix
+:canonical: qalgebra.core.matrix_algebra.Matrix.matrix
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.matrix
+:parser: myst
+```
+
+````
+
+````{py:property} shape
+:canonical: qalgebra.core.matrix_algebra.Matrix.shape
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.shape
+:parser: myst
+```
+
+````
+
+````{py:property} block_structure
+:canonical: qalgebra.core.matrix_algebra.Matrix.block_structure
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.block_structure
+:parser: myst
+```
+
+````
+
+````{py:property} is_zero
+:canonical: qalgebra.core.matrix_algebra.Matrix.is_zero
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.is_zero
+:parser: myst
+```
+
+````
+
+````{py:method} transpose()
+:canonical: qalgebra.core.matrix_algebra.Matrix.transpose
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.transpose
+:parser: myst
+```
+
+````
+
+````{py:method} conjugate()
+:canonical: qalgebra.core.matrix_algebra.Matrix.conjugate
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.conjugate
+:parser: myst
+```
+
+````
+
+````{py:property} real
+:canonical: qalgebra.core.matrix_algebra.Matrix.real
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.real
+:parser: myst
+```
+
+````
+
+````{py:property} imag
+:canonical: qalgebra.core.matrix_algebra.Matrix.imag
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.imag
+:parser: myst
+```
+
+````
+
+````{py:property} T
+:canonical: qalgebra.core.matrix_algebra.Matrix.T
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.T
+:parser: myst
+```
+
+````
+
+````{py:method} adjoint()
+:canonical: qalgebra.core.matrix_algebra.Matrix.adjoint
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.adjoint
+:parser: myst
+```
+
+````
+
+````{py:attribute} dag
+:canonical: qalgebra.core.matrix_algebra.Matrix.dag
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.dag
+:parser: myst
+```
+
+````
+
+````{py:method} trace()
+:canonical: qalgebra.core.matrix_algebra.Matrix.trace
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.trace
+:parser: myst
+```
+
+````
+
+````{py:property} H
+:canonical: qalgebra.core.matrix_algebra.Matrix.H
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.H
+:parser: myst
+```
+
+````
+
+````{py:method} element_wise(func, *args, **kwargs)
+:canonical: qalgebra.core.matrix_algebra.Matrix.element_wise
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.element_wise
+:parser: myst
+```
+
+````
+
+````{py:method} series_expand(param: sympy.Symbol, about, order: int)
+:canonical: qalgebra.core.matrix_algebra.Matrix.series_expand
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.series_expand
+:parser: myst
+```
+
+````
+
+````{py:method} expand()
+:canonical: qalgebra.core.matrix_algebra.Matrix.expand
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.expand
+:parser: myst
+```
+
+````
+
+````{py:method} substitute(var_map)
+:canonical: qalgebra.core.matrix_algebra.Matrix.substitute
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.substitute
+:parser: myst
+```
+
+````
+
+````{py:property} free_symbols
+:canonical: qalgebra.core.matrix_algebra.Matrix.free_symbols
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.free_symbols
+:parser: myst
+```
+
+````
+
+````{py:property} space
+:canonical: qalgebra.core.matrix_algebra.Matrix.space
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.space
+:parser: myst
+```
+
+````
+
+````{py:method} simplify_scalar(func=sympy.simplify)
+:canonical: qalgebra.core.matrix_algebra.Matrix.simplify_scalar
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.Matrix.simplify_scalar
+:parser: myst
+```
+
+````
+
+`````
+
+````{py:function} block_matrix(A, B, C, D)
+:canonical: qalgebra.core.matrix_algebra.block_matrix
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.block_matrix
+:parser: myst
+```
+````
+
+````{py:function} diagm(v, k=0)
+:canonical: qalgebra.core.matrix_algebra.diagm
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.diagm
+:parser: myst
+```
+````
+
+````{py:function} hstackm(matrices)
+:canonical: qalgebra.core.matrix_algebra.hstackm
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.hstackm
+:parser: myst
+```
+````
+
+````{py:function} identity_matrix(N)
+:canonical: qalgebra.core.matrix_algebra.identity_matrix
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.identity_matrix
+:parser: myst
+```
+````
+
+````{py:function} vstackm(matrices)
+:canonical: qalgebra.core.matrix_algebra.vstackm
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.vstackm
+:parser: myst
+```
+````
+
+````{py:function} zerosm(shape, *args, **kwargs)
+:canonical: qalgebra.core.matrix_algebra.zerosm
+
+```{autodoc2-docstring} qalgebra.core.matrix_algebra.zerosm
+:parser: myst
+```
+````

@@ -1,0 +1,167 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="375pt" height="263pt" viewBox="0.00 0.00 375.00 263.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 258.75)">
+<ns0:title>inheritance77d687e01c</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>FockIndex</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.FockIndex" ns1:title="Symbolic index labeling a basis state in a {class}`.LocalSpace`." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="366.75,-98.75 301.25,-98.75 301.25,-78 366.75,-78 366.75,-98.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="334" y="-85.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">FockIndex</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>IntIndex</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IntIndex" ns1:title="A symbolic label that evaluates to an integer." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="234.12,-98.75 178.38,-98.75 178.38,-78 234.12,-78 234.12,-98.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="206.25" y="-85.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">IntIndex</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>IntIndex-&gt;FockIndex</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M234.54,-88.38C252.06,-88.38 275.08,-88.38 294.46,-88.38" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="295.12,-90.13 300.12,-88.38 295.12,-86.63 295.12,-90.13" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>FockLabel</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.FockLabel" ns1:title="Symbolic label that evaluates to the label of a basis state." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="366.38,-59.75 301.62,-59.75 301.62,-39 366.38,-39 366.38,-59.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="334" y="-46.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">FockLabel</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>StrLabel</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.StrLabel" ns1:title="Symbolic label that evaluates to a string." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="234.12,-59.75 178.38,-59.75 178.38,-39 234.12,-39 234.12,-59.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="206.25" y="-46.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">StrLabel</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>StrLabel-&gt;FockLabel</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M234.54,-49.38C252.19,-49.38 275.42,-49.38 294.89,-49.38" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="295.57,-51.13 300.57,-49.38 295.57,-47.63 295.57,-51.13" />
+</ns0:g>
+
+<ns0:g id="node12" class="node">
+<ns0:title>SpinIndex</ns0:title>
+<ns0:g id="a_node12"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.SpinIndex" ns1:title="Symbolic label for a spin degree of freedom." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="366,-20.75 302,-20.75 302,0 366,0 366,-20.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="334" y="-7.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SpinIndex</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge8" class="edge">
+<ns0:title>StrLabel-&gt;SpinIndex</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M234.54,-40.91C252.4,-35.37 275.97,-28.06 295.57,-21.98" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="296.8,-23.43 301.06,-20.28 295.77,-20.09 296.8,-23.43" />
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>IdxSym</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IdxSym" ns1:title="Index symbol in an indexed sum or product." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="233.25,-137.75 179.25,-137.75 179.25,-117 233.25,-117 233.25,-137.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="206.25" y="-124.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">IdxSym</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>Symbol</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="https://docs.sympy.org/latest/modules/core.html#sympy.core.symbol.Symbol" ns1:title="Symbol class is used to create symbolic variables." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="82.62,-137.75 28.62,-137.75 28.62,-117 82.62,-117 82.62,-137.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="55.62" y="-124.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Symbol</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>Symbol-&gt;IdxSym</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M82.85,-127.38C107.85,-127.38 145.57,-127.38 172.52,-127.38" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="173.03,-129.13 178.03,-127.38 173.03,-125.63 173.03,-129.13" />
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>IndexOverFockSpace</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverFockSpace" ns1:title="Index range over the integer indices of a {class}`.LocalSpace` basis." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="265.25,-254.75 147.25,-254.75 147.25,-234 265.25,-234 265.25,-254.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="206.25" y="-241.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">IndexOverFockSpace</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>IndexRangeBase</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:title="Base class for index ranges.">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="104.5,-215.75 6.75,-215.75 6.75,-195 104.5,-195 104.5,-215.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="55.62" y="-202.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">IndexRangeBase</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>IndexRangeBase-&gt;IndexOverFockSpace</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M98.03,-216.24C116.63,-221.12 138.68,-226.91 157.94,-231.96" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="157.8,-233.73 163.08,-233.31 158.69,-230.35 157.8,-233.73" />
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>IndexOverList</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverList" ns1:title="Index over a list of explicit values." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="248,-215.75 164.5,-215.75 164.5,-195 248,-195 248,-215.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="206.25" y="-202.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">IndexOverList</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>IndexRangeBase-&gt;IndexOverList</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M104.88,-205.38C121.94,-205.38 141.1,-205.38 158.07,-205.38" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="158.46,-207.13 163.46,-205.38 158.46,-203.63 158.46,-207.13" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>IndexOverRange</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.utils.indices.html#qalgebra.utils.indices.IndexOverRange" ns1:title="Index over the inclusive range between two integers." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="254.75,-176.75 157.75,-176.75 157.75,-156 254.75,-156 254.75,-176.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="206.25" y="-163.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">IndexOverRange</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>IndexRangeBase-&gt;IndexOverRange</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M98.03,-194.51C116.63,-189.63 138.68,-183.84 157.94,-178.79" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="158.69,-180.4 163.08,-177.44 157.8,-177.02 158.69,-180.4" />
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>SymbolicLabelBase</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:title="Base class for symbolic labels.">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="111.25,-79.75 0,-79.75 0,-59 111.25,-59 111.25,-79.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="55.62" y="-66.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SymbolicLabelBase</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>SymbolicLabelBase-&gt;IntIndex</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M111.55,-76.4C131.72,-78.98 153.95,-81.82 171.7,-84.09" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="172.09,-85.9 177.27,-84.8 172.53,-82.43 172.09,-85.9" />
+</ns0:g>
+
+<ns0:g id="edge9" class="edge">
+<ns0:title>SymbolicLabelBase-&gt;StrLabel</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M111.55,-61.98C131.72,-59.27 153.95,-56.28 171.7,-53.89" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="172.55,-55.54 177.27,-53.14 172.08,-52.07 172.55,-55.54" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

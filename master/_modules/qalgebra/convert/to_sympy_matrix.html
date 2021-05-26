@@ -1,140 +1,85 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../../">
 <head>
-  <meta charset="utf-8">
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <title>qalgebra.convert.to_sympy_matrix &mdash; QAlgebra 0.2.0+dev (84ee789) documentation</title>
-  
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>qalgebra.convert.to_sympy_matrix &mdash; QAlgebra 0.2.0+dev (3ce70b3) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../../_static/mycss.css" type="text/css" />
 
   
-  <link rel="stylesheet" href="../../../_static/css/theme.css" type="text/css" />
-  <link rel="stylesheet" href="../../../_static/pygments.css" type="text/css" />
-  <link rel="stylesheet" href="../../../_static/copybutton.css" type="text/css" />
-  <link rel="stylesheet" href="../../../_static/mycss.css" type="text/css" />
-
-  
-  
-  
-  
-
-  
-  <!--[if lt IE 9]>
-    <script src="../../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
-  
-    
-      <script type="text/javascript" id="documentation_options" data-url_root="../../../" src="../../../_static/documentation_options.js"></script>
-        <script src="../../../_static/jquery.js"></script>
-        <script src="../../../_static/underscore.js"></script>
-        <script src="../../../_static/doctools.js"></script>
-        <script src="../../../_static/clipboard.min.js"></script>
-        <script src="../../../_static/copybutton.js"></script>
-        <script src="../../../_static/doctr-versions-menu.js"></script>
-        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-        <script async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js"></script>
-        <script type="text/x-mathjax-config">MathJax.Hub.Config({"extensions": ["tex2jax.js"], "jax": ["input/TeX", "output/SVG"], "TeX": {"extensions": ["AMSmath.js", "AMSsymbols.js"], "Macros": {"tr": ["{\\operatorname{tr}}", 0], "Tr": ["{\\operatorname{tr}}", 0], "diag": ["{\\operatorname{diag}}", 0], "abs": ["{\\operatorname{abs}}", 0], "pop": ["{\\operatorname{pop}}", 0], "SLH": ["{\\operatorname{SLH}}", 0], "aux": ["{\\text{aux}}", 0], "opt": ["{\\text{opt}}", 0], "tgt": ["{\\text{tgt}}", 0], "init": ["{\\text{init}}", 0], "lab": ["{\\text{lab}}", 0], "rwa": ["{\\text{rwa}}", 0], "fwhm": ["{\\text{fwhm}}", 0], "bra": ["{\\langle#1\\vert}", 1], "ket": ["{\\vert#1\\rangle}", 1], "Bra": ["{\\left\\langle#1\\right\\vert}", 1], "Braket": ["{\\left\\langle #1\\vphantom{#2} \\mid #2\\vphantom{#1}\\right\\rangle}", 2], "Ket": ["{\\left\\vert#1\\right\\rangle}", 1], "mat": ["{\\mathbf{#1}}", 1], "op": ["{\\hat{#1}}", 1], "Op": ["{\\hat{#1}}", 1], "dd": ["{\\,\\text{d}}", 0], "daggered": ["{^{\\dagger}}", 0], "transposed": ["{^{\\text{T}}}", 0], "Liouville": ["{\\mathcal{L}}", 0], "DynMap": ["{\\mathcal{E}}", 0], "identity": ["{\\mathbf{1}}", 0], "Norm": ["{\\lVert#1\\rVert}", 1], "Abs": ["{\\left\\vert#1\\right\\vert}", 1], "avg": ["{\\langle#1\\rangle}", 1], "Avg": ["{\\left\\langle#1\\right\\rangle}", 1], "AbsSq": ["{\\left\\vert#1\\right\\vert^2}", 1], "Re": ["{\\operatorname{Re}}", 0], "Im": ["{\\operatorname{Im}}", 0], "Real": ["{\\mathbb{R}}", 0], "Complex": ["{\\mathbb{C}}", 0], "Integer": ["{\\mathbb{N}}", 0]}}, "tex2jax": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "ignoreClass": "document", "processClass": "math|output_area"}})</script>
-    
-    <script type="text/javascript" src="../../../_static/js/theme.js"></script>
-
-    
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=4f6a3e49"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/docs-versions-menu.js?v=2187e224"></script>
+    <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
 </head>
 
-<body class="wy-body-for-nav">
-
-   
+<body class="wy-body-for-nav"> 
   <div class="wy-grid-for-nav">
-    
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
-          
+  <a href="../../../index.html" class="icon icon-home">
+    QAlgebra
+  </a>
 
-          
-            <a href="../../../index.html" class="icon icon-home" alt="Documentation Home"> QAlgebra
-          
-
-          
-          </a>
-
-          
-            
-            
-              <div class="version">
-                0.2.0+dev
-              </div>
-            
-          
-
-          
+  <div class="version">
+    v0.2.0+dev
+  </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" />
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
-
-          
-        </div>
-
-        
-        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
-          
-            
-            
-              
-            
-            
-              <p class="caption"><span class="caption-text">Getting Started</span></p>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../readme.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../readme.html#development">Development</a></li>
 </ul>
-<p class="caption"><span class="caption-text">Quantum Algebra</span></p>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../symbolic_algebra.html">Symbolic Algebra</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../printing.html">The Printing System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../library_structure.html">Library Structure</a></li>
 </ul>
-<p class="caption"><span class="caption-text">Development</span></p>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../contributing.html">Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../authors.html">Credits</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../history.html">History</a></li>
-</ul>
-<p class="caption"><span class="caption-text">Reference</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../library_structure.html">Library Structure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../API/qalgebra.html">API of the QAlgebra package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changelog.html">Changelog</a></li>
 </ul>
 
-            
-          
         </div>
-        
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-
-      
-      <nav class="wy-nav-top" aria-label="top navigation">
-        
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="../../../index.html">QAlgebra</a>
-        
       </nav>
 
-
       <div class="wy-nav-content">
-        
         <div class="rst-content">
-        
           
 
 
@@ -181,17 +126,21 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-            
+             
   <h1>Source code for qalgebra.convert.to_sympy_matrix</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Conversion of QAlgebra expressions to sympy matrices. For small Hilbert</span>
-<span class="sd">spaces, this facilitates some analytic treatments, such as decomposition into a</span>
-<span class="sd">basis.</span>
-<span class="sd">&quot;&quot;&quot;</span>
-<span class="kn">import</span> <span class="nn">sympy</span>
-<span class="kn">from</span> <span class="nn">sympy.physics.quantum</span> <span class="kn">import</span> <span class="n">TensorProduct</span> <span class="k">as</span> <span class="n">tensor</span>
+<span></span><span class="sd">"""Conversion of QAlgebra expressions to SymPy matrices.</span>
 
-<span class="kn">from</span> <span class="nn">..core.abstract_algebra</span> <span class="kn">import</span> <span class="n">Operation</span>
-<span class="kn">from</span> <span class="nn">..core.operator_algebra</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="sd">For small Hilbert spaces, this facilitates some analytic treatments, such as</span>
+<span class="sd">decomposition into a basis.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">mpmath</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sympy.physics.quantum</span><span class="w"> </span><span class="kn">import</span> <span class="n">TensorProduct</span> <span class="k">as</span> <span class="n">tensor</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core.abstract_algebra</span><span class="w"> </span><span class="kn">import</span> <span class="n">Operation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core.indexed_operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">IndexedSum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core.operator_algebra</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">Adjoint</span><span class="p">,</span>
     <span class="n">IdentityOperator</span><span class="p">,</span>
     <span class="n">LocalOperator</span><span class="p">,</span>
@@ -204,53 +153,145 @@
     <span class="n">ScalarTimesOperator</span><span class="p">,</span>
     <span class="n">ZeroOperator</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span> <span class="nn">..library.fock_operators</span> <span class="kn">import</span> <span class="n">Create</span><span class="p">,</span> <span class="n">Destroy</span><span class="p">,</span> <span class="n">Displace</span><span class="p">,</span> <span class="n">Phase</span><span class="p">,</span> <span class="n">Squeeze</span>
-<span class="kn">from</span> <span class="nn">..library.spin_algebra</span> <span class="kn">import</span> <span class="n">Jminus</span><span class="p">,</span> <span class="n">Jplus</span><span class="p">,</span> <span class="n">Jz</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..core.scalar_algebra</span><span class="w"> </span><span class="kn">import</span> <span class="n">Scalar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..library.fock_operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">Create</span><span class="p">,</span> <span class="n">Destroy</span><span class="p">,</span> <span class="n">Displace</span><span class="p">,</span> <span class="n">Phase</span><span class="p">,</span> <span class="n">Squeeze</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..library.spin_algebra</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Jminus</span><span class="p">,</span>
+    <span class="n">Jmjmcoeff</span><span class="p">,</span>
+    <span class="n">Jpjmcoeff</span><span class="p">,</span>
+    <span class="n">Jplus</span><span class="p">,</span>
+    <span class="n">Jz</span><span class="p">,</span>
+    <span class="n">Jzjmcoeff</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'convert_to_sympy_matrix'</span><span class="p">]</span>
+<span class="n">__private__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'SympyCreate'</span><span class="p">,</span> <span class="s1">'basis_state'</span><span class="p">]</span>
 
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;convert_to_sympy_matrix&#39;</span><span class="p">]</span>
-<span class="n">__private__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;SympyCreate&#39;</span><span class="p">,</span> <span class="s1">&#39;basis_state&#39;</span><span class="p">]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">basis_state</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Column vector for a basis state.</span>
 
-
-<div class="viewcode-block" id="basis_state"><a class="viewcode-back" href="../../../API/qalgebra.convert.to_sympy_matrix.html#qalgebra.convert.to_sympy_matrix.basis_state">[docs]</a><span class="k">def</span> <span class="nf">basis_state</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;``n x 1`` `sympy.Matrix` representing the `i`&#39;th eigenstate of an</span>
-<span class="sd">    `n`-dimensional Hilbert space (`i` &gt;= 0)&quot;&quot;&quot;</span>
+<span class="sd">    Returns an `n` x 1 `sympy.Matrix` representing the `i`'th eigenstate of an</span>
+<span class="sd">    `n`-dimensional Hilbert space (`i` &gt;= 0).</span>
+<span class="sd">    """</span>
     <span class="n">v</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
     <span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
-    <span class="k">return</span> <span class="n">v</span></div>
+    <span class="k">return</span> <span class="n">v</span>
 
 
-<div class="viewcode-block" id="SympyCreate"><a class="viewcode-back" href="../../../API/qalgebra.convert.to_sympy_matrix.html#qalgebra.convert.to_sympy_matrix.SympyCreate">[docs]</a><span class="k">def</span> <span class="nf">SympyCreate</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Creation operator for a Hilbert space of dimension `n`, as an instance</span>
-<span class="sd">    of `sympy.Matrix`&quot;&quot;&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">SympyCreate</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Creation operator for a Hilbert space of dimension `n`.</span>
+
+<span class="sd">    Returns an instance of `sympy.Matrix`.</span>
+<span class="sd">    """</span>
     <span class="n">a</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
         <span class="n">a</span> <span class="o">+=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">*</span> <span class="n">basis_state</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">*</span> <span class="n">basis_state</span><span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">H</span>
-    <span class="k">return</span> <span class="n">a</span></div>
+    <span class="k">return</span> <span class="n">a</span>
 
 
-<div class="viewcode-block" id="convert_to_sympy_matrix"><a class="viewcode-back" href="../../../API/qalgebra.convert.to_sympy_matrix.html#qalgebra.convert.to_sympy_matrix.convert_to_sympy_matrix">[docs]</a><span class="k">def</span> <span class="nf">convert_to_sympy_matrix</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Convert a QAlgebra expression to an explicit ``n x n`` instance of</span>
-<span class="sd">    `sympy.Matrix`, where ``n`` is the dimension of `full_space`. The entries</span>
-<span class="sd">    of the matrix may contain symbols.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_convert_scalar</span><span class="p">(</span><span class="n">expr</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert a {class}`.Scalar` or scalar value to a SymPy expression."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Operation</span><span class="p">):</span>
+        <span class="c1"># Writing out the indexed sums may leave a plain `ScalarValue`</span>
+        <span class="n">expr</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">doit</span><span class="p">(</span><span class="n">classes</span><span class="o">=</span><span class="p">[</span><span class="n">IndexedSum</span><span class="p">])</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Operation</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"Cannot convert scalar '</span><span class="si">%s</span><span class="s2">' of type </span><span class="si">%s</span><span class="s2"> to SymPy, because it "</span>
+            <span class="s2">"contains a state or a derivative"</span> <span class="o">%</span> <span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">sympy</span><span class="o">.</span><span class="n">sympify</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
 
-<span class="sd">    Parameters:</span>
-<span class="sd">        expr: a QAlgebra expression</span>
-<span class="sd">        full_space (HilbertSpace): The</span>
-<span class="sd">            Hilbert space in which `expr` is defined. If not given,</span>
-<span class="sd">            ``expr.space`` is used. The Hilbert space must have a well-defined</span>
-<span class="sd">            basis.</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_convert_explicit</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert the explicit form of an unevaluated expression.</span>
+
+<span class="sd">    Unlike for {func}`.convert_to_sympy_matrix`, the result is a matrix even if</span>
+<span class="sd">    `expr` is the {obj}`.ZeroOperator`, so that it can be added to others.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">expr</span> <span class="ow">is</span> <span class="n">ZeroOperator</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">sympy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">full_space</span><span class="o">.</span><span class="n">dimension</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">convert_to_sympy_matrix</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_matrix_exp</span><span class="p">(</span><span class="n">matrix</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The exponential of a `sympy.Matrix`.</span>
+
+<span class="sd">    This is an analytic calculation via the Jordan normal form, unless the</span>
+<span class="sd">    entries of `matrix` are numbers that include a floating point number.</span>
+<span class="sd">    """</span>
+    <span class="n">floats</span> <span class="o">=</span> <span class="n">matrix</span><span class="o">.</span><span class="n">atoms</span><span class="p">(</span><span class="n">sympy</span><span class="o">.</span><span class="n">Float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">floats</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">is_number</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">matrix</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">matrix</span><span class="o">.</span><span class="n">exp</span><span class="p">()</span>
+    <span class="k">with</span> <span class="n">mpmath</span><span class="o">.</span><span class="n">workprec</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">number</span><span class="o">.</span><span class="n">_prec</span> <span class="k">for</span> <span class="n">number</span> <span class="ow">in</span> <span class="n">floats</span><span class="p">)):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">mpmath</span><span class="o">.</span><span class="n">expm</span><span class="p">(</span><span class="n">sympy</span><span class="o">.</span><span class="n">lambdify</span><span class="p">((),</span> <span class="n">matrix</span><span class="p">,</span> <span class="s1">'mpmath'</span><span class="p">)())</span>
+        <span class="k">return</span> <span class="n">sympy</span><span class="o">.</span><span class="n">Matrix</span><span class="p">(</span>
+            <span class="n">matrix</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span>
+            <span class="n">matrix</span><span class="o">.</span><span class="n">cols</span><span class="p">,</span>
+            <span class="p">[</span><span class="n">sympy</span><span class="o">.</span><span class="n">sympify</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span> <span class="k">else</span> <span class="n">sympy</span><span class="o">.</span><span class="n">S</span><span class="o">.</span><span class="n">Zero</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">result</span><span class="p">],</span>
+        <span class="p">)</span>
+
+
+<div class="viewcode-block" id="convert_to_sympy_matrix">
+<a class="viewcode-back" href="../../../apidocs/qalgebra/qalgebra.convert.to_sympy_matrix.html#qalgebra.convert.to_sympy_matrix.convert_to_sympy_matrix">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">convert_to_sympy_matrix</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">full_space</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Convert a QAlgebra expression to an explicit SymPy matrix.</span>
+
+<span class="sd">    Returns an $n \times n$ instance of `sympy.Matrix`, where $n$ is the</span>
+<span class="sd">    dimension of `full_space`. The entries of the matrix may contain symbols.</span>
+<span class="sd">    As an exception, the {obj}`.ZeroOperator` is converted to the number 0.</span>
+
+<span class="sd">    A {class}`.Scalar` is converted to its value times the identity in</span>
+<span class="sd">    `full_space`. Like for the {obj}`.IdentityOperator`, this is a</span>
+<span class="sd">    $1 \times 1$ matrix if `full_space` is not given. States cannot be</span>
+<span class="sd">    converted. This includes any {class}`.BraKet`, on its own or in the</span>
+<span class="sd">    coefficient of an operator.</span>
+
+<span class="sd">    The rows and columns follow the order of the basis states in the Hilbert</span>
+<span class="sd">    space. For a {class}`.SpinSpace` with spin $s$, this is the order from the</span>
+<span class="sd">    lowest to the highest level: the diagonal of {class}`.Jz` runs from $-s$ to</span>
+<span class="sd">    $+s$.</span>
+
+<span class="sd">    The matrices of {class}`.Displace` and {class}`.Squeeze` are the matrix</span>
+<span class="sd">    exponentials of their truncated generators. For a numerical amplitude that</span>
+<span class="sd">    includes a floating point number, the entries are floating point numbers</span>
+<span class="sd">    with the precision of the amplitude. For any other amplitude, e.g., an</span>
+<span class="sd">    integer, a `sympy.Rational`, or a symbol, the entries are analytic</span>
+<span class="sd">    expressions. Calculating these is only feasible for small Hilbert spaces:</span>
+<span class="sd">    for {class}`.Displace` with an integer amplitude, it takes several seconds</span>
+<span class="sd">    for dimension 5, and more than a minute for dimension 6.</span>
+
+<span class="sd">    Arguments:</span>
+
+<span class="sd">    - `expr`: A QAlgebra expression</span>
+<span class="sd">    - `full_space`: The {class}`.HilbertSpace` in which `expr` is defined. If</span>
+<span class="sd">      not given, `expr.space` is used. The Hilbert space must have a</span>
+<span class="sd">      well-defined basis.</span>
 
 <span class="sd">    Raises:</span>
-<span class="sd">        BasisNotSetError: if `full_space` does not have a defined basis</span>
-<span class="sd">        ValueError: if `expr` is not in `full_space`, or if `expr` cannot be</span>
-<span class="sd">            converted.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+
+<span class="sd">    - {exc}`.BasisNotSetError`: if `full_space` does not have a defined basis</span>
+<span class="sd">    - {exc}`ValueError`: if `expr` is not in `full_space`, or if `expr` cannot</span>
+<span class="sd">      be converted</span>
+<span class="sd">    - {exc}`.InfiniteSumError`: if `expr` contains an indexed sum with</span>
+<span class="sd">      infinitely many terms, or with too many terms to write out</span>
+<span class="sd">    - {exc}`NotImplementedError`: if `expr` contains a {class}`.PseudoInverse`</span>
+<span class="sd">      or {class}`.NullSpaceProjector`, or if SymPy cannot calculate the matrix</span>
+<span class="sd">      exponential for {class}`.Displace` or {class}`.Squeeze`, e.g., for a</span>
+<span class="sd">      symbolic amplitude in a Hilbert space with a large dimension</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">full_space</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">full_space</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="o">.</span><span class="n">is_tensor_factor_of</span><span class="p">(</span><span class="n">full_space</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;expr must be in full_space&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">expr</span> <span class="ow">is</span> <span class="n">IdentityOperator</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"expr must be in full_space"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Scalar</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_convert_scalar</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span> <span class="o">*</span> <span class="n">sympy</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">full_space</span><span class="o">.</span><span class="n">dimension</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">IndexedSum</span><span class="p">):</span>
+        <span class="c1"># The product of an indexed sum of scalars with an operator may be an</span>
+        <span class="c1"># indexed sum of operators</span>
+        <span class="n">explicit_sum</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">doit</span><span class="p">(</span><span class="n">classes</span><span class="o">=</span><span class="p">[</span><span class="n">IndexedSum</span><span class="p">],</span> <span class="n">recursive</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_convert_explicit</span><span class="p">(</span><span class="n">explicit_sum</span><span class="p">,</span> <span class="n">full_space</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">expr</span> <span class="ow">is</span> <span class="n">IdentityOperator</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">sympy</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">full_space</span><span class="o">.</span><span class="n">dimension</span><span class="p">)</span>
     <span class="k">elif</span> <span class="n">expr</span> <span class="ow">is</span> <span class="n">ZeroOperator</span><span class="p">:</span>
         <span class="k">return</span> <span class="mi">0</span>
@@ -270,33 +311,48 @@
                 <span class="p">]</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="n">tensor</span><span class="p">(</span><span class="o">*</span><span class="n">factors</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="p">(</span><span class="n">Create</span><span class="p">,</span> <span class="n">Jz</span><span class="p">,</span> <span class="n">Jplus</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Create</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">SympyCreate</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="p">(</span><span class="n">Destroy</span><span class="p">,</span> <span class="n">Jminus</span><span class="p">)):</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Destroy</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">SympyCreate</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">H</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Jz</span><span class="p">):</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+                <span class="n">result</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">Jzjmcoeff</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">shift</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">result</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Jplus</span><span class="p">):</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+                <span class="n">result</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">Jpjmcoeff</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">shift</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">result</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Jminus</span><span class="p">):</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+                <span class="n">result</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">Jmjmcoeff</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">shift</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">result</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Phase</span><span class="p">):</span>
-            <span class="n">phi</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">phase</span>
+            <span class="n">phi</span> <span class="o">=</span> <span class="n">_convert_scalar</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">phase</span><span class="p">)</span>
             <span class="n">result</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
                 <span class="n">result</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">sympy</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="n">i</span> <span class="o">*</span> <span class="n">phi</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">result</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Displace</span><span class="p">):</span>
-            <span class="n">alpha</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">alpha</span> <span class="o">=</span> <span class="n">_convert_scalar</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">displacement</span><span class="p">)</span>
             <span class="n">a</span> <span class="o">=</span> <span class="n">SympyCreate</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-            <span class="k">return</span> <span class="p">(</span><span class="n">alpha</span> <span class="o">*</span> <span class="n">a</span> <span class="o">-</span> <span class="n">alpha</span><span class="o">.</span><span class="n">conjugate</span><span class="p">()</span> <span class="o">*</span> <span class="n">a</span><span class="o">.</span><span class="n">H</span><span class="p">)</span><span class="o">.</span><span class="n">exp</span><span class="p">()</span>
+            <span class="k">return</span> <span class="n">_matrix_exp</span><span class="p">(</span><span class="n">alpha</span> <span class="o">*</span> <span class="n">a</span> <span class="o">-</span> <span class="n">alpha</span><span class="o">.</span><span class="n">conjugate</span><span class="p">()</span> <span class="o">*</span> <span class="n">a</span><span class="o">.</span><span class="n">H</span><span class="p">)</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Squeeze</span><span class="p">):</span>
-            <span class="n">eta</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">eta</span> <span class="o">=</span> <span class="n">_convert_scalar</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">squeezing_factor</span><span class="p">)</span>
             <span class="n">a</span> <span class="o">=</span> <span class="n">SympyCreate</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-            <span class="k">return</span> <span class="p">(</span>
-                <span class="p">(</span><span class="n">eta</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">a</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="p">(</span><span class="n">eta</span><span class="o">.</span><span class="n">conjugate</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">H</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
-            <span class="p">)</span><span class="o">.</span><span class="n">exp</span><span class="p">()</span>
+            <span class="k">return</span> <span class="n">_matrix_exp</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">eta</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">a</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="p">(</span><span class="n">eta</span><span class="o">.</span><span class="n">conjugate</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">H</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+            <span class="p">)</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">LocalSigma</span><span class="p">):</span>
             <span class="n">ket</span> <span class="o">=</span> <span class="n">basis_state</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">index_j</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
             <span class="n">bra</span> <span class="o">=</span> <span class="n">basis_state</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">index_k</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">H</span>
             <span class="k">return</span> <span class="n">ket</span> <span class="o">*</span> <span class="n">bra</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;Cannot convert &#39;</span><span class="si">%s</span><span class="s2">&#39; of type </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
+                <span class="s2">"Cannot convert '</span><span class="si">%s</span><span class="s2">' of type </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
             <span class="p">)</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Operator</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Operation</span><span class="p">):</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">OperatorPlus</span><span class="p">):</span>
@@ -306,13 +362,18 @@
             <span class="k">return</span> <span class="n">s</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">OperatorTimes</span><span class="p">):</span>
             <span class="c1"># if any factor acts non-locally, we need to expand distributively.</span>
-            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">space</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span><span class="p">):</span>
+            <span class="c1"># An indexed sum of multiples of the identity is not in any local</span>
+            <span class="c1"># space either.</span>
+            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">space</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span><span class="p">):</span>
                 <span class="n">se</span> <span class="o">=</span> <span class="n">expr</span><span class="o">.</span><span class="n">expand</span><span class="p">()</span>
-                <span class="k">if</span> <span class="n">se</span> <span class="o">==</span> <span class="n">expr</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                        <span class="s2">&quot;Cannot represent as sympy matrix: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">expr</span>
-                    <span class="p">)</span>
-                <span class="k">return</span> <span class="n">convert_to_sympy_matrix</span><span class="p">(</span><span class="n">se</span><span class="p">,</span> <span class="n">full_space</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">se</span> <span class="o">!=</span> <span class="n">expr</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">_convert_explicit</span><span class="p">(</span><span class="n">se</span><span class="p">,</span> <span class="n">full_space</span><span class="p">)</span>
+                <span class="c1"># a factor that cannot be split into local operators, such as</span>
+                <span class="c1"># an indexed sum</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">full_space</span><span class="o">.</span><span class="n">dimension</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">expr</span><span class="o">.</span><span class="n">operands</span><span class="p">:</span>
+                    <span class="n">result</span> <span class="o">*=</span> <span class="n">convert_to_sympy_matrix</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">full_space</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">result</span>
             <span class="n">all_spaces</span> <span class="o">=</span> <span class="n">full_space</span><span class="o">.</span><span class="n">local_factors</span>
             <span class="n">by_space</span> <span class="o">=</span> <span class="p">[]</span>
             <span class="n">ck</span> <span class="o">=</span> <span class="mi">0</span>
@@ -342,71 +403,54 @@
             <span class="k">return</span> <span class="n">convert_to_sympy_matrix</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">operand</span><span class="p">,</span> <span class="n">full_space</span><span class="p">)</span><span class="o">.</span><span class="n">H</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">PseudoInverse</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-                <span class="s1">&#39;Cannot convert PseudoInverse to sympy matrix&#39;</span>
+                <span class="s1">'Cannot convert PseudoInverse to sympy matrix'</span>
             <span class="p">)</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">NullSpaceProjector</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-                <span class="s1">&#39;Cannot convert NullSpaceProjector to sympy&#39;</span>
+                <span class="s1">'Cannot convert NullSpaceProjector to sympy'</span>
             <span class="p">)</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">ScalarTimesOperator</span><span class="p">):</span>
-            <span class="k">return</span> <span class="n">expr</span><span class="o">.</span><span class="n">coeff</span> <span class="o">*</span> <span class="n">convert_to_sympy_matrix</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">term</span><span class="p">,</span> <span class="n">full_space</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">_convert_scalar</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">coeff</span><span class="p">)</span> <span class="o">*</span> <span class="n">convert_to_sympy_matrix</span><span class="p">(</span>
+                <span class="n">expr</span><span class="o">.</span><span class="n">term</span><span class="p">,</span> <span class="n">full_space</span>
+            <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;Cannot convert &#39;</span><span class="si">%s</span><span class="s2">&#39; of type </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
+                <span class="s2">"Cannot convert '</span><span class="si">%s</span><span class="s2">' of type </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
             <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;Cannot convert &#39;</span><span class="si">%s</span><span class="s2">&#39; of type </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
+            <span class="s2">"Cannot convert '</span><span class="si">%s</span><span class="s2">' of type </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
         <span class="p">)</span></div>
+
 </pre></div>
 
            </div>
-           
           </div>
           <footer>
-  
 
   <hr/>
 
   <div role="contentinfo">
-    <p>
-        
-        &copy; Copyright 2020, Michael Goerz
-      <span class="lastupdated">
-        Last updated on Dec 31, 2020.
-      </span>
-
-    </p>
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 02, 2027.
+      </span></p>
   </div>
-    
-    
-    
-    Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a
-    
-    <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a>
-    
-    provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
 
 </footer>
-
         </div>
       </div>
-
     </section>
-
   </div>
-  
-
-  <script type="text/javascript">
+  <script>
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script>
-
-  
-  
-    
-   
+  </script> 
 
 </body>
 </html>

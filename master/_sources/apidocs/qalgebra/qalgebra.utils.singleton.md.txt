@@ -1,0 +1,72 @@
+# {py:mod}`qalgebra.utils.singleton`
+
+```{py:module} qalgebra.utils.singleton
+```
+
+```{autodoc2-docstring} qalgebra.utils.singleton
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`Singleton <qalgebra.utils.singleton.Singleton>`
+  - ```{autodoc2-docstring} qalgebra.utils.singleton.Singleton
+    :parser: myst
+    :summary:
+    ```
+* - {py:obj}`SingletonType <qalgebra.utils.singleton.SingletonType>`
+  - ```{autodoc2-docstring} qalgebra.utils.singleton.SingletonType
+    :parser: myst
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`singleton_object <qalgebra.utils.singleton.singleton_object>`
+  - ```{autodoc2-docstring} qalgebra.utils.singleton.singleton_object
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} singleton_object(cls)
+:canonical: qalgebra.utils.singleton.singleton_object
+
+```{autodoc2-docstring} qalgebra.utils.singleton.singleton_object
+:parser: myst
+```
+````
+
+````{py:class} Singleton
+:canonical: qalgebra.utils.singleton.Singleton
+
+Bases: {py:obj}`abc.ABCMeta`
+
+```{autodoc2-docstring} qalgebra.utils.singleton.Singleton
+:parser: myst
+```
+
+````
+
+````{py:class} SingletonType
+:canonical: qalgebra.utils.singleton.SingletonType
+
+```{autodoc2-docstring} qalgebra.utils.singleton.SingletonType
+:parser: myst
+```
+
+````

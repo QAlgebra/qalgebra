@@ -1,0 +1,9 @@
+# {py:mod}`qalgebra.printing.sympy`
+
+```{py:module} qalgebra.printing.sympy
+```
+
+```{autodoc2-docstring} qalgebra.printing.sympy
+:parser: myst
+:allowtitles:
+```

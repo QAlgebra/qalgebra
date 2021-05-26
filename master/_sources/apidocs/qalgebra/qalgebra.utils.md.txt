@@ -1,0 +1,9 @@
+# {py:mod}`qalgebra.utils`
+
+```{py:module} qalgebra.utils
+```
+
+```{autodoc2-docstring} qalgebra.utils
+:parser: myst
+:allowtitles:
+```

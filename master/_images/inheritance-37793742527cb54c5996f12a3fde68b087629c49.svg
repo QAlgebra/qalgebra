@@ -1,0 +1,548 @@
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.w3.org/1999/xlink" width="907pt" height="493pt" viewBox="0.00 0.00 907.00 493.00">
+<ns0:g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 488.75)">
+<ns0:title>inheritance438bb7c2eb</ns0:title>
+
+<ns0:g id="node1" class="node">
+<ns0:title>BasisKet</ns0:title>
+<ns0:g id="a_node1"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.BasisKet" ns1:title="Local basis state, identified by index or label." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="877.5,-445.75 819.5,-445.75 819.5,-425 877.5,-425 877.5,-445.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="848.5" y="-432.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BasisKet</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node2" class="node">
+<ns0:title>LocalKet</ns0:title>
+<ns0:g id="a_node2"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.LocalKet" ns1:title="A state on a {class}`.LocalSpace`." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="729.88,-406.75 672.62,-406.75 672.62,-386 729.88,-386 729.88,-406.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="701.25" y="-393.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">LocalKet</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge1" class="edge">
+<ns0:title>LocalKet-&gt;BasisKet</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M730.26,-403.89C753.81,-410.22 787.6,-419.29 812.86,-426.07" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="813.07,-427.94 818.35,-427.55 813.98,-424.56 813.07,-427.94" />
+</ns0:g>
+
+<ns0:g id="node11" class="node">
+<ns0:title>CoherentStateKet</ns0:title>
+<ns0:g id="a_node11"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.CoherentStateKet" ns1:title="Local coherent state, labeled by a complex amplitude $alpha$." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="899.25,-406.75 797.75,-406.75 797.75,-386 899.25,-386 899.25,-406.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="848.5" y="-393.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CoherentStateKet</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge7" class="edge">
+<ns0:title>LocalKet-&gt;CoherentStateKet</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M730.26,-396.38C747.51,-396.38 770.26,-396.38 791.12,-396.38" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="791.77,-398.13 796.77,-396.38 791.77,-394.63 791.77,-398.13" />
+</ns0:g>
+
+<ns0:g id="node3" class="node">
+<ns0:title>KetSymbol</ns0:title>
+<ns0:g id="a_node3"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.KetSymbol" ns1:title="Symbolic state." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="735.5,-445.75 667,-445.75 667,-425 735.5,-425 735.5,-445.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="701.25" y="-432.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">KetSymbol</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge2" class="edge">
+<ns0:title>KetSymbol-&gt;BasisKet</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M735.94,-435.38C759.07,-435.38 789.69,-435.38 813,-435.38" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="813.61,-437.13 818.61,-435.38 813.61,-433.63 813.61,-437.13" />
+</ns0:g>
+
+<ns0:g id="node4" class="node">
+<ns0:title>Bra</ns0:title>
+<ns0:g id="a_node4"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.Bra" ns1:title="The associated dual/adjoint state for any ket." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="875.5,-227.75 821.5,-227.75 821.5,-207 875.5,-207 875.5,-227.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="848.5" y="-214.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Bra</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node5" class="node">
+<ns0:title>State</ns0:title>
+<ns0:g id="a_node5"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.State" ns1:title="Base class for states in a Hilbert space." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="562.25,-368.75 508.25,-368.75 508.25,-348 562.25,-348 562.25,-368.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="535.25" y="-355.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">State</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge17" class="edge">
+<ns0:title>State-&gt;LocalKet</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M562.6,-364.48C590.78,-371.01 635.57,-381.39 666.36,-388.52" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="666.32,-390.31 671.58,-389.73 667.11,-386.9 666.32,-390.31" />
+</ns0:g>
+
+<ns0:g id="edge16" class="edge">
+<ns0:title>State-&gt;KetSymbol</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M553.89,-369.24C574.29,-381.51 609.12,-401.56 640.75,-415.38 647.02,-418.11 653.79,-420.71 660.45,-423.07" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="660.49,-424.94 665.79,-424.93 661.64,-421.63 660.49,-424.94" />
+</ns0:g>
+
+<ns0:g id="edge3" class="edge">
+<ns0:title>State-&gt;Bra</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M562.6,-351.88C618.26,-338.04 744.13,-306.15 761.75,-296.38 791.68,-279.77 819.49,-250.63 834.91,-232.76" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="836.53,-233.56 838.44,-228.62 833.87,-231.3 836.53,-233.56" />
+</ns0:g>
+
+<ns0:g id="node16" class="node">
+<ns0:title>KetIndexedSum</ns0:title>
+<ns0:g id="a_node16"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.KetIndexedSum" ns1:title="Indexed sum over kets." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="894.38,-54.75 802.62,-54.75 802.62,-34 894.38,-34 894.38,-54.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="848.5" y="-41.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">KetIndexedSum</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge11" class="edge">
+<ns0:title>State-&gt;KetIndexedSum</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M562.47,-354.41C575.9,-351.5 592.05,-346.57 604.75,-338.38 625.41,-325.04 619.98,-309.52 640.75,-296.38 687.85,-266.57 720.28,-300.63 761.75,-263.38 777.77,-248.98 825.65,-109.51 841.97,-60.94" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="843.81,-60.99 843.74,-55.69 840.49,-59.87 843.81,-60.99" />
+</ns0:g>
+
+<ns0:g id="node18" class="node">
+<ns0:title>KetPlus</ns0:title>
+<ns0:g id="a_node18"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.KetPlus" ns1:title="Sum of states." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="728.25,-254.75 674.25,-254.75 674.25,-234 728.25,-234 728.25,-254.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="701.25" y="-241.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">KetPlus</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge13" class="edge">
+<ns0:title>State-&gt;KetPlus</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M562.65,-355.71C576.46,-353.15 592.9,-348.15 604.75,-338.38 631.73,-316.11 614.91,-291.95 640.75,-268.38 648.45,-261.35 658.47,-256.25 668.09,-252.62" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="669.15,-254.1 673.28,-250.79 667.99,-250.8 669.15,-254.1" />
+</ns0:g>
+
+<ns0:g id="node22" class="node">
+<ns0:title>OperatorTimesKet</ns0:title>
+<ns0:g id="a_node22"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.OperatorTimesKet" ns1:title="Product of an operator and a state." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="753.5,-176.75 649,-176.75 649,-156 753.5,-156 753.5,-176.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="701.25" y="-163.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">OperatorTimesKet</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge20" class="edge">
+<ns0:title>State-&gt;OperatorTimesKet</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M562.65,-356.95C576.97,-354.79 593.91,-349.78 604.75,-338.38 652.56,-288.04 593.96,-237.66 640.75,-186.38 642.76,-184.18 645.01,-182.22 647.44,-180.48" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="648.71,-181.75 652,-177.6 646.84,-178.79 648.71,-181.75" />
+</ns0:g>
+
+<ns0:g id="node28" class="node">
+<ns0:title>ScalarTimesKet</ns0:title>
+<ns0:g id="a_node28"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.ScalarTimesKet" ns1:title="Product of a {class}`.Scalar` coefficient and a ket." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="747.12,-484.75 655.38,-484.75 655.38,-464 747.12,-464 747.12,-484.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="701.25" y="-471.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">ScalarTimesKet</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge34" class="edge">
+<ns0:title>State-&gt;ScalarTimesKet</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M545.2,-369.17C562.01,-388.78 600.24,-430.44 640.75,-454.38 645.13,-456.96 649.9,-459.28 654.76,-461.32" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="654.5,-463.1 659.79,-463.33 655.79,-459.85 654.5,-463.1" />
+</ns0:g>
+
+<ns0:g id="node30" class="node">
+<ns0:title>StateDerivative</ns0:title>
+<ns0:g id="a_node30"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.StateDerivative" ns1:title="Symbolic partial derivative of a state." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="894.75,-333.75 802.25,-333.75 802.25,-313 894.75,-313 894.75,-333.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="848.5" y="-320.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">StateDerivative</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge42" class="edge">
+<ns0:title>State-&gt;StateDerivative</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M562.66,-355.75C604.79,-351.52 689.8,-342.82 761.75,-334.38 772.82,-333.08 784.68,-331.61 795.94,-330.17" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="796.64,-331.85 801.38,-329.48 796.2,-328.38 796.64,-331.85" />
+</ns0:g>
+
+<ns0:g id="node31" class="node">
+<ns0:title>TensorKet</ns0:title>
+<ns0:g id="a_node31"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.TensorKet" ns1:title="A tensor product of kets." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="732.88,-215.75 669.62,-215.75 669.62,-195 732.88,-195 732.88,-215.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="701.25" y="-202.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">TensorKet</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge43" class="edge">
+<ns0:title>State-&gt;TensorKet</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M562.66,-356.58C576.81,-354.29 593.58,-349.28 604.75,-338.38 642.47,-301.56 603.78,-262.94 640.75,-225.38 646.96,-219.06 655.22,-214.75 663.61,-211.79" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="664.45,-213.36 668.69,-210.18 663.39,-210.02 664.45,-213.36" />
+</ns0:g>
+
+<ns0:g id="node6" class="node">
+<ns0:title>QuantumAdjoint</ns0:title>
+<ns0:g id="a_node6"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumAdjoint" ns1:title="Base class for adjoints of quantum expressions." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="749,-59.75 653.5,-59.75 653.5,-39 749,-39 749,-59.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="701.25" y="-46.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuantumAdjoint</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge4" class="edge">
+<ns0:title>QuantumAdjoint-&gt;Bra</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M746.41,-60.13C751.91,-62.61 757.19,-65.65 761.75,-69.38 805.76,-105.33 831.89,-170.24 842.28,-200.72" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="840.78,-201.77 844.02,-205.96 844.11,-200.66 840.78,-201.77" />
+</ns0:g>
+
+<ns0:g id="node7" class="node">
+<ns0:title>BraKet</ns0:title>
+<ns0:g id="a_node7"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.BraKet" ns1:title="The symbolic inner product between two states." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="728.25,-137.75 674.25,-137.75 674.25,-117 728.25,-117 728.25,-137.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="701.25" y="-124.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">BraKet</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="node8" class="node">
+<ns0:title>ScalarExpression</ns0:title>
+<ns0:g id="a_node8"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.scalar_algebra.html#qalgebra.core.scalar_algebra.ScalarExpression" ns1:title="Base class for scalars with non-scalar arguments." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="584.88,-329.75 485.62,-329.75 485.62,-309 584.88,-309 584.88,-329.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="535.25" y="-316.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">ScalarExpression</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge5" class="edge">
+<ns0:title>ScalarExpression-&gt;BraKet</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M585.18,-312.06C592.5,-309.12 599.38,-305.03 604.75,-299.38 652.56,-249.04 593.96,-198.66 640.75,-147.38 647.81,-139.64 657.94,-134.9 667.86,-131.98" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="668.84,-133.54 673.24,-130.59 667.96,-130.15 668.84,-133.54" />
+</ns0:g>
+
+<ns0:g id="node9" class="node">
+<ns0:title>Operation</ns0:title>
+<ns0:g id="a_node9"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Operation" ns1:title="Base class for &quot;operations&quot;." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="194.38,-212.75 130.38,-212.75 130.38,-192 194.38,-192 194.38,-212.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="162.38" y="-199.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Operation</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge6" class="edge">
+<ns0:title>Operation-&gt;BraKet</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M185.11,-191.5C203.41,-182.88 230.52,-171.32 255.5,-165.38 406.25,-129.51 592.85,-126.49 667.32,-126.88" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="667.98,-128.64 673,-126.92 668.01,-125.14 667.98,-128.64" />
+</ns0:g>
+
+<ns0:g id="node13" class="node">
+<ns0:title>IndexedSum</ns0:title>
+<ns0:g id="a_node13"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.indexed_operations.html#qalgebra.core.indexed_operations.IndexedSum" ns1:title="Base class for indexed sums." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="380.62,-60.75 304.62,-60.75 304.62,-40 380.62,-40 380.62,-60.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="342.62" y="-47.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">IndexedSum</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge8" class="edge">
+<ns0:title>Operation-&gt;IndexedSum</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M173.4,-191.59C189.82,-174.14 223.83,-138.99 255.5,-112.38 276.46,-94.76 302.11,-76.7 319.94,-64.65" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="321.41,-65.77 324.58,-61.53 319.46,-62.87 321.41,-65.77" />
+</ns0:g>
+
+<ns0:g id="node14" class="node">
+<ns0:title>KetBra</ns0:title>
+<ns0:g id="a_node14"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.state_algebra.html#qalgebra.core.state_algebra.KetBra" ns1:title="Outer product of two states." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="562.25,-290.75 508.25,-290.75 508.25,-270 562.25,-270 562.25,-290.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="535.25" y="-277.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">KetBra</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge10" class="edge">
+<ns0:title>Operation-&gt;KetBra</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M194.68,-208.96C264.35,-223.61 431.62,-258.79 502.09,-273.61" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="502.21,-275.42 507.46,-274.74 502.93,-272 502.21,-275.42" />
+</ns0:g>
+
+<ns0:g id="edge21" class="edge">
+<ns0:title>Operation-&gt;OperatorTimesKet</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M194.71,-194.57C212.44,-190.5 235.07,-185.85 255.5,-183.38 393.43,-166.63 557.02,-165.02 642.17,-165.55" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="642.9,-167.3 647.91,-165.59 642.92,-163.8 642.9,-167.3" />
+</ns0:g>
+
+<ns0:g id="node25" class="node">
+<ns0:title>QuantumOperation</ns0:title>
+<ns0:g id="a_node25"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumOperation" ns1:title="Base class for operations on quantum expressions." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="397.12,-212.75 288.12,-212.75 288.12,-192 397.12,-192 397.12,-212.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="342.62" y="-199.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuantumOperation</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge28" class="edge">
+<ns0:title>Operation-&gt;QuantumOperation</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M194.83,-202.38C218.71,-202.38 252.27,-202.38 281.28,-202.38" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="282.02,-204.13 287.02,-202.38 282.02,-200.63 282.02,-204.13" />
+</ns0:g>
+
+<ns0:g id="node29" class="node">
+<ns0:title>ScalarTimesQuantumExpression</ns0:title>
+<ns0:g id="a_node29"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression" ns1:title="Product of a {class}`.Scalar` and a {class}`.QuantumExpression`." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="429.75,-444.75 255.5,-444.75 255.5,-424 429.75,-424 429.75,-444.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="342.62" y="-431.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">ScalarTimesQuantumExpression</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge38" class="edge">
+<ns0:title>Operation-&gt;ScalarTimesQuantumExpression</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M170.57,-213.14C182.11,-230.77 204.94,-267.15 219.5,-300.38 240.83,-349.04 216.5,-378.29 255.5,-414.38 257.96,-416.66 260.64,-418.69 263.46,-420.51" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="262.85,-422.18 268.05,-423.17 264.61,-419.15 262.85,-422.18" />
+</ns0:g>
+
+<ns0:g id="node10" class="node">
+<ns0:title>CantSympify</ns0:title>
+<ns0:g id="a_node10"><ns0:a ns1:title="Mix in this trait to a class to disallow sympification of its instances.">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="201.5,-444.75 123.25,-444.75 123.25,-424 201.5,-424 201.5,-444.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="162.38" y="-431.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">CantSympify</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge36" class="edge">
+<ns0:title>CantSympify-&gt;ScalarTimesQuantumExpression</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M201.61,-434.38C215.64,-434.38 232.21,-434.38 248.93,-434.38" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="249.34,-436.13 254.34,-434.38 249.34,-432.63 249.34,-436.13" />
+</ns0:g>
+
+<ns0:g id="node12" class="node">
+<ns0:title>Expression</ns0:title>
+<ns0:g id="a_node12"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression" ns1:title="Base class for all QAlgebra expressions." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="69.25,-270.75 0,-270.75 0,-250 69.25,-250 69.25,-270.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="34.62" y="-257.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Expression</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge18" class="edge">
+<ns0:title>Expression-&gt;Operation</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M58.98,-249.6C79.72,-240.04 110.09,-226.03 132.37,-215.75" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="133.65,-217.09 137.45,-213.41 132.18,-213.91 133.65,-217.09" />
+</ns0:g>
+
+<ns0:g id="node21" class="node">
+<ns0:title>QuantumExpression</ns0:title>
+<ns0:g id="a_node21"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumExpression" ns1:title="Base class for expressions associated with a Hilbert space." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="219.5,-329.75 105.25,-329.75 105.25,-309 219.5,-309 219.5,-329.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="162.38" y="-316.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuantumExpression</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge24" class="edge">
+<ns0:title>Expression-&gt;QuantumExpression</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M58.69,-271.2C79.52,-280.97 110.25,-295.39 132.66,-305.9" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="132.5,-307.76 137.77,-308.3 133.99,-304.59 132.5,-307.76" />
+</ns0:g>
+
+<ns0:g id="node17" class="node">
+<ns0:title>QuantumIndexedSum</ns0:title>
+<ns0:g id="a_node17"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumIndexedSum" ns1:title="Base class for indexed sums of quantum expressions." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="761.75,-20.75 640.75,-20.75 640.75,0 761.75,0 761.75,-20.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="701.25" y="-7.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuantumIndexedSum</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge25" class="edge">
+<ns0:title>IndexedSum-&gt;QuantumIndexedSum</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M381.12,-46.17C441.21,-39.43 559.9,-26.12 634.38,-17.76" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="635.03,-19.45 639.8,-17.15 634.64,-15.97 635.03,-19.45" />
+</ns0:g>
+
+<ns0:g id="node15" class="node">
+<ns0:title>Operator</ns0:title>
+<ns0:g id="a_node15"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.Operator" ns1:title="Base class for all quantum operators." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="372,-290.75 313.25,-290.75 313.25,-270 372,-270 372,-290.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="342.62" y="-277.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Operator</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge9" class="edge">
+<ns0:title>Operator-&gt;KetBra</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M372.16,-280.38C406.92,-280.38 465.48,-280.38 501.89,-280.38" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="502.22,-282.13 507.22,-280.38 502.22,-278.63 502.22,-282.13" />
+</ns0:g>
+
+<ns0:g id="edge12" class="edge">
+<ns0:title>QuantumIndexedSum-&gt;KetIndexedSum</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M748.61,-21.23C763.85,-24.79 780.88,-28.78 796.46,-32.43" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="796.57,-34.25 801.84,-33.69 797.37,-30.84 796.57,-34.25" />
+</ns0:g>
+
+<ns0:g id="node19" class="node">
+<ns0:title>QuantumPlus</ns0:title>
+<ns0:g id="a_node19"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumPlus" ns1:title="General implementation of the addition of quantum expressions." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="575.88,-251.75 494.62,-251.75 494.62,-231 575.88,-231 575.88,-251.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="535.25" y="-238.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuantumPlus</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge14" class="edge">
+<ns0:title>QuantumPlus-&gt;KetPlus</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M576.37,-242.11C604.34,-242.62 641.21,-243.29 667.43,-243.77" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="668.07,-245.54 673.1,-243.88 668.13,-242.04 668.07,-245.54" />
+</ns0:g>
+
+<ns0:g id="node20" class="node">
+<ns0:title>QuantumSymbol</ns0:title>
+<ns0:g id="a_node20"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumSymbol" ns1:title="Symbolic element of an algebra." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="391.5,-405.75 293.75,-405.75 293.75,-385 391.5,-385 391.5,-405.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="342.62" y="-392.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuantumSymbol</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge15" class="edge">
+<ns0:title>QuantumSymbol-&gt;KetSymbol</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M391.72,-400.77C462.82,-408.74 594.63,-423.53 660.56,-430.92" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="660.81,-432.71 665.97,-431.53 661.2,-429.23 660.81,-432.71" />
+</ns0:g>
+
+<ns0:g id="edge40" class="edge">
+<ns0:title>QuantumExpression-&gt;State</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M210.03,-330.24C224.53,-333.28 240.62,-336.32 255.5,-338.38 343.99,-350.62 449.39,-355.6 501.6,-357.43" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="502.18,-359.2 507.24,-357.62 502.3,-355.7 502.18,-359.2" />
+</ns0:g>
+
+<ns0:g id="edge19" class="edge">
+<ns0:title>QuantumExpression-&gt;Operator</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M213.03,-308.51C242.78,-302 279.89,-293.88 306.59,-288.04" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="307.55,-289.62 312.06,-286.84 306.8,-286.2 307.55,-289.62" />
+</ns0:g>
+
+<ns0:g id="edge30" class="edge">
+<ns0:title>QuantumExpression-&gt;QuantumSymbol</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M179.74,-330.23C197.69,-341.75 227.67,-359.85 255.5,-371.38 266.03,-375.74 277.6,-379.57 288.75,-382.82" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="288.87,-384.68 294.16,-384.36 289.83,-381.31 288.87,-384.68" />
+</ns0:g>
+
+<ns0:g id="edge27" class="edge">
+<ns0:title>QuantumExpression-&gt;QuantumOperation</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M179.82,-308.58C212.19,-287.33 284.12,-240.12 320.17,-216.46" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="321.36,-217.77 324.58,-213.56 319.44,-214.84 321.36,-217.77" />
+</ns0:g>
+
+<ns0:g id="node27" class="node">
+<ns0:title>Scalar</ns0:title>
+<ns0:g id="a_node27"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.scalar_algebra.html#qalgebra.core.scalar_algebra.Scalar" ns1:title="Base class for scalars." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="369.62,-329.75 315.62,-329.75 315.62,-309 369.62,-309 369.62,-329.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="342.62" y="-316.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">Scalar</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge32" class="edge">
+<ns0:title>QuantumExpression-&gt;Scalar</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M219.77,-319.38C249.17,-319.38 284.09,-319.38 308.99,-319.38" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="309.66,-321.13 314.66,-319.38 309.66,-317.63 309.66,-321.13" />
+</ns0:g>
+
+<ns0:g id="edge37" class="edge">
+<ns0:title>QuantumExpression-&gt;ScalarTimesQuantumExpression</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M170.57,-330.15C184.48,-350.08 217.1,-392.67 255.5,-414.38 260.31,-417.09 265.47,-419.44 270.78,-421.47" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="270.59,-423.26 275.89,-423.3 271.77,-419.97 270.59,-423.26" />
+</ns0:g>
+
+<ns0:g id="node23" class="node">
+<ns0:title>SingleQuantumOperation</ns0:title>
+<ns0:g id="a_node23"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.SingleQuantumOperation" ns1:title="Base class for operations on a single quantum expression." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="604.75,-78.75 465.75,-78.75 465.75,-58 604.75,-58 604.75,-78.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="535.25" y="-65.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">SingleQuantumOperation</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge22" class="edge">
+<ns0:title>SingleQuantumOperation-&gt;QuantumAdjoint</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M604.85,-60.43C619.01,-58.79 633.71,-57.08 647.22,-55.52" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="647.81,-57.21 652.58,-54.9 647.41,-53.74 647.81,-57.21" />
+</ns0:g>
+
+<ns0:g id="edge26" class="edge">
+<ns0:title>SingleQuantumOperation-&gt;QuantumIndexedSum</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M567.7,-57.61C579.37,-53.54 592.69,-48.83 604.75,-44.38 620.85,-38.42 624.61,-36.22 640.75,-30.38 647.26,-28.02 654.21,-25.6 660.97,-23.29" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="662.22,-24.71 666.39,-21.45 661.1,-21.4 662.22,-24.71" />
+</ns0:g>
+
+<ns0:g id="node24" class="node">
+<ns0:title>QuantumDerivative</ns0:title>
+<ns0:g id="a_node24"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumDerivative" ns1:title="Symbolic partial derivative." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="757.25,-98.75 645.25,-98.75 645.25,-78 757.25,-78 757.25,-98.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="701.25" y="-85.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuantumDerivative</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge23" class="edge">
+<ns0:title>SingleQuantumOperation-&gt;QuantumDerivative</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M604.85,-76.74C616,-78.1 627.5,-79.5 638.47,-80.84" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="638.94,-82.66 644.12,-81.53 639.37,-79.19 638.94,-82.66" />
+</ns0:g>
+
+<ns0:g id="edge41" class="edge">
+<ns0:title>QuantumDerivative-&gt;StateDerivative</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M749.41,-99.18C753.98,-101.64 758.22,-104.66 761.75,-108.38 802.48,-151.2 774.91,-181.87 797.75,-236.38 808.62,-262.33 825.61,-290.21 836.65,-307.23" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="835.53,-308.71 839.73,-311.93 838.46,-306.79 835.53,-308.71" />
+</ns0:g>
+
+<ns0:g id="edge29" class="edge">
+<ns0:title>QuantumOperation-&gt;QuantumPlus</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M396.72,-213.24C425.4,-219.11 460.47,-226.28 488.01,-231.92" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="488.14,-233.73 493.39,-233.01 488.84,-230.3 488.14,-233.73" />
+</ns0:g>
+
+<ns0:g id="edge39" class="edge">
+<ns0:title>QuantumOperation-&gt;SingleQuantumOperation</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M358.9,-191.64C393.06,-167.62 475.62,-109.59 514.01,-82.61" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="515.2,-83.91 518.28,-79.6 513.18,-81.04 515.2,-83.91" />
+</ns0:g>
+
+<ns0:g id="node26" class="node">
+<ns0:title>QuantumTimes</ns0:title>
+<ns0:g id="a_node26"><ns0:a ns1:href="../apidocs/qalgebra/qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumTimes" ns1:title="General implementation of the product of quantum expressions." target="_top">
+<ns0:polygon fill="white" stroke="black" stroke-width="0.5" points="580.75,-212.75 489.75,-212.75 489.75,-192 580.75,-192 580.75,-212.75" />
+<ns0:text xml:space="preserve" text-anchor="middle" x="535.25" y="-199.25" font-family="Vera Sans, DejaVu Sans, Liberation Sans, Arial, Helvetica, sans" font-size="10.00">QuantumTimes</ns0:text>
+</ns0:a>
+</ns0:g>
+</ns0:g>
+
+<ns0:g id="edge31" class="edge">
+<ns0:title>QuantumOperation-&gt;QuantumTimes</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M397.49,-202.38C424.39,-202.38 456.78,-202.38 483.28,-202.38" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="483.77,-204.13 488.77,-202.38 483.77,-200.63 483.77,-204.13" />
+</ns0:g>
+
+<ns0:g id="edge44" class="edge">
+<ns0:title>QuantumTimes-&gt;TensorKet</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M581.06,-203.19C606.75,-203.66 638.6,-204.25 662.92,-204.69" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="663.46,-206.45 668.49,-204.79 663.52,-202.95 663.46,-206.45" />
+</ns0:g>
+
+<ns0:g id="edge33" class="edge">
+<ns0:title>Scalar-&gt;ScalarExpression</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M369.73,-319.38C397.78,-319.38 443.18,-319.38 479.19,-319.38" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="479.58,-321.13 484.58,-319.38 479.58,-317.63 479.58,-321.13" />
+</ns0:g>
+
+<ns0:g id="edge35" class="edge">
+<ns0:title>ScalarTimesQuantumExpression-&gt;ScalarTimesKet</ns0:title>
+<ns0:path fill="none" stroke="black" stroke-width="0.5" d="M429.95,-444.06C498.23,-451.72 591.3,-462.15 648.5,-468.57" />
+<ns0:polygon fill="black" stroke="black" stroke-width="0.5" points="649.03,-470.39 654.2,-469.21 649.42,-466.91 649.03,-470.39" />
+</ns0:g>
+</ns0:g>
+</ns0:svg>

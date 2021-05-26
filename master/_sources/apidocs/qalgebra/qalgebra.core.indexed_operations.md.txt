@@ -1,0 +1,146 @@
+# {py:mod}`qalgebra.core.indexed_operations`
+
+```{py:module} qalgebra.core.indexed_operations
+```
+
+```{autodoc2-docstring} qalgebra.core.indexed_operations
+:parser: myst
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`IndexedSum <qalgebra.core.indexed_operations.IndexedSum>`
+  - ```{autodoc2-docstring} qalgebra.core.indexed_operations.IndexedSum
+    :parser: myst
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} IndexedSum(term, *, ranges)
+:canonical: qalgebra.core.indexed_operations.IndexedSum
+
+Bases: {py:obj}`qalgebra.core.abstract_algebra.Operation`
+
+```{autodoc2-docstring} qalgebra.core.indexed_operations.IndexedSum
+:parser: myst
+```
+
+````{py:method} create(term, *, ranges)
+:canonical: qalgebra.core.indexed_operations.IndexedSum.create
+:classmethod:
+
+```{autodoc2-docstring} qalgebra.core.indexed_operations.IndexedSum.create
+:parser: myst
+```
+
+````
+
+````{py:property} term
+:canonical: qalgebra.core.indexed_operations.IndexedSum.term
+
+```{autodoc2-docstring} qalgebra.core.indexed_operations.IndexedSum.term
+:parser: myst
+```
+
+````
+
+````{py:property} operands
+:canonical: qalgebra.core.indexed_operations.IndexedSum.operands
+
+```{autodoc2-docstring} qalgebra.core.indexed_operations.IndexedSum.operands
+:parser: myst
+```
+
+````
+
+````{py:property} args
+:canonical: qalgebra.core.indexed_operations.IndexedSum.args
+
+```{autodoc2-docstring} qalgebra.core.indexed_operations.IndexedSum.args
+:parser: myst
+```
+
+````
+
+````{py:property} kwargs
+:canonical: qalgebra.core.indexed_operations.IndexedSum.kwargs
+
+```{autodoc2-docstring} qalgebra.core.indexed_operations.IndexedSum.kwargs
+:parser: myst
+```
+
+````
+
+````{py:property} variables
+:canonical: qalgebra.core.indexed_operations.IndexedSum.variables
+
+```{autodoc2-docstring} qalgebra.core.indexed_operations.IndexedSum.variables
+:parser: myst
+```
+
+````
+
+````{py:property} bound_symbols
+:canonical: qalgebra.core.indexed_operations.IndexedSum.bound_symbols
+
+```{autodoc2-docstring} qalgebra.core.indexed_operations.IndexedSum.bound_symbols
+:parser: myst
+```
+
+````
+
+````{py:property} free_symbols
+:canonical: qalgebra.core.indexed_operations.IndexedSum.free_symbols
+
+```{autodoc2-docstring} qalgebra.core.indexed_operations.IndexedSum.free_symbols
+:parser: myst
+```
+
+````
+
+````{py:property} terms
+:canonical: qalgebra.core.indexed_operations.IndexedSum.terms
+
+```{autodoc2-docstring} qalgebra.core.indexed_operations.IndexedSum.terms
+:parser: myst
+```
+
+````
+
+````{py:method} doit(classes=None, recursive=True, indices=None, max_terms=None, **kwargs)
+:canonical: qalgebra.core.indexed_operations.IndexedSum.doit
+
+```{autodoc2-docstring} qalgebra.core.indexed_operations.IndexedSum.doit
+:parser: myst
+```
+
+````
+
+````{py:method} substitute(var_map)
+:canonical: qalgebra.core.indexed_operations.IndexedSum.substitute
+
+```{autodoc2-docstring} qalgebra.core.indexed_operations.IndexedSum.substitute
+:parser: myst
+```
+
+````
+
+````{py:method} make_disjunct_indices(*others)
+:canonical: qalgebra.core.indexed_operations.IndexedSum.make_disjunct_indices
+
+```{autodoc2-docstring} qalgebra.core.indexed_operations.IndexedSum.make_disjunct_indices
+:parser: myst
+```
+
+````
+
+`````

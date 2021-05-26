@@ -1,0 +1,592 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>qalgebra.core.super_operator_algebra &mdash; QAlgebra 0.2.0+dev (3ce70b3) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../_static/mycss.css" type="text/css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=4f6a3e49"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/docs-versions-menu.js?v=2187e224"></script>
+      <script>window.MathJax = {"tex": {"macros": {"Re": "\\operatorname{Re}", "Im": "\\operatorname{Im}", "Real": "\\mathbb{R}", "Complex": "\\mathbb{C}", "Integer": "\\mathbb{N}", "tr": "\\operatorname{tr}", "op": ["\\hat{#1}", 1], "Op": ["\\hat{#1}", 1], "bra": ["\\langle#1\\vert", 1], "ket": ["\\vert#1\\rangle", 1], "Bra": ["\\left\\langle#1\\right\\vert", 1], "Ket": ["\\left\\vert#1\\right\\rangle", 1], "Braket": ["\\left\\langle#1 \\middle\\vert #2\\right\\rangle", 2], "ketbra": ["\\vert#1\\rangle\\!\\langle#2\\vert", 2], "dd": "\\mathrm{d}", "identity": "\\mathbf{1}", "Liouville": "\\mathcal{L}", "DynMap": "\\mathcal{E}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="qalgebra.library" href="qalgebra.library.html" />
+    <link rel="prev" title="qalgebra.core.state_algebra" href="qalgebra.core.state_algebra.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="../../index.html" class="icon icon-home">
+    QAlgebra
+  </a>
+
+  <div class="version">
+    v0.2.0+dev
+  </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#development">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../symbolic_algebra.html">Symbolic Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../printing.html">The Printing System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../library_structure.html">Library Structure</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../api.html">API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.pattern_matching.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.pattern_matching</span></code></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../api.html#algebraic-objects">Algebraic objects</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.abstract_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.algebraic_properties.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.algebraic_properties</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.exceptions.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.exceptions</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.hilbert_space_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.hilbert_space_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.indexed_operations.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.indexed_operations</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.matrix_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.matrix_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.operator_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.operator_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.scalar_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.scalar_algebra</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.core.state_algebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.state_algebra</span></code></a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#module-contents">Module Contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#library">Library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#toolbox">Toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#printing">Printing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#conversion">Conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#utilities">Utilities</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">QAlgebra</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../../api.html">API</a> &raquo;</li>
+        
+      <li><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra</span></code></li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="module-qalgebra.core.super_operator_algebra">
+<span id="qalgebra-core-super-operator-algebra"></span><h1><a class="reference internal" href="#module-qalgebra.core.super_operator_algebra" title="qalgebra.core.super_operator_algebra"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra</span></code></a><a class="headerlink" href="#module-qalgebra.core.super_operator_algebra" title="Link to this heading"></a></h1>
+<p>The specification of a quantum mechanics symbolic super-operator algebra.</p>
+<p>For more details, see <a class="reference internal" href="../../symbolic_algebra.html#super-operator-algebra"><span class="std std-ref">Super-Operator Algebra</span></a>.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<section id="classes">
+<h3>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.super_operator_algebra.SPost" title="qalgebra.core.super_operator_algebra.SPost"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SPost</span></code></a></p></td>
+<td><p>Linear post-multiplication operator.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.super_operator_algebra.SPre" title="qalgebra.core.super_operator_algebra.SPre"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SPre</span></code></a></p></td>
+<td><p>Linear pre-multiplication operator.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.super_operator_algebra.ScalarTimesSuperOperator" title="qalgebra.core.super_operator_algebra.ScalarTimesSuperOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ScalarTimesSuperOperator</span></code></a></p></td>
+<td><p>Product of a <a class="reference internal" href="qalgebra.core.scalar_algebra.html#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a> and a <a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperator" title="qalgebra.core.super_operator_algebra.SuperOperator"><code class="xref py py-class docutils literal notranslate"><span class="pre">SuperOperator</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperAdjoint" title="qalgebra.core.super_operator_algebra.SuperAdjoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SuperAdjoint</span></code></a></p></td>
+<td><p>Adjoint of a super-operator.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperator" title="qalgebra.core.super_operator_algebra.SuperOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SuperOperator</span></code></a></p></td>
+<td><p>Base class for super-operators.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperatorPlus" title="qalgebra.core.super_operator_algebra.SuperOperatorPlus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SuperOperatorPlus</span></code></a></p></td>
+<td><p>A sum of super-operators.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperatorSymbol" title="qalgebra.core.super_operator_algebra.SuperOperatorSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SuperOperatorSymbol</span></code></a></p></td>
+<td><p>Symbolic super-operator.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperatorTimes" title="qalgebra.core.super_operator_algebra.SuperOperatorTimes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SuperOperatorTimes</span></code></a></p></td>
+<td><p>Product of super-operators.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator" title="qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SuperOperatorTimesOperator</span></code></a></p></td>
+<td><p>Application of a super-operator to an operator.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.super_operator_algebra.IdentitySuperOperator" title="qalgebra.core.super_operator_algebra.IdentitySuperOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IdentitySuperOperator</span></code></a></p></td>
+<td><p>Neutral element for the product of super-operators.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.super_operator_algebra.ZeroSuperOperator" title="qalgebra.core.super_operator_algebra.ZeroSuperOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZeroSuperOperator</span></code></a></p></td>
+<td><p>Neutral element for the sum of super-operators.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperatorDerivative" title="qalgebra.core.super_operator_algebra.SuperOperatorDerivative"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SuperOperatorDerivative</span></code></a></p></td>
+<td><p>Symbolic partial derivative of a super-operator.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h3>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.super_operator_algebra.anti_commutator" title="qalgebra.core.super_operator_algebra.anti_commutator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">anti_commutator</span></code></a></p></td>
+<td><p>Anti-commutator of <code class="docutils literal notranslate"><span class="pre">A</span></code> and <code class="docutils literal notranslate"><span class="pre">B</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.super_operator_algebra.commutator" title="qalgebra.core.super_operator_algebra.commutator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">commutator</span></code></a></p></td>
+<td><p>Commutator of <code class="docutils literal notranslate"><span class="pre">A</span></code> and <code class="docutils literal notranslate"><span class="pre">B</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.core.super_operator_algebra.lindblad" title="qalgebra.core.super_operator_algebra.lindblad"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lindblad</span></code></a></p></td>
+<td><p>Return the super-operator Lindblad term of the Lindblad operator <code class="docutils literal notranslate"><span class="pre">C</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.core.super_operator_algebra.liouvillian" title="qalgebra.core.super_operator_algebra.liouvillian"><code class="xref py py-obj docutils literal notranslate"><span class="pre">liouvillian</span></code></a></p></td>
+<td><p>Return the Liouvillian super-operator associated with <code class="docutils literal notranslate"><span class="pre">H</span></code> and <code class="docutils literal notranslate"><span class="pre">Ls</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api">
+<h3>API<a class="headerlink" href="#api" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SPost">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.super_operator_algebra.</span></span><span class="sig-name descname"><span class="pre">SPost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/super_operator_algebra.html#SPost"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SPost" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperator" title="qalgebra.core.super_operator_algebra.SuperOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra.SuperOperator</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Operation" title="qalgebra.core.abstract_algebra.Operation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra.Operation</span></code></a></p>
+<p>Linear post-multiplication operator.</p>
+<p>Applying <code class="docutils literal notranslate"><span class="pre">SPost(A)</span></code> to an operator <code class="docutils literal notranslate"><span class="pre">B</span></code> yields the reversed product <code class="docutils literal notranslate"><span class="pre">B</span> <span class="pre">*</span> <span class="pre">A</span></code>.
+The adjoint of <code class="docutils literal notranslate"><span class="pre">SPost(A)</span></code> is <code class="docutils literal notranslate"><span class="pre">SPost(A.adjoint())</span></code>, see
+<a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperAdjoint" title="qalgebra.core.super_operator_algebra.SuperAdjoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">SuperAdjoint</span></code></a>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SPost.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SPost.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SPost.space">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SPost.space" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SPre">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.super_operator_algebra.</span></span><span class="sig-name descname"><span class="pre">SPre</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/super_operator_algebra.html#SPre"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SPre" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperator" title="qalgebra.core.super_operator_algebra.SuperOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra.SuperOperator</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Operation" title="qalgebra.core.abstract_algebra.Operation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra.Operation</span></code></a></p>
+<p>Linear pre-multiplication operator.</p>
+<p>Applying <code class="docutils literal notranslate"><span class="pre">SPre(A)</span></code> to an operator <code class="docutils literal notranslate"><span class="pre">B</span></code> yields the product <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">*</span> <span class="pre">B</span></code>. The
+adjoint of <code class="docutils literal notranslate"><span class="pre">SPre(A)</span></code> is <code class="docutils literal notranslate"><span class="pre">SPre(A.adjoint())</span></code>, see <a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperAdjoint" title="qalgebra.core.super_operator_algebra.SuperAdjoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">SuperAdjoint</span></code></a>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SPre.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SPre.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SPre.space">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SPre.space" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.ScalarTimesSuperOperator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.super_operator_algebra.</span></span><span class="sig-name descname"><span class="pre">ScalarTimesSuperOperator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/super_operator_algebra.html#ScalarTimesSuperOperator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.super_operator_algebra.ScalarTimesSuperOperator" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperator" title="qalgebra.core.super_operator_algebra.SuperOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra.SuperOperator</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression" title="qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.ScalarTimesQuantumExpression</span></code></a></p>
+<p>Product of a <a class="reference internal" href="qalgebra.core.scalar_algebra.html#qalgebra.core.scalar_algebra.Scalar" title="qalgebra.core.scalar_algebra.Scalar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scalar</span></code></a> and a <a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperator" title="qalgebra.core.super_operator_algebra.SuperOperator"><code class="xref py py-class docutils literal notranslate"><span class="pre">SuperOperator</span></code></a>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.ScalarTimesSuperOperator.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.super_operator_algebra.ScalarTimesSuperOperator.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SuperAdjoint">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.super_operator_algebra.</span></span><span class="sig-name descname"><span class="pre">SuperAdjoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">operand</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/super_operator_algebra.html#SuperAdjoint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SuperAdjoint" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumAdjoint" title="qalgebra.core.abstract_quantum_algebra.QuantumAdjoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumAdjoint</span></code></a>, <a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperator" title="qalgebra.core.super_operator_algebra.SuperOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra.SuperOperator</span></code></a></p>
+<p>Adjoint of a super-operator.</p>
+<p>The adjoint <span class="math notranslate nohighlight">\(\mathcal{L}^\dagger\)</span> of a super-operator <span class="math notranslate nohighlight">\(\mathcal{L}\)</span> is
+defined by the Hilbert-Schmidt inner product <span class="math notranslate nohighlight">\({\rm Tr}[M^\dagger N]\)</span> of two
+operators <span class="math notranslate nohighlight">\(M\)</span> and <span class="math notranslate nohighlight">\(N\)</span>. For any <span class="math notranslate nohighlight">\(M\)</span> and <span class="math notranslate nohighlight">\(N\)</span>, it satisfies</p>
+<div class="math notranslate nohighlight">
+\[{\rm Tr}[M^\dagger (\mathcal{L} N)]
+    = {\rm Tr}[(\mathcal{L}^\dagger M)^\dagger N]\]</div>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">operand</span></code>: The <a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperator" title="qalgebra.core.super_operator_algebra.SuperOperator"><code class="xref py py-class docutils literal notranslate"><span class="pre">SuperOperator</span></code></a> to take the adjoint of.</p></li>
+</ul>
+<p>As for an operator, the adjoint conjugates scalar coefficients and reverses
+the order of the factors in a product:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">z</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'z'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">S</span><span class="p">,</span> <span class="n">T</span> <span class="o">=</span> <span class="p">(</span><span class="n">SuperOperatorSymbol</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'S'</span><span class="p">,</span> <span class="s1">'T'</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">((</span><span class="n">z</span> <span class="o">*</span> <span class="n">S</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()))</span>
+<span class="go">conjugate(z) * S^(0)H</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">((</span><span class="n">S</span> <span class="o">*</span> <span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()))</span>
+<span class="go">T^(0)H * S^(0)H</span>
+
+</pre></div>
+</div>
+<p>The adjoint of <a class="reference internal" href="#qalgebra.core.super_operator_algebra.SPre" title="qalgebra.core.super_operator_algebra.SPre"><code class="xref py py-class docutils literal notranslate"><span class="pre">SPre</span></code></a> or <a class="reference internal" href="#qalgebra.core.super_operator_algebra.SPost" title="qalgebra.core.super_operator_algebra.SPost"><code class="xref py py-class docutils literal notranslate"><span class="pre">SPost</span></code></a> is the multiplication from
+the same side with the adjoint operator:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="p">(</span><span class="n">OperatorSymbol</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">SPre</span><span class="p">(</span><span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()))</span>
+<span class="go">SPre(A^(0)H)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">SPost</span><span class="p">(</span><span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()))</span>
+<span class="go">SPost(A^(0)H)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">SPre</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">z</span> <span class="o">*</span> <span class="n">B</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()))</span>
+<span class="go">SPre(A^(0)H + conjugate(z) * B^(0)H)</span>
+
+</pre></div>
+</div>
+<p>In the matrix representation of <a class="reference internal" href="qalgebra.convert.to_qutip.html#qalgebra.convert.to_qutip.convert_to_qutip" title="qalgebra.convert.to_qutip.convert_to_qutip"><code class="xref py py-func docutils literal notranslate"><span class="pre">convert_to_qutip()</span></code></a>,
+<span class="math notranslate nohighlight">\(\mathcal{L}^\dagger\)</span> is the conjugate transpose of <span class="math notranslate nohighlight">\(\mathcal{L}\)</span>. For the
+adjoint of a Liouvillian, which describes the Heisenberg picture, see
+<a class="reference internal" href="#qalgebra.core.super_operator_algebra.liouvillian" title="qalgebra.core.super_operator_algebra.liouvillian"><code class="xref py py-func docutils literal notranslate"><span class="pre">liouvillian()</span></code></a>.</p>
+<p>The adjoint of a super-operator is different from the adjoint of the
+operator that results from applying it, <span class="math notranslate nohighlight">\((\mathcal{L} N)^\dagger\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">SPre</span><span class="p">(</span><span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span> <span class="o">*</span> <span class="n">B</span><span class="p">))</span>
+<span class="go">A^(0)H * B^(0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">((</span><span class="n">SPre</span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="o">*</span> <span class="n">B</span><span class="p">)</span><span class="o">.</span><span class="n">dag</span><span class="p">()))</span>
+<span class="go">B^(0)H * A^(0)H</span>
+
+</pre></div>
+</div>
+<p>In the literature, the adjoint is also defined without complex conjugation,
+by <span class="math notranslate nohighlight">\({\rm Tr}[M (\mathcal{L} N)] = {\rm Tr}[(\mathcal{L}^* M) N]\)</span>. That
+adjoint <span class="math notranslate nohighlight">\(\mathcal{L}^*\)</span> is linear in <span class="math notranslate nohighlight">\(\mathcal{L}\)</span>, and turns <code class="docutils literal notranslate"><span class="pre">SPre(A)</span></code> into
+<code class="docutils literal notranslate"><span class="pre">SPost(A)</span></code>. It can be obtained from <span class="math notranslate nohighlight">\(\mathcal{L}^\dagger\)</span> as</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L}^* M = (\mathcal{L}^\dagger M^\dagger)^\dagger\]</div>
+<p>Both definitions are the same, <span class="math notranslate nohighlight">\(\mathcal{L}^* = \mathcal{L}^\dagger\)</span>, for a
+super-operator that preserves Hermiticity, i.e.,
+<span class="math notranslate nohighlight">\((\mathcal{L} N)^\dagger = \mathcal{L} N^\dagger\)</span> for any <span class="math notranslate nohighlight">\(N\)</span>. This
+includes every Liouvillian with a Hermitian Hamiltonian.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SuperAdjoint.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SuperAdjoint.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SuperOperator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.super_operator_algebra.</span></span><span class="sig-name descname"><span class="pre">SuperOperator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/super_operator_algebra.html#SuperOperator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SuperOperator" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumExpression" title="qalgebra.core.abstract_quantum_algebra.QuantumExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumExpression</span></code></a></p>
+<p>Base class for super-operators.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SuperOperatorPlus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.super_operator_algebra.</span></span><span class="sig-name descname"><span class="pre">SuperOperatorPlus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">operands</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/super_operator_algebra.html#SuperOperatorPlus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SuperOperatorPlus" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumPlus" title="qalgebra.core.abstract_quantum_algebra.QuantumPlus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumPlus</span></code></a>, <a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperator" title="qalgebra.core.super_operator_algebra.SuperOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra.SuperOperator</span></code></a></p>
+<p>A sum of super-operators.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SuperOperatorPlus.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SuperOperatorPlus.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SuperOperatorSymbol">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.super_operator_algebra.</span></span><span class="sig-name descname"><span class="pre">SuperOperatorSymbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">sym_args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/super_operator_algebra.html#SuperOperatorSymbol"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SuperOperatorSymbol" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumSymbol" title="qalgebra.core.abstract_quantum_algebra.QuantumSymbol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumSymbol</span></code></a>, <a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperator" title="qalgebra.core.super_operator_algebra.SuperOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra.SuperOperator</span></code></a></p>
+<p>Symbolic super-operator.</p>
+<p>See <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumSymbol" title="qalgebra.core.abstract_quantum_algebra.QuantumSymbol"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumSymbol</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SuperOperatorTimes">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.super_operator_algebra.</span></span><span class="sig-name descname"><span class="pre">SuperOperatorTimes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">operands</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/super_operator_algebra.html#SuperOperatorTimes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SuperOperatorTimes" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumTimes" title="qalgebra.core.abstract_quantum_algebra.QuantumTimes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumTimes</span></code></a>, <a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperator" title="qalgebra.core.super_operator_algebra.SuperOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra.SuperOperator</span></code></a></p>
+<p>Product of super-operators.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SuperOperatorTimes.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SuperOperatorTimes.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SuperOperatorTimes.order_key">
+<span class="sig-name descname"><span class="pre">order_key</span></span><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SuperOperatorTimes.order_key" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.super_operator_algebra.</span></span><span class="sig-name descname"><span class="pre">SuperOperatorTimesOperator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sop</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">op</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/super_operator_algebra.html#SuperOperatorTimesOperator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.Operator" title="qalgebra.core.operator_algebra.Operator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.operator_algebra.Operator</span></code></a>, <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Operation" title="qalgebra.core.abstract_algebra.Operation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_algebra.Operation</span></code></a></p>
+<p>Application of a super-operator to an operator.</p>
+<p>The result of this operation is an <a class="reference internal" href="qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.Operator" title="qalgebra.core.operator_algebra.Operator"><code class="xref py py-class docutils literal notranslate"><span class="pre">Operator</span></code></a>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sop</span></code>: The <a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperator" title="qalgebra.core.super_operator_algebra.SuperOperator"><code class="xref py py-class docutils literal notranslate"><span class="pre">SuperOperator</span></code></a> to apply.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">op</span></code>: The <a class="reference internal" href="qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.Operator" title="qalgebra.core.operator_algebra.Operator"><code class="xref py py-class docutils literal notranslate"><span class="pre">Operator</span></code></a> to which to apply <code class="docutils literal notranslate"><span class="pre">sop</span></code>.</p></li>
+</ul>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator.simplifications">
+<span class="sig-name descname"><span class="pre">simplifications</span></span><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator.simplifications" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator.space">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator.space" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator.sop">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sop</span></span><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator.sop" title="Link to this definition"></a></dt>
+<dd><p>The super-operator that is applied.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator.op">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">op</span></span><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SuperOperatorTimesOperator.op" title="Link to this definition"></a></dt>
+<dd><p>The operator to which the super-operator is applied.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.anti_commutator">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.core.super_operator_algebra.</span></span><span class="sig-name descname"><span class="pre">anti_commutator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">B</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/super_operator_algebra.html#anti_commutator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.super_operator_algebra.anti_commutator" title="Link to this definition"></a></dt>
+<dd><p>Anti-commutator of <code class="docutils literal notranslate"><span class="pre">A</span></code> and <code class="docutils literal notranslate"><span class="pre">B</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">B</span></code> is given, return the anti-commutator <span class="math notranslate nohighlight">\(\{A, B\} = A B + B A\)</span>.
+Otherwise, return the super-operator <span class="math notranslate nohighlight">\(\{A, \cdot\}\)</span> that maps any other
+operator <span class="math notranslate nohighlight">\(B\)</span> to the anti-commutator <span class="math notranslate nohighlight">\(\{A, B\}\)</span>. For a scalar <code class="docutils literal notranslate"><span class="pre">A</span></code>, this is
+<code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">A</span> <span class="pre">*</span> <span class="pre">IdentitySuperOperator</span></code>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">A</span></code>: The first operator to form the anti-commutator of, or a scalar.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span></code>: The second operator to form the anti-commutator of, or None.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.commutator">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.core.super_operator_algebra.</span></span><span class="sig-name descname"><span class="pre">commutator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">B</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/super_operator_algebra.html#commutator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.super_operator_algebra.commutator" title="Link to this definition"></a></dt>
+<dd><p>Commutator of <code class="docutils literal notranslate"><span class="pre">A</span></code> and <code class="docutils literal notranslate"><span class="pre">B</span></code>.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">B</span></code> is given, return the commutator <span class="math notranslate nohighlight">\([A, B] = A B - B A\)</span>. Otherwise,
+return the super-operator <span class="math notranslate nohighlight">\([A, \cdot]\)</span> that maps any other operator <span class="math notranslate nohighlight">\(B\)</span> to
+the commutator <span class="math notranslate nohighlight">\([A, B]\)</span>. For a scalar <code class="docutils literal notranslate"><span class="pre">A</span></code>, this is
+<a class="reference internal" href="#qalgebra.core.super_operator_algebra.ZeroSuperOperator" title="qalgebra.core.super_operator_algebra.ZeroSuperOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZeroSuperOperator</span></code></a>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">A</span></code>: The first operator to form the commutator of, or a scalar.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B</span></code>: The second operator to form the commutator of, or None.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.lindblad">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.core.super_operator_algebra.</span></span><span class="sig-name descname"><span class="pre">lindblad</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">C</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/super_operator_algebra.html#lindblad"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.super_operator_algebra.lindblad" title="Link to this definition"></a></dt>
+<dd><p>Return the super-operator Lindblad term of the Lindblad operator <code class="docutils literal notranslate"><span class="pre">C</span></code>.</p>
+<p>This is
+<code class="docutils literal notranslate"><span class="pre">SPre(C)</span> <span class="pre">*</span> <span class="pre">SPost(C.adjoint())</span> <span class="pre">-</span> <span class="pre">(1/2)</span> <span class="pre">*</span> <span class="pre">anti_commutator(C.adjoint()</span> <span class="pre">*</span> <span class="pre">C)</span></code>,
+the super-operator <span class="math notranslate nohighlight">\(\mathcal{D}[C]\)</span> that forms a collapse term of a master
+equation. Applied to an operator <span class="math notranslate nohighlight">\(X\)</span>, it yields</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{D}[C] X
+    = C X C^\dagger - \frac{1}{2} (C^\dagger C X + X C^\dagger C)\]</div>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">C</span></code>: The associated collapse <a class="reference internal" href="qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.Operator" title="qalgebra.core.operator_algebra.Operator"><code class="xref py py-class docutils literal notranslate"><span class="pre">Operator</span></code></a>. For a scalar, the result
+is <a class="reference internal" href="#qalgebra.core.super_operator_algebra.ZeroSuperOperator" title="qalgebra.core.super_operator_algebra.ZeroSuperOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ZeroSuperOperator</span></code></a>.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.liouvillian">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.core.super_operator_algebra.</span></span><span class="sig-name descname"><span class="pre">liouvillian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">H</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Ls</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/super_operator_algebra.html#liouvillian"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.super_operator_algebra.liouvillian" title="Link to this definition"></a></dt>
+<dd><p>Return the Liouvillian super-operator associated with <code class="docutils literal notranslate"><span class="pre">H</span></code> and <code class="docutils literal notranslate"><span class="pre">Ls</span></code>.</p>
+<p>The Liouvillian <span class="math notranslate nohighlight">\(\mathcal{L}\)</span> generates the Markovian dynamics of a system
+via the master equation:</p>
+<div class="math notranslate nohighlight">
+\[\dot{\rho} = \mathcal{L}\rho
+    = -i[H,\rho] + \sum_{j=1}^n \mathcal{D}[L_j] \rho\]</div>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">H</span></code>: The associated Hamiltonian <a class="reference internal" href="qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.Operator" title="qalgebra.core.operator_algebra.Operator"><code class="xref py py-class docutils literal notranslate"><span class="pre">Operator</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Ls</span></code>: A list or <a class="reference internal" href="qalgebra.core.matrix_algebra.html#qalgebra.core.matrix_algebra.Matrix" title="qalgebra.core.matrix_algebra.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> of Lindblad operators, or None.</p></li>
+</ul>
+<p>For a Hermitian <span class="math notranslate nohighlight">\(H\)</span>, the adjoint of the Liouvillian (see
+<a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperAdjoint" title="qalgebra.core.super_operator_algebra.SuperAdjoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">SuperAdjoint</span></code></a>) generates the dynamics of an observable <span class="math notranslate nohighlight">\(O\)</span> in the
+Heisenberg picture:</p>
+<div class="math notranslate nohighlight">
+\[\dot{O} = \mathcal{L}^\dagger O
+    = i[H, O] + \sum_{j=1}^n \left(
+        L_j^\dagger O L_j - \frac{1}{2} \{L_j^\dagger L_j, O\}
+    \right)\]</div>
+<p>For example, for a harmonic oscillator with frequency <span class="math notranslate nohighlight">\(\omega\)</span> and decay
+rate <span class="math notranslate nohighlight">\(\gamma\)</span>, the equation of motion for the annihilation operator is
+<span class="math notranslate nohighlight">\(\dot{a} = -(i \omega + \frac{\gamma}{2}) a\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">omega</span><span class="p">,</span> <span class="n">gamma</span> <span class="o">=</span> <span class="n">sympy</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s1">'omega, gamma'</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Destroy</span><span class="p">(</span><span class="n">hs</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">L</span> <span class="o">=</span> <span class="n">liouvillian</span><span class="p">(</span><span class="n">omega</span> <span class="o">*</span> <span class="n">a</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span> <span class="o">*</span> <span class="n">a</span><span class="p">,</span> <span class="p">[</span><span class="n">sympy</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">gamma</span><span class="p">)</span> <span class="o">*</span> <span class="n">a</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">((</span><span class="n">L</span><span class="o">.</span><span class="n">dag</span><span class="p">()</span> <span class="o">*</span> <span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">expand</span><span class="p">()))</span>
+<span class="go">(-gamma/2 - I*omega) * a^(0)</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.IdentitySuperOperator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.super_operator_algebra.</span></span><span class="sig-name descname"><span class="pre">IdentitySuperOperator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/super_operator_algebra.html#IdentitySuperOperator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.super_operator_algebra.IdentitySuperOperator" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperator" title="qalgebra.core.super_operator_algebra.SuperOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra.SuperOperator</span></code></a></p>
+<p>Neutral element for the product of super-operators.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.IdentitySuperOperator.space">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#qalgebra.core.super_operator_algebra.IdentitySuperOperator.space" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.IdentitySuperOperator.args">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">args</span></span><a class="headerlink" href="#qalgebra.core.super_operator_algebra.IdentitySuperOperator.args" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.ZeroSuperOperator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.super_operator_algebra.</span></span><span class="sig-name descname"><span class="pre">ZeroSuperOperator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/super_operator_algebra.html#ZeroSuperOperator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.super_operator_algebra.ZeroSuperOperator" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperator" title="qalgebra.core.super_operator_algebra.SuperOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra.SuperOperator</span></code></a></p>
+<p>Neutral element for the sum of super-operators.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.ZeroSuperOperator.space">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#qalgebra.core.super_operator_algebra.ZeroSuperOperator.space" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.ZeroSuperOperator.args">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">args</span></span><a class="headerlink" href="#qalgebra.core.super_operator_algebra.ZeroSuperOperator.args" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="qalgebra.core.super_operator_algebra.SuperOperatorDerivative">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">qalgebra.core.super_operator_algebra.</span></span><span class="sig-name descname"><span class="pre">SuperOperatorDerivative</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">op</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/core/super_operator_algebra.html#SuperOperatorDerivative"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.core.super_operator_algebra.SuperOperatorDerivative" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumDerivative" title="qalgebra.core.abstract_quantum_algebra.QuantumDerivative"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.abstract_quantum_algebra.QuantumDerivative</span></code></a>, <a class="reference internal" href="#qalgebra.core.super_operator_algebra.SuperOperator" title="qalgebra.core.super_operator_algebra.SuperOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qalgebra.core.super_operator_algebra.SuperOperator</span></code></a></p>
+<p>Symbolic partial derivative of a super-operator.</p>
+<p>See <a class="reference internal" href="qalgebra.core.abstract_quantum_algebra.html#qalgebra.core.abstract_quantum_algebra.QuantumDerivative" title="qalgebra.core.abstract_quantum_algebra.QuantumDerivative"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumDerivative</span></code></a>.</p>
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="qalgebra.core.state_algebra.html" class="btn btn-neutral float-left" title="qalgebra.core.state_algebra" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="qalgebra.library.html" class="btn btn-neutral float-right" title="qalgebra.library" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 02, 2027.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

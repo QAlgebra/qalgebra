@@ -1,0 +1,616 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>qalgebra.printing &mdash; QAlgebra 0.2.0+dev (3ce70b3) documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" href="../../_static/mycss.css" type="text/css" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=4f6a3e49"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/docs-versions-menu.js?v=2187e224"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="qalgebra.printing.asciiprinter" href="qalgebra.printing.asciiprinter.html" />
+    <link rel="prev" title="qalgebra.toolbox.core" href="qalgebra.toolbox.core.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a href="../../index.html" class="icon icon-home">
+    QAlgebra
+  </a>
+
+  <div class="version">
+    v0.2.0+dev
+  </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#usage">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../readme.html#development">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../symbolic_algebra.html">Symbolic Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../printing.html">The Printing System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../library_structure.html">Library Structure</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../api.html">API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="qalgebra.pattern_matching.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.pattern_matching</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#algebraic-objects">Algebraic objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#library">Library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#toolbox">Toolbox</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../api.html#printing">Printing</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.printing</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#package-contents">Package Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.printing.asciiprinter.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.printing.asciiprinter</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.printing.base.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.printing.base</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.printing.dot.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.printing.dot</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.printing.latexprinter.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.printing.latexprinter</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.printing.sreprprinter.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.printing.sreprprinter</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.printing.sympy.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.printing.sympy</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.printing.treeprinting.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.printing.treeprinting</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="qalgebra.printing.unicodeprinter.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.printing.unicodeprinter</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#conversion">Conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#utilities">Utilities</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">QAlgebra</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../../api.html">API</a> &raquo;</li>
+        
+      <li><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.printing</span></code></li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="module-qalgebra.printing">
+<span id="qalgebra-printing"></span><h1><a class="reference internal" href="#module-qalgebra.printing" title="qalgebra.printing"><code class="xref py py-mod docutils literal notranslate"><span class="pre">qalgebra.printing</span></code></a><a class="headerlink" href="#module-qalgebra.printing" title="Link to this heading"></a></h1>
+<p>Printing system for QAlgebra expressions and related objects.</p>
+<section id="package-contents">
+<h2>Package Contents<a class="headerlink" href="#package-contents" title="Link to this heading"></a></h2>
+<section id="functions">
+<h3>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h3>
+<table class="autosummary longtable docutils align-left">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.printing.init_printing" title="qalgebra.printing.init_printing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">init_printing</span></code></a></p></td>
+<td><p>Initialize the printing system.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.printing.configure_printing" title="qalgebra.printing.configure_printing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">configure_printing</span></code></a></p></td>
+<td><p>Context manager for temporarily changing the printing system.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.printing.ascii" title="qalgebra.printing.ascii"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ascii</span></code></a></p></td>
+<td><p>Return an ASCII representation of the given object or expression.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.printing.unicode" title="qalgebra.printing.unicode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">unicode</span></code></a></p></td>
+<td><p>Return a unicode representation of the given object or expression.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.printing.latex" title="qalgebra.printing.latex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">latex</span></code></a></p></td>
+<td><p>Return a LaTeX representation of the given object or expression.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.printing.tex" title="qalgebra.printing.tex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tex</span></code></a></p></td>
+<td><p>Alias for <a class="reference internal" href="#qalgebra.printing.latex" title="qalgebra.printing.latex"><code class="xref py py-func docutils literal notranslate"><span class="pre">latex()</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.printing.srepr" title="qalgebra.printing.srepr"><code class="xref py py-obj docutils literal notranslate"><span class="pre">srepr</span></code></a></p></td>
+<td><p>Render the given expression into a string that can be evaluated.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.printing.dotprint" title="qalgebra.printing.dot.dotprint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dotprint</span></code></a></p></td>
+<td><p>Return the DOT (graph) description of an expression tree as a string.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qalgebra.printing.tree" title="qalgebra.printing.treeprinting.tree"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tree</span></code></a></p></td>
+<td><p>Return the output of <a class="reference internal" href="#qalgebra.printing.print_tree" title="qalgebra.printing.print_tree"><code class="xref py py-func docutils literal notranslate"><span class="pre">print_tree()</span></code></a> as a multiline string.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qalgebra.printing.print_tree" title="qalgebra.printing.treeprinting.print_tree"><code class="xref py py-obj docutils literal notranslate"><span class="pre">print_tree</span></code></a></p></td>
+<td><p>Print a tree representation of the structure of <code class="docutils literal notranslate"><span class="pre">expr</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api">
+<h3>API<a class="headerlink" href="#api" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.printing.init_printing">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.printing.</span></span><span class="sig-name descname"><span class="pre">init_printing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_sympy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/printing.html#init_printing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.printing.init_printing" title="Link to this definition"></a></dt>
+<dd><p>Initialize the printing system.</p>
+<p>This determines the behavior of the <a class="reference internal" href="#qalgebra.printing.ascii" title="qalgebra.printing.ascii"><code class="xref py py-func docutils literal notranslate"><span class="pre">ascii()</span></code></a>, <a class="reference internal" href="#qalgebra.printing.unicode" title="qalgebra.printing.unicode"><code class="xref py py-func docutils literal notranslate"><span class="pre">unicode()</span></code></a>, and
+<a class="reference internal" href="#qalgebra.printing.latex" title="qalgebra.printing.latex"><code class="xref py py-func docutils literal notranslate"><span class="pre">latex()</span></code></a> functions, as well as the <code class="docutils literal notranslate"><span class="pre">__str__</span></code> and <code class="docutils literal notranslate"><span class="pre">__repr__</span></code> of any
+<a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-class docutils literal notranslate"><span class="pre">Expression</span></code></a>.</p>
+<p>The routine may be called in one of two forms. First,</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>init_printing(
+    str_format=&lt;str_fmt&gt;, repr_format=&lt;repr_fmt&gt;,
+    caching=&lt;use_caching&gt;, **settings)
+</pre></div>
+</div>
+<p>provides a simplified, “manual” setup with the parameters below. Second,</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>init_printing(inifile=&lt;path_to_file&gt;)
+</pre></div>
+</div>
+<p>allows for more detailed settings through a config file, see the
+<a class="reference internal" href="../../printing.html#ini-file-printing"><span class="std std-ref">notes on using an INI file</span></a>. The <code class="docutils literal notranslate"><span class="pre">inifile</span></code>
+argument cannot be combined with <code class="docutils literal notranslate"><span class="pre">str_format</span></code>, <code class="docutils literal notranslate"><span class="pre">repr_format</span></code>, <code class="docutils literal notranslate"><span class="pre">caching</span></code>, or
+any <code class="docutils literal notranslate"><span class="pre">settings</span></code>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">reset</span></code>: If True, discard the settings from any earlier call</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">init_sympy</span></code>: Whether to also call SymPy’s
+<a class="reference external" href="https://docs.sympy.org/latest/modules/interactive.html#sympy.interactive.printing.init_printing" title="(in SymPy v1.14.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">init_printing()</span></code></a> routine</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">str_format</span></code>: Format for the <code class="docutils literal notranslate"><span class="pre">__str__</span></code> representation of an
+<a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-class docutils literal notranslate"><span class="pre">Expression</span></code></a>. One of <code class="docutils literal notranslate"><span class="pre">'ascii'</span></code>, <code class="docutils literal notranslate"><span class="pre">'unicode'</span></code>, <code class="docutils literal notranslate"><span class="pre">'latex'</span></code>,
+<code class="docutils literal notranslate"><span class="pre">'srepr'</span></code>, <code class="docutils literal notranslate"><span class="pre">'indsrepr'</span></code> (“indented <a class="reference internal" href="#qalgebra.printing.srepr" title="qalgebra.printing.srepr"><code class="xref py py-func docutils literal notranslate"><span class="pre">srepr()</span></code></a>”), or <code class="docutils literal notranslate"><span class="pre">'tree'</span></code>. The
+string representation will be affected by the settings for the
+corresponding print routine, e.g., <a class="reference internal" href="#qalgebra.printing.unicode" title="qalgebra.printing.unicode"><code class="xref py py-func docutils literal notranslate"><span class="pre">unicode()</span></code></a> for
+<code class="docutils literal notranslate"><span class="pre">str_format='unicode'</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">repr_format</span></code>: Like <code class="docutils literal notranslate"><span class="pre">str_format</span></code>, but for <code class="docutils literal notranslate"><span class="pre">__repr__</span></code>. This is what gets
+displayed in an interactive (I)Python session.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">caching</span></code>: By default, the printing functions (<a class="reference internal" href="#qalgebra.printing.ascii" title="qalgebra.printing.ascii"><code class="xref py py-func docutils literal notranslate"><span class="pre">ascii()</span></code></a>,
+<a class="reference internal" href="#qalgebra.printing.unicode" title="qalgebra.printing.unicode"><code class="xref py py-func docutils literal notranslate"><span class="pre">unicode()</span></code></a>, <a class="reference internal" href="#qalgebra.printing.latex" title="qalgebra.printing.latex"><code class="xref py py-func docutils literal notranslate"><span class="pre">latex()</span></code></a>) cache their result for any expression
+and sub-expression. This is both for efficiency and to give the ability
+to supply custom strings for sub-expressions by passing a <code class="docutils literal notranslate"><span class="pre">cache</span></code>
+parameter to the printing functions. Initializing the printing system
+with <code class="docutils literal notranslate"><span class="pre">caching=False</span></code> disables this possibility.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">settings</span></code>: Any setting understood by any of the printing routines</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inifile</span></code>: Path of an INI file with the settings</p></li>
+</ul>
+<p>If <code class="docutils literal notranslate"><span class="pre">str_format</span></code> or <code class="docutils literal notranslate"><span class="pre">repr_format</span></code> are not given, they will be set to
+<code class="docutils literal notranslate"><span class="pre">'unicode'</span></code> if the current terminal is known to support UTF-8 (according to
+<code class="docutils literal notranslate"><span class="pre">sys.stdout.encoding</span></code>), and <code class="docutils literal notranslate"><span class="pre">'ascii'</span></code> otherwise.</p>
+<p>Generally, <a class="reference internal" href="#qalgebra.printing.init_printing" title="qalgebra.printing.init_printing"><code class="xref py py-func docutils literal notranslate"><span class="pre">init_printing()</span></code></a> should be called only once at the
+beginning of a script or notebook. If it is called multiple times, any
+settings accumulate. To avoid this and to reset the printing system to the
+defaults, you may pass <code class="docutils literal notranslate"><span class="pre">reset=True</span></code>. In a Jupyter notebook, expressions are
+rendered graphically via LaTeX, using the settings as they affect the
+<a class="reference internal" href="#qalgebra.printing.latex" title="qalgebra.printing.latex"><code class="xref py py-func docutils literal notranslate"><span class="pre">latex()</span></code></a> printer.</p>
+<p>Use <a class="reference internal" href="#qalgebra.printing.configure_printing" title="qalgebra.printing.configure_printing"><code class="xref py py-func docutils literal notranslate"><span class="pre">configure_printing()</span></code></a> to temporarily change the printing system
+from what was configured in <a class="reference internal" href="#qalgebra.printing.init_printing" title="qalgebra.printing.init_printing"><code class="xref py py-func docutils literal notranslate"><span class="pre">init_printing()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.printing.configure_printing">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.printing.</span></span><span class="sig-name descname"><span class="pre">configure_printing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/printing.html#configure_printing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.printing.configure_printing" title="Link to this definition"></a></dt>
+<dd><p>Context manager for temporarily changing the printing system.</p>
+<p>This takes the same parameters as <a class="reference internal" href="#qalgebra.printing.init_printing" title="qalgebra.printing.init_printing"><code class="xref py py-func docutils literal notranslate"><span class="pre">init_printing()</span></code></a>. For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span> <span class="n">B</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">configure_printing</span><span class="p">(</span><span class="n">show_hs_label</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">))</span>
+<span class="go">A + B</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ascii</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">))</span>
+<span class="go">A^(1) + B^(1)</span>
+
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.printing.ascii">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.printing.</span></span><span class="sig-name descname"><span class="pre">ascii</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">settings</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/printing.html#ascii"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.printing.ascii" title="Link to this definition"></a></dt>
+<dd><p>Return an ASCII representation of the given object or expression.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">expr</span></code>: Expression to print</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cache</span></code>: Dictionary to use for caching, or None. It maps expressions to
+strings.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">show_hs_label</span></code>: Whether to show a label for the Hilbert space of <code class="docutils literal notranslate"><span class="pre">expr</span></code>.
+By default (<code class="docutils literal notranslate"><span class="pre">show_hs_label=True</span></code>), the label is shown as a superscript.
+It can be shown as a subscript with <code class="docutils literal notranslate"><span class="pre">show_hs_label='subscript'</span></code> or
+suppressed entirely (<code class="docutils literal notranslate"><span class="pre">show_hs_label=False</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sig_as_ketbra</span></code>: Whether to render instances of <a class="reference internal" href="qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.LocalSigma" title="qalgebra.core.operator_algebra.LocalSigma"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSigma</span></code></a> as a
+ket-bra (default), or as an operator symbol</p></li>
+</ul>
+<p>Examples:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span> <span class="n">B</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ascii</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">)</span>
+<span class="go">'A^(1) + B^(1)'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ascii</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="p">{</span><span class="n">A</span><span class="p">:</span> <span class="s1">'A'</span><span class="p">,</span> <span class="n">B</span><span class="p">:</span> <span class="s1">'B'</span><span class="p">})</span>
+<span class="go">'A + B'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ascii</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">,</span> <span class="n">show_hs_label</span><span class="o">=</span><span class="s1">'subscript'</span><span class="p">)</span>
+<span class="go">'A_(1) + B_(1)'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ascii</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">,</span> <span class="n">show_hs_label</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="go">'A + B'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ascii</span><span class="p">(</span><span class="n">LocalSigma</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">'|0&gt;&lt;1|^(1)'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ascii</span><span class="p">(</span><span class="n">LocalSigma</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">sig_as_ketbra</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="go">'sigma_0,1^(1)'</span>
+
+</pre></div>
+</div>
+<p>Note that the accepted parameters and their default values may be changed
+through <a class="reference internal" href="#qalgebra.printing.init_printing" title="qalgebra.printing.init_printing"><code class="xref py py-func docutils literal notranslate"><span class="pre">init_printing()</span></code></a> or <a class="reference internal" href="#qalgebra.printing.configure_printing" title="qalgebra.printing.configure_printing"><code class="xref py py-func docutils literal notranslate"><span class="pre">configure_printing()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.printing.unicode">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.printing.</span></span><span class="sig-name descname"><span class="pre">unicode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">settings</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/printing.html#unicode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.printing.unicode" title="Link to this definition"></a></dt>
+<dd><p>Return a unicode representation of the given object or expression.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">expr</span></code>: Expression to print</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cache</span></code>: Dictionary to use for caching, or None. It maps expressions to
+strings.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">show_hs_label</span></code>: Whether to show a label for the Hilbert space of <code class="docutils literal notranslate"><span class="pre">expr</span></code>.
+By default (<code class="docutils literal notranslate"><span class="pre">show_hs_label=True</span></code>), the label is shown as a superscript.
+It can be shown as a subscript with <code class="docutils literal notranslate"><span class="pre">show_hs_label='subscript'</span></code> or
+suppressed entirely (<code class="docutils literal notranslate"><span class="pre">show_hs_label=False</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sig_as_ketbra</span></code>: Whether to render instances of <a class="reference internal" href="qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.LocalSigma" title="qalgebra.core.operator_algebra.LocalSigma"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSigma</span></code></a> as a
+ket-bra (default), or as an operator symbol</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">unicode_sub_super</span></code>: Whether to try to use unicode symbols for subscripts
+or superscripts if possible</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">unicode_op_hats</span></code>: Whether to draw unicode hats on single-letter operator
+symbols</p></li>
+</ul>
+<p>Examples:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span> <span class="n">B</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unicode</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">)</span>
+<span class="go">'Â⁽¹⁾ + B̂⁽¹⁾'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unicode</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="p">{</span><span class="n">A</span><span class="p">:</span> <span class="s1">'A'</span><span class="p">,</span> <span class="n">B</span><span class="p">:</span> <span class="s1">'B'</span><span class="p">})</span>
+<span class="go">'A + B'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unicode</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">,</span> <span class="n">show_hs_label</span><span class="o">=</span><span class="s1">'subscript'</span><span class="p">)</span>
+<span class="go">'Â₍₁₎ + B̂₍₁₎'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unicode</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">,</span> <span class="n">show_hs_label</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="go">'Â + B̂'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unicode</span><span class="p">(</span><span class="n">LocalSigma</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">'|0⟩⟨1|⁽¹⁾'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unicode</span><span class="p">(</span><span class="n">LocalSigma</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">sig_as_ketbra</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="go">'σ̂_0,1^(1)'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unicode</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">,</span> <span class="n">unicode_sub_super</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="go">'Â^(1) + B̂^(1)'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unicode</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">,</span> <span class="n">unicode_op_hats</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="go">'A⁽¹⁾ + B⁽¹⁾'</span>
+
+</pre></div>
+</div>
+<p>Note that the accepted parameters and their default values may be changed
+through <a class="reference internal" href="#qalgebra.printing.init_printing" title="qalgebra.printing.init_printing"><code class="xref py py-func docutils literal notranslate"><span class="pre">init_printing()</span></code></a> or <a class="reference internal" href="#qalgebra.printing.configure_printing" title="qalgebra.printing.configure_printing"><code class="xref py py-func docutils literal notranslate"><span class="pre">configure_printing()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.printing.latex">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.printing.</span></span><span class="sig-name descname"><span class="pre">latex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">settings</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/printing.html#latex"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.printing.latex" title="Link to this definition"></a></dt>
+<dd><p>Return a LaTeX representation of the given object or expression.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">expr</span></code>: Expression to print</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cache</span></code>: Dictionary to use for caching, or None. It maps expressions to
+strings.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">show_hs_label</span></code>: Whether to show a label for the Hilbert space of <code class="docutils literal notranslate"><span class="pre">expr</span></code>.
+By default (<code class="docutils literal notranslate"><span class="pre">show_hs_label=True</span></code>), the label is shown as a superscript.
+It can be shown as a subscript with <code class="docutils literal notranslate"><span class="pre">show_hs_label='subscript'</span></code> or
+suppressed entirely (<code class="docutils literal notranslate"><span class="pre">show_hs_label=False</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sig_as_ketbra</span></code>: Whether to render instances of <a class="reference internal" href="qalgebra.core.operator_algebra.html#qalgebra.core.operator_algebra.LocalSigma" title="qalgebra.core.operator_algebra.LocalSigma"><code class="xref py py-class docutils literal notranslate"><span class="pre">LocalSigma</span></code></a> as a
+ket-bra (default), or as an operator symbol</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tex_op_macro</span></code>: Format string with the macro to use for operator symbols.
+Must accept <code class="docutils literal notranslate"><span class="pre">name</span></code> as a format key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tex_textop_macro</span></code>: Like <code class="docutils literal notranslate"><span class="pre">tex_op_macro</span></code>, for multi-letter operator names</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tex_sop_macro</span></code>: Like <code class="docutils literal notranslate"><span class="pre">tex_op_macro</span></code>, for super-operator symbols</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tex_textsop_macro</span></code>: Like <code class="docutils literal notranslate"><span class="pre">tex_op_macro</span></code>, for multi-letter super-operator
+names</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tex_identity_sym</span></code>: Macro for the identity symbol</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tex_use_braket</span></code>: If True, use macros from the <a class="reference external" href="https://ctan.org/pkg/braket">braket
+package</a>. Note that this will not
+automatically render in Jupyter notebooks, but it is recommended when
+generating LaTeX for a document.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tex_frac_for_spin_labels</span></code>: Whether to use <code class="docutils literal notranslate"><span class="pre">\frac</span></code> when printing basis
+state labels for spin Hilbert spaces</p></li>
+</ul>
+<p>Examples:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span> <span class="n">B</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">)</span>
+<span class="go">'\\hat{A}^{(1)} + \\hat{B}^{(1)}'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="p">{</span><span class="n">A</span><span class="p">:</span> <span class="s1">'A'</span><span class="p">,</span> <span class="n">B</span><span class="p">:</span> <span class="s1">'B'</span><span class="p">})</span>
+<span class="go">'A + B'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">,</span> <span class="n">show_hs_label</span><span class="o">=</span><span class="s1">'subscript'</span><span class="p">)</span>
+<span class="go">'\\hat{A}_{(1)} + \\hat{B}_{(1)}'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">,</span> <span class="n">show_hs_label</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="go">'\\hat{A} + \\hat{B}'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">LocalSigma</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="go">'\\left\\lvert 0 \\middle\\rangle\\!\\middle\\langle 1 \\right\\rvert^{(1)}'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">LocalSigma</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">sig_as_ketbra</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="go">'\\hat{\\sigma}_{0,1}^{(1)}'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">,</span> <span class="n">tex_op_macro</span><span class="o">=</span><span class="sa">r</span><span class="s1">'\Op{{</span><span class="si">{name}</span><span class="s1">}}'</span><span class="p">)</span>
+<span class="go">'\\Op{A}^{(1)} + \\Op{B}^{(1)}'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">CNOT</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'CNOT'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">CNOT</span><span class="p">)</span>
+<span class="go">'\\text{CNOT}^{(1)}'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">CNOT</span><span class="p">,</span> <span class="n">tex_textop_macro</span><span class="o">=</span><span class="sa">r</span><span class="s1">'\Op{{</span><span class="si">{name}</span><span class="s1">}}'</span><span class="p">)</span>
+<span class="go">'\\Op{CNOT}^{(1)}'</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">SuperOperatorSymbol</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="go">'\\mathrm{A}^{(1)}'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">tex_sop_macro</span><span class="o">=</span><span class="sa">r</span><span class="s1">'\SOp{{</span><span class="si">{name}</span><span class="s1">}}'</span><span class="p">)</span>
+<span class="go">'\\SOp{A}^{(1)}'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Lindbladian</span> <span class="o">=</span> <span class="n">SuperOperatorSymbol</span><span class="p">(</span><span class="s1">'Lindbladian'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">Lindbladian</span><span class="p">)</span>
+<span class="go">'\\mathrm{Lindbladian}^{(1)}'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">Lindbladian</span><span class="p">,</span> <span class="n">tex_textsop_macro</span><span class="o">=</span><span class="sa">r</span><span class="s1">'\SOp{{</span><span class="si">{name}</span><span class="s1">}}'</span><span class="p">)</span>
+<span class="go">'\\SOp{Lindbladian}^{(1)}'</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">IdentityOperator</span><span class="p">)</span>
+<span class="go">'\\mathbb{1}'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">IdentityOperator</span><span class="p">,</span> <span class="n">tex_identity_sym</span><span class="o">=</span><span class="sa">r</span><span class="s1">'\identity'</span><span class="p">)</span>
+<span class="go">'\\identity'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">LocalSigma</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">tex_use_braket</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">'\\Ket{0}\\!\\Bra{1}^{(1)}'</span>
+
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spin</span> <span class="o">=</span> <span class="n">SpinSpace</span><span class="p">(</span><span class="s1">'s'</span><span class="p">,</span> <span class="n">spin</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">up</span> <span class="o">=</span> <span class="n">SpinBasisKet</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">spin</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">up</span><span class="p">)</span>
+<span class="go">'\\left\\lvert +1/2 \\right\\rangle^{(s)}'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">(</span><span class="n">up</span><span class="p">,</span> <span class="n">tex_frac_for_spin_labels</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">'\\left\\lvert +\\frac{1}{2} \\right\\rangle^{(s)}'</span>
+
+</pre></div>
+</div>
+<p>Note that the accepted parameters and their default values may be changed
+through <a class="reference internal" href="#qalgebra.printing.init_printing" title="qalgebra.printing.init_printing"><code class="xref py py-func docutils literal notranslate"><span class="pre">init_printing()</span></code></a> or <a class="reference internal" href="#qalgebra.printing.configure_printing" title="qalgebra.printing.configure_printing"><code class="xref py py-func docutils literal notranslate"><span class="pre">configure_printing()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.printing.tex">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.printing.</span></span><span class="sig-name descname"><span class="pre">tex</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">settings</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/printing.html#tex"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.printing.tex" title="Link to this definition"></a></dt>
+<dd><p>Alias for <a class="reference internal" href="#qalgebra.printing.latex" title="qalgebra.printing.latex"><code class="xref py py-func docutils literal notranslate"><span class="pre">latex()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.printing.srepr">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.printing.</span></span><span class="sig-name descname"><span class="pre">srepr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">indented</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/printing.html#srepr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.printing.srepr" title="Link to this definition"></a></dt>
+<dd><p>Render the given expression into a string that can be evaluated.</p>
+<p>Evaluating the string in an appropriate context re-instantiates an
+identical expression. If <code class="docutils literal notranslate"><span class="pre">indented</span></code> is False (default), the resulting
+string is a single line. Otherwise, the result is a multiline string, and
+each positional and keyword argument of each <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-class docutils literal notranslate"><span class="pre">Expression</span></code></a> is on a
+separate line, recursively indented to produce a tree-like output. The
+<code class="docutils literal notranslate"><span class="pre">cache</span></code> is a dictionary that maps expressions to strings, and may be used
+to generate more readable expressions.</p>
+<p>For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hs</span> <span class="o">=</span> <span class="n">LocalSpace</span><span class="p">(</span><span class="s1">'1'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">);</span> <span class="n">B</span> <span class="o">=</span> <span class="n">OperatorSymbol</span><span class="p">(</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">hs</span><span class="o">=</span><span class="n">hs</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">expr</span> <span class="o">=</span> <span class="n">A</span> <span class="o">+</span> <span class="n">B</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">srepr</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+<span class="go">"OperatorPlus(OperatorSymbol('A', hs=LocalSpace('1')), OperatorSymbol('B', hs=LocalSpace('1')))"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">eval</span><span class="p">(</span><span class="n">srepr</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span> <span class="o">==</span> <span class="n">expr</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">srepr</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="p">{</span><span class="n">hs</span><span class="p">:</span><span class="s1">'hs'</span><span class="p">})</span>
+<span class="go">"OperatorPlus(OperatorSymbol('A', hs=hs), OperatorSymbol('B', hs=hs))"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">eval</span><span class="p">(</span><span class="n">srepr</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="p">{</span><span class="n">hs</span><span class="p">:</span><span class="s1">'hs'</span><span class="p">}))</span> <span class="o">==</span> <span class="n">expr</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">srepr</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">indented</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="go">OperatorPlus(</span>
+<span class="go">    OperatorSymbol(</span>
+<span class="go">        'A',</span>
+<span class="go">        hs=LocalSpace(</span>
+<span class="go">            '1')),</span>
+<span class="go">    OperatorSymbol(</span>
+<span class="go">        'B',</span>
+<span class="go">        hs=LocalSpace(</span>
+<span class="go">            '1')))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">eval</span><span class="p">(</span><span class="n">srepr</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">indented</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span> <span class="o">==</span> <span class="n">expr</span>
+<span class="go">True</span>
+
+</pre></div>
+</div>
+<p>The <a class="reference internal" href="#qalgebra.printing.print_tree" title="qalgebra.printing.print_tree"><code class="xref py py-func docutils literal notranslate"><span class="pre">print_tree()</span></code></a> and <a class="reference internal" href="#qalgebra.printing.tree" title="qalgebra.printing.tree"><code class="xref py py-func docutils literal notranslate"><span class="pre">tree()</span></code></a> functions produce an output
+similar to the indented <a class="reference internal" href="#qalgebra.printing.srepr" title="qalgebra.printing.srepr"><code class="xref py py-func docutils literal notranslate"><span class="pre">srepr()</span></code></a>, for interactive use. Their result
+cannot be evaluated and the exact output depends on <a class="reference internal" href="#qalgebra.printing.init_printing" title="qalgebra.printing.init_printing"><code class="xref py py-func docutils literal notranslate"><span class="pre">init_printing()</span></code></a>.</p>
+<p>The <a class="reference internal" href="#qalgebra.printing.dotprint" title="qalgebra.printing.dotprint"><code class="xref py py-func docutils literal notranslate"><span class="pre">dotprint()</span></code></a> function provides a way to graphically explore the
+tree structure of an expression.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.printing.dotprint">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.printing.</span></span><span class="sig-name descname"><span class="pre">dotprint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">styles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxdepth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repeat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labelfunc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">expr_labelfunc(str,</span> <span class="pre">str)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">idfunc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_children</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_op_children</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/printing/dot.html#dotprint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.printing.dotprint" title="Link to this definition"></a></dt>
+<dd><p>Return the DOT (graph) description of an expression tree as a string.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">expr</span></code>: The expression to render into a graph. Typically an instance of
+<a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-class docutils literal notranslate"><span class="pre">Expression</span></code></a>, but with appropriate <code class="docutils literal notranslate"><span class="pre">get_children</span></code>, <code class="docutils literal notranslate"><span class="pre">labelfunc</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">idfunc</span></code>, this could be any tree-like object.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">styles</span></code>: A list of tuples <code class="docutils literal notranslate"><span class="pre">(expr_filter,</span> <span class="pre">style_dict)</span></code>, or None. The
+<code class="docutils literal notranslate"><span class="pre">expr_filter</span></code> is a callable and <code class="docutils literal notranslate"><span class="pre">style_dict</span></code> is a dictionary of <a class="reference external" href="https://graphviz.org">DOT</a>
+node properties that should be used when rendering a node for which
+<code class="docutils literal notranslate"><span class="pre">expr_filter(expr)</span></code> returns True.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">maxdepth</span></code>: The maximum depth of the resulting tree (any node at
+<code class="docutils literal notranslate"><span class="pre">maxdepth</span></code> will be drawn as a leaf), or None for no limit</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">repeat</span></code>: By default, if identical sub-expressions occur in multiple
+locations (as identified by <code class="docutils literal notranslate"><span class="pre">idfunc</span></code>), they will be repeated in the
+graph. If <code class="docutils literal notranslate"><span class="pre">repeat=False</span></code> is given, each unique (sub-)expression is only
+drawn once. The resulting graph may no longer be a proper tree, as
+recurring expressions will have multiple parents.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">labelfunc</span></code>: A function that receives <code class="docutils literal notranslate"><span class="pre">expr</span></code> and a boolean <code class="docutils literal notranslate"><span class="pre">is_leaf</span></code> and
+returns the label of the corresponding node in the graph. By default,
+leaves are labeled with <code class="docutils literal notranslate"><span class="pre">str(expr)</span></code>, and any other <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-class docutils literal notranslate"><span class="pre">Expression</span></code></a>
+with the name of its class and its keyword arguments.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">idfunc</span></code>: A function that returns the ID of the node representing a given
+expression. Expressions for which <code class="docutils literal notranslate"><span class="pre">idfunc</span></code> returns identical results are
+considered identical if <code class="docutils literal notranslate"><span class="pre">repeat</span></code> is False. The default value None uses a
+function that is appropriate to a single standalone DOT file. If this is
+insufficient, something like <code class="docutils literal notranslate"><span class="pre">hash</span></code> or <code class="docutils literal notranslate"><span class="pre">str</span></code> would make a good <code class="docutils literal notranslate"><span class="pre">idfunc</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_children</span></code>: A function that returns a list of sub-expressions (the
+children of <code class="docutils literal notranslate"><span class="pre">expr</span></code>). Defaults to the operands of an <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Operation" title="qalgebra.core.abstract_algebra.Operation"><code class="xref py py-class docutils literal notranslate"><span class="pre">Operation</span></code></a>
+(thus, anything that is not an operation is a leaf).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kwargs</span></code>: All further keyword arguments set custom <a class="reference external" href="https://graphviz.org">DOT</a> graph attributes</p></li>
+</ul>
+<p>Returns a multiline string representing a graph in the <a class="reference external" href="https://graphviz.org">DOT</a> language.</p>
+<p>The node <code class="docutils literal notranslate"><span class="pre">styles</span></code> are additive. For example, consider the following custom
+styles:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">styles</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="k">lambda</span> <span class="n">expr</span><span class="p">:</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">SCALAR_TYPES</span><span class="p">),</span>
+        <span class="p">{</span><span class="s1">'color'</span><span class="p">:</span> <span class="s1">'blue'</span><span class="p">,</span> <span class="s1">'shape'</span><span class="p">:</span> <span class="s1">'box'</span><span class="p">,</span> <span class="s1">'fontsize'</span><span class="p">:</span> <span class="mi">12</span><span class="p">}),</span>
+    <span class="p">(</span><span class="k">lambda</span> <span class="n">expr</span><span class="p">:</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Expression</span><span class="p">),</span>
+        <span class="p">{</span><span class="s1">'color'</span><span class="p">:</span> <span class="s1">'red'</span><span class="p">,</span> <span class="s1">'shape'</span><span class="p">:</span> <span class="s1">'box'</span><span class="p">,</span> <span class="s1">'fontsize'</span><span class="p">:</span> <span class="mi">12</span><span class="p">}),</span>
+    <span class="p">(</span><span class="k">lambda</span> <span class="n">expr</span><span class="p">:</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">Operation</span><span class="p">),</span>
+        <span class="p">{</span><span class="s1">'color'</span><span class="p">:</span> <span class="s1">'black'</span><span class="p">,</span> <span class="s1">'shape'</span><span class="p">:</span> <span class="s1">'ellipse'</span><span class="p">})]</span>
+</pre></div>
+</div>
+<p>For operations (which are a subclass of <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-class docutils literal notranslate"><span class="pre">Expression</span></code></a>) the color and
+shape are overwritten, while the fontsize 12 is inherited.</p>
+<p>Keyword arguments are directly translated into graph styles. For example,
+in order to produce a horizontal instead of a vertical graph, use
+<code class="docutils literal notranslate"><span class="pre">dotprint(...,</span> <span class="pre">rankdir='LR')</span></code>.</p>
+<p>The equivalent function for SymPy expressions is
+<a class="reference external" href="https://docs.sympy.org/latest/modules/printing.html#sympy.printing.dot.dotprint" title="(in SymPy v1.14.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">sympy.printing.dot.dotprint()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.printing.tree">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.printing.</span></span><span class="sig-name descname"><span class="pre">tree</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/printing/treeprinting.html#tree"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.printing.tree" title="Link to this definition"></a></dt>
+<dd><p>Return the output of <a class="reference internal" href="#qalgebra.printing.print_tree" title="qalgebra.printing.print_tree"><code class="xref py py-func docutils literal notranslate"><span class="pre">print_tree()</span></code></a> as a multiline string.</p>
+<p>The output uses line drawings to visualize the hierarchy of expressions
+(similar to the <code class="docutils literal notranslate"><span class="pre">tree</span></code> Unix command line program for showing directory
+trees). All keyword arguments are passed to <a class="reference internal" href="#qalgebra.printing.print_tree" title="qalgebra.printing.print_tree"><code class="xref py py-func docutils literal notranslate"><span class="pre">print_tree()</span></code></a>.</p>
+<p>Calling <a class="reference internal" href="#qalgebra.printing.srepr" title="qalgebra.printing.srepr"><code class="xref py py-func docutils literal notranslate"><span class="pre">srepr()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">indented=True</span></code> produces a similar tree-like
+rendering of the given expression that can be re-evaluated to the original
+expression.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qalgebra.printing.print_tree">
+<span class="sig-prename descclassname"><span class="pre">qalgebra.printing.</span></span><span class="sig-name descname"><span class="pre">print_tree</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'operands'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">padding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unicode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">srepr_leaves</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_last</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_root</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_print</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/qalgebra/printing/treeprinting.html#print_tree"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qalgebra.printing.print_tree" title="Link to this definition"></a></dt>
+<dd><p>Print a tree representation of the structure of <code class="docutils literal notranslate"><span class="pre">expr</span></code>.</p>
+<p>Arguments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">expr</span></code>: <a class="reference internal" href="qalgebra.core.abstract_algebra.html#qalgebra.core.abstract_algebra.Expression" title="qalgebra.core.abstract_algebra.Expression"><code class="xref py py-class docutils literal notranslate"><span class="pre">Expression</span></code></a> to render</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">attr</span></code>: The name of the attribute from which to get the children of
+<code class="docutils literal notranslate"><span class="pre">expr</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">padding</span></code>: Whitespace by which the entire tree is indented</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">exclude_type</span></code>: Type (or tuple of types) that should never be expanded
+recursively</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">depth</span></code>: Maximum depth (<code class="docutils literal notranslate"><span class="pre">int</span></code>) of the tree to be printed, or None for no
+limit</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">unicode</span></code>: If True, use unicode line-drawing symbols for the tree, and
+print expressions in a unicode representation. If False, use an ASCII
+approximation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">srepr_leaves</span></code>: Whether or not to render leaves with <a class="reference internal" href="#qalgebra.printing.srepr" title="qalgebra.printing.srepr"><code class="xref py py-func docutils literal notranslate"><span class="pre">srepr()</span></code></a>,
+instead of <a class="reference internal" href="#qalgebra.printing.ascii" title="qalgebra.printing.ascii"><code class="xref py py-func docutils literal notranslate"><span class="pre">ascii()</span></code></a> or <a class="reference internal" href="#qalgebra.printing.unicode" title="qalgebra.printing.unicode"><code class="xref py py-func docutils literal notranslate"><span class="pre">unicode()</span></code></a></p></li>
+</ul>
+<p>To obtain the result as a string, instead of printing it, use
+<a class="reference internal" href="#qalgebra.printing.tree" title="qalgebra.printing.tree"><code class="xref py py-func docutils literal notranslate"><span class="pre">tree()</span></code></a>.</p>
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="qalgebra.toolbox.core.html" class="btn btn-neutral float-left" title="qalgebra.toolbox.core" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="qalgebra.printing.asciiprinter.html" class="btn btn-neutral float-right" title="qalgebra.printing.asciiprinter" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2027, Michael Goerz.
+      <span class="lastupdated">Last updated on Jan 02, 2027.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
