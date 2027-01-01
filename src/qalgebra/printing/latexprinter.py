@@ -72,6 +72,18 @@ class QalgebraLatexPrinter(QalgebraAsciiPrinter):
     def _is_single_letter(cls, label):
         return len(label) == 1 or label in _TEX_SINGLE_LETTER_SYMBOLS
 
+    def _join_single_letters(self, labels):
+        r"""Join rendered single-letter labels without a visible separator.
+
+        A space separates a macro such as `\alpha` from a letter after it.
+        """
+        res = ""
+        for label in labels:
+            if label[0].isalpha() and re.search(r'\\[a-zA-Z]+$', res):
+                res += " "
+            res += label
+        return res
+
     def _split_identifier(self, identifier):
         """Split the given identifier at the first underscore.
 

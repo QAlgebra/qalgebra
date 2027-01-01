@@ -44,6 +44,7 @@ from qalgebra import (
     SuperAdjoint,
     SuperOperatorSymbol,
     SuperOperatorTimesOperator,
+    TensorKet,
     TrivialKet,
     TrivialSpace,
     ZeroKet,
@@ -728,6 +729,33 @@ def test_tex_ket_operations():
         assert latex(expr) == r'\Braket{\Psi | i}^{(0)}'
         expr = BraKet(BasisKet(FockIndex(i), hs=0), KetSymbol('Psi', hs=0))
         assert latex(expr) == r'\Braket{i | \Psi}^{(0)}'
+
+
+@pytest.mark.parametrize(
+    "labels, tex",
+    [
+        (('alpha', 'A'), r'\alpha A'),
+        (('A', 'alpha'), r'A\alpha'),
+        (('up', 'A', 'B'), r'\uparrow AB'),
+        (('up', 'down', 'A'), r'\uparrow\downarrow A'),
+        (('alpha', '0'), r'\alpha0'),
+        (('A', 'B'), 'AB'),
+    ],
+)
+def test_tex_tensor_ket_labels(labels, tex):
+    """Test that a macro in the label of a `TensorKet` is separated from a
+    letter that follows it"""
+    basis = ('alpha', 'up', 'down', 'A', 'B', '0')
+    ket = TensorKet.create(
+        *[
+            BasisKet(label, hs=LocalSpace(i, basis=basis))
+            for i, label in enumerate(labels)
+        ]
+    )
+    fmt_ket = r'\left\lvert %s \right\rangle'
+    fmt_bra = r'\left\langle %s \right\rvert'
+    assert latex(ket, show_hs_label=False) == fmt_ket % tex
+    assert latex(ket.dag(), show_hs_label=False) == fmt_bra % tex
 
 
 def test_tex_bra_operations():

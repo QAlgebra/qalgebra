@@ -114,6 +114,10 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
     def _is_single_letter(cls, label):
         return len(label) == 1
 
+    def _join_single_letters(self, labels):
+        """Join rendered single-letter labels without a visible separator."""
+        return "".join(labels)
+
     def _render_hs_label(self, hs):
         """Return the label of the given Hilbert space as a string."""
         if isinstance(hs.__class__, Singleton):
@@ -446,10 +450,9 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
             except BasisNotSetError:
                 small_hs = False
             if small_hs and single_letters:
-                joiner = ""
+                label = self._join_single_letters(labels)
             else:
-                joiner = ","
-            label = joiner.join(labels)
+                label = ",".join(labels)
             fmt = self._braket_fmt('ket')
             if adjoint:
                 fmt = self._braket_fmt('bra')
