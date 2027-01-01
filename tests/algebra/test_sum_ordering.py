@@ -3,6 +3,7 @@
 from itertools import permutations
 
 import pytest
+from sympy import I, symbols
 
 from qalgebra import (
     KetPlus,
@@ -15,15 +16,15 @@ from qalgebra import (
 )
 
 
-def braket(label):
+def braket(*args):
     """Scalar that is not a number"""
-    return KetSymbol(label, hs=0).dag() * KetSymbol('Psi', hs=0)
+    return KetSymbol(*args, hs=0).dag() * KetSymbol('Psi', hs=0)
 
 
 SUMS = [
-    (OperatorPlus, lambda label: OperatorSymbol(label, hs=0)),
-    (KetPlus, lambda label: KetSymbol(label, hs=0)),
-    (SuperOperatorPlus, lambda label: SuperOperatorSymbol(label, hs=0)),
+    (OperatorPlus, lambda *args: OperatorSymbol(*args, hs=0)),
+    (KetPlus, lambda *args: KetSymbol(*args, hs=0)),
+    (SuperOperatorPlus, lambda *args: SuperOperatorSymbol(*args, hs=0)),
     (ScalarPlus, braket),
 ]
 
@@ -51,3 +52,23 @@ def test_sum_with_float_coefficients(cls, symbol):
     expected = cls.create(*terms)
     for permuted_terms in permutations(terms):
         assert cls.create(*permuted_terms) == expected
+
+
+@pytest.mark.parametrize('cls, symbol', SUMS)
+def test_sum_with_symbolic_arguments(cls, symbol):
+    """Test that the terms have a unique order if their arguments are both
+    numbers and symbolic expressions"""
+    x = symbols('x')
+    terms = [symbol('A', val) for val in (-2, -x, 0, 4, 10, 3 * x)]
+    expected = cls(*terms)
+    for permuted_terms in permutations(terms):
+        assert cls.create(*permuted_terms) == expected
+
+
+def test_scalar_sum_with_symbolic_coefficients():
+    """Test that the order of scalar products with symbolic coefficients does
+    not depend on the order in which they are added"""
+    x = symbols('x')
+    term1 = (-x + I) * braket('A') * braket('B')
+    term2 = -x * braket('A', x)
+    assert term1 + term2 == term2 + term1
