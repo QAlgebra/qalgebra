@@ -11,7 +11,7 @@ from qalgebra.core.hilbert_space_algebra import (
 from qalgebra.core.state_algebra import BasisKet, KetSymbol, TrivialKet
 from qalgebra.library.fock_operators import Destroy
 from qalgebra.library.spin_algebra import SpinBasisKet, SpinSpace
-from qalgebra.utils.indices import IdxSym, StrLabel
+from qalgebra.utils.indices import FockIndex, IdxSym, StrLabel
 
 
 def test_instantiate_with_basis():
@@ -278,6 +278,29 @@ def test_hs_basis_states():
         FullSpace.dimension
     with pytest.raises(BasisNotSetError):
         FullSpace.basis_states
+
+
+def test_product_space_invalid_basis_state():
+    """Test that requesting an invalid basis state of a product space raises
+    the same exceptions as for a local space"""
+    hs1 = LocalSpace('1', basis=['g', 'e'])
+    hs2 = LocalSpace('2', dimension=2)
+    for hs in (hs1, hs1 * hs2):
+        for index in (-1, -hs.dimension, hs.dimension):
+            with pytest.raises(IndexError, match="Index %d must be" % index):
+                hs.basis_state(index)
+        with pytest.raises(KeyError):
+            hs.basis_state('x,0')
+        for invalid in (None, 1.5, (0, 1)):
+            with pytest.raises(TypeError, match="must be an"):
+                hs.basis_state(invalid)
+    i = symbols('i', cls=IdxSym)
+    with pytest.raises(TypeError, match="not FockIndex"):
+        (hs1 * hs2).basis_state(FockIndex(i))
+    for hs in (hs1 * LocalSpace('3'), LocalSpace('3') * LocalSpace('4')):
+        for index_or_label in (0, -1, 'g,0', 'x,0', 'g'):
+            with pytest.raises(BasisNotSetError):
+                hs.basis_state(index_or_label)
 
 
 def test_hilbertspace_free_symbols():
