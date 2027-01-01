@@ -488,7 +488,7 @@ class ScalarValue(Scalar):
         elif isinstance(other, self._val_types):
             return self.create(other - self.val)
         else:
-            return super().__radd__(other)  # other == 0
+            return super().__rsub__(other)  # other == 0
 
     def __rmul__(self, other):
         if isinstance(other, self._val_types):
@@ -851,7 +851,7 @@ class One(Scalar, metaclass=Singleton):
         elif isinstance(other, self._val_types):
             return ScalarValue.create(1 / other)
         else:
-            return super().__floordiv__(other)
+            return super().__truediv__(other)
 
     def __mod__(self, other):
         if isinstance(other, ScalarValue):
@@ -879,9 +879,15 @@ class One(Scalar, metaclass=Singleton):
         if isinstance(other, self._val_types):
             return ScalarValue.create(other - 1)
         else:
-            return super().__radd__(other)
+            return super().__rsub__(other)
 
-    __rfloordiv = __rtruediv__ = __rmul__ = __rpow__ = __mul__
+    __rtruediv__ = __rmul__ = __rpow__ = __mul__
+
+    def __rfloordiv__(self, other):
+        if isinstance(other, self._val_types):
+            return ScalarValue.create(other // 1)
+        else:
+            return super().__rfloordiv__(other)
 
     def __rmod__(self, other):
         if isinstance(other, self._val_types):

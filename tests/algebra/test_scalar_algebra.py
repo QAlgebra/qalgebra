@@ -1,3 +1,5 @@
+from fractions import Fraction
+
 import numpy as np
 import pytest
 import sympy
@@ -1207,6 +1209,28 @@ def test_one_arithmetic(braket):
     assert complex(One) == 1
     assert One - braket == 1 - braket
     assert One - braket == One + (-1) * braket
+
+
+@pytest.mark.parametrize('cls', [int, float, np.int64, np.float64])
+def test_floor_divide_by_one(cls):
+    """Test that a number can be divided by One with the `//` operator"""
+    v = cls(7) // One
+    assert v == 7
+    assert isinstance(v, ScalarValue)
+    assert cls(1) // One is One
+    assert cls(0) // One is Zero
+    assert 2.5 // One == 2
+    with pytest.raises(TypeError):
+        None // One
+
+
+def test_arithmetic_with_fraction(braket):
+    """Test operators for numbers that cannot be wrapped in a ScalarValue"""
+    assert Fraction(0) - One == -1
+    assert Fraction(0) - ScalarValue(3) == -3
+    assert One / Fraction(1, 2) == 2
+    assert One / braket == ScalarPower(braket, ScalarValue(-1))
+    assert One / One is One
 
 
 def test_kronecker_delta():
