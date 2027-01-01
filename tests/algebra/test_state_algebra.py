@@ -5,7 +5,11 @@ from sympy import Function, I, IndexedBase, exp, factorial, pi, sqrt, symbols
 
 from qalgebra.core.abstract_algebra import _apply_rules
 from qalgebra.core.exceptions import UnequalSpaces
-from qalgebra.core.hilbert_space_algebra import LocalSpace
+from qalgebra.core.hilbert_space_algebra import (
+    FullSpace,
+    LocalSpace,
+    TrivialSpace,
+)
 from qalgebra.core.operator_algebra import (
     IdentityOperator,
     LocalSigma,
@@ -99,6 +103,18 @@ class TestStateAddition(unittest.TestCase):
 
 
 class TestTensorKet(unittest.TestCase):
+    def testFactorForSpace(self):
+        """Test factoring a product, where one of the factors may be empty"""
+        hs0, hs1, hs2 = (LocalSpace(i) for i in range(3))
+        a = KetSymbol("a", hs=hs0)
+        b = KetSymbol("b", hs=hs1)
+        ket = a * b
+        assert ket.factor_for_space(hs0) == (a, b)
+        assert ket.factor_for_space(hs0 * hs1) == (ket, TrivialKet)
+        assert ket.factor_for_space(FullSpace) == (ket, TrivialKet)
+        assert ket.factor_for_space(hs2) == (TrivialKet, ket)
+        assert ket.factor_for_space(TrivialSpace) == (TrivialKet, ket)
+
     def testIdentity(self):
         h1 = LocalSpace("h1")
         a = KetSymbol("a", hs=h1)
@@ -741,3 +757,29 @@ def test_state_products_second_derivative():
             + cls(dpsi_0, dpsi_0)
             + cls(psi_0, d2psi_0) / 2,
         )
+
+
+def test_bra_neutral_elements():
+    """Test that bras have neutral elements that are bras themselves"""
+    x = symbols('x', real=True)
+    hs = LocalSpace(0)
+    psi = KetSymbol('Psi', hs=hs)
+    psi_x = KetSymbol('Psi', x, hs=hs)
+    bra = Bra(psi)
+    zero = Bra(ZeroKet)
+    one = Bra(TrivialKet)
+
+    for expr in (zero, ZeroKet.dag(), bra - bra, 0 * bra, Zero * bra):
+        assert expr == zero
+        assert expr.is_zero
+    for expr in (bra, one, TrivialKet.dag(), Bra(psi_x).diff(x)):
+        assert not expr.is_zero
+    assert zero != ZeroKet
+    assert bra**0 == one
+
+    assert bra.diff(x) == zero
+    assert bra.diff(x) * psi == Zero
+    assert bra.diff(x) + bra == bra
+    assert (x * bra).diff(x) == bra
+    assert bra.series_expand(x, 0, 1) == (bra, zero)
+    assert (x * bra).series_expand(x, 0, 2) == (zero, bra, zero)

@@ -11,7 +11,7 @@ from qalgebra.core.hilbert_space_algebra import (
 from qalgebra.core.state_algebra import BasisKet, KetSymbol, TrivialKet
 from qalgebra.library.fock_operators import Destroy
 from qalgebra.library.spin_algebra import SpinBasisKet, SpinSpace
-from qalgebra.utils.indices import IdxSym, StrLabel
+from qalgebra.utils.indices import FockIndex, IdxSym, StrLabel
 
 
 def test_instantiate_with_basis():
@@ -278,6 +278,48 @@ def test_hs_basis_states():
         FullSpace.dimension
     with pytest.raises(BasisNotSetError):
         FullSpace.basis_states
+
+
+def test_product_space_invalid_basis_state():
+    """Test that requesting an invalid basis state of a product space raises
+    the same exceptions as for a local space"""
+    hs1 = LocalSpace('1', basis=['g', 'e'])
+    hs2 = LocalSpace('2', dimension=2)
+    for hs in (hs1, hs1 * hs2):
+        for index in (-1, -hs.dimension, hs.dimension):
+            with pytest.raises(IndexError, match="Index %d must be" % index):
+                hs.basis_state(index)
+        with pytest.raises(KeyError):
+            hs.basis_state('x,0')
+        for invalid in (None, 1.5, (0, 1)):
+            with pytest.raises(TypeError, match="must be an"):
+                hs.basis_state(invalid)
+    i = symbols('i', cls=IdxSym)
+    with pytest.raises(TypeError, match="not FockIndex"):
+        (hs1 * hs2).basis_state(FockIndex(i))
+    for hs in (hs1 * LocalSpace('3'), LocalSpace('3') * LocalSpace('4')):
+        for index_or_label in (0, -1, 'g,0', 'x,0', 'g'):
+            with pytest.raises(BasisNotSetError):
+                hs.basis_state(index_or_label)
+
+
+def test_next_basis_index():
+    """Test incrementing the index of a basis state, where neither the given
+    nor the resulting index may be outside of the Hilbert space"""
+    hs = LocalSpace('1')
+    hs3 = LocalSpace('3', dimension=3)
+    spin = SpinSpace('s', spin=1)
+    assert hs.next_basis_label_or_index(5, 2) == 7
+    assert hs3.next_basis_label_or_index(0, 2) == 2
+    assert spin.next_basis_label_or_index(0, 2) == '+1'
+    for space in (hs, hs3, spin):
+        for index, n in [(-1, 1), (-1, 3), (-1, 0), (0, -1)]:
+            with pytest.raises(IndexError, match="index -1 < 0"):
+                space.next_basis_label_or_index(index, n)
+    for space in (hs3, spin):
+        for index, n in [(3, -1), (3, 0), (2, 1)]:
+            with pytest.raises(IndexError, match="index 3 out of range"):
+                space.next_basis_label_or_index(index, n)
 
 
 def test_hilbertspace_free_symbols():

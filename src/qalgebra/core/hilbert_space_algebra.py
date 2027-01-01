@@ -573,8 +573,9 @@ class LocalSpace(HilbertSpace, Expression):
 
         Raises:
 
-        - {exc}`IndexError`: if going beyond the last or first basis state.
-          This is not checked for symbolic labels.
+        - {exc}`IndexError`: if going beyond the last or first basis state, or
+          if `label_or_index` is an integer that is not the index of any basis
+          state. This is not checked for symbolic labels.
         - {exc}`ValueError`: if `label_or_index` is a string that is not a
           label for any basis state in the Hilbert space.
         - {exc}`.BasisNotSetError`: if `label_or_index` is a string, but the
@@ -584,14 +585,15 @@ class LocalSpace(HilbertSpace, Expression):
         """
         if isinstance(label_or_index, int):
             new_index = label_or_index + n
-            if new_index < 0:
-                raise IndexError("index %d < 0" % new_index)
-            if self.has_basis:
-                if new_index >= self.dimension:
-                    raise IndexError(
-                        "index %d out of range for basis %s"
-                        % (new_index, self._basis)
-                    )
+            for index in (label_or_index, new_index):
+                if index < 0:
+                    raise IndexError("index %d < 0" % index)
+                if self.has_basis:
+                    if index >= self.dimension:
+                        raise IndexError(
+                            "index %d out of range for basis %s"
+                            % (index, self._basis)
+                        )
             return new_index
         elif isinstance(label_or_index, str):
             label_index = self.basis_labels.index(label_or_index)
@@ -876,11 +878,24 @@ class ProductSpace(HilbertSpace, Operation):
         - {exc}`.BasisNotSetError`: if the Hilbert space has no defined basis.
         - {exc}`IndexError`: if there is no basis state with the given index.
         - {exc}`KeyError`: if there is no basis state with the given label.
+        - {exc}`TypeError`: if `index_or_label` is neither an integer nor a
+          string.
         """
         from qalgebra.core.state_algebra import BasisKet, TensorKet
 
+        if not isinstance(index_or_label, (int, str)):
+            raise TypeError(
+                "index_or_label must be an int or str, not %s"
+                % index_or_label.__class__.__name__
+            )
+        # the following line may raise BasisNotSetError
+        ls_bases = [ls.basis_labels for ls in self.local_factors]
         if isinstance(index_or_label, int):  # index
-            ls_bases = [ls.basis_labels for ls in self.local_factors]
+            if not 0 <= index_or_label < self.dimension:
+                raise IndexError(
+                    "Index %d must be >= 0 and < the dimension %d of Hilbert "
+                    "space %s" % (index_or_label, self.dimension, self)
+                )
             label_tuple = list(cartesian_product(*ls_bases))[index_or_label]
             try:
                 return TensorKet(

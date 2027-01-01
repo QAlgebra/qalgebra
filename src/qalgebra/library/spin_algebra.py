@@ -139,6 +139,7 @@ class SpinSpace(LocalSpace):
         if basis is None:
             basis = default_basis
         else:
+            basis = tuple([str(basis_label) for basis_label in basis])
             # sometimes people don't think and use some of the "canonical" TLS
             # labels in the wrong order. We can catch it, so why not?
             if basis == ('up', 'down') or basis == ('+', '-'):
@@ -190,8 +191,9 @@ class SpinSpace(LocalSpace):
 
         Raises:
 
-        - {exc}`IndexError`: if going beyond the last or first basis state.
-          This is not checked for a {class}`.SpinIndex`.
+        - {exc}`IndexError`: if going beyond the last or first basis state, or
+          if `label_or_index` is an `int` that is not the index of any basis
+          state. This is not checked for a {class}`.SpinIndex`.
         - {exc}`ValueError`: if `label_or_index` is a `str` that is not the
           label of any basis state in the Hilbert space.
         - {exc}`TypeError`: if `label_or_index` is not an `int`, a `str`, or a
@@ -203,13 +205,14 @@ class SpinSpace(LocalSpace):
         """
         if isinstance(label_or_index, int):
             new_index = label_or_index + n
-            if new_index < 0:
-                raise IndexError("index %d < 0" % new_index)
-            if new_index >= self.dimension:
-                raise IndexError(
-                    "index %d out of range for basis %s"
-                    % (new_index, self._basis)
-                )
+            for index in (label_or_index, new_index):
+                if index < 0:
+                    raise IndexError("index %d < 0" % index)
+                if index >= self.dimension:
+                    raise IndexError(
+                        "index %d out of range for basis %s"
+                        % (index, self._basis)
+                    )
             return self.basis_labels[new_index]
         elif isinstance(label_or_index, str):
             label_index = self.basis_labels.index(label_or_index)

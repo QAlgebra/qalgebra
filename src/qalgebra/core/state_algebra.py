@@ -949,3 +949,8 @@ State._times_cls = TensorKet
 State._adjoint_cls = Bra
 State._indexed_sum_cls = KetIndexedSum
 State._derivative_cls = StateDerivative
+
+# The adjoint of a ket is never simplified to a ket, so bras have their own
+# neutral elements
+Bra._zero = Bra(ZeroKet)
+Bra._one = Bra(TrivialKet)

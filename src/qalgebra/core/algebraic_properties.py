@@ -729,10 +729,12 @@ def accept_bras(cls, ops, kwargs):
     """Accept operands that are all bras.
 
     These are turned into the bra of the operation applied to all corresponding
-    kets.
+    kets. An empty list of operands is returned unchanged.
     """
     from qalgebra.core.state_algebra import Bra
 
+    if len(ops) == 0:
+        return ops, kwargs
     kets = []
     for bra in ops:
         if isinstance(bra, Bra):
