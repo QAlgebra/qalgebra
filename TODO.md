@@ -5,15 +5,13 @@ All of these bugs were reproduced by running the code, unless marked otherwise. 
 ## Wrong results
 
 - The conversion to QuTiP mixes two orders of the basis of a `SpinSpace`. `Jz`, `Jplus`, and `Jminus` have the state with the largest quantum number first, but `BasisKet` and `LocalSigma` have it last. For spin 1, the matrix of `Jz` multiplied with the vector for `|+1⟩` gives the eigenvalue -1. All other parts of the package, including `convert_to_sympy_matrix`, have the largest quantum number last.
-- `PseudoInverse` and `NullSpaceProjector` are differentiated and expanded in a series as if they were linear. The expansion of `PseudoInverse(IdentityOperator + x * B)` in `x` gives the first-order coefficient `PseudoInverse(B)` instead of `-B`.
 - Multiplying an indexed sum from the right with an operator or state that contains the index symbol captures the free index: `Sum(i, 0, 2)(A(i)) * B(i)` gives `Sum(i, 0, 2)(A(i) * B(i))`.
 - In a product of scalars, `(i.prime * Sum(i, 0, 2)(i)) * i` renames the index to `i.prime`, which is already in use as a free symbol. For the same reason, `(s * s) * i` with `s = Sum(i, 0, 2)(i)` raises a `ValueError`.
 - Eliminating a `KroneckerDelta` with a plain SymPy symbol `n` turns `n` into a fixed part of the label of a symbol. A later `substitute({n: 1})` has no effect. For a `FockIndex`, `FockLabel`, or `SpinIndex`, creating the sum raises a `TypeError` or `ValueError`. A solution is not to eliminate the delta in these cases.
 - The method `substitute` treats the symbols of a derivative like any other argument. Substituting `y` by `x` in `A(x, y).diff(x)` gives the derivative of `A(x, x)`, so that `x` has two meanings, and substituting `x` by 3 gives a derivative with respect to 3. The expansion of `A(x, y).diff(x)` in `y` about a point that contains `x` is wrong for the same reason. A solution is to allow `evaluate_at` for every symbol that the operand depends on, and to use it in `substitute`.
 - The printers omit the arguments of a symbol in its adjoint: `C(x).dag()` prints as the adjoint of `C`.
-- `OperatorPlusMinusCC(x * B).series_expand(x, 0, 1)` treats `x` as real, even if it is not declared as such. The coefficients that are zero are returned as `0 + c.c.` instead of `ZeroOperator`.
+- The series expansion of a scalar treats a parameter as real if it has no assumptions: `ScalarValue(conjugate(z)).series_expand(z, 0, 1)` gives `(0, 1)`, because SymPy expands `conjugate(z)` as `z`. This also affects `OperatorPlusMinusCC`.
 - `IndexOverFockSpace.piecewise_one` is 1 for numbers that are not integers.
-- A `Pattern` accepts two wildcards that match multiple arguments, and then ignores the first one.
 
 ## Exceptions
 
@@ -33,7 +31,6 @@ In `convert_to_qutip`:
 ## Limitations
 
 - A sum over a `KroneckerDelta` ignores the range of the index if the index is replaced by a symbol: `Sum(i, 0, 2)(KroneckerDelta(i, j))` is 1 for any `j`. This is a documented trade-off, see `_RESOLVE_KRONECKER_WITH_PIECEWISE` in `algebraic_properties.py`.
-- `rewrite_with_operator_pm_cc` only finds pairs of neighboring terms in a sum, and does not rewrite `c * A - conjugate(c) * A.dag()`.
 - The printed form of a sum does not show a `step` of -1, and a `step` of zero is accepted.
 - The LaTeX printer renders `OperatorSymbol('A1', hs=0)` as `\text{A_{1}}`, which is invalid because LaTeX does not allow `_` inside of `\text`.
 - `FullSpace.isdisjoint(TrivialSpace)` is false, as documented, although the two have no common local factor. Therefore, operators in these two spaces are not recognized as commuting.

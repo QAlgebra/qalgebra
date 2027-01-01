@@ -33,6 +33,7 @@ from .abstract_quantum_algebra import (
     ensure_local_space,
 )
 from .algebraic_properties import (
+    _get_binary_replacement,
     assoc,
     assoc_indexed,
     collect_summands,
@@ -1201,6 +1202,18 @@ def rewrite_with_operator_pm_cc(expr):
     A^(1) - c.c.
 
     ```
+
+    The two terms may occur at any position in a sum, and may have complex
+    coefficients:
+
+    ```python
+    >>> c = symbols('c')
+    >>> B = OperatorSymbol('B', hs=1)
+    >>> expr = c * A + B - c.conjugate() * A.dag()
+    >>> print(ascii(rewrite_with_operator_pm_cc(expr)))
+    B^(1) + (c * A^(1) - c.c.)
+
+    ```
     """
     # TODO: move this to the toolbox
     from qalgebra.toolbox.core import temporary_rules
@@ -1230,6 +1243,24 @@ def rewrite_with_operator_pm_cc(expr):
                     return OperatorPlusMinusCC(c * A, sign=-1)
         raise CannotSimplify
 
+    def _combine_all_pairs(cls, ops, kwargs):
+        """Variant of `match_replace_binary` that applies the rules to all
+        pairs of operands, not only to subsequent ones"""
+        remaining = list(ops)
+        combined = []
+        while remaining:
+            op = remaining.pop(0)
+            for i, other in enumerate(remaining):
+                replacement = _get_binary_replacement(op, other, cls)
+                if replacement is not None:
+                    op = replacement
+                    del remaining[i]
+                    break
+            combined.append(op)
+        if len(combined) == 1:
+            return combined[0]
+        return combined, kwargs
+
     A = wc("A", head=Operator)
     B = wc("B", head=Operator)
     c = wc("c", head=Scalar)
@@ -1257,6 +1288,10 @@ def rewrite_with_operator_pm_cc(expr):
             ),
             _scal_combine_operator_pm_cc,
         )
+        # The sum is commutative, and the terms of a pair are not necessarily
+        # neighbors in the canonical order. The result has to be re-ordered.
+        i = OperatorPlus.simplifications.index(match_replace_binary)
+        OperatorPlus.simplifications[i : i + 1] = [_combine_all_pairs, orderby]
         return expr.rebuild()
 
 

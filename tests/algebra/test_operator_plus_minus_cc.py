@@ -128,6 +128,41 @@ def test_difference_cc_in_sum():
     assert simplified.doit() == expr
 
 
+def test_cc_not_neighbors():
+    """Test the rewriting of pairs of terms that are not next to each other in
+    a sum"""
+    A, B, C = (OperatorSymbol(s, hs=1) for s in ('A', 'B', 'C'))
+    c = Symbol('c')
+    simplifications = OperatorPlus.simplifications.copy()
+
+    expr = A + B + A.dag()
+    assert expr.operands == (A, B, A.dag())
+    simplified = rewrite_with_operator_pm_cc(expr)
+    assert simplified == OperatorPlusMinusCC(A) + B
+    assert simplified.doit() == expr
+
+    expr = A + c * B + C - A.dag() - conjugate(c) * B.dag() + 2 * C.dag()
+    simplified = rewrite_with_operator_pm_cc(expr)
+    assert simplified == (
+        OperatorPlusMinusCC(A, sign=-1)
+        + OperatorPlusMinusCC(c * B, sign=-1)
+        + C
+        + 2 * C.dag()
+    )
+    assert simplified.doit() == expr
+
+    # inside of a product
+    expr = C * (A + B + A.dag())
+    simplified = rewrite_with_operator_pm_cc(expr)
+    assert simplified == C * (OperatorPlusMinusCC(A) + B)
+
+    # no pairs
+    expr = A + B + 2 * A.dag()
+    assert rewrite_with_operator_pm_cc(expr) == expr
+
+    assert OperatorPlus.simplifications == simplifications
+
+
 @pytest.mark.parametrize('sign', [+1, -1])
 def test_diff_real_symbol(sign):
     """Test that the derivative for a real symbol keeps the form of an
