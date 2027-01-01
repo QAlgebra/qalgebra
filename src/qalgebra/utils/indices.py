@@ -373,13 +373,21 @@ class FockLabel(StrLabel):
     'g'
 
     ```
+
+    An index for which there is no state in `hs` results in an
+    {exc}`IndexError`.
     """
 
     hs = attr.ib()
 
     def _render(self, expr):
         i = int(expr)
-        return self.hs.basis_labels[i]
+        labels = self.hs.basis_labels
+        if not 0 <= i < len(labels):
+            raise IndexError(
+                "index %d out of range for basis %s" % (i, labels)
+            )
+        return labels[i]
 
     @property
     def fock_index(self):

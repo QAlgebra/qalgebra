@@ -96,6 +96,18 @@ def test_spin_index_substitute_hs():
     assert ket.substitute({hs: hs_custom}).substitute({i: 1}) == expected
 
 
+def test_fock_label_index_out_of_range():
+    """Test that a `FockLabel` raises an exception for an index without a
+    state, including negative indices"""
+    hs = LocalSpace('tls', basis=('g', 'e'))
+    i = symbols('i', cls=IdxSym)
+    lbl = FockLabel(i, hs=hs)
+    assert [lbl.substitute({i: val}) for val in (0, 1)] == ['g', 'e']
+    for val in (-3, -2, -1, 2):
+        with pytest.raises(IndexError, match="index %d out of range" % val):
+            lbl.substitute({i: val})
+
+
 def test_fock_label_substitute_hs():
     """Test that substituting both the index and the Hilbert space gives the
     label of the basis state in the new Hilbert space"""
