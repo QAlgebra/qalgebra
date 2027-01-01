@@ -169,6 +169,34 @@ def test_substitute_sympy():
     assert substitute(g**2 / 2, {g**2: kappa}) == kappa / 2
 
 
+def test_substitute_containers():
+    """Test that the substitute function recurses into native containers"""
+    A, B, C = (OperatorSymbol(name, hs=0) for name in ('A', 'B', 'C'))
+    x, y = symbols('x, y')
+    var_map = {A: B, x: y}
+    assert substitute((A, x, C), var_map) == (B, y, C)
+    assert substitute([A, x, C], var_map) == [B, y, C]
+    assert substitute([], var_map) == []
+    assert substitute({'a': A, 'x': x, 'n': 1}, var_map) == {
+        'a': B,
+        'x': y,
+        'n': 1,
+    }
+    # only the values of a dict are substituted, not the keys
+    assert substitute({A: A, x: 1}, var_map) == {A: B, x: 1}
+    # nested containers, including a tuple with unhashable elements
+    assert substitute((A, [x, {'a': (A, C)}]), var_map) == (
+        B,
+        [y, {'a': (B, C)}],
+    )
+    # a hashable container may itself be a key
+    assert substitute([(A, C), A], {(A, C): x, A: B}) == [x, B]
+    # the original container is not modified
+    orig = [A, {'a': A}]
+    assert substitute(orig, var_map) == [B, {'a': B}]
+    assert orig == [A, {'a': A}]
+
+
 def test_singleton_substitute():
     """Test that calling the substitute method on a Singleton returns the
     Singleton"""

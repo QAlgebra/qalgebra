@@ -9,7 +9,6 @@ These bugs predate the move to the current tooling. All of them were reproduced 
 ## Exceptions
 
 - `series_expand` of an indexed sum: `TypeError` (missing `ranges`). The same applies to `QuantumDerivative` (`derivs`, not verified).
-- `substitute` for a list or a dict: `TypeError` (unhashable).
 - `OperatorPlusMinusCC.diff`: `AttributeError`.
 - `LocalSpace & FullSpace` and `FullSpace.isdisjoint(...)`: `AlgebraError`.
 - `convert_to_sympy_matrix` for `Displace` and `Squeeze`: `AttributeError`.

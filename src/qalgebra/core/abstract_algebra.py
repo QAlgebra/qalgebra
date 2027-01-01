@@ -746,7 +746,9 @@ def substitute(expr, var_map):
     Arguments:
 
     - `expr`: The expression in which to perform the substitution. This may
-      also be a SymPy expression, or a (nested) tuple of expressions.
+      also be a SymPy expression, or a (nested) tuple, list, or dictionary of
+      expressions. For a dictionary, the substitution applies only to the
+      values, not to the keys.
     - `var_map`: The substitution dictionary, mapping expressions to their
       replacements.
 
@@ -762,8 +764,14 @@ def substitute(expr, var_map):
         else:
             return expr.substitute(var_map)
     except AttributeError:
-        if expr in var_map:
-            return var_map[expr]
+        try:
+            if expr in var_map:
+                return var_map[expr]
+        except TypeError:
+            # An unhashable `expr` cannot be a key in `var_map`, but we can
+            # still recurse into the supported containers
+            if not isinstance(expr, (tuple, list, dict)):
+                raise
         if isinstance(expr, tuple):
             return tuple([substitute(a, var_map) for a in expr])
         elif isinstance(expr, list):
