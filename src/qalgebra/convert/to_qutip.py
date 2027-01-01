@@ -89,6 +89,12 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
 
     Returns a `qutip.Qobj`.
 
+    A {class}`.CoherentStateKet` is converted by applying the matrix of
+    {class}`.Displace` in the truncated Hilbert space to the vacuum state. The
+    result is normalized, but its coefficients differ from those of
+    {meth}`.CoherentStateKet.to_fock_representation` if the dimension is too
+    small for the amplitude.
+
     Raises:
 
     - {exc}`ValueError`: if `expr` is not in `full_space`, if `expr` cannot be
@@ -423,6 +429,10 @@ def _convert_ket_to_qutip(expr, full_space, mapping):
         ) * convert_to_qutip(expr.ket, full_space, mapping=mapping)
     elif isinstance(expr, BasisKet):
         return qutip.basis(expr.space.dimension, expr.index)
+    elif isinstance(expr, CoherentStateKet):
+        # The displacement operator applied to the vacuum, like the
+        # conversion of `Displace`
+        return qutip.coherent(n, complex(expr.ampl), method='operator')
     else:
         raise ValueError(
             "Cannot convert '%s' of type %s" % (str(expr), type(expr))

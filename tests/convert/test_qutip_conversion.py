@@ -3,7 +3,7 @@ import pytest
 import qutip
 from numpy import sqrt
 from scipy.linalg import expm
-from sympy import symbols
+from sympy import I, symbols
 
 from qalgebra.convert.to_qutip import (
     _time_dependent_to_qutip,
@@ -20,6 +20,7 @@ from qalgebra.core.operator_algebra import (
 )
 from qalgebra.core.state_algebra import (
     BasisKet,
+    CoherentStateKet,
     KetBra,
     KetSymbol,
     OperatorTimesKet,
@@ -208,6 +209,42 @@ def test_operator_times_ket():
         2
     ) * qutip.tensor(qutip.basis(3, 1), qutip.basis(2, 1))
     assert convert_to_qutip(OperatorTimesKet(a, ket)) == expected
+
+
+@pytest.mark.parametrize("amplitude", [0.5, 0.5 + 0.2j, I / 2])
+def test_coherent_state(amplitude):
+    """Test the conversion of a coherent state.
+
+    The result must be the displaced vacuum state, in agreement with the
+    conversion of `Displace`, also in a small Hilbert space.
+    """
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    ket = CoherentStateKet(amplitude, hs=hs1)
+    displace = Displace(amplitude, hs=hs1)
+    expected = convert_to_qutip(displace) * qutip.basis(3, 0)
+    res = convert_to_qutip(ket)
+    assert res == expected
+    assert abs(res.norm() - 1) < 1e-12
+    assert res == convert_to_qutip(
+        OperatorTimesKet(displace, BasisKet(0, hs=hs1))
+    )
+    assert convert_to_qutip(ket.dag()) == expected.dag()
+    assert convert_to_qutip(KetBra.create(ket, ket)) == (
+        expected * expected.dag()
+    )
+    assert convert_to_qutip(ket * BasisKet(1, hs=hs2)) == (
+        qutip.tensor(expected, qutip.basis(2, 1))
+    )
+    assert convert_to_qutip(ket, full_space=hs1 * hs2) == (
+        qutip.tensor(expected, qutip.qeye(2))
+    )
+
+    # Without truncation, this matches the expansion in Fock states
+    hs = LocalSpace('1', dimension=30)
+    ket = CoherentStateKet(amplitude, hs=hs)
+    expected = convert_to_qutip(ket.to_fock_representation().doit())
+    assert np.allclose(convert_to_qutip(ket).full(), expected.full())
 
 
 def test_bra():
