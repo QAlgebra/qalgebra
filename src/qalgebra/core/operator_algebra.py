@@ -1223,6 +1223,11 @@ def rewrite_with_operator_pm_cc(expr):
                 return c * OperatorPlusMinusCC(A, sign=+1)
             elif c == -d:
                 return c * OperatorPlusMinusCC(A, sign=-1)
+            elif c == -d.conjugate():
+                if ScalarTimesOperator.has_minus_prefactor(c):
+                    return OperatorPlusMinusCC(d * B, sign=-1)
+                else:
+                    return OperatorPlusMinusCC(c * A, sign=-1)
         raise CannotSimplify
 
     A = wc("A", head=Operator)

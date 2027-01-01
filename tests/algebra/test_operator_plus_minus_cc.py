@@ -99,6 +99,23 @@ def test_difference_cc_imaginary_coeff():
         assert simplified.doit() == expr
 
 
+def test_difference_cc_complex_coeff():
+    """Test the difference of two terms with conjugate coefficients,
+    independently of the order of the two terms in the sum"""
+    A = OperatorSymbol('A', hs=1)
+    a = Destroy(hs=1)
+    b = Destroy(hs=2)
+    for coeff in (Symbol('c'), 1 + I, I * Symbol('c')):
+        for op in (A, A.dag(), a, a.dag(), a * b.dag(), a.dag() * b):
+            expr = coeff * op - conjugate(coeff) * op.dag()
+            simplified = rewrite_with_operator_pm_cc(expr)
+            assert isinstance(simplified, OperatorPlusMinusCC)
+            assert simplified.kwargs == {'sign': -1}
+            assert simplified.doit() == expr
+            if coeff != I * Symbol('c'):  # both terms may have a minus sign
+                assert simplified.operand == coeff * op
+
+
 def test_difference_cc_in_sum():
     """Test the rewriting of two neighboring terms in a longer sum"""
     A = OperatorSymbol('A', hs=1)
