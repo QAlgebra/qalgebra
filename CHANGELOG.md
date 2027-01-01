@@ -44,6 +44,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `SpinSpace.next_basis_label_or_index` raises a `TypeError` for an invalid type, instead of returning `None`
 * Fixed: `convert_to_qutip` for `KetBra`, `Bra`, `OperatorTimesKet`, and `SuperOperatorTimesOperator`, and for product states in a larger `full_space`
 * Fixed: `convert_to_sympy_matrix` raised an `AttributeError` for `Displace` and `Squeeze`
+* Fixed: exceptions when creating indexed sums over products that contain a `KroneckerDelta` together with a numeric factor or a scalar expression such as a `BraKet`
 
 ## [v0.2.0] - 2020-12-30
 

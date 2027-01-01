@@ -21,6 +21,7 @@ from qalgebra import (
     wc,
 )
 from qalgebra.core.algebraic_properties import (
+    implied_local_space,
     match_replace,
     match_replace_binary,
 )
@@ -38,6 +39,21 @@ def test_match_replace_binary_complete():
     ]
     res = OperatorTimes.create(*ops)
     assert res == LocalProjector(0, hs=hs)
+
+
+def test_implied_local_space():
+    """Test the conversion of labels in args, in kwargs, and in both"""
+    hs1, hs2 = LocalSpace(1), LocalSpace('2')
+
+    convert = implied_local_space(arg_index=1)
+    assert convert(Operator, ('A', 1), {}) == (('A', hs1), {})
+
+    convert = implied_local_space(keys=['hs'])
+    assert convert(Operator, ('A',), {'hs': '2'}) == (('A',), {'hs': hs2})
+
+    convert = implied_local_space(arg_index=1, keys=['hs'])
+    res = convert(Operator, ('A', 1), {'hs': '2'})
+    assert res == (('A', hs1), {'hs': hs2})
 
 
 def test_apply():

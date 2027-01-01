@@ -617,8 +617,8 @@ def implied_local_space(*, arg_index=None, keys=None):
         """Convert `str`, `int` of selected args and kwargs to
         {class}`.LocalSpace`.
         """
-        new_args, __ = args_to_local_space(args, kwargs, arg_index)
-        __, new_kwargs = kwargs_to_local_space(args, kwargs, keys)
+        new_args, __ = args_to_local_space(cls, args, kwargs)
+        __, new_kwargs = kwargs_to_local_space(cls, args, kwargs)
         return new_args, new_kwargs
 
     if (arg_index is not None) and (keys is None):
@@ -889,11 +889,14 @@ def _factors_for_expand_delta(expr):
     from qalgebra.core.abstract_quantum_algebra import (
         ScalarTimesQuantumExpression,
     )
-    from qalgebra.core.scalar_algebra import ScalarValue
+    from qalgebra.core.scalar_algebra import ScalarTimes, ScalarValue
 
     if isinstance(expr, ScalarTimesQuantumExpression):
         yield from _factors_for_expand_delta(expr.coeff)
         yield expr.term
+    elif isinstance(expr, ScalarTimes):
+        for op in expr.operands:
+            yield from _factors_for_expand_delta(op)
     elif isinstance(expr, ScalarValue):
         yield from _factors_for_expand_delta(expr.val)
     elif isinstance(expr, sympy.Basic) and expr.is_Mul:
@@ -960,7 +963,7 @@ def _split_sympy_quantum_factor(expr):
         sympy_factor, quantum_factor = _split_sympy_quantum_factor(expr.coeff)
         quantum_factor *= expr.term
     elif isinstance(expr, ScalarValue):
-        sympy_factor = expr.val
+        sympy_factor = sympy.sympify(expr.val)  # may be a native number
         quantum_factor = expr._one
     elif isinstance(expr, ScalarTimes):
         sympy_factor = sympy.S(1)
@@ -969,8 +972,8 @@ def _split_sympy_quantum_factor(expr):
             op_sympy, op_quantum = _split_sympy_quantum_factor(op)
             sympy_factor *= op_sympy
             quantum_factor *= op_quantum
-    elif isinstance(expr, sympy.Basic):
-        sympy_factor = expr
+    elif isinstance(expr, ScalarValue._val_types):
+        sympy_factor = sympy.sympify(expr)
         quantum_factor = One
     else:
         sympy_factor = sympy.S(1)

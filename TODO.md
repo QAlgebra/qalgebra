@@ -10,5 +10,4 @@ These bugs predate the move to the current tooling. All of them were reproduced 
 
 ## Not verified
 
-- `algebraic_properties.py`: wrong arguments in calls of helper functions for the sum over Kronecker deltas.
 - `printing/__init__.py`: `configure_printing` is not undone if `init_printing` was never called.
