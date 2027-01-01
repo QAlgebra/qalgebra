@@ -617,8 +617,8 @@ def implied_local_space(*, arg_index=None, keys=None):
         """Convert `str`, `int` of selected args and kwargs to
         {class}`.LocalSpace`.
         """
-        new_args, __ = args_to_local_space(args, kwargs, arg_index)
-        __, new_kwargs = kwargs_to_local_space(args, kwargs, keys)
+        new_args, __ = args_to_local_space(cls, args, kwargs)
+        __, new_kwargs = kwargs_to_local_space(cls, args, kwargs)
         return new_args, new_kwargs
 
     if (arg_index is not None) and (keys is None):
