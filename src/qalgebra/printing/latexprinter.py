@@ -117,15 +117,15 @@ class QalgebraLatexPrinter(QalgebraAsciiPrinter):
                     False: r'\Ket{{{label_i}}}\!\Bra{{{label_j}}}',
                 },
                 'braket': {
-                    True: r'\Braket{{{label_i} | {label_j}}}^({space})',
-                    'subscript': r'\Braket{{{label_i} | {label_j}}}_({space})',
+                    True: r'\Braket{{{label_i} | {label_j}}}^{{({space})}}',
+                    'subscript': r'\Braket{{{label_i} | {label_j}}}_{{({space})}}',
                     False: r'\Braket{{{label_i} | {label_j}}}',
                 },
             },
             False: {  # explicit tex macros
                 'bra': {
                     True: r'\left\langle {label} \right\rvert^{{({space})}}',
-                    'subscript': r'\left\langle {label} \right\rvert^{{({space})}}',
+                    'subscript': r'\left\langle {label} \right\rvert_{{({space})}}',
                     False: r'\left\langle {label} \right\rvert',
                 },
                 'ket': {

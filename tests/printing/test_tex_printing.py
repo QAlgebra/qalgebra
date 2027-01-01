@@ -497,6 +497,11 @@ def test_tex_bra_elements():
     assert latex(Bra(KetSymbol('Psi', alpha, beta, hs=hs1))) == (
         r'\left\langle \Psi\left(\alpha, \beta\right) \right\rvert^{(q_{1})}'
     )
+    assert (
+        latex(bra, show_hs_label='subscript')
+        == r'\left\langle \Psi \right\rvert_{(q_{1})}'
+    )
+    assert latex(bra, show_hs_label=False) == r'\left\langle \Psi \right\rvert'
     assert latex(bra, tex_use_braket=True) == r'\Bra{\Psi}^{(q_{1})}'
     assert (
         latex(bra, tex_use_braket=True, show_hs_label='subscript')
@@ -593,6 +598,14 @@ def test_tex_ket_operations():
         latex(braket, show_hs_label=False)
         == r'\left\langle \Psi_{1} \middle\vert \Psi_{2} \right\rangle'
     )
+    assert (
+        latex(braket, tex_use_braket=True)
+        == r'\Braket{\Psi_{1} | \Psi_{2}}^{(q_{1})}'
+    )
+    assert (
+        latex(braket, tex_use_braket=True, show_hs_label='subscript')
+        == r'\Braket{\Psi_{1} | \Psi_{2}}_{(q_{1})}'
+    )
     expr = BraKet(
         KetSymbol('Psi_1', alpha, hs=hs1), KetSymbol('Psi_2', beta, hs=hs1)
     )
@@ -672,9 +685,9 @@ def test_tex_ket_operations():
         expr = KetBra(BasisKet(FockIndex(i), hs=0), KetSymbol('Psi', hs=0))
         assert latex(expr) == r'\Ket{i}\!\Bra{\Psi}^{(0)}'
         expr = BraKet(KetSymbol('Psi', hs=0), BasisKet(FockIndex(i), hs=0))
-        assert latex(expr) == r'\Braket{\Psi | i}^(0)'
+        assert latex(expr) == r'\Braket{\Psi | i}^{(0)}'
         expr = BraKet(BasisKet(FockIndex(i), hs=0), KetSymbol('Psi', hs=0))
-        assert latex(expr) == r'\Braket{i | \Psi}^(0)'
+        assert latex(expr) == r'\Braket{i | \Psi}^{(0)}'
 
 
 def test_tex_bra_operations():
