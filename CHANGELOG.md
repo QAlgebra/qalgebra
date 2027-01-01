@@ -34,6 +34,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: the free symbols of a derivative evaluated at a plain number raised an `AttributeError`, or were missing in a sum or product, so that differentiating the sum could wrongly give zero
 * Fixed: the function `substitute` works for lists and dictionaries (substituting only the values of a dictionary), instead of raising a `TypeError`
 * Fixed: differentiating an `OperatorPlusMinusCC` raised an `AttributeError`
+* Fixed: intersecting a `LocalSpace` with `FullSpace`, calling `FullSpace.isdisjoint`, and multiplying or commuting an operator with an operator on `FullSpace` raised an `AlgebraError`
+* Fixed: removing a `ProductSpace` or `FullSpace` from one of its local factors gives `TrivialSpace`
 
 ## [v0.2.0] - 2020-12-30
 
