@@ -16,7 +16,9 @@ import textwrap
 from abc import ABCMeta, abstractmethod
 from collections import OrderedDict
 
+import numpy as np
 from sympy import Basic as SympyBasic
+from sympy import MatrixBase as SympyMatrixBase
 
 from ..pattern_matching import ProtoExpr
 from ..utils.containers import nested_tuple
@@ -746,9 +748,9 @@ def substitute(expr, var_map):
     Arguments:
 
     - `expr`: The expression in which to perform the substitution. This may
-      also be a SymPy expression, or a (nested) tuple, list, or dictionary of
-      expressions. For a dictionary, the substitution applies only to the
-      values, not to the keys.
+      also be a SymPy expression or matrix, or a (nested) tuple, list,
+      dictionary, or NumPy array of expressions. For a dictionary, the
+      substitution applies only to the values, not to the keys.
     - `var_map`: The substitution dictionary, mapping expressions to their
       replacements.
 
@@ -756,7 +758,8 @@ def substitute(expr, var_map):
     applied. Any object without a matching substitution is returned unchanged.
     """
     try:
-        if isinstance(expr, SympyBasic):
+        # A mutable SymPy matrix is not an instance of `SympyBasic`
+        if isinstance(expr, (SympyBasic, SympyMatrixBase)):
             sympy_var_map = {
                 k: v for (k, v) in var_map.items() if isinstance(k, SympyBasic)
             }
@@ -770,7 +773,7 @@ def substitute(expr, var_map):
         except TypeError:
             # An unhashable `expr` cannot be a key in `var_map`, but we can
             # still recurse into the supported containers
-            if not isinstance(expr, (tuple, list, dict)):
+            if not isinstance(expr, (tuple, list, dict, np.ndarray)):
                 raise
         if isinstance(expr, tuple):
             return tuple([substitute(a, var_map) for a in expr])
@@ -778,6 +781,15 @@ def substitute(expr, var_map):
             return [substitute(a, var_map) for a in expr]
         elif isinstance(expr, dict):
             return {k: substitute(v, var_map) for (k, v) in expr.items()}
+        elif isinstance(expr, np.ndarray):
+            result = np.empty(expr.shape, dtype=object)
+            for idx in np.ndindex(expr.shape):
+                result[idx] = substitute(expr[idx], var_map)
+            if expr.dtype != object:
+                # An array of numbers stays an array of numbers, unless an
+                # element was replaced with an expression
+                result = np.array(result.tolist()).reshape(expr.shape)
+            return result
         else:
             return expr
 
