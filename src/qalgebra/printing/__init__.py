@@ -35,6 +35,30 @@ __all__ = [
 __private__ = []
 
 
+_MISSING = object()  # marks an attribute that was not set
+
+
+def _freeze_attr(freeze, obj, attr):
+    """Record the current value of an attribute of `obj` in `freeze`.
+
+    The `freeze` is a defaultdict of dicts, or None to record nothing. Only
+    the first value is recorded for any attribute. This must be called before
+    each change that {func}`.configure_printing` has to undo.
+    """
+    if freeze is not None:
+        freeze[obj].setdefault(attr, vars(obj).get(attr, _MISSING))
+
+
+def _restore_attrs(freeze):
+    """Undo all changes to the attributes recorded by `_freeze_attr`."""
+    for obj, attr_map in freeze.items():
+        for attr, val in attr_map.items():
+            if val is not _MISSING:
+                setattr(obj, attr, val)
+            elif attr in vars(obj):
+                delattr(obj, attr)
+
+
 def _printer_cls(label, class_address, require_base=QalgebraBasePrinter):
     module_name, class_name = class_address.rsplit(".", 1)
     try:
@@ -117,13 +141,19 @@ def init_printing(*, reset=False, init_sympy=True, **kwargs):
     Use {func}`.configure_printing` to temporarily change the printing system
     from what was configured in {func}`.init_printing`.
     """
-    # return either None (default) or a dict of frozen attributes if
-    # ``_freeze=True`` is given as a keyword argument (internal use in
-    # `configure_printing` only)
+    # The keyword argument `_freeze` (internal use in `configure_printing`
+    # only) is a dict that receives the original value of every attribute that
+    # is changed here, see `_freeze_attr`. It is filled in place, so that the
+    # changes can be undone even if there is an exception.
     logger = logging.getLogger(__name__)
-    if reset:
-        SympyPrinter._global_settings = {}
+    _freeze = kwargs.pop('_freeze', None)
+    _freeze_attr(_freeze, SympyPrinter, '_global_settings')
+    # The settings are modified in place, so the frozen dict must be replaced
+    SympyPrinter._global_settings = (
+        {} if reset else SympyPrinter._global_settings.copy()
+    )
     if init_sympy:
+        _freeze_attr(_freeze, sys, 'displayhook')
         if kwargs.get('repr_format', '') == 'unicode':
             sympy_init_printing(use_unicode=True)
         elif kwargs.get('repr_format', '') == 'ascii':
@@ -131,16 +161,7 @@ def init_printing(*, reset=False, init_sympy=True, **kwargs):
         else:
             sympy_init_printing()  # let sympy decide by itself
     if 'inifile' in kwargs:
-        invalid_kwargs = False
-        if '_freeze' in kwargs:
-            _freeze = kwargs['_freeze']
-            if len(kwargs) != 2:
-                invalid_kwargs = True
-        else:
-            _freeze = False
-            if len(kwargs) != 1:
-                invalid_kwargs = True
-        if invalid_kwargs:
+        if len(kwargs) != 1:
             raise TypeError(
                 "The `inifile` argument cannot be combined with any "
                 "other keyword arguments"
@@ -148,12 +169,12 @@ def init_printing(*, reset=False, init_sympy=True, **kwargs):
         logger.debug(
             "Initializating printing from INI file %s", kwargs['inifile']
         )
-        return _init_printing_from_file(kwargs['inifile'], _freeze=_freeze)
+        _init_printing_from_file(kwargs['inifile'], _freeze=_freeze)
     else:
         logger.debug(
             "Initializating printing with direct settings: %s", repr(kwargs)
         )
-        return _init_printing(**kwargs)
+        _init_printing(_freeze=_freeze, **kwargs)
 
 
 def _init_printing(
@@ -169,16 +190,12 @@ def _init_printing(
     latex_printer='qalgebra.printing.latexprinter.QalgebraLatexPrinter',
     latex_sympy_printer='qalgebra.printing.sympy.SympyLatexPrinter',
     latex_settings=None,
-    _freeze=False,
+    _freeze=None,
     **settings,
 ):
     # Note: the *_printer args are undocumented, it's preferable to use them
     # through an INI file only
     logger = logging.getLogger(__name__)
-    freeze = defaultdict(dict)
-    freeze[SympyPrinter][
-        '_global_settings'
-    ] = SympyPrinter._global_settings.copy()
     # Putting the settings in the _global_settings dict for SympyPrinter makes
     # sure that any setting that is acceptable to any Printer that is newly
     # instantiated is used automatically. Settings in _global_settings that are
@@ -188,9 +205,7 @@ def _init_printing(
     # no settings are passed to any specific Printer below -- Printer-specific
     # settings are possible only when using an INI file.
 
-    freeze[QalgebraBasePrinter][
-        '_allow_caching'
-    ] = QalgebraBasePrinter._allow_caching
+    _freeze_attr(_freeze, QalgebraBasePrinter, '_allow_caching')
     QalgebraBasePrinter._allow_caching = caching
 
     print_map = {
@@ -209,17 +224,12 @@ def _init_printing(
         if settings is None:
             settings = {}
 
-        if hasattr(print_func, '_printer_cls'):
-            freeze[print_func]['_printer_cls'] = print_func._printer_cls
-            freeze[print_func._printer_cls][
-                'sympy_printer_cls'
-            ] = print_func._printer_cls.sympy_printer_cls
-        if hasattr(print_func, 'printer'):
-            freeze[print_func]['printer'] = print_func.printer
-
+        _freeze_attr(_freeze, print_func, '_printer_cls')
+        _freeze_attr(_freeze, print_func, 'printer')
         print_func._printer_cls = _printer_cls(
             name + '_printer', qalgebra_printer_address
         )
+        _freeze_attr(_freeze, print_func._printer_cls, 'sympy_printer_cls')
         print_func._printer_cls.sympy_printer_cls = _printer_cls(
             name + '_sympy_printer',
             sympy_printer_address,
@@ -258,17 +268,15 @@ def _init_printing(
         )
     from qalgebra.core.abstract_algebra import Expression
 
-    freeze[Expression]['__str__'] = Expression.__str__
-    freeze[Expression]['__repr__'] = Expression.__repr__
-    freeze[Expression]['_repr_latex_'] = Expression._repr_latex_
+    _freeze_attr(_freeze, Expression, '__str__')
+    _freeze_attr(_freeze, Expression, '__repr__')
+    _freeze_attr(_freeze, Expression, '_repr_latex_')
     Expression.__str__ = lambda self: str_func(self)
     Expression.__repr__ = lambda self: repr_func(self)
     Expression._repr_latex_ = lambda self: "$" + latex(self) + "$"
-    if _freeze:
-        return freeze
 
 
-def _init_printing_from_file(inifile, _freeze=False):
+def _init_printing_from_file(inifile, _freeze=None):
     config = configparser.ConfigParser(interpolation=None)
     config.BOOLEAN_STATES = {
         'true': True,
@@ -299,7 +307,7 @@ def _init_printing_from_file(inifile, _freeze=False):
                     kwargs["%s_sympy_printer" % section] = val
                 else:
                     kwargs["%s_settings" % section][key] = val
-    return _init_printing(_freeze=_freeze, **dict(kwargs))
+    _init_printing(_freeze=_freeze, **dict(kwargs))
 
 
 @contextmanager
@@ -318,13 +326,12 @@ def configure_printing(**kwargs):
 
     ```
     """
-    freeze = init_printing(_freeze=True, **kwargs)
+    freeze = defaultdict(dict)
     try:
+        init_printing(_freeze=freeze, **kwargs)
         yield
     finally:
-        for obj, attr_map in freeze.items():
-            for attr, val in attr_map.items():
-                setattr(obj, attr, val)
+        _restore_attrs(freeze)
 
 
 def ascii(expr, *, cache=None, **settings):

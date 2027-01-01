@@ -45,6 +45,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `convert_to_qutip` for `KetBra`, `Bra`, `OperatorTimesKet`, and `SuperOperatorTimesOperator`, and for product states in a larger `full_space`
 * Fixed: `convert_to_sympy_matrix` raised an `AttributeError` for `Displace` and `Squeeze`
 * Fixed: exceptions when creating indexed sums over products that contain a `KroneckerDelta` together with a numeric factor or a scalar expression such as a `BraKet`
+* Fixed: the settings of `configure_printing` were not undone if `init_printing` had not been called before, if they included `reset=True`, or if they were invalid
 
 ## [v0.2.0] - 2020-12-30
 
