@@ -1,15 +1,15 @@
-r"""Base classes for all Expressions and Operations.
+"""Base classes for all expressions and operations.
 
-The abstract algebra package provides the foundation for
-symbolic algebra of quantum objects or circuits. All symbolic objects are
-an instance of :class:`Expression`. Algebraic combinations of atomic
-expressions are instances of :class:`Operation`. In this way, any symbolic
-expression is a tree of operations, with children of each node defined through
-the :attr:`Operation.operands` attribute, and the leaves being atomic
-expressions.
+This module provides the foundation for the symbolic algebra of quantum
+objects. All symbolic objects are an instance of {class}`.Expression`.
+Algebraic combinations of atomic expressions are instances of
+{class}`.Operation`. In this way, any symbolic expression is a tree of
+operations, with the children of each node defined through the
+{attr}`.Operation.operands` attribute, and the leaves being atomic expressions.
 
-See :ref:`abstract_algebra` for design details and usage.
+See {ref}`abstract_algebra` for design details and usage.
 """
+
 import inspect
 import logging
 import textwrap
@@ -17,13 +17,11 @@ from abc import ABCMeta, abstractmethod
 from collections import OrderedDict
 
 from sympy import Basic as SympyBasic
-from sympy.core.sympify import SympifyError
 
 from ..pattern_matching import ProtoExpr
 from ..utils.containers import nested_tuple
 from ..utils.singleton import Singleton
 from .exceptions import CannotSimplify
-
 
 __all__ = ['Expression', 'Operation', 'substitute']
 
@@ -40,41 +38,26 @@ LOG_NO_MATCH = False  # also log non-matching rules? (very verbose!)
 
 
 class Expression(metaclass=ABCMeta):
-    """Base class for all QAlgebra Expressions.
+    """Base class for all QAlgebra expressions.
 
-    Expressions should generally be instantiated using the :meth:`create` class
-    method, which takes into account the algebraic properties of the Expression
-    and and applies simplifications. It also uses memoization to cache all
-    known (sub-)expression. This is possible because expressions are intended
-    to be immutable. Any changes to an expression should be made through e.g.
-    :meth:`substitute` or :meth:`apply_rule`, which returns a new modified
-    expression.
+    Expressions should generally be instantiated using the
+    {meth}`.Expression.create` class method, which takes into account the
+    algebraic properties of the expression and applies simplifications. It also
+    uses memoization to cache all known (sub-)expressions. This is possible
+    because expressions are intended to be immutable. Any changes to an
+    expression should be made through e.g. {meth}`.Expression.substitute` or
+    {meth}`.Expression.apply_rule`, which return a new modified expression.
 
     Every expression has a well-defined list of positional and keyword
     arguments that uniquely determine the expression and that may be accessed
-    through the :attr:`args` and :attr:`kwargs` property. That is,
+    through the {attr}`.Expression.args` and {attr}`.Expression.kwargs`
+    properties. That is,
 
-    ::
+    ```python
+    expr.__class__(*expr.args, **expr.kwargs)
+    ```
 
-        expr.__class__(*expr.args, **expr.kwargs)
-
-    will return and object identical to `expr`.
-
-    Class attributes:
-        instance_caching (bool):  Flag to indicate whether the :meth:`create`
-            class method should cache the instantiation of instances. If True,
-            repeated calls to :meth:`create` with the same arguments return
-            instantly, instead of re-evaluating all simplifications and rules.
-        simplifications (list): List of callable simplifications that
-            :meth:`create` will use to process its positional and keyword
-            arguments. Each callable must take three parameters (the class, the
-            list `args` of positional arguments given to :meth:`create` and a
-            dictionary `kwargs` of keyword arguments given to :meth:`create`)
-            and return either a tuple of new `args` and `kwargs` (which are
-            then handed to the next callable), or an :class:`Expression` (which
-            is directly returned as the result of the call to :meth:`create`).
-            The built-in available simplification callables are in
-            :mod:`~qalgebra.core.algebraic_properties`
+    returns an object identical to `expr`.
     """
 
     # Note: all subclasses of Expression that override `__init__` or `create`
@@ -82,10 +65,28 @@ class Expression(metaclass=ABCMeta):
     # caching will not work correctly
 
     simplifications = []
+    """List of callable simplifications that {meth}`.Expression.create` uses to
+    process its positional and keyword arguments.
+
+    Each callable must take three parameters (the class, the list `args` of
+    positional arguments given to {meth}`.Expression.create`, and a dictionary
+    `kwargs` of keyword arguments given to {meth}`.Expression.create`) and
+    return either a tuple of new `args` and `kwargs` (which are then handed to
+    the next callable), or an {class}`.Expression` (which is directly returned
+    as the result of the call to {meth}`.Expression.create`). The built-in
+    simplification callables are in `qalgebra.core.algebraic_properties`.
+    """
 
     # we cache all instances of Expressions for fast construction
     _instances = {}
     instance_caching = True
+    """Flag to indicate whether {meth}`.Expression.create` should cache
+    instances.
+
+    If True, repeated calls to {meth}`.Expression.create` with the same
+    arguments return instantly, instead of re-evaluating all simplifications
+    and rules.
+    """
 
     # eventually, we should ensure that the create method is idempotent, i.e.
     # expr.create(*expr.args, **expr.kwargs) == expr(*expr.args, **expr.kwargs)
@@ -105,22 +106,21 @@ class Expression(metaclass=ABCMeta):
         """Instantiate while applying automatic simplifications.
 
         Instead of directly instantiating `cls`, it is recommended to use
-        :meth:`create`, which applies simplifications to the args and keyword
-        arguments according to the `simplifications` class attribute, and
-        returns an appropriate object (which may or may not be an instance of
-        the original `cls`).
+        {meth}`.Expression.create`, which applies simplifications to the
+        positional and keyword arguments according to the `simplifications`
+        class attribute, and returns an appropriate object (which may or may
+        not be an instance of the original `cls`).
 
-        Two simplifications of particular importance are :func:`.match_replace`
-        and :func:`.match_replace_binary` which apply rule-based
-        simplifications.
+        Two simplifications of particular importance are `match_replace` and
+        `match_replace_binary`, which apply rule-based simplifications.
 
-        The :func:`.temporary_rules` context manager may be used to allow
+        The {func}`.temporary_rules` context manager may be used to allow
         temporary modification of the automatic simplifications that
-        :meth:`create` uses, in particular the rules for
-        :func:`.match_replace` and :func:`.match_replace_binary`. Inside the
-        managed context, the `simplifications` class attribute may be
-        modified and rules can be managed with :meth:`~.Expression.add_rule`
-        and :meth:`~.Expression.del_rules`.
+        {meth}`.Expression.create` uses, in particular the rules for
+        `match_replace` and `match_replace_binary`. Inside the managed context,
+        the `simplifications` class attribute may be modified, and rules can be
+        managed with {meth}`.Expression.add_rule` and
+        {meth}`.Expression.del_rules`.
         """
         global LEVEL
         if LOG:
@@ -196,20 +196,21 @@ class Expression(metaclass=ABCMeta):
 
     @classmethod
     def _get_instance_key(cls, args, kwargs):
-        """Function that calculates a unique "key" (as a tuple) for the
-        given args and kwargs. It is the basis of the hash of an Expression,
-        and is used for the internal caching of instances. Every Expression
-        stores this key in the `_instance_key` attribute.
+        """Calculate a unique "key" (as a tuple) for the given args and kwargs.
+
+        The key is the basis of the hash of an expression, and is used for the
+        internal caching of instances. Every expression stores this key in the
+        `_instance_key` attribute.
 
         Two expressions for which `expr._instance_key` is the same are
         identical by definition (although `expr1 is expr2` generally only holds
-        for explicit Singleton instances)
+        for explicit Singleton instances).
         """
         return (cls,) + nested_tuple(args) + nested_tuple(kwargs)
 
     @classmethod
     def _rules_attr(cls):
-        """Return the name of the attribute with rules for :meth:`create`"""
+        """Return the name of the attribute with rules for `create`."""
         from qalgebra.core.algebraic_properties import (
             match_replace,
             match_replace_binary,
@@ -227,40 +228,40 @@ class Expression(metaclass=ABCMeta):
 
     @classmethod
     def add_rule(cls, name, pattern, replacement, attr=None):
-        """Add an algebraic rule for :meth:`create` to the class.
+        """Add an algebraic rule for {meth}`.Expression.create` to the class.
 
-        Args:
-            name (str): Name of the rule. This is used for debug logging to
-                allow an analysis of which rules where applied when creating an
-                expression. The `name` can be arbitrary, but it must be unique.
-                Built-in rules have names ``'Rxxx'`` where ``x`` is a digit
-            pattern (.Pattern): A pattern constructed by :func:`.pattern_head`
-                to match a :class:`.ProtoExpr`
-            replacement (callable): callable that takes the wildcard names
-                defined in `pattern` as keyword arguments and returns an
-                evaluated expression.
-            attr (None or str): Name of the class attribute to which to add the
-                rule. If None, one of ``'_rules'``, ``'_binary_rules'`` is
-                automatically chosen
+        Arguments:
+
+        - `name`: Name of the rule, as a string. This is used for debug logging
+          to allow an analysis of which rules were applied when creating an
+          expression. The `name` can be arbitrary, but it must be unique.
+          Built-in rules have names `'Rxxx'` where `x` is a digit.
+        - `pattern`: A {class}`.Pattern` constructed by {func}`.pattern_head`
+          to match a `ProtoExpr`.
+        - `replacement`: A callable that takes the wildcard names defined in
+          `pattern` as keyword arguments and returns an evaluated expression.
+        - `attr`: Name of the class attribute to which to add the rule. If
+          None, one of `'_rules'`, `'_binary_rules'` is automatically chosen.
 
         Raises:
-            TypeError: if `name` is not a :class:`str` or `pattern` is not a
-                :class:`.Pattern` instance
-            ValueError: if `pattern` is not set up to match a
-                :class:`.ProtoExpr`; if there there is already a rule with the
-                same `name`; if `replacement` is not a callable or does not
-                take all the wildcard names in `pattern` as arguments
-            AttributeError: If invalid `attr`
 
-        Note:
-            The "automatic" rules added by this method are applied *before*
-            expressions are instantiated (against a corresponding
-            :class:`.ProtoExpr`). In contrast,
-            :meth:`apply_rules`/:meth:`apply_rule` are applied to fully
-            instantiated objects.
+        - {exc}`TypeError`: if `name` is not a string, if `pattern` is not a
+          {class}`.Pattern` instance, or if `attr` is None and the class does
+          not use rules.
+        - {exc}`ValueError`: if `pattern` is not set up to match a `ProtoExpr`;
+          if there is already a rule with the same `name`; or if `replacement`
+          is not a callable or does not take exactly the wildcard names in
+          `pattern` as arguments.
+        - {exc}`AttributeError`: if `attr` is not an attribute of the class.
 
-            The :func:`.temporary_rules` context manager may be used to create
-            a context in which rules may be defined locally.
+        The "automatic" rules added by this method are applied *before*
+        expressions are instantiated (against a corresponding `ProtoExpr`). In
+        contrast, {meth}`.Expression.apply_rules` and
+        {meth}`.Expression.apply_rule` are applied to fully instantiated
+        objects.
+
+        The {func}`.temporary_rules` context manager may be used to create a
+        context in which rules may be defined locally.
         """
         from qalgebra.utils.check_rules import check_rules_dict
 
@@ -274,18 +275,20 @@ class Expression(metaclass=ABCMeta):
 
     @classmethod
     def show_rules(cls, *names, attr=None):
-        """Print algebraic rules used by :class:`create`.
+        """Print algebraic rules used by {meth}`.Expression.create`.
 
         Print a summary of the algebraic rules with the given names, or all
-        rules if not names a given.
+        rules if no names are given.
 
-        Args:
-            names (str): Names of rules to show
-            attr (None or str): Name of the class attribute from which to get
-                the rules. Cf. :meth:`~.Expression.add_rule`.
+        Arguments:
+
+        - `names`: Names of the rules to show.
+        - `attr`: Name of the class attribute from which to get the rules, see
+          {meth}`.Expression.add_rule`.
 
         Raises:
-            AttributeError: If invalid `attr`
+
+        - {exc}`AttributeError`: if `attr` is not an attribute of the class.
         """
         from qalgebra.printing import srepr
 
@@ -295,7 +298,7 @@ class Expression(metaclass=ABCMeta):
             rules = getattr(cls, attr)
         except TypeError:
             rules = {}
-        for (name, rule) in rules.items():
+        for name, rule in rules.items():
             if len(names) > 0 and name not in names:
                 continue
             pat, repl = rule
@@ -316,19 +319,22 @@ class Expression(metaclass=ABCMeta):
 
     @classmethod
     def del_rules(cls, *names, attr=None):
-        """Delete algebraic rules used by :meth:`create`
+        """Delete algebraic rules used by {meth}`.Expression.create`.
 
         Remove the rules with the given `names`, or all rules if no names are
-        given
+        given.
 
-        Args:
-            names (str): Names of rules to delete
-            attr (None or str): Name of the class attribute from which to
-                delete the rules. Cf. :meth:`add_rule`.
+        Arguments:
+
+        - `names`: Names of the rules to delete.
+        - `attr`: Name of the class attribute from which to delete the rules,
+          see {meth}`.Expression.add_rule`.
 
         Raises:
-            KeyError: If any rules in `names` does not exist
-            AttributeError: If invalid `attr`
+
+        - {exc}`KeyError`: if any rule in `names` does not exist.
+        - {exc}`TypeError`: if `attr` is None and the class does not use rules.
+        - {exc}`AttributeError`: if `attr` is not an attribute of the class.
         """
         if attr is None:
             attr = cls._rules_attr()
@@ -341,12 +347,19 @@ class Expression(metaclass=ABCMeta):
 
     @classmethod
     def rules(cls, attr=None):
-        """Iterable of rule names used by :meth:`create`
+        """Return an iterable of the rule names used by
+        {meth}`.Expression.create`.
 
-        Args:
-            attr (None or str): Name of the class attribute to which to get the
-                names. If None, one of ``'_rules'``, ``'_binary_rules'`` is
-                automatically chosen
+        The iterable is empty if the class does not use rules.
+
+        Arguments:
+
+        - `attr`: Name of the class attribute from which to get the names. If
+          None, one of `'_rules'`, `'_binary_rules'` is automatically chosen.
+
+        Raises:
+
+        - {exc}`AttributeError`: if `attr` is not an attribute of the class.
         """
         try:
             if attr is None:
@@ -359,13 +372,15 @@ class Expression(metaclass=ABCMeta):
     @abstractmethod
     def args(self):
         """The tuple of positional arguments for the instantiation of the
-        Expression"""
+        expression.
+        """
         raise NotImplementedError(self.__class__.__name__)
 
     @property
     def kwargs(self):
         """The dictionary of keyword-only arguments for the instantiation of
-        the Expression"""
+        the expression.
+        """
         # Subclasses must override this property if and only if they define
         # keyword-only arguments in their __init__ method
         if hasattr(self, '_has_kwargs') and self._has_kwargs:
@@ -377,8 +392,9 @@ class Expression(metaclass=ABCMeta):
 
     @property
     def minimal_kwargs(self):
-        """A "minimal" dictionary of keyword-only arguments, i.e. a subset of
-        `kwargs` that may exclude default options"""
+        """A "minimal" dictionary of keyword-only arguments, i.e., a subset of
+        `kwargs` that may exclude default options.
+        """
         return self.kwargs
 
     def __eq__(self, other):
@@ -409,24 +425,27 @@ class Expression(metaclass=ABCMeta):
         return str(self)
 
     def substitute(self, var_map):
-        """Substitute sub-expressions
+        """Substitute sub-expressions.
 
-        Args:
-            var_map (dict): Dictionary with entries of the form
-                ``{expr: substitution}``
+        Arguments:
+
+        - `var_map`: Dictionary with entries of the form `{expr:
+          substitution}`.
+
+        Returns the expression that results from the substitution.
         """
         if self in var_map:
             return var_map[self]
         return self._substitute(var_map)
 
     def _substitute(self, var_map, safe=False):
-        """Implementation of :meth:`substitute`.
+        """Implementation of `substitute`.
 
-        For internal use, the `safe` keyword argument allows to perform a
+        For internal use, the `safe` keyword argument allows performing a
         substitution on the `args` and `kwargs` of the expression only,
         guaranteeing that the type of the expression does not change, at the
         cost of possibly not returning a maximally simplified expression. The
-        `safe` keyword is not handled recursively, i.e. any `args`/`kwargs`
+        `safe` keyword is not handled recursively, i.e., any `args`/`kwargs`
         will be fully simplified, possibly changing their types.
         """
         if self in var_map:
@@ -444,64 +463,78 @@ class Expression(metaclass=ABCMeta):
             return self.create(*new_args, **new_kwargs)
 
     def doit(self, classes=None, recursive=True, **kwargs):
-        """Rewrite (sub-)expressions in a more explicit form
+        """Rewrite (sub-)expressions in a more explicit form.
 
         Return a modified expression that is more explicit than the original
         expression. The definition of "more explicit" is decided by the
-        relevant subclass, e.g. a :meth:`Commutator <.Commutator.doit>` is
-        written out according to its definition.
+        relevant subclass, e.g. a {class}`.Commutator` is written out according
+        to its definition, see {meth}`.Commutator.doit`.
 
-        Args:
-            classes (None or list): an optional list of classes. If given,
-                only (sub-)expressions that an instance of one of the classes
-                in the list will be rewritten.
-            recursive (bool): If True, also rewrite any sub-expressions of any
-                rewritten expression. Note that :meth:`doit` always recurses
-                into sub-expressions of expressions not affected by it.
-            kwargs: Any remaining keyword arguments may be used by the
-                :meth:`doit` method of a particular expression.
+        Arguments:
 
-        Example:
+        - `classes`: An optional list of classes. If given, only
+          (sub-)expressions that are an instance of one of the classes in the
+          list will be rewritten.
+        - `recursive`: If True, also rewrite any sub-expressions of any
+          rewritten expression. Note that {meth}`.Expression.doit` always
+          recurses into sub-expressions of expressions not affected by it.
+        - `kwargs`: Any remaining keyword arguments may be used by the `doit`
+          method of a particular expression.
 
-            Consider the following expression::
+        Consider the following expression:
 
-                >>> from sympy import IndexedBase
-                >>> i = IdxSym('i'); N = symbols('N')
-                >>> Asym, Csym = symbols('A, C', cls=IndexedBase)
-                >>> A = lambda i: OperatorSymbol(StrLabel(Asym[i]), hs=0)
-                >>> B = OperatorSymbol('B', hs=0)
-                >>> C = lambda i: OperatorSymbol(StrLabel(Csym[i]), hs=0)
-                >>> def show(expr):
-                ...     print(unicode(expr, show_hs_label=False))
-                >>> expr = Sum(i, 1, 3)(Commutator(A(i), B) + C(i)) / N
-                >>> show(expr)
-                1/N (∑_{i=1}^{3} (Ĉ_i + [Â_i, B̂]))
+        ```python
+        >>> from sympy import IndexedBase
+        >>> i = IdxSym('i'); N = symbols('N')
+        >>> Asym, Csym = symbols('A, C', cls=IndexedBase)
+        >>> A = lambda i: OperatorSymbol(StrLabel(Asym[i]), hs=0)
+        >>> B = OperatorSymbol('B', hs=0)
+        >>> C = lambda i: OperatorSymbol(StrLabel(Csym[i]), hs=0)
+        >>> def show(expr):
+        ...     print(unicode(expr, show_hs_label=False))
+        >>> expr = Sum(i, 1, 3)(Commutator(A(i), B) + C(i)) / N
+        >>> show(expr)
+        1/N (∑_{i=1}^{3} (Ĉ_i + [Â_i, B̂]))
 
-            Calling :meth:`doit` without parameters rewrites both the indexed
-            sum and the commutator::
+        ```
 
-                >>> show(expr.doit())
-                1/N (Ĉ₁ + Ĉ₂ + Ĉ₃ + Â₁ B̂ + Â₂ B̂ + Â₃ B̂ - B̂ Â₁ - B̂ Â₂ - B̂ Â₃)
+        Calling {meth}`.Expression.doit` without parameters rewrites both the
+        indexed sum and the commutator:
 
-            A non-recursive call only expands the sum, as it does not recurse
-            into the expanded summands::
+        ```python
+        >>> show(expr.doit())
+        1/N (Ĉ₁ + Ĉ₂ + Ĉ₃ + Â₁ B̂ + Â₂ B̂ + Â₃ B̂ - B̂ Â₁ - B̂ Â₂ - B̂ Â₃)
 
-                >>> show(expr.doit(recursive=False))
-                1/N (Ĉ₁ + Ĉ₂ + Ĉ₃ + [Â₁, B̂] + [Â₂, B̂] + [Â₃, B̂])
+        ```
 
-            We can selectively expand only the sum or only the commutator::
+        A non-recursive call only expands the sum, as it does not recurse into
+        the expanded summands:
 
-                >>> show(expr.doit(classes=[IndexedSum]))
-                1/N (Ĉ₁ + Ĉ₂ + Ĉ₃ + [Â₁, B̂] + [Â₂, B̂] + [Â₃, B̂])
+        ```python
+        >>> show(expr.doit(recursive=False))
+        1/N (Ĉ₁ + Ĉ₂ + Ĉ₃ + [Â₁, B̂] + [Â₂, B̂] + [Â₃, B̂])
 
-                >>> show(expr.doit(classes=[Commutator]))
-                1/N (∑_{i=1}^{3} (Ĉ_i - B̂ Â_i + Â_i B̂))
+        ```
 
-            Also we can pass a keyword argument that expands the sum only to
-            the 2nd term, as documented in :meth:`.Commutator.doit`
+        We can selectively expand only the sum or only the commutator:
 
-                >>> show(expr.doit(classes=[IndexedSum], max_terms=2))
-                1/N (Ĉ₁ + Ĉ₂ + [Â₁, B̂] + [Â₂, B̂])
+        ```python
+        >>> show(expr.doit(classes=[IndexedSum]))
+        1/N (Ĉ₁ + Ĉ₂ + Ĉ₃ + [Â₁, B̂] + [Â₂, B̂] + [Â₃, B̂])
+
+        >>> show(expr.doit(classes=[Commutator]))
+        1/N (∑_{i=1}^{3} (Ĉ_i - B̂ Â_i + Â_i B̂))
+
+        ```
+
+        We can also pass a keyword argument that expands the sum only up to the
+        second term, as documented in {meth}`.IndexedSum.doit`:
+
+        ```python
+        >>> show(expr.doit(classes=[IndexedSum], max_terms=2))
+        1/N (Ĉ₁ + Ĉ₂ + [Â₁, B̂] + [Â₂, B̂])
+
+        ```
         """
         in_classes = (classes is None) or any(
             [isinstance(self, cls) for cls in classes]
@@ -522,7 +555,7 @@ class Expression(metaclass=ABCMeta):
                 else:
                     new_args.append(arg)
             new_kwargs = OrderedDict([])
-            for (key, val) in new.kwargs.items():
+            for key, val in new.kwargs.items():
                 if isinstance(val, Expression):
                     new_kwargs[key] = val.doit(
                         classes=classes, recursive=recursive, **kwargs
@@ -535,26 +568,28 @@ class Expression(metaclass=ABCMeta):
         return new
 
     def _doit(self, **kwargs):
-        """Non-recursively rewrite expression in a more explicit form"""
-        # Any subclass that overrides :meth:`_doit` should also override
-        # :meth:`doit` with a stub (calling ``super().doit`` only), but
-        # also provide the documentation for :meth:`_doit` (since :meth:`_doit`
-        # won't be rendered by Sphinx)
+        """Non-recursively rewrite expression in a more explicit form."""
+        # Any subclass that overrides `_doit` should also override `doit` with
+        # a stub (calling `super().doit` only), but also provide the
+        # documentation for `_doit` (since `_doit` won't be rendered by Sphinx)
         return self
 
     def apply(self, func, *args, **kwargs):
-        """Apply `func` to expression.
+        """Apply `func` to the expression.
 
-        Equivalent to ``func(self, *args, **kwargs)``. This method exists for
-        easy chaining::
+        Returns the result of `func(self, *args, **kwargs)`. This method exists
+        for easy chaining:
 
-            >>> A, B, C, D = (
-            ...     OperatorSymbol(s, hs=1) for s in ('A', 'B', 'C', 'D'))
-            >>> expr = (
-            ...     Commutator(A * B, C * D)
-            ...     .apply(lambda expr: expr**2)
-            ...     .apply(expand_commutators_leibniz, expand_expr=False)
-            ...     .substitute({A: IdentityOperator}))
+        ```python
+        >>> A, B, C, D = (
+        ...     OperatorSymbol(s, hs=1) for s in ('A', 'B', 'C', 'D'))
+        >>> expr = (
+        ...     Commutator(A * B, C * D)
+        ...     .apply(lambda expr: expr**2)
+        ...     .apply(expand_commutators_leibniz, expand_expr=False)
+        ...     .substitute({A: IdentityOperator}))
+
+        ```
         """
         return func(self, *args, **kwargs)
 
@@ -562,23 +597,23 @@ class Expression(metaclass=ABCMeta):
         """Rebuild the expression while applying a list of rules.
 
         The rules are applied against the instantiated expression, and any
-        sub-expressions if `recursive` is True. Rule application is best though
-        of as a pattern-based substitution. This is different from the
-        *automatic* rules that :meth:`create` uses (see :meth:`add_rule`),
-        which are applied *before* expressions are instantiated.
+        sub-expressions if `recursive` is True. Rule application is best
+        thought of as a pattern-based substitution. This is different from the
+        *automatic* rules that {meth}`.Expression.create` uses (see
+        {meth}`.Expression.add_rule`), which are applied *before* expressions
+        are instantiated.
 
-        Args:
-            rules (list or ~collections.OrderedDict): List of rules or
-                dictionary mapping names to rules, where each rule is a tuple
-                (:class:`.Pattern`, replacement callable), cf.
-                :meth:`apply_rule`
-            recursive (bool): If true (default), apply rules to all arguments
-                and keyword arguments of the expression. Otherwise, only the
-                expression itself will be re-instantiated.
+        Arguments:
 
-        If `rules` is a dictionary, the keys (rules names) are used only for
-        debug logging, to allow an analysis of which rules lead to the final
-        form of an expression.
+        - `rules`: List of rules or dictionary mapping names to rules, where
+          each rule is a tuple ({class}`.Pattern`, replacement callable), see
+          {meth}`.Expression.apply_rule`.
+        - `recursive`: If True (default), apply rules to all arguments and
+          keyword arguments of the expression. Otherwise, only the expression
+          itself will be re-instantiated.
+
+        If `rules` is a dictionary, the keys (rule names) serve only as
+        documentation and do not affect the result.
         """
         if recursive:
             new_args = [_apply_rules(arg, rules) for arg in self.args]
@@ -593,39 +628,47 @@ class Expression(metaclass=ABCMeta):
         return _apply_rules_no_recurse(simplified, rules)
 
     def apply_rule(self, pattern, replacement, recursive=True):
-        """Apply a single rules to the expression
+        """Apply a single rule to the expression.
 
-        This is equivalent to :meth:`apply_rules` with
-        ``rules=[(pattern, replacement)]``
+        This is equivalent to {meth}`.Expression.apply_rules` with
+        `rules=[(pattern, replacement)]`.
 
-        Args:
-            pattern (Pattern): A pattern containing one or more wildcards
-            replacement (callable): A callable that takes the wildcard names in
-                `pattern` as keyword arguments, and returns a replacement for
-                any expression that `pattern` matches.
+        Arguments:
 
-        Example:
-            Consider the following Heisenberg Hamiltonian::
+        - `pattern`: A {class}`.Pattern` containing one or more wildcards.
+        - `replacement`: A callable that takes the wildcard names in `pattern`
+          as keyword arguments, and returns a replacement for any expression
+          that `pattern` matches.
+        - `recursive`: Whether to apply the rule to sub-expressions, see
+          {meth}`.Expression.apply_rules`.
 
-                >>> tls = SpinSpace(label='s', spin='1/2')
-                >>> i, j, n = symbols('i, j, n', cls=IdxSym)
-                >>> J = symbols('J', cls=sympy.IndexedBase)
-                >>> def Sig(i):
-                ...     return OperatorSymbol(
-                ...         StrLabel(sympy.Indexed('sigma', i)), hs=tls)
-                >>> H = - Sum(i, tls)(Sum(j, tls)(
-                ...     J[i, j] * Sig(i) * Sig(j)))
-                >>> unicode(H)
-                '- (∑_{i,j ∈ ℌₛ} J_ij σ̂_i^(s) σ̂_j^(s))'
+        Consider the following Heisenberg Hamiltonian:
 
-            We can transform this into a classical Hamiltonian by replacing the
-            operators with scalars::
+        ```python
+        >>> tls = SpinSpace(label='s', spin='1/2')
+        >>> i, j, n = symbols('i, j, n', cls=IdxSym)
+        >>> J = symbols('J', cls=sympy.IndexedBase)
+        >>> def Sig(i):
+        ...     return OperatorSymbol(
+        ...         StrLabel(sympy.Indexed('sigma', i)), hs=tls)
+        >>> H = - Sum(i, tls)(Sum(j, tls)(
+        ...     J[i, j] * Sig(i) * Sig(j)))
+        >>> unicode(H)
+        '- (∑_{i,j ∈ ℌₛ} J_ij σ̂_i^(s) σ̂_j^(s))'
 
-                >>> H_classical = H.apply_rule(
-                ...     pattern(OperatorSymbol, wc('label', head=StrLabel)),
-                ...     lambda label: label.expr * IdentityOperator)
-                >>> unicode(H_classical)
-                '- (∑_{i,j ∈ ℌₛ} J_ij σ_i σ_j)'
+        ```
+
+        We can transform this into a classical Hamiltonian by replacing the
+        operators with scalars:
+
+        ```python
+        >>> H_classical = H.apply_rule(
+        ...     pattern(OperatorSymbol, wc('label', head=StrLabel)),
+        ...     lambda label: label.expr * IdentityOperator)
+        >>> unicode(H_classical)
+        '- (∑_{i,j ∈ ℌₛ} J_ij σ_i σ_j)'
+
+        ```
         """
         return self.apply_rules([(pattern, replacement)], recursive=recursive)
 
@@ -633,14 +676,14 @@ class Expression(metaclass=ABCMeta):
         """Recursively re-instantiate the expression.
 
         This is generally used within a managed context such as
-        :func:`.temporary_rules`.
+        {func}`.temporary_rules`.
         """
         return self.apply_rules(rules={})
 
     def _repr_latex_(self):
-        """TeX representation for IPython notebook.
+        """TeX representation for Jupyter notebooks.
 
-        Generates the TeX representation and surround it with dollar signs.
+        Generates the TeX representation and surrounds it with dollar signs.
         """
         # This method will be replaced by init_printing()
         from qalgebra.printing import init_printing
@@ -648,25 +691,17 @@ class Expression(metaclass=ABCMeta):
         init_printing()
         return self._repr_latex_()
 
-    def _sympy_(self):
-        # By default, when a QAlgebra expression occurring in a SymPy context
-        # (e.g.  when converting a QAlgebra Matrix to a Sympy Matrix), sympify
-        # will try to parse the string representation of the Expression. This
-        # will usually fail, but when it doesn't, it always produces nonsense.
-        # Thus, we make it fail explicitly
-        raise SympifyError("QAlgebra expressions cannot be converted to SymPy")
-
     @property
     def free_symbols(self):
         """Set of free SymPy symbols contained within the expression."""
         if self._free_symbols is None:
             res = set.union(
                 set([]),  # dummy arg (union fails without arguments)
-                *[_free_symbols(val) for val in self.kwargs.values()]
+                *[_free_symbols(val) for val in self.kwargs.values()],
             )
             res.update(
                 set([]),  # dummy arg (update fails without arguments)
-                *[_free_symbols(arg) for arg in self.args]
+                *[_free_symbols(arg) for arg in self.args],
             )
             self._free_symbols = res
         return self._free_symbols
@@ -677,26 +712,27 @@ class Expression(metaclass=ABCMeta):
         if self._bound_symbols is None:
             res = set.union(
                 set([]),  # dummy arg (union fails without arguments)
-                *[_bound_symbols(val) for val in self.kwargs.values()]
+                *[_bound_symbols(val) for val in self.kwargs.values()],
             )
             res.update(
                 set([]),  # dummy arg (update fails without arguments)
-                *[_bound_symbols(arg) for arg in self.args]
+                *[_bound_symbols(arg) for arg in self.args],
             )
             self._bound_symbols = res
         return self._bound_symbols
 
     @property
     def all_symbols(self):
-        """Combination of :attr:`free_symbols` and :attr:`bound_symbols`."""
+        """Combination of {attr}`.Expression.free_symbols` and
+        {attr}`.Expression.bound_symbols`.
+        """
         if self._all_symbols is None:
             self._all_symbols = self.free_symbols | self.bound_symbols
         return self._all_symbols
 
     def __ne__(self, other):
-        """If it is well-defined (i.e. boolean), simply return
-        the negation of ``self.__eq__(other)``
-        Otherwise return NotImplemented.
+        """Return the negation of `self.__eq__(other)` if it is well-defined
+        (i.e., boolean), and `NotImplemented` otherwise.
         """
         eq = self.__eq__(other)
         if type(eq) is bool:
@@ -707,9 +743,15 @@ class Expression(metaclass=ABCMeta):
 def substitute(expr, var_map):
     """Substitute symbols or (sub-)expressions with the given replacements.
 
-    Args:
-        expr: The expression in which to perform the substitution
-        var_map (dict): The substitution dictionary.
+    Arguments:
+
+    - `expr`: The expression in which to perform the substitution. This may
+      also be a SymPy expression, or a (nested) tuple of expressions.
+    - `var_map`: The substitution dictionary, mapping expressions to their
+      replacements.
+
+    Returns an object of the same structure as `expr`, with all substitutions
+    applied. Any object without a matching substitution is returned unchanged.
     """
     try:
         if isinstance(expr, SympyBasic):
@@ -733,7 +775,7 @@ def substitute(expr, var_map):
 
 
 def _apply_rules_no_recurse(expr, rules):
-    """Non-recursively match expr again all rules."""
+    """Non-recursively match `expr` against all rules."""
     try:
         # `rules` is an OrderedDict key => (pattern, replacement)
         items = rules.items()
@@ -752,30 +794,28 @@ def _apply_rules_no_recurse(expr, rules):
 
 def _apply_rules(expr, rules):
     """Recursively re-instantiate the expression, while applying all of the
-    given `rules` to all encountered (sub-) expressions
+    given `rules` to all encountered (sub-)expressions.
 
-    Args:
-        expr:  Any Expression or scalar object
-        rules (list, ~collections.OrderedDict): A list of rules dictionary
-            mapping names to rules, where each rule is a tuple ``(pattern,
-            replacement)`` where `pattern` is an instance of :class:`.Pattern`)
-            and `replacement` is a callable. The pattern will be matched
-            against any expression that is encountered during the
-            re-instantiation. If the `pattern` matches, then the
-            (sub-)expression is replaced by the result of calling `replacement`
-            while passing any wildcards from `pattern` as keyword arguments. If
-            `replacement` raises :exc:`.CannotSimplify`, it will be ignored
+    Arguments:
 
-    Note:
-        Instead of or in addition to passing `rules`, `simplify` can often be
-        combined with e.g. `extra_rules` / `extra_binary_rules` context
-        managers. If a simplification can be handled through these context
-        managers, this is usually more efficient than an equivalent rule.
-        However, both really are complementary: the rules defined in the
-        context managers are applied *before* instantiation (hence these these
-        patterns are instantiated through `pattern_head`). In contrast, the
-        patterns defined in `rules` are applied against instantiated
-        expressions.
+    - `expr`: Any Expression or scalar object.
+    - `rules`: A list of rules or a dictionary mapping names to rules, where
+      each rule is a tuple `(pattern, replacement)` where `pattern` is an
+      instance of {class}`.Pattern` and `replacement` is a callable. The
+      pattern will be matched against any expression that is encountered during
+      the re-instantiation. If the `pattern` matches, then the (sub-)expression
+      is replaced by the result of calling `replacement` while passing any
+      wildcards from `pattern` as keyword arguments. If `replacement` raises
+      {exc}`.CannotSimplify`, the rule is ignored.
+
+    Instead of or in addition to passing `rules`, automatic rules can be
+    defined within the {func}`.temporary_rules` context manager. If a
+    simplification can be handled through automatic rules, this is usually more
+    efficient than an equivalent rule in `rules`. However, both are
+    complementary: automatic rules are applied *before* instantiation (hence
+    their patterns are instantiated through {func}`.pattern_head`). In
+    contrast, the patterns defined in `rules` are applied against instantiated
+    expressions.
     """
     if LOG:
         logger = logging.getLogger('QAlgebra.create')
@@ -857,15 +897,15 @@ def _bound_symbols(expr):
 
 
 class Operation(Expression, metaclass=ABCMeta):
-    """Base class for "operations"
+    """Base class for "operations".
 
-    Operations are Expressions that act algebraically on other expressions
+    Operations are expressions that act algebraically on other expressions
     (their "operands").
 
-    Operations differ from more general Expressions by the convention that the
-    arguments of the Operator are exactly the operands (which must be members
-    of the algebra!) Any other parameters (non-operands) that may be required
-    must be given as keyword-arguments.
+    Operations differ from more general expressions by the convention that the
+    arguments of the operation are exactly the operands (which must be members
+    of the algebra). Any other parameters (non-operands) that may be required
+    must be given as keyword arguments.
     """
 
     def __init__(self, *operands, **kwargs):
@@ -874,10 +914,10 @@ class Operation(Expression, metaclass=ABCMeta):
 
     @property
     def operands(self):
-        """Tuple of operands of the operation"""
+        """Tuple of operands of the operation."""
         return self._operands
 
     @property
     def args(self):
-        """Alias for operands"""
+        """Alias for {attr}`.Operation.operands`."""
         return self._operands

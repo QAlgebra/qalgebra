@@ -1,5 +1,5 @@
 import pytest
-from sympy import im, re, symbols
+from sympy import I, im, re, symbols
 
 from qalgebra import (
     IdentityOperator,
@@ -91,3 +91,20 @@ def test_matrix_real_imag_conjugate():
     assert m.real == m
     assert m.imag == zerosm(m.shape) * IdentityOperator
     assert m.conjugate() == m
+
+
+def test_imag_from_conjugate():
+    """Test the imaginary part of entries that only define a conjugate"""
+
+    class Entry:
+        def __init__(self, val):
+            self.val = val
+
+        def conjugate(self):
+            return Entry(self.val.conjugate())
+
+        def __sub__(self, other):
+            return self.val - other.val
+
+    m = Matrix([[Entry(1 + 2 * I)]])
+    assert m.imag.matrix[0, 0].expand() == 2

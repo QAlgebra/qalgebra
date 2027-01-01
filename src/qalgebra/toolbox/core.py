@@ -1,10 +1,11 @@
+"""Context managers for the creation of expressions, and symbols."""
+
 from collections import OrderedDict
 from contextlib import contextmanager
 
 import sympy
 
 from ..core.abstract_algebra import Expression
-
 
 __all__ = [
     "no_instance_caching",
@@ -16,9 +17,9 @@ __all__ = [
 
 @contextmanager
 def no_instance_caching():
-    """Temporarily disable instance caching in :meth:`~.Expression.create`
+    """Temporarily disable instance caching in {meth}`.Expression.create`.
 
-    Within the managed context, :meth:`~.Expression.create` will not use any
+    Within the managed context, {meth}`.Expression.create` will not use any
     caching, for any class.
     """
     # this assumes that no sub-class of Expression shadows
@@ -33,12 +34,12 @@ def no_instance_caching():
 
 @contextmanager
 def temporary_instance_cache(*classes):
-    """Use a temporary cache for instances in :meth:`~.Expression.create`
+    """Use a temporary cache for instances in {meth}`.Expression.create`.
 
-    The instance cache used by :meth:`~.Expression.create` for any of the given
+    The instance cache used by {meth}`.Expression.create` for any of the given
     `classes` will be cleared upon entering the managed context, and restored
-    on leaving it.  That is, no cached instances from outside of the managed
-    context will be used within the managed context, and vice versa
+    on leaving it. That is, no cached instances from outside of the managed
+    context will be used within the managed context, and vice versa.
     """
     orig_instances = []
     for cls in classes:
@@ -53,25 +54,25 @@ def temporary_instance_cache(*classes):
 
 @contextmanager
 def temporary_rules(*classes, clear=False):
-    """Allow temporary modification of rules for :meth:`~.Expression.create`
+    """Allow temporary modification of rules for {meth}`.Expression.create`.
 
     For every one of the given `classes`, protect the rules (processed by
-    :func:`.match_replace` or :func:`.match_replace_binary`) associated with
-    that class from modification beyond the managed context.
-    Implies :func:`temporary_instance_cache`. If `clear` is given as
-    True, all existing rules are temporarily cleared from the given classes on
-    entering the managed context.
+    `match_replace` or `match_replace_binary`) associated with that class from
+    modification beyond the managed context. Implies
+    {func}`.temporary_instance_cache`. If `clear` is given as True, all
+    existing rules are temporarily cleared from the given classes on entering
+    the managed context.
 
-    Within the managed context, :meth:`~.Expression.add_rule` may be used for
+    Within the managed context, {meth}`.Expression.add_rule` may be used for
     any class in `classes` to define local rules, or
-    :meth:`~.Expression.del_rules` to disable specific existing rules (assuming
-    `clear` is False). Upon leaving the managed context all original rules will
-    be restored, removing any local rules.
+    {meth}`.Expression.del_rules` to disable specific existing rules (assuming
+    `clear` is False). Upon leaving the managed context, all original rules
+    will be restored, removing any local rules.
 
-    The `classes`' :obj:`simplifications <.Expression>` attribute is also
-    protected from permanent modification. Locally modifying
-    :obj:`simplifications <.Expression>` should be done with care, but allows
-    complete control over the creation of expressions.
+    The {attr}`.Expression.simplifications` attribute of the `classes` is also
+    protected from permanent modification. Locally modifying `simplifications`
+    should be done with care, but allows complete control over the creation of
+    expressions.
     """
     orig_instances = []
     orig_rules = []
@@ -113,33 +114,38 @@ def temporary_rules(*classes, clear=False):
 
 
 def symbols(names, **args):
-    """The :func:`~sympy.core.symbol.symbols` function from SymPy.
+    """The {func}`~sympy.core.symbol.symbols` function from SymPy.
 
-    This can be used to generate QNET symbols as well::
+    This can be used to generate QAlgebra symbols as well:
 
-        >>> A, B, C = symbols('A B C', cls=OperatorSymbol, hs=0)
-        >>> srepr(A)
-        "OperatorSymbol('A', hs=LocalSpace('0'))"
+    ```python
+    >>> A, B, C = symbols('A B C', cls=OperatorSymbol, hs=0)
+    >>> srepr(A)
+    "OperatorSymbol('A', hs=LocalSpace('0'))"
 
-    Basically, the `cls` keyword argument can be any instantiator, i.e. a class
-    or callable that receives a symbol name as the single positional argument.
-    Any keyword arguments not handled by :func:`symbols` directly (see
-    :func:`sympy.core.symbol.symbols` documentation) is passed on to the
-    instantiator. Obviously, this is extremely flexible.
+    ```
 
-    Note:
-        :func:`symbols` does not pass *positional* arguments to the
-        instantiator. Two possible workarounds to create symbols with e.g. a
-        scalar argument are::
+    The `cls` keyword argument can be any instantiator, i.e., a class or
+    callable that receives a symbol name as the single positional argument. Any
+    keyword arguments not handled by {func}`.symbols` directly (see the
+    {func}`sympy.core.symbol.symbols` documentation) are passed on to the
+    instantiator.
 
-            >>> t = symbols('t', positive=True)
-            >>> A_t, B_t = symbols(
-            ...     'A B', cls=lambda s: OperatorSymbol(s, t, hs=0))
-            >>> srepr(A_t, cache={t: 't'})
-            "OperatorSymbol('A', t, hs=LocalSpace('0'))"
-            >>> A_t, B_t = (OperatorSymbol(s, t, hs=0) for s in ('A', 'B'))
-            >>> srepr(B_t, cache={t: 't'})
-            "OperatorSymbol('B', t, hs=LocalSpace('0'))"
+    Note that {func}`.symbols` does not pass *positional* arguments to the
+    instantiator. Two possible workarounds to create symbols with, e.g., a
+    scalar argument are:
+
+    ```python
+    >>> t = symbols('t', positive=True)
+    >>> A_t, B_t = symbols(
+    ...     'A B', cls=lambda s: OperatorSymbol(s, t, hs=0))
+    >>> srepr(A_t, cache={t: 't'})
+    "OperatorSymbol('A', t, hs=LocalSpace('0'))"
+    >>> A_t, B_t = (OperatorSymbol(s, t, hs=0) for s in ('A', 'B'))
+    >>> srepr(B_t, cache={t: 't'})
+    "OperatorSymbol('B', t, hs=LocalSpace('0'))"
+
+    ```
     """
     # this wraps the sympy symbols function (instead of just importing and
     # exposing it directly) solely for the extra documentation

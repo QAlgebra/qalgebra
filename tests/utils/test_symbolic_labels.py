@@ -1,4 +1,5 @@
 """Test properties of SymbolicLabelBase and its subclasses"""
+
 from sympy import IndexedBase
 
 from qalgebra import FockIndex, IdxSym, SpinIndex, SpinSpace, StrLabel, symbols

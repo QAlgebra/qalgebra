@@ -79,7 +79,6 @@ from .pattern_matching import pattern, pattern_head, wc
 from .utils.check_rules import check_rules_dict
 from .utils.indices import IndexRangeBase, SymbolicLabelBase
 
-
 SCALAR_TYPES = (Scalar,) + Scalar._val_types
 SCALAR_VAL_TYPES = (ScalarValue,) + Scalar._val_types
 
@@ -88,7 +87,7 @@ SCALAR_VAL_TYPES = (ScalarValue,) + Scalar._val_types
 
 
 def _algebraic_rules_scalar():
-    """Set the default algebraic rules for scalars"""
+    """Set the default algebraic rules for scalars."""
     a = wc("a", head=SCALAR_VAL_TYPES)
     b = wc("b", head=SCALAR_VAL_TYPES)
     x = wc("x", head=SCALAR_TYPES)
@@ -99,7 +98,7 @@ def _algebraic_rules_scalar():
 
     _rules = [
         ('R001', (pattern_head(a, b), lambda a, b: a * b)),
-        ('R002', (pattern_head(x, x), lambda x: x ** 2)),
+        ('R002', (pattern_head(x, x), lambda x: x**2)),
         ('R003', (pattern_head(Zero, x), lambda x: Zero)),
         ('R004', (pattern_head(x, Zero), lambda x: Zero)),
         (
@@ -123,7 +122,7 @@ def _algebraic_rules_scalar():
     ScalarTimes._binary_rules.update(check_rules_dict(_rules))
 
     _rules = [
-        ('R001', (pattern_head(a, b), lambda a, b: a ** b)),
+        ('R001', (pattern_head(a, b), lambda a, b: a**b)),
         ('R002', (pattern_head(x, 0), lambda x: One)),
         ('R003', (pattern_head(x, 1), lambda x: x)),
         (
@@ -168,8 +167,7 @@ def _algebraic_rules_scalar():
 
 
 def _algebraic_rules_operator():
-    """Set the default algebraic rules for the operations defined in this
-    module"""
+    """Set the default algebraic rules for operators."""
     u = wc("u", head=SCALAR_TYPES)
     v = wc("v", head=SCALAR_TYPES)
 
@@ -913,8 +911,7 @@ def tensor_decompose_kets(a, b, operation):
 
 
 def _algebraic_rules_state():
-    """Set the default algebraic rules for the operations defined in this
-    module"""
+    """Set the default algebraic rules for states."""
     u = wc("u", head=SCALAR_TYPES)
     v = wc("v", head=SCALAR_TYPES)
 
@@ -1206,7 +1203,7 @@ def _algebraic_rules_state():
         ),
         ('R004', (pattern_head(Psi_sym, Psi_sym), lambda Psi: One)),
         # we're assuming every KetSymbol is normalized. If we ever want
-        # to allow non-normalized states, the best thing to dou would be to
+        # to allow non-normalized states, the best thing to do would be to
         # add a `norm` attribute
         (
             'R005',

@@ -1,45 +1,92 @@
-QAlgebra
-========
+# QAlgebra
 
-[![Source code on Github](https://img.shields.io/badge/qalgebra-qalgebra-blue.svg?logo=github)](https://github.com/qalgebra/qalgebra)
-[![QAlgebra on the Python Package Index](https://img.shields.io/pypi/v/qalgebra.svg)](https://pypi.python.org/pypi/qalgebra)
-[![Documentation](https://img.shields.io/badge/Docs-gh--pages-blue.svg)](https://qalgebra.github.io/qalgebra/)
-[![Docs](https://github.com/QAlgebra/qalgebra/workflows/Docs/badge.svg?branch=master)](https://github.com/QAlgebra/qalgebra/actions?query=workflow%3ADocs)
-[![Tests](https://github.com/QAlgebra/qalgebra/workflows/Tests/badge.svg?branch=master)](https://github.com/QAlgebra/qalgebra/actions?query=workflow%3ATests)
-[![Coveralls](https://img.shields.io/coveralls/github/QAlgebra/qalgebra/master.svg)](https://coveralls.io/github/QAlgebra/qalgebra)
+[![Source code on Github](https://img.shields.io/badge/QAlgebra-qalgebra-blue.svg?logo=github)][Github]
+[![PyPI](https://img.shields.io/pypi/v/qalgebra)](https://pypi.python.org/pypi/qalgebra)
+[![Documentation](https://img.shields.io/badge/docs-gh--pages-blue.svg)][docs]
+[![Docs](https://github.com/QAlgebra/qalgebra/actions/workflows/docs.yml/badge.svg?branch=master)](https://github.com/QAlgebra/qalgebra/actions?query=workflow%3ADocs)
+[![Tests](https://github.com/QAlgebra/qalgebra/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/QAlgebra/qalgebra/actions?query=workflow%3ATests)
+[![Coverage](https://codecov.io/gh/QAlgebra/qalgebra/branch/master/graph/badge.svg)](https://codecov.io/gh/QAlgebra/qalgebra)
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
+QAlgebra is a Python package for symbolic quantum algebra. It extends [SymPy][] with noncommuting operators, states, and superoperators that are defined on explicit Hilbert spaces, and renders expressions in standard quantum-mechanical notation.
 
-Python package for symbolic quantum algebra.
+Development of QAlgebra happens on [Github][].
 
-Development of QAlgebra happens on [Github](https://github.com/qalgebra/qalgebra). You can read the full documentation [online](https://qalgebra.github.io/qalgebra/).
+You can read the full documentation [online][docs].
 
+## Installation
 
-Installation
-------------
+To install the latest released version of QAlgebra:
 
-To install the latest released version of QAlgebra, run this command in your terminal:
-
-~~~
+```
 pip install qalgebra
-~~~
+```
 
-This is the preferred method to install QAlgebra, as it will always install the most recent stable release.
+or, if you use [uv](https://docs.astral.sh/uv/):
 
-If you don't have [pip](https://pip.pypa.io) installed, the [Python installation guide](http://docs.python-guide.org/en/latest/starting/installation/), respectively the [Python Packaging User Guide](https://packaging.python.org/tutorials/installing-packages/) can guide you through the process.
+```
+uv add qalgebra
+```
 
-To install the latest development version of QAlgebra from [Github](https://github.com/qalgebra/qalgebra).
+To install the latest development version from [Github][]:
 
-~~~
-pip install git+https://github.com/qalgebra/qalgebra.git@master#egg=qalgebra
-~~~
+```
+pip install git+https://github.com/QAlgebra/qalgebra.git@master#egg=qalgebra
+```
 
 
-Usage
------
+## Usage
 
-To use QAlgebra in a project:
+Operators and states are defined on a Hilbert space, and can be combined with each other and with SymPy expressions. For example, this defines the Jaynes-Cummings Hamiltonian for a cavity and a two-level system:
 
-~~~
-import qalgebra
-~~~
+```python
+>>> from sympy import symbols
+>>> from qalgebra import Destroy, LocalSigma, LocalSpace, unicode
+>>> cavity = LocalSpace("c")
+>>> tls = LocalSpace("q", basis=("g", "e"))
+>>> a = Destroy(hs=cavity)
+>>> sigma = LocalSigma("g", "e", hs=tls)
+>>> Δ, Θ, g = symbols("Δ, Θ, g", real=True)
+>>> H = (
+...     Θ * a.dag() * a
+...     + Δ * sigma.dag() * sigma
+...     + g * (a.dag() * sigma + a * sigma.dag())
+... )
+>>> print(unicode(H, show_hs_label=False))
+Θ â^† â + g (â^† |g⟩⟨e| + â |e⟩⟨g|) + Δ |e⟩⟨e|
+
+```
+
+Algebraic rules, such as the commutation relations of the creation and annihilation operators, are applied automatically:
+
+```python
+>>> print(unicode(a * a.dag(), show_hs_label=False))
+𝟙 + â^† â
+
+```
+
+In a Jupyter notebook, expressions are shown as rendered LaTeX. See the [documentation][docs] for an overview of the [symbolic algebra][algebra] and the [printing system][printing].
+
+[algebra]: https://qalgebra.github.io/qalgebra/symbolic_algebra.html
+[printing]: https://qalgebra.github.io/qalgebra/printing.html
+
+## Development
+
+The project uses [uv](https://docs.astral.sh/uv/) to manage the development environment and [`make`](https://www.gnu.org/software/make/) as a task runner. After cloning the repository, run
+
+```
+make develop
+```
+
+to create a virtual environment with all development dependencies. Run `make help` for an overview of available targets, and see [CONTRIBUTING.md][] for full contributing guidelines.
+
+To set a debugger breakpoint, use Python's built-in `breakpoint()`. The development environment includes [ipdb](https://github.com/gotcha/ipdb); activate it by setting the environment variable:
+
+```
+export PYTHONBREAKPOINT=ipdb.set_trace
+```
+
+[docs]: https://qalgebra.github.io/qalgebra/
+[SymPy]: https://www.sympy.org
+[Github]: https://github.com/QAlgebra/qalgebra
+[CONTRIBUTING.md]: https://github.com/QAlgebra/qalgebra/blob/master/CONTRIBUTING.md

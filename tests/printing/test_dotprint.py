@@ -21,7 +21,7 @@ def compare_line(line1, line2, rx=None, match_keys=None):
         if match_keys is None:
             match_keys = m1.groups()
         try:
-            for (key, val) in m1.groupdict().items():
+            for key, val in m1.groupdict().items():
                 if key in match_keys:
                     if m2.group(key) != val:
                         return False
@@ -36,7 +36,7 @@ def compare_dotcode(dot1, dot2):
     rx_nodeline = re.compile(r'^"(?P<id>[^"]+)" (?P<props>\[.*\]);$')
     rx_edgeline = re.compile(r'^"(?P<id1>[^"]+)" -> "(?P<id2>[^"]+)"')
     res = True
-    for (line1, line2) in zip(dot1.splitlines(), dot2.splitlines()):
+    for line1, line2 in zip(dot1.splitlines(), dot2.splitlines()):
         lines_match = (
             compare_line(line1, line2, rx_nodeline, ['props'])
             or compare_line(line1, line2, rx_edgeline, [])
@@ -72,10 +72,7 @@ def test_dot_ascii_id(expr):
     since the default 'hash' is non-stable)"""
     with configure_printing(str_format='unicode', repr_format='unicode'):
         dotstr = dotprint(expr, idfunc=ascii)
-    assert (
-        dotstr.strip()
-        == dedent(
-            r'''
+    assert dotstr.strip() == dedent(r'''
     digraph{
 
     # Graph style
@@ -116,19 +113,14 @@ def test_dot_ascii_id(expr):
     "2 * (A^(1) + B^(1))_(4, 1)" -> "A^(1) + B^(1)_(5, 1)"
     "A^(1) + B^(1)_(5, 1)" -> "A^(1)_(6, 0)"
     "A^(1) + B^(1)_(5, 1)" -> "B^(1)_(6, 1)"
-    }'''
-        ).strip()
-    )
+    }''').strip()
 
 
 def test_dot_maxdepth2(expr):
     """Test dot-representation with restricted depth"""
     with configure_printing(str_format='unicode', repr_format='unicode'):
         dotstr = dotprint(expr, maxdepth=2)
-    assert (
-        dotstr.strip()
-        == dedent(
-            r'''
+    assert dotstr.strip() == dedent(r'''
     digraph{
 
     # Graph style
@@ -155,9 +147,7 @@ def test_dot_maxdepth2(expr):
     "node_(1, 1)" -> "node_(2, 0)"
     "node_(1, 1)" -> "node_(2, 1)"
     "node_(1, 1)" -> "node_(2, 2)"
-    }'''
-        ).strip()
-    )
+    }''').strip()
 
 
 def test_dot_show_args(expr):
@@ -174,8 +164,7 @@ def test_dot_show_args(expr):
 
     with configure_printing(str_format='unicode', repr_format='unicode'):
         dotstr = dotprint(expr, get_children=_expr_args)
-    expected = dedent(
-        r'''
+    expected = dedent(r'''
     digraph{
 
     # Graph style
@@ -230,8 +219,7 @@ def test_dot_show_args(expr):
     "node_(5, 2)" -> "node_(6, 2)"
     "node_(6, 1)" -> "node_(7, 0)"
     "node_(6, 2)" -> "node_(7, 1)"
-    }'''
-    ).strip()
+    }''').strip()
     assert dotstr.strip() == expected
 
 
@@ -239,10 +227,7 @@ def test_dot_no_repeat(expr):
     """Test dot-representation with repeating identical nodes"""
     with configure_printing(str_format='unicode', repr_format='unicode'):
         dotstr = dotprint(expr, idfunc=ascii, repeat=False)
-    assert (
-        dotstr.strip()
-        == dedent(
-            r'''
+    assert dotstr.strip() == dedent(r'''
     digraph{
 
     # Graph style
@@ -283,19 +268,14 @@ def test_dot_no_repeat(expr):
     "2 * (A^(1) + B^(1))" -> "A^(1) + B^(1)"
     "A^(1) + B^(1)" -> "A^(1)"
     "A^(1) + B^(1)" -> "B^(1)"
-    }'''
-        ).strip()
-    )
+    }''').strip()
 
 
 def test_dot_custom_labelfunc(expr):
     """Test dot-representation with custom labelfunc"""
     with configure_printing(str_format='unicode', repr_format='unicode'):
         dotstr = dotprint(expr, labelfunc=expr_labelfunc(srepr, str))
-    assert (
-        dotstr.strip()
-        == dedent(
-            r'''
+    assert dotstr.strip() == dedent(r'''
     digraph{
 
     # Graph style
@@ -337,19 +317,14 @@ def test_dot_custom_labelfunc(expr):
     "node_(5, 1)" -> "node_(6, 0)"
     "node_(5, 1)" -> "node_(6, 1)"
     }
-    '''
-        ).strip()
-    )
+    ''').strip()
 
 
 def test_dot_no_styles(expr):
     """Test dot-representation with emtpy 'styles'"""
     with configure_printing(str_format='unicode', repr_format='unicode'):
         dotstr = dotprint(expr, styles=[])
-    assert (
-        dotstr.strip()
-        == dedent(
-            r'''
+    assert dotstr.strip() == dedent(r'''
     digraph{
 
     # Graph style
@@ -391,9 +366,7 @@ def test_dot_no_styles(expr):
     "node_(5, 1)" -> "node_(6, 0)"
     "node_(5, 1)" -> "node_(6, 1)"
     }
-    '''
-        ).strip()
-    )
+    ''').strip()
 
 
 def test_dot_custom_styles(expr):
@@ -414,10 +387,7 @@ def test_dot_custom_styles(expr):
     ]
     with configure_printing(str_format='unicode', repr_format='unicode'):
         dotstr = dotprint(expr, styles=styles)
-    assert (
-        dotstr.strip()
-        == dedent(
-            r'''
+    assert dotstr.strip() == dedent(r'''
     digraph{
 
     # Graph style
@@ -459,9 +429,7 @@ def test_dot_custom_styles(expr):
     "node_(5, 1)" -> "node_(6, 0)"
     "node_(5, 1)" -> "node_(6, 1)"
     }
-    '''
-        ).strip()
-    )
+    ''').strip()
 
 
 def test_dot_custom_kwargs(expr):
@@ -470,10 +438,7 @@ def test_dot_custom_kwargs(expr):
         dotstr = dotprint(
             expr, rankdir='LR', splines='curved', label='Expression Tree'
         )
-    assert (
-        dotstr.strip()
-        == dedent(
-            r'''
+    assert dotstr.strip() == dedent(r'''
     digraph{
 
     # Graph style
@@ -517,6 +482,4 @@ def test_dot_custom_kwargs(expr):
     "node_(5, 1)" -> "node_(6, 0)"
     "node_(5, 1)" -> "node_(6, 1)"
     }
-    '''
-        ).strip()
-    )
+    ''').strip()

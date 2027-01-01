@@ -1,4 +1,4 @@
-"""Printing system for QAlgebra Expressions and related objects"""
+"""Printing system for QAlgebra expressions and related objects."""
 
 import configparser
 import importlib
@@ -19,7 +19,6 @@ from .sreprprinter import IndentedSReprPrinter, QalgebraSReprPrinter
 from .treeprinting import print_tree, tree
 from .unicodeprinter import QalgebraUnicodePrinter
 
-
 __all__ = [
     'init_printing',
     'configure_printing',
@@ -34,8 +33,6 @@ __all__ = [
 ]
 
 __private__ = []
-
-__known_refs__ = {}
 
 
 def _printer_cls(label, class_address, require_base=QalgebraBasePrinter):
@@ -61,65 +58,64 @@ def _printer_cls(label, class_address, require_base=QalgebraBasePrinter):
 def init_printing(*, reset=False, init_sympy=True, **kwargs):
     """Initialize the printing system.
 
-    This determines the behavior of the :func:`ascii`, :func:`unicode`,
-    and :func:`latex` functions, as well as the ``__str__`` and ``__repr__`` of
-    any :class:`.Expression`.
+    This determines the behavior of the {func}`.ascii`, {func}`.unicode`, and
+    {func}`.latex` functions, as well as the `__str__` and `__repr__` of any
+    {class}`.Expression`.
 
     The routine may be called in one of two forms. First,
 
-    ::
+    ```text
+    init_printing(
+        str_format=<str_fmt>, repr_format=<repr_fmt>,
+        caching=<use_caching>, **settings)
+    ```
 
-        init_printing(
-            str_format=<str_fmt>, repr_format=<repr_fmt>,
-            caching=<use_caching>, **settings)
+    provides a simplified, "manual" setup with the parameters below. Second,
 
-    provides a simplified, "manual" setup with the following parameters.
-
-    Args:
-        str_format (str): Format for ``__str__`` representation of an
-            :class:`.Expression`. One of 'ascii', 'unicode', 'latex', 'srepr',
-            'indsrepr' ("indented `srepr`"), or 'tree'. The string
-            representation will be affected by the settings for the
-            corresponding print routine, e.g. :func:`unicode` for
-            ``str_format='unicode'``
-        repr_format (str): Like `str_format`, but for ``__repr__``. This is
-            what gets displayed in an interactive (I)Python session.
-        caching (bool): By default, the printing functions  (:func:`ascii`,
-            :func:`unicode`, :func:`latex`) cache their result for any
-            expression and sub-expression. This is both for efficiency and to
-            give the ability to to supply custom strings for subexpression by
-            passing a `cache` parameter to the printing functions. Initializing
-            the printing system with ``caching=False`` disables this
-            possibility.
-        settings: Any setting understood by any of the printing routines.
-
-    Second,
-
-    ::
-
-        init_printing(inifile=<path_to_file>)
-
+    ```text
+    init_printing(inifile=<path_to_file>)
+    ```
 
     allows for more detailed settings through a config file, see the
-    :ref:`notes on using an INI file <ini_file_printing>`.
+    {ref}`notes on using an INI file <ini_file_printing>`. The `inifile`
+    argument cannot be combined with `str_format`, `repr_format`, `caching`, or
+    any `settings`.
+
+    Arguments:
+
+    - `reset`: If True, discard the settings from any earlier call
+    - `init_sympy`: Whether to also call SymPy's
+      {func}`~sympy.interactive.printing.init_printing` routine
+    - `str_format`: Format for the `__str__` representation of an
+      {class}`.Expression`. One of `'ascii'`, `'unicode'`, `'latex'`,
+      `'srepr'`, `'indsrepr'` ("indented {func}`.srepr`"), or `'tree'`. The
+      string representation will be affected by the settings for the
+      corresponding print routine, e.g., {func}`.unicode` for
+      `str_format='unicode'`.
+    - `repr_format`: Like `str_format`, but for `__repr__`. This is what gets
+      displayed in an interactive (I)Python session.
+    - `caching`: By default, the printing functions ({func}`.ascii`,
+      {func}`.unicode`, {func}`.latex`) cache their result for any expression
+      and sub-expression. This is both for efficiency and to give the ability
+      to supply custom strings for sub-expressions by passing a `cache`
+      parameter to the printing functions. Initializing the printing system
+      with `caching=False` disables this possibility.
+    - `settings`: Any setting understood by any of the printing routines
+    - `inifile`: Path of an INI file with the settings
 
     If `str_format` or `repr_format` are not given, they will be set to
-    'unicode' if the current terminal is known to support an UTF8 (accordig to
-    ``sys.stdout.encoding``), and 'ascii' otherwise.
+    `'unicode'` if the current terminal is known to support UTF-8 (according to
+    `sys.stdout.encoding`), and `'ascii'` otherwise.
 
-    Generally, :func:`init_printing` should be called only once at the
+    Generally, {func}`.init_printing` should be called only once at the
     beginning of a script or notebook. If it is called multiple times, any
     settings accumulate. To avoid this and to reset the printing system to the
-    defaults, you may pass ``reset=True``.  In a Jupyter notebook, expressions
-    are rendered graphically via LaTeX, using the settings as they affect the
-    :func:`latex` printer.
+    defaults, you may pass `reset=True`. In a Jupyter notebook, expressions are
+    rendered graphically via LaTeX, using the settings as they affect the
+    {func}`.latex` printer.
 
-    The SymPy :func:`sympy.interactive.printing.init_printing` routine is
-    called automatically, unless `init_sympy` is given as ``False``.
-
-    See also:
-        :func:`configure_printing` allows to temporarily change the printing
-        system from what was configured in :func:`init_printing`.
+    Use {func}`.configure_printing` to temporarily change the printing system
+    from what was configured in {func}`.init_printing`.
     """
     # return either None (default) or a dict of frozen attributes if
     # ``_freeze=True`` is given as a keyword argument (internal use in
@@ -130,7 +126,7 @@ def init_printing(*, reset=False, init_sympy=True, **kwargs):
     if init_sympy:
         if kwargs.get('repr_format', '') == 'unicode':
             sympy_init_printing(use_unicode=True)
-        if kwargs.get('repr_format', '') == 'ascii':
+        elif kwargs.get('repr_format', '') == 'ascii':
             sympy_init_printing(use_unicode=False)
         else:
             sympy_init_printing()  # let sympy decide by itself
@@ -174,7 +170,7 @@ def _init_printing(
     latex_sympy_printer='qalgebra.printing.sympy.SympyLatexPrinter',
     latex_settings=None,
     _freeze=False,
-    **settings
+    **settings,
 ):
     # Note: the *_printer args are undocumented, it's preferable to use them
     # through an INI file only
@@ -235,8 +231,8 @@ def _init_printing(
 
     # set up the __str__ and __repr__ printers
     try:
-        has_unicode = "UTF-8" in sys.stdout.encoding
-    except TypeError:
+        has_unicode = "UTF-8" in sys.stdout.encoding.upper()
+    except (AttributeError, TypeError):
         has_unicode = False
     logger.debug("Terminal supports unicode: %s (autodetect)", has_unicode)
     if repr_format == 'unicode':
@@ -310,16 +306,17 @@ def _init_printing_from_file(inifile, _freeze=False):
 def configure_printing(**kwargs):
     """Context manager for temporarily changing the printing system.
 
-    This takes the same parameters as :func:`init_printing`
+    This takes the same parameters as {func}`.init_printing`. For example:
 
-    Example:
+    ```python
+    >>> A = OperatorSymbol('A', hs=1); B = OperatorSymbol('B', hs=1)
+    >>> with configure_printing(show_hs_label=False):
+    ...     print(ascii(A + B))
+    A + B
+    >>> print(ascii(A + B))
+    A^(1) + B^(1)
 
-        >>> A = OperatorSymbol('A', hs=1); B = OperatorSymbol('B', hs=1)
-        >>> with configure_printing(show_hs_label=False):
-        ...     print(ascii(A + B))
-        A + B
-        >>> print(ascii(A + B))
-        A^(1) + B^(1)
+    ```
     """
     freeze = init_printing(_freeze=True, **kwargs)
     try:
@@ -331,38 +328,41 @@ def configure_printing(**kwargs):
 
 
 def ascii(expr, *, cache=None, **settings):
-    """Return an ASCII representation of the given object / expression
+    """Return an ASCII representation of the given object or expression.
 
-    Args:
-        expr: Expression to print
-        cache (dict or None): dictionary to use for caching
-        show_hs_label (bool or str): Whether to a label for the Hilbert space
-            of `expr`. By default (``show_hs_label=True``), the label is shown
-            as a superscript. It can be shown as a subscript with
-            ``show_hs_label='subscript'`` or suppressed entirely
-            (``show_hs_label=False``)
-        sig_as_ketbra (bool): Whether to render instances of
-            :class:`.LocalSigma` as a ket-bra (default), or as an operator
-            symbol
+    Arguments:
+
+    - `expr`: Expression to print
+    - `cache`: Dictionary to use for caching, or None. It maps expressions to
+      strings.
+    - `show_hs_label`: Whether to show a label for the Hilbert space of `expr`.
+      By default (`show_hs_label=True`), the label is shown as a superscript.
+      It can be shown as a subscript with `show_hs_label='subscript'` or
+      suppressed entirely (`show_hs_label=False`).
+    - `sig_as_ketbra`: Whether to render instances of {class}`.LocalSigma` as a
+      ket-bra (default), or as an operator symbol
 
     Examples:
 
-        >>> A = OperatorSymbol('A', hs=1); B = OperatorSymbol('B', hs=1)
-        >>> ascii(A + B)
-        'A^(1) + B^(1)'
-        >>> ascii(A + B, cache={A: 'A', B: 'B'})
-        'A + B'
-        >>> ascii(A + B, show_hs_label='subscript')
-        'A_(1) + B_(1)'
-        >>> ascii(A + B, show_hs_label=False)
-        'A + B'
-        >>> ascii(LocalSigma(0, 1, hs=1))
-        '|0><1|^(1)'
-        >>> ascii(LocalSigma(0, 1, hs=1), sig_as_ketbra=False)
-        'sigma_0,1^(1)'
+    ```python
+    >>> A = OperatorSymbol('A', hs=1); B = OperatorSymbol('B', hs=1)
+    >>> ascii(A + B)
+    'A^(1) + B^(1)'
+    >>> ascii(A + B, cache={A: 'A', B: 'B'})
+    'A + B'
+    >>> ascii(A + B, show_hs_label='subscript')
+    'A_(1) + B_(1)'
+    >>> ascii(A + B, show_hs_label=False)
+    'A + B'
+    >>> ascii(LocalSigma(0, 1, hs=1))
+    '|0><1|^(1)'
+    >>> ascii(LocalSigma(0, 1, hs=1), sig_as_ketbra=False)
+    'sigma_0,1^(1)'
+
+    ```
 
     Note that the accepted parameters and their default values may be changed
-    through :func:`init_printing` or :func:`configure_printing`
+    through {func}`.init_printing` or {func}`.configure_printing`.
     """
     try:
         if cache is None and len(settings) == 0:
@@ -374,50 +374,53 @@ def ascii(expr, *, cache=None, **settings):
         # init_printing was not called. Setting up defaults
         ascii._printer_cls = QalgebraAsciiPrinter
         ascii.printer = ascii._printer_cls()
-        return ascii(expr, cache, **settings)
+        return ascii(expr, cache=cache, **settings)
 
 
 def unicode(expr, *, cache=None, **settings):
-    """Return a unicode representation of the given object / expression
+    """Return a unicode representation of the given object or expression.
 
-    Args:
-        expr: Expression to print
-        cache (dict or None): dictionary to use for caching
-        show_hs_label (bool or str): Whether to a label for the Hilbert space
-            of `expr`. By default (``show_hs_label=True``), the label is shown
-            as a superscript. It can be shown as a subscript with
-            ``show_hs_label='subscript'`` or suppressed entirely
-            (``show_hs_label=False``)
-        sig_as_ketbra (bool): Whether to render instances of
-            :class:`.LocalSigma` as a ket-bra (default), or as an operator
-            symbol
-        unicode_sub_super (bool): Whether to try to use unicode symbols for
-            sub- or superscripts if possible
-        unicode_op_hats (bool): Whether to draw unicode hats on single-letter
-            operator symbols
+    Arguments:
+
+    - `expr`: Expression to print
+    - `cache`: Dictionary to use for caching, or None. It maps expressions to
+      strings.
+    - `show_hs_label`: Whether to show a label for the Hilbert space of `expr`.
+      By default (`show_hs_label=True`), the label is shown as a superscript.
+      It can be shown as a subscript with `show_hs_label='subscript'` or
+      suppressed entirely (`show_hs_label=False`).
+    - `sig_as_ketbra`: Whether to render instances of {class}`.LocalSigma` as a
+      ket-bra (default), or as an operator symbol
+    - `unicode_sub_super`: Whether to try to use unicode symbols for subscripts
+      or superscripts if possible
+    - `unicode_op_hats`: Whether to draw unicode hats on single-letter operator
+      symbols
 
     Examples:
 
-        >>> A = OperatorSymbol('A', hs=1); B = OperatorSymbol('B', hs=1)
-        >>> unicode(A + B)
-        'Â⁽¹⁾ + B̂⁽¹⁾'
-        >>> unicode(A + B, cache={A: 'A', B: 'B'})
-        'A + B'
-        >>> unicode(A + B, show_hs_label='subscript')
-        'Â₍₁₎ + B̂₍₁₎'
-        >>> unicode(A + B, show_hs_label=False)
-        'Â + B̂'
-        >>> unicode(LocalSigma(0, 1, hs=1))
-        '|0⟩⟨1|⁽¹⁾'
-        >>> unicode(LocalSigma(0, 1, hs=1), sig_as_ketbra=False)
-        'σ̂_0,1^(1)'
-        >>> unicode(A + B, unicode_sub_super=False)
-        'Â^(1) + B̂^(1)'
-        >>> unicode(A + B, unicode_op_hats=False)
-        'A⁽¹⁾ + B⁽¹⁾'
+    ```python
+    >>> A = OperatorSymbol('A', hs=1); B = OperatorSymbol('B', hs=1)
+    >>> unicode(A + B)
+    'Â⁽¹⁾ + B̂⁽¹⁾'
+    >>> unicode(A + B, cache={A: 'A', B: 'B'})
+    'A + B'
+    >>> unicode(A + B, show_hs_label='subscript')
+    'Â₍₁₎ + B̂₍₁₎'
+    >>> unicode(A + B, show_hs_label=False)
+    'Â + B̂'
+    >>> unicode(LocalSigma(0, 1, hs=1))
+    '|0⟩⟨1|⁽¹⁾'
+    >>> unicode(LocalSigma(0, 1, hs=1), sig_as_ketbra=False)
+    'σ̂_0,1^(1)'
+    >>> unicode(A + B, unicode_sub_super=False)
+    'Â^(1) + B̂^(1)'
+    >>> unicode(A + B, unicode_op_hats=False)
+    'A⁽¹⁾ + B⁽¹⁾'
+
+    ```
 
     Note that the accepted parameters and their default values may be changed
-    through :func:`init_printing` or :func:`configure_printing`
+    through {func}`.init_printing` or {func}`.configure_printing`.
     """
     try:
         if cache is None and len(settings) == 0:
@@ -429,87 +432,90 @@ def unicode(expr, *, cache=None, **settings):
         # init_printing was not called. Setting up defaults
         unicode._printer_cls = QalgebraUnicodePrinter
         unicode.printer = unicode._printer_cls()
-        return unicode(expr, cache, **settings)
+        return unicode(expr, cache=cache, **settings)
 
 
 def latex(expr, *, cache=None, **settings):
-    r"""Return a LaTeX representation of the given object / expression
+    r"""Return a LaTeX representation of the given object or expression.
 
-    Args:
-        expr: Expression to print
-        cache (dict or None): dictionary to use for caching
-        show_hs_label (bool or str): Whether to a label for the Hilbert space
-            of `expr`. By default (``show_hs_label=True``), the label is shown
-            as a superscript. It can be shown as a subscript with
-            ``show_hs_label='subscript'`` or suppressed entirely
-            (``show_hs_label=False``)
-        tex_op_macro (str): macro to use for formatting operator symbols.
-            Must accept 'name' as a format key.
-        tex_textop_macro (str): macro to use for formatting multi-letter
-            operator names.
-        tex_sop_macro (str): macro to use for formattign super-operator symbols
-        tex_textsop_macro (str): macro to use for formatting multi-letter
-            super-operator names
-        tex_identity_sym (str): macro for the identity symbol
-        tex_use_braket (bool): If True, use macros from the
-            `braket package
-            <https://ctan.org/tex-archive/macros/latex/contrib/braket>`_. Note
-            that this will not automatically render in IPython Notebooks, but
-            it is recommended when generating latex for a document.
-        tex_frac_for_spin_labels (bool): Whether to use '\frac' when printing
-            basis state labels for spin Hilbert spaces
+    Arguments:
 
+    - `expr`: Expression to print
+    - `cache`: Dictionary to use for caching, or None. It maps expressions to
+      strings.
+    - `show_hs_label`: Whether to show a label for the Hilbert space of `expr`.
+      By default (`show_hs_label=True`), the label is shown as a superscript.
+      It can be shown as a subscript with `show_hs_label='subscript'` or
+      suppressed entirely (`show_hs_label=False`).
+    - `sig_as_ketbra`: Whether to render instances of {class}`.LocalSigma` as a
+      ket-bra (default), or as an operator symbol
+    - `tex_op_macro`: Format string with the macro to use for operator symbols.
+      Must accept `name` as a format key.
+    - `tex_textop_macro`: Like `tex_op_macro`, for multi-letter operator names
+    - `tex_sop_macro`: Like `tex_op_macro`, for super-operator symbols
+    - `tex_textsop_macro`: Like `tex_op_macro`, for multi-letter super-operator
+      names
+    - `tex_identity_sym`: Macro for the identity symbol
+    - `tex_use_braket`: If True, use macros from the [braket
+      package](https://ctan.org/pkg/braket). Note that this will not
+      automatically render in Jupyter notebooks, but it is recommended when
+      generating LaTeX for a document.
+    - `tex_frac_for_spin_labels`: Whether to use `\frac` when printing basis
+      state labels for spin Hilbert spaces
 
     Examples:
 
-        >>> A = OperatorSymbol('A', hs=1); B = OperatorSymbol('B', hs=1)
-        >>> latex(A + B)
-        '\\hat{A}^{(1)} + \\hat{B}^{(1)}'
-        >>> latex(A + B, cache={A: 'A', B: 'B'})
-        'A + B'
-        >>> latex(A + B, show_hs_label='subscript')
-        '\\hat{A}_{(1)} + \\hat{B}_{(1)}'
-        >>> latex(A + B, show_hs_label=False)
-        '\\hat{A} + \\hat{B}'
-        >>> latex(LocalSigma(0, 1, hs=1))
-        '\\left\\lvert 0 \\middle\\rangle\\!\\middle\\langle 1 \\right\\rvert^{(1)}'
-        >>> latex(LocalSigma(0, 1, hs=1), sig_as_ketbra=False)
-        '\\hat{\\sigma}_{0,1}^{(1)}'
-        >>> latex(A + B, tex_op_macro=r'\Op{{{name}}}')
-        '\\Op{A}^{(1)} + \\Op{B}^{(1)}'
-        >>> CNOT = OperatorSymbol('CNOT', hs=1)
-        >>> latex(CNOT)
-        '\\text{CNOT}^{(1)}'
-        >>> latex(CNOT, tex_textop_macro=r'\Op{{{name}}}')
-        '\\Op{CNOT}^{(1)}'
+    ```python
+    >>> A = OperatorSymbol('A', hs=1); B = OperatorSymbol('B', hs=1)
+    >>> latex(A + B)
+    '\\hat{A}^{(1)} + \\hat{B}^{(1)}'
+    >>> latex(A + B, cache={A: 'A', B: 'B'})
+    'A + B'
+    >>> latex(A + B, show_hs_label='subscript')
+    '\\hat{A}_{(1)} + \\hat{B}_{(1)}'
+    >>> latex(A + B, show_hs_label=False)
+    '\\hat{A} + \\hat{B}'
+    >>> latex(LocalSigma(0, 1, hs=1))
+    '\\left\\lvert 0 \\middle\\rangle\\!\\middle\\langle 1 \\right\\rvert^{(1)}'
+    >>> latex(LocalSigma(0, 1, hs=1), sig_as_ketbra=False)
+    '\\hat{\\sigma}_{0,1}^{(1)}'
+    >>> latex(A + B, tex_op_macro=r'\Op{{{name}}}')
+    '\\Op{A}^{(1)} + \\Op{B}^{(1)}'
+    >>> CNOT = OperatorSymbol('CNOT', hs=1)
+    >>> latex(CNOT)
+    '\\text{CNOT}^{(1)}'
+    >>> latex(CNOT, tex_textop_macro=r'\Op{{{name}}}')
+    '\\Op{CNOT}^{(1)}'
 
-        >>> A = SuperOperatorSymbol('A', hs=1)
-        >>> latex(A)
-        '\\mathrm{A}^{(1)}'
-        >>> latex(A, tex_sop_macro=r'\SOp{{{name}}}')
-        '\\SOp{A}^{(1)}'
-        >>> Lindbladian = SuperOperatorSymbol('Lindbladian', hs=1)
-        >>> latex(Lindbladian)
-        '\\mathrm{Lindbladian}^{(1)}'
-        >>> latex(Lindbladian, tex_textsop_macro=r'\SOp{{{name}}}')
-        '\\SOp{Lindbladian}^{(1)}'
+    >>> A = SuperOperatorSymbol('A', hs=1)
+    >>> latex(A)
+    '\\mathrm{A}^{(1)}'
+    >>> latex(A, tex_sop_macro=r'\SOp{{{name}}}')
+    '\\SOp{A}^{(1)}'
+    >>> Lindbladian = SuperOperatorSymbol('Lindbladian', hs=1)
+    >>> latex(Lindbladian)
+    '\\mathrm{Lindbladian}^{(1)}'
+    >>> latex(Lindbladian, tex_textsop_macro=r'\SOp{{{name}}}')
+    '\\SOp{Lindbladian}^{(1)}'
 
-        >>> latex(IdentityOperator)
-        '\\mathbb{1}'
-        >>> latex(IdentityOperator, tex_identity_sym=r'\identity')
-        '\\identity'
-        >>> latex(LocalSigma(0, 1, hs=1), tex_use_braket=True)
-        '\\Ket{0}\\!\\Bra{1}^{(1)}'
+    >>> latex(IdentityOperator)
+    '\\mathbb{1}'
+    >>> latex(IdentityOperator, tex_identity_sym=r'\identity')
+    '\\identity'
+    >>> latex(LocalSigma(0, 1, hs=1), tex_use_braket=True)
+    '\\Ket{0}\\!\\Bra{1}^{(1)}'
 
-        >>> spin = SpinSpace('s', spin=(1, 2))
-        >>> up = SpinBasisKet(1, 2, hs=spin)
-        >>> latex(up)
-        '\\left\\lvert +1/2 \\right\\rangle^{(s)}'
-        >>> latex(up, tex_frac_for_spin_labels=True)
-        '\\left\\lvert +\\frac{1}{2} \\right\\rangle^{(s)}'
+    >>> spin = SpinSpace('s', spin=(1, 2))
+    >>> up = SpinBasisKet(1, 2, hs=spin)
+    >>> latex(up)
+    '\\left\\lvert +1/2 \\right\\rangle^{(s)}'
+    >>> latex(up, tex_frac_for_spin_labels=True)
+    '\\left\\lvert +\\frac{1}{2} \\right\\rangle^{(s)}'
+
+    ```
 
     Note that the accepted parameters and their default values may be changed
-    through :func:`init_printing` or :func:`configure_printing`
+    through {func}`.init_printing` or {func}`.configure_printing`.
     """
     try:
         if cache is None and len(settings) == 0:
@@ -525,53 +531,56 @@ def latex(expr, *, cache=None, **settings):
 
 
 def tex(expr, *, cache=None, **settings):
-    """Alias for :func:`.latex`."""
-    return latex(expr, cache, **settings)
+    """Alias for {func}`.latex`."""
+    return latex(expr, cache=cache, **settings)
 
 
 def srepr(expr, *, indented=False, cache=None):
-    """Render the given expression into a string that can be evaluated in an
-    appropriate context to re-instantiate an identical expression. If
-    `indented` is False (default), the resulting string is a single line.
-    Otherwise, the result is a multiline string, and each positional and
-    keyword argument of each :class:`.Expression` is on a separate line,
-    recursively indented to produce a tree-like output. The `cache` may be used
+    """Render the given expression into a string that can be evaluated.
+
+    Evaluating the string in an appropriate context re-instantiates an
+    identical expression. If `indented` is False (default), the resulting
+    string is a single line. Otherwise, the result is a multiline string, and
+    each positional and keyword argument of each {class}`.Expression` is on a
+    separate line, recursively indented to produce a tree-like output. The
+    `cache` is a dictionary that maps expressions to strings, and may be used
     to generate more readable expressions.
 
-    Example::
+    For example:
 
-        >>> hs = LocalSpace('1')
-        >>> A = OperatorSymbol('A', hs=hs); B = OperatorSymbol('B', hs=hs)
-        >>> expr = A + B
-        >>> srepr(expr)
-        "OperatorPlus(OperatorSymbol('A', hs=LocalSpace('1')), OperatorSymbol('B', hs=LocalSpace('1')))"
-        >>> eval(srepr(expr)) == expr
-        True
-        >>> srepr(expr, cache={hs:'hs'})
-        "OperatorPlus(OperatorSymbol('A', hs=hs), OperatorSymbol('B', hs=hs))"
-        >>> eval(srepr(expr, cache={hs:'hs'})) == expr
-        True
-        >>> print(srepr(expr, indented=True))
-        OperatorPlus(
-            OperatorSymbol(
-                'A',
-                hs=LocalSpace(
-                    '1')),
-            OperatorSymbol(
-                'B',
-                hs=LocalSpace(
-                    '1')))
-        >>> eval(srepr(expr, indented=True)) == expr
-        True
+    ```python
+    >>> hs = LocalSpace('1')
+    >>> A = OperatorSymbol('A', hs=hs); B = OperatorSymbol('B', hs=hs)
+    >>> expr = A + B
+    >>> srepr(expr)
+    "OperatorPlus(OperatorSymbol('A', hs=LocalSpace('1')), OperatorSymbol('B', hs=LocalSpace('1')))"
+    >>> eval(srepr(expr)) == expr
+    True
+    >>> srepr(expr, cache={hs:'hs'})
+    "OperatorPlus(OperatorSymbol('A', hs=hs), OperatorSymbol('B', hs=hs))"
+    >>> eval(srepr(expr, cache={hs:'hs'})) == expr
+    True
+    >>> print(srepr(expr, indented=True))
+    OperatorPlus(
+        OperatorSymbol(
+            'A',
+            hs=LocalSpace(
+                '1')),
+        OperatorSymbol(
+            'B',
+            hs=LocalSpace(
+                '1')))
+    >>> eval(srepr(expr, indented=True)) == expr
+    True
 
-    See also:
-        :func:`.print_tree`, respectively :func:`.tree`, produces an output
-        similar to the indented :func:`srepr`, for interactive use. Their result
-        cannot be evaluated and the exact output depends on
-        :func:`init_printing`.
+    ```
 
-        :func:`.dotprint` provides a way to graphically
-        explore the tree structure of an expression.
+    The {func}`.print_tree` and {func}`.tree` functions produce an output
+    similar to the indented {func}`.srepr`, for interactive use. Their result
+    cannot be evaluated and the exact output depends on {func}`.init_printing`.
+
+    The {func}`.dotprint` function provides a way to graphically explore the
+    tree structure of an expression.
     """
     if indented:
         printer = IndentedSReprPrinter(cache=cache)

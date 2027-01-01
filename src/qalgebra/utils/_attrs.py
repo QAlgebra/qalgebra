@@ -1,9 +1,8 @@
-"""Extensions to atts package (http://www.attrs.org)"""
+"""Extensions to the [attrs package](https://www.attrs.org)."""
 
 from collections import OrderedDict
 
 import attr
-
 
 __all__ = ['immutable_attribs']
 
@@ -11,7 +10,7 @@ __private__ = []
 
 
 def immutable_attribs(cls):
-    """Class decorator like ``attr.s(frozen=True)`` with improved __repr__"""
+    """Class decorator like `attr.s(frozen=True)` with a better `__repr__`."""
     cls = attr.s(cls, frozen=True)
     defaults = OrderedDict([(a.name, a.default) for a in cls.__attrs_attrs__])
 

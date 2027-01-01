@@ -292,7 +292,7 @@ def test_quantum_symbols_with_symargs():
     assert A.free_symbols == {symbols('t'), i, t[i], alpha}
     assert len(A.bound_symbols) == 0
     assert A.simplify_scalar(sympy.expand) == OperatorSymbol(
-        "A", t[i], alpha ** 2 + 2 * alpha + 1, hs=0
+        "A", t[i], alpha**2 + 2 * alpha + 1, hs=0
     )
     assert A.diff(beta) == ZeroOperator
     assert A.diff(t[j]) == ZeroOperator

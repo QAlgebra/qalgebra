@@ -1,3 +1,5 @@
+"""Symbolic indices, labels, and index ranges for indexed sums."""
+
 import re
 from abc import ABCMeta, abstractmethod
 
@@ -7,7 +9,6 @@ from sympy import Piecewise
 from sympy.core.cache import cacheit as sympy_cacheit
 
 from ._attrs import immutable_attribs
-
 
 __all__ = [
     'IdxSym',
@@ -33,7 +34,7 @@ __private__ = [
 
 
 def _merge_dicts(*dicts):
-    """Given any number of dicts, shallow copy and merge into a new dict"""
+    """Given any number of dicts, shallow copy and merge into a new dict."""
     result = {}
     for dictionary in dicts:
         result.update(dictionary)
@@ -41,21 +42,21 @@ def _merge_dicts(*dicts):
 
 
 def product(*generators, repeat=1):
-    """Cartesian product akin to :func:`itertools.product`, but accepting
-    generator functions
+    """Cartesian product that accepts generator functions.
 
-    Unlike :func:`itertools.product` this function does not convert the input
+    Unlike {func}`itertools.product`, this function does not convert the input
     iterables into tuples. Thus, it can handle large or infinite inputs. As a
-    drawback, however, it only works with "restartable" iterables (something
-    that :func:`iter` can repeatably turn into an iterator, or a generator
-    function (but not the generator iterator that is returned by that
-    generator function)
+    drawback, however, it only works with "restartable" iterables: something
+    that {func}`iter` can repeatedly turn into an iterator, or a generator
+    function (but not the generator iterator that is returned by that generator
+    function).
 
-    Args:
-        generators: list of restartable iterators or generator functions
-        repeat: number of times `generators` should be repeated
+    Arguments:
 
-    Adapted from https://stackoverflow.com/q/12093364/
+    - `generators`: Restartable iterables or generator functions
+    - `repeat`: Number of times `generators` should be repeated
+
+    Adapted from <https://stackoverflow.com/q/12093364/>.
     """
     if len(generators) == 0:
         yield ()
@@ -81,47 +82,61 @@ def yield_from_ranges(ranges):
 class IdxSym(sympy.Symbol):
     """Index symbol in an indexed sum or product.
 
-    Args:
-        name (str): The label for the symbol. It must be a simple Latin or
-            Greek letter, possibly with a subscript, e.g. ``'i'``, ``'mu'``,
-            ``'gamma_A'``
-        primed (int): Number of prime marks (') associated with the symbol
+    Arguments:
 
-    Notes:
+    - `name`: The label (`str`) for the symbol. It must be a simple Latin or
+      Greek letter, possibly with a subscript, e.g. `'i'`, `'mu'`, `'gamma_A'`.
+    - `primed`: Number of prime marks (') associated with the symbol
+    - `kwargs`: All further keyword arguments are SymPy assumptions about the
+      symbol
 
-        The symbol can be used in arbitrary algebraic (sympy) expressions::
+    The symbol can be used in arbitrary algebraic (SymPy) expressions:
 
-            >>> sympy.sqrt(IdxSym('n') + 1)
-            sqrt(n + 1)
+    ```python
+    >>> sympy.sqrt(IdxSym('n') + 1)
+    sqrt(n + 1)
 
-        By default, the symbol is assumed to represent an integer. If this is
-        not the case, you can instantiate explicitly as a non-integer::
+    ```
 
-            >>> IdxSym('i').is_integer
-            True
-            >>> IdxSym('i', integer=False).is_integer
-            False
+    By default, the symbol is assumed to represent an integer. If this is not
+    the case, you can instantiate explicitly as a non-integer:
 
-        You may also declare the symbol as positive::
+    ```python
+    >>> IdxSym('i').is_integer
+    True
+    >>> IdxSym('i', integer=False).is_integer
+    False
 
-            >>> IdxSym('i').is_positive
-            >>> IdxSym('i', positive=True).is_positive
-            True
+    ```
 
-        The `primed` parameter is used to automatically create distinguishable
-        indices in products of sums, or more generally if the same index occurs
-        in an expression with potentially differnt values::
+    You may also declare the symbol as positive:
 
-            >>> ascii(IdxSym('i', primed=2))
-            "i''"
-            >>> IdxSym('i') == IdxSym('i', primed=1)
-            False
+    ```python
+    >>> IdxSym('i').is_positive
+    >>> IdxSym('i', positive=True).is_positive
+    True
 
-        It should not be used when creating indices "by hand"
+    ```
+
+    The `primed` parameter is used to automatically create distinguishable
+    indices in products of sums, or more generally if the same index occurs in
+    an expression with potentially different values:
+
+    ```python
+    >>> ascii(IdxSym('i', primed=2))
+    "i''"
+    >>> IdxSym('i') == IdxSym('i', primed=1)
+    False
+
+    ```
+
+    It should not be used when creating indices "by hand".
 
     Raises:
-        ValueError: if `name` is not a simple symbol label, or if primed < 0
-        TypeError: if `name` is not a string
+
+    - {exc}`ValueError`: if `name` is not a simple symbol label, or if
+      `primed < 0`
+    - {exc}`TypeError`: if `name` is not a string
     """
 
     is_finite = True
@@ -161,19 +176,23 @@ class IdxSym(sympy.Symbol):
 
     @property
     def primed(self):
+        """Number of prime marks associated with the symbol."""
         return self._primed
 
     def incr_primed(self, incr=1):
-        """Return a copy of the index with an incremented :attr:`primed`"""
+        """Return a copy of the index with `primed` incremented by `incr`."""
         return self.__class__(
             self.name,
             primed=self._primed + incr,
-            **self._assumptions.generator
+            **self._assumptions_orig,
         )
 
     @property
     def prime(self):
-        """equivalent to :meth:`incr_primed` with ``incr=1``"""
+        """Copy of the index with one additional prime mark.
+
+        This is equivalent to {meth}`.IdxSym.incr_primed` with `incr=1`.
+        """
         return self.incr_primed(incr=1)
 
     def _sympystr(self, printer, *args):
@@ -203,13 +222,13 @@ class IdxSym(sympy.Symbol):
 
 @immutable_attribs
 class SymbolicLabelBase(metaclass=ABCMeta):
-    """Base class for symbolic labels
+    """Base class for symbolic labels.
 
     A symbolic label is a SymPy expression that contains one or more
-    :class:`IdxSym`, and can be rendered into an integer or string label by
-    substituting integer values for each :class:`IdxSym`.
+    {class}`.IdxSym`, and can be rendered into an integer or string label by
+    substituting integer values for each {class}`.IdxSym`.
 
-    See :class:`IntIndex` for an example.
+    See {class}`.IntIndex` for an example.
     """
 
     expr = attr.ib()
@@ -227,17 +246,21 @@ class SymbolicLabelBase(metaclass=ABCMeta):
 
     @abstractmethod
     def _render(self, expr):
-        """Render `expr` into a a label. It can be assumed that `expr` does not
-        contain any :class:`IdxSym`"""
+        """Render `expr` into a label.
+
+        It can be assumed that `expr` does not contain any {class}`.IdxSym`.
+        """
         pass
 
     def substitute(self, var_map):
         """Substitute in the expression describing the label.
 
         If the result of the substitution no longer contains any
-        :class:`IdxSym`, this returns a "rendered" label.
+        {class}`.IdxSym`, this returns a "rendered" label.
         """
-        new_expr = self.expr.subs(var_map)
+        new_expr = self.expr.subs(
+            {k: v for (k, v) in var_map.items() if isinstance(k, sympy.Basic)}
+        )
         if self._has_idx_syms(new_expr):
             return self.__class__(expr=new_expr)
         else:
@@ -245,26 +268,37 @@ class SymbolicLabelBase(metaclass=ABCMeta):
 
     @property
     def free_symbols(self):
-        """Free symbols in the expression describing the label"""
+        """Free symbols in the expression describing the label."""
         return self.expr.free_symbols
 
 
 class IntIndex(SymbolicLabelBase):
     """A symbolic label that evaluates to an integer.
 
-    The label can be rendered via :meth:`~.Expression.substitute`::
+    Arguments:
 
-        >>> i, j = symbols('i, j', cls=IdxSym)
-        >>> idx = IntIndex(i+j)
-        >>> idx.substitute({i: 1, j:1})
-        2
+    - `expr`: SymPy expression for the label. It must contain at least one
+      {class}`.IdxSym`.
 
-    An "incomplete" substitution (anything that still leaves a :class:`IdxSym`
-    in the label expression) will result in another :class:`IntIndex`
-    instance::
+    The label can be rendered via its `substitute` method:
 
-        >>> idx.substitute({i: 1})
-        IntIndex(Add(IdxSym('j', integer=True), Integer(1)))
+    ```python
+    >>> i, j = symbols('i, j', cls=IdxSym)
+    >>> idx = IntIndex(i+j)
+    >>> idx.substitute({i: 1, j:1})
+    2
+
+    ```
+
+    An "incomplete" substitution (anything that still leaves a {class}`.IdxSym`
+    in the label expression) will result in another {class}`.IntIndex`
+    instance:
+
+    ```python
+    >>> idx.substitute({i: 1})
+    IntIndex(Add(IdxSym('j', integer=True), Integer(1)))
+
+    ```
     """
 
     def __mul__(self, other):
@@ -278,22 +312,38 @@ class IntIndex(SymbolicLabelBase):
 
 
 class FockIndex(IntIndex):
-    """Symbolic index labeling a basis state in a :class:`.LocalSpace`"""
+    """Symbolic index labeling a basis state in a {class}`.LocalSpace`.
+
+    Arguments:
+
+    - `expr`: SymPy expression for the index. It must contain at least one
+      {class}`.IdxSym`.
+    """
 
     @property
     def fock_index(self):
+        """Expression for the integer index of the basis state."""
         return self.expr
 
 
 class StrLabel(SymbolicLabelBase):
-    """Symbolic label that evaluates to a string
+    """Symbolic label that evaluates to a string.
 
-    Example:
-        >>> i = symbols('i', cls=IdxSym)
-        >>> A = symbols('A', cls=sympy.IndexedBase)
-        >>> lbl = StrLabel(A[i])
-        >>> lbl.substitute({i: 1})
-        'A_1'
+    Arguments:
+
+    - `expr`: SymPy expression for the label. It must contain at least one
+      {class}`.IdxSym`.
+
+    For example:
+
+    ```python
+    >>> i = symbols('i', cls=IdxSym)
+    >>> A = symbols('A', cls=sympy.IndexedBase)
+    >>> lbl = StrLabel(A[i])
+    >>> lbl.substitute({i: 1})
+    'A_1'
+
+    ```
     """
 
     def _render(self, expr):
@@ -304,16 +354,25 @@ class StrLabel(SymbolicLabelBase):
 
 @immutable_attribs
 class FockLabel(StrLabel):
-    """Symbolic label that evaluates to the label of a basis state
+    """Symbolic label that evaluates to the label of a basis state.
+
+    Arguments:
+
+    - `expr`: SymPy expression for the index of the basis state. It must
+      contain at least one {class}`.IdxSym`.
+    - `hs`: The {class}`.LocalSpace` in which the basis state is defined
 
     This evaluates first to an index, and then to the label for the basis state
-    of the Hilbert space for that index::
+    of the Hilbert space for that index:
 
-        >>> hs = LocalSpace('tls', basis=('g', 'e'))
-        >>> i = symbols('i', cls=IdxSym)
-        >>> lbl = FockLabel(i, hs=hs)
-        >>> lbl.substitute({i: 0})
-        'g'
+    ```python
+    >>> hs = LocalSpace('tls', basis=('g', 'e'))
+    >>> i = symbols('i', cls=IdxSym)
+    >>> lbl = FockLabel(i, hs=hs)
+    >>> lbl.substitute({i: 0})
+    'g'
+
+    ```
     """
 
     hs = attr.ib()
@@ -324,15 +383,18 @@ class FockLabel(StrLabel):
 
     @property
     def fock_index(self):
+        """Expression for the integer index of the basis state."""
         return self.expr
 
     def substitute(self, var_map):
         """Substitute in the expression describing the label.
 
         If the result of the substitution no longer contains any
-        :class:`IdxSym`, this returns a "rendered" label.
+        {class}`.IdxSym`, this returns a "rendered" label.
         """
-        new_expr = self.expr.subs(var_map)
+        new_expr = self.expr.subs(
+            {k: v for (k, v) in var_map.items() if isinstance(k, sympy.Basic)}
+        )
         new_hs = self.hs.substitute(var_map)
         if self._has_idx_syms(new_expr):
             return self.__class__(expr=new_expr, hs=new_hs)
@@ -342,21 +404,30 @@ class FockLabel(StrLabel):
 
 @immutable_attribs
 class SpinIndex(StrLabel):
-    """Symbolic label for a spin degree of freedom
+    """Symbolic label for a spin degree of freedom.
+
+    Arguments:
+
+    - `expr`: SymPy expression for the spin quantum number. It must contain at
+      least one {class}`.IdxSym`.
+    - `hs`: The {class}`.SpinSpace` in which the basis state is defined
 
     This evaluates to a string representation of an integer or half-integer.
-    For values of e.g.  1, -1, 1/2, -1/2, the rendered resulting string is
-    "+1", "-1", "+1/2", "-1/2", respectively (in agreement with the convention
-    for the basis labels in a spin degree of freedom)
+    For values of, e.g., 1, -1, 1/2, -1/2, the resulting string is `"+1"`,
+    `"-1"`, `"+1/2"`, `"-1/2"`, respectively (in agreement with the convention
+    for the basis labels in a spin degree of freedom):
 
-        >>> i = symbols('i', cls=IdxSym)
-        >>> hs = SpinSpace('s', spin='1/2')
-        >>> lbl = SpinIndex(i/2, hs)
-        >>> lbl.substitute({i: 1})
-        '+1/2'
+    ```python
+    >>> i = symbols('i', cls=IdxSym)
+    >>> hs = SpinSpace('s', spin='1/2')
+    >>> lbl = SpinIndex(i/2, hs)
+    >>> lbl.substitute({i: 1})
+    '+1/2'
+
+    ```
 
     Rendering an expression that is not integer or half-integer valued results
-    in a :exc:`ValueError`.
+    in a {exc}`ValueError`.
     """
 
     hs = attr.ib()
@@ -393,15 +464,18 @@ class SpinIndex(StrLabel):
 
     @property
     def fock_index(self):
+        """Expression for the (zero-based) integer index of the basis state."""
         return self.expr + self.hs.spin
 
     def substitute(self, var_map):
         """Substitute in the expression describing the label.
 
         If the result of the substitution no longer contains any
-        :class:`IdxSym`, this returns a "rendered" label.
+        {class}`.IdxSym`, this returns a "rendered" label.
         """
-        new_expr = self.expr.subs(var_map)
+        new_expr = self.expr.subs(
+            {k: v for (k, v) in var_map.items() if isinstance(k, sympy.Basic)}
+        )
         new_hs = self.hs.substitute(var_map)
         if self._has_idx_syms(new_expr):
             return self.__class__(expr=new_expr, hs=new_hs)
@@ -414,7 +488,7 @@ class SpinIndex(StrLabel):
 
 @immutable_attribs
 class IndexRangeBase(metaclass=ABCMeta):
-    """Base class for index ranges
+    """Base class for index ranges.
 
     Index ranges occur in indexed sums or products.
     """
@@ -442,27 +516,29 @@ class IndexRangeBase(metaclass=ABCMeta):
 
     @abstractmethod
     def piecewise_one(self, expr):
-        """Value of 1 for all index values in the range, 0 otherwise
+        """Value of 1 for all index values in the range, 0 otherwise.
 
-        A :class:`~sympy.functions.elementary.piecewise.Piecewise` object that
-        is 1 for any value of `expr` in the range of possible index values,
-        and 0 otherwise.
+        A {class}`~sympy.functions.elementary.piecewise.Piecewise` object that
+        is 1 for any value of `expr` in the range of possible index values, and
+        0 otherwise.
         """
         raise NotImplementedError()
 
 
 @immutable_attribs
 class IndexOverList(IndexRangeBase):
-    """Index over a list of explicit values
+    """Index over a list of explicit values.
 
-    Args:
-        index_symbol (IdxSym): The symbol iterating over the value
-        values (list): List of values for the index
+    Arguments:
+
+    - `index_symbol`: The {class}`.IdxSym` iterating over the values
+    - `values`: List of values for the index
     """
 
     values = attr.ib(converter=tuple)
 
     def iter(self):
+        """Iterate over dicts that map the index symbol to each value."""
         for val in self.values:
             yield {self.index_symbol: val}
 
@@ -473,6 +549,10 @@ class IndexOverList(IndexRangeBase):
         return val in self.values
 
     def substitute(self, var_map):
+        """Substitute the index symbol and any elements of the list of values.
+
+        Returns a new {class}`.IndexOverList`.
+        """
         new_index_symbol = var_map.get(self.index_symbol, self.index_symbol)
         new_values = tuple(
             [var_map.get(element, element) for element in self.values]
@@ -480,6 +560,11 @@ class IndexOverList(IndexRangeBase):
         return self.__class__(index_symbol=new_index_symbol, values=new_values)
 
     def piecewise_one(self, expr):
+        """Value of 1 if `expr` is one of the values in the list, 0 otherwise.
+
+        Returns a {class}`~sympy.functions.elementary.piecewise.Piecewise`
+        object.
+        """
         return Piecewise(
             (1, sympy.FiniteSet(*self.values).contains(expr)), (0, True)
         )
@@ -487,13 +572,14 @@ class IndexOverList(IndexRangeBase):
 
 @immutable_attribs
 class IndexOverRange(IndexRangeBase):
-    """Index over the inclusive range between two integers
+    """Index over the inclusive range between two integers.
 
-    Args:
-        index_symbol (IdxSym): The symbol iterating over the range
-        start_from (int): Starting value for the index
-        to (int): End value of the index
-        step (int): Step width by which index increases
+    Arguments:
+
+    - `index_symbol`: The {class}`.IdxSym` iterating over the range
+    - `start_from`: Starting value (`int`) for the index
+    - `to`: End value (`int`) of the index
+    - `step`: Step width (`int`) by which the index increases
     """
 
     start_from = attr.ib(validator=attr.validators.instance_of(int))
@@ -501,11 +587,13 @@ class IndexOverRange(IndexRangeBase):
     step = attr.ib(validator=attr.validators.instance_of(int), default=1)
 
     def iter(self):
+        """Iterate over dicts that map the index symbol to each value."""
         for ind in self.range:
             yield {self.index_symbol: ind}
 
     @property
     def range(self):
+        """The {class}`range` of index values, including the end value `to`."""
         return range(
             self.start_from,
             (self.to + 1) if self.step >= 0 else (self.to - 1),
@@ -519,6 +607,10 @@ class IndexOverRange(IndexRangeBase):
         return val in self.range
 
     def substitute(self, var_map):
+        """Substitute the index symbol.
+
+        Returns a new {class}`.IndexOverRange` with the same limits.
+        """
         new_index_symbol = var_map.get(self.index_symbol, self.index_symbol)
         return self.__class__(
             index_symbol=new_index_symbol,
@@ -528,6 +620,11 @@ class IndexOverRange(IndexRangeBase):
         )
 
     def piecewise_one(self, expr):
+        """Value of 1 if `expr` is one of the values in the range, 0 otherwise.
+
+        Returns a {class}`~sympy.functions.elementary.piecewise.Piecewise`
+        object.
+        """
         return Piecewise(
             (1, sympy.FiniteSet(*list(self.range)).contains(expr)), (0, True)
         )
@@ -535,18 +632,20 @@ class IndexOverRange(IndexRangeBase):
 
 @immutable_attribs
 class IndexOverFockSpace(IndexRangeBase):
-    """Index range over the integer indices of a :class:`.LocalSpace` basis
+    """Index range over the integer indices of a {class}`.LocalSpace` basis.
 
-    Args:
-        index_symbol (IdxSym): The symbol iterating over the range
-        hs (.LocalSpace): Hilbert space over whose basis to iterate
+    Arguments:
 
+    - `index_symbol`: The {class}`.IdxSym` iterating over the range
+    - `hs`: The {class}`.LocalSpace` over whose basis to iterate. If its
+      dimension is not set, the range is infinite.
     """
 
     hs = attr.ib()
     # TODO: assert that hs is indeed a LocalSpace
 
     def iter(self):
+        """Iterate over dicts that map the index symbol to each basis index."""
         if self.hs._dimension is None:
             i = 0
             while True:
@@ -566,11 +665,20 @@ class IndexOverFockSpace(IndexRangeBase):
             return 0 <= val < self.hs.dimension
 
     def substitute(self, var_map):
+        """Substitute the index symbol and the Hilbert space.
+
+        Returns a new {class}`.IndexOverFockSpace`.
+        """
         new_index_symbol = var_map.get(self.index_symbol, self.index_symbol)
         new_hs = var_map.get(self.hs, self.hs)
         return self.__class__(index_symbol=new_index_symbol, hs=new_hs)
 
     def piecewise_one(self, expr):
+        """Value of 1 if `expr` is an index in the Fock space, 0 otherwise.
+
+        Returns a {class}`~sympy.functions.elementary.piecewise.Piecewise`
+        object.
+        """
         if self.hs._dimension is None:
             to_val = sympy.oo
         else:

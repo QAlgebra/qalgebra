@@ -1,7 +1,8 @@
+"""The specification of a quantum mechanics symbolic super-operator algebra.
+
+For more details, see {ref}`super_operator_algebra`.
 """
-The specification of a quantum mechanics symbolic super-operator algebra.
-See :ref:`super_operator_algebra` for more details.
-"""
+
 from abc import ABCMeta
 from collections import OrderedDict, defaultdict
 
@@ -47,7 +48,6 @@ from .operator_algebra import (
 )
 from .scalar_algebra import One, is_scalar
 
-
 __all__ = [
     'SPost',
     'SPre',
@@ -77,7 +77,7 @@ __private__ = ['SuperCommutativeHSOrder']
 
 
 class SuperOperator(QuantumExpression, metaclass=ABCMeta):
-    """Base class for super-operators"""
+    """Base class for super-operators."""
 
     def __mul__(self, other):
         if isinstance(other, Operator):
@@ -92,9 +92,9 @@ class SuperOperator(QuantumExpression, metaclass=ABCMeta):
 
 
 class SuperOperatorSymbol(QuantumSymbol, SuperOperator):
-    """Symbolic super-operator
+    """Symbolic super-operator.
 
-    See :class:`.QuantumSymbol`.
+    See {class}`.QuantumSymbol`.
     """
 
     pass
@@ -102,7 +102,7 @@ class SuperOperatorSymbol(QuantumSymbol, SuperOperator):
 
 @singleton_object
 class IdentitySuperOperator(SuperOperator, metaclass=Singleton):
-    """Neutral element for product of super-operators"""
+    """Neutral element for the product of super-operators."""
 
     _order_index = 2
 
@@ -126,7 +126,7 @@ class IdentitySuperOperator(SuperOperator, metaclass=Singleton):
 
 @singleton_object
 class ZeroSuperOperator(SuperOperator, metaclass=Singleton):
-    """Neutral element for sum of super-operators"""
+    """Neutral element for the sum of super-operators."""
 
     _order_index = 2
 
@@ -154,7 +154,7 @@ class ZeroSuperOperator(SuperOperator, metaclass=Singleton):
 
 
 class SuperOperatorPlus(QuantumPlus, SuperOperator):
-    """A sum of super-operators"""
+    """A sum of super-operators."""
 
     _neutral_element = ZeroSuperOperator
     _binary_rules = OrderedDict()
@@ -162,8 +162,9 @@ class SuperOperatorPlus(QuantumPlus, SuperOperator):
 
 
 class SuperCommutativeHSOrder(DisjunctCommutativeHSOrder):
-    """Ordering class that acts like DisjunctCommutativeHSOrder, but also
-    commutes any `SPost` and `SPre`"""
+    """Ordering class that acts like `DisjunctCommutativeHSOrder`, but also
+    commutes any {class}`.SPost` and {class}`.SPre`.
+    """
 
     def __lt__(self, other):
         if isinstance(self.op, SPre) and isinstance(other.op, SPost):
@@ -175,7 +176,7 @@ class SuperCommutativeHSOrder(DisjunctCommutativeHSOrder):
 
 
 class SuperOperatorTimes(QuantumTimes, SuperOperator):
-    """Product of super-operators"""
+    """Product of super-operators."""
 
     _neutral_element = IdentitySuperOperator
     _binary_rules = OrderedDict()  # see end of module
@@ -185,6 +186,11 @@ class SuperOperatorTimes(QuantumTimes, SuperOperator):
 
     @classmethod
     def create(cls, *ops):
+        """Instantiate the product while applying simplification rules.
+
+        The product is {obj}`.ZeroSuperOperator` if any of the operands is
+        {obj}`.ZeroSuperOperator`.
+        """
         # TODO: Add this functionality to QuantumTimes
         if any(o == ZeroSuperOperator for o in ops):
             return ZeroSuperOperator
@@ -192,10 +198,7 @@ class SuperOperatorTimes(QuantumTimes, SuperOperator):
 
 
 class ScalarTimesSuperOperator(SuperOperator, ScalarTimesQuantumExpression):
-    """Product of a :class:`.Scalar` coefficient and a :class:`.SuperOperator`."""
-
-    def _adjoint(self):
-        pass
+    """Product of a {class}`.Scalar` and a {class}`.SuperOperator`."""
 
     _rules = OrderedDict()  # see end of module
     simplifications = [
@@ -213,15 +216,20 @@ class SuperAdjoint(QuantumAdjoint, SuperOperator):
 
     The mathematical notation for this is typically
 
-    .. math::
-        {\rm SuperAdjoint}(\mathcal{L}) =: \mathcal{L}^*
+    $$
+    {\rm SuperAdjoint}(\mathcal{L}) =: \mathcal{L}^*
+    $$
 
-    and for any super operator :math:`\mathcal{L}`, its super-adjoint
-    :math:`\mathcal{L}^*` satisfies for any pair of operators :math:`M,N`:
+    and for any super-operator $\mathcal{L}$, its super-adjoint $\mathcal{L}^*$
+    satisfies for any pair of operators $M, N$:
 
-    .. math::
-        {\rm Tr}[M (\mathcal{L}N)] = Tr[(\mathcal{L}^*M)  N]
+    $$
+    {\rm Tr}[M (\mathcal{L}N)] = {\rm Tr}[(\mathcal{L}^*M) N]
+    $$
 
+    Arguments:
+
+    - `operand`: The {class}`.SuperOperator` to take the adjoint of.
     """
 
     simplifications = [delegate_to_method('_adjoint')]
@@ -231,9 +239,9 @@ class SuperAdjoint(QuantumAdjoint, SuperOperator):
 
 
 class SPre(SuperOperator, Operation):
-    """Linear pre-multiplication operator
+    """Linear pre-multiplication operator.
 
-    Acting ``SPre(A)`` on an operator ``B`` just yields the product ``A * B``
+    Applying `SPre(A)` to an operator `B` yields the product `A * B`.
     """
 
     _rules = OrderedDict()  # see end of module
@@ -266,8 +274,7 @@ class SPre(SuperOperator, Operation):
 class SPost(SuperOperator, Operation):
     """Linear post-multiplication operator.
 
-    Acting ``SPost(A)`` on an operator ``B`` just yields the reversed
-    product ``B * A``.
+    Applying `SPost(A)` to an operator `B` yields the reversed product `B * A`.
     """
 
     _order_index = -1
@@ -277,7 +284,7 @@ class SPost(SuperOperator, Operation):
         match_replace,
     ]
 
-    _order_name = 'B_SPost'  # "SPost" should go before "SPre"
+    _order_name = 'B_SPost'  # "SPost" should go after "SPre"
 
     @property
     def space(self):
@@ -302,7 +309,12 @@ class SPost(SuperOperator, Operation):
 class SuperOperatorTimesOperator(Operator, Operation):
     """Application of a super-operator to an operator.
 
-    The result of this operation an :class:`.Operator`.
+    The result of this operation is an {class}`.Operator`.
+
+    Arguments:
+
+    - `sop`: The {class}`.SuperOperator` to apply.
+    - `op`: The {class}`.Operator` to which to apply `sop`.
     """
 
     _rules = OrderedDict()
@@ -321,10 +333,12 @@ class SuperOperatorTimesOperator(Operator, Operation):
 
     @property
     def sop(self):
+        """The super-operator that is applied."""
         return self.operands[0]
 
     @property
     def op(self):
+        """The operator to which the super-operator is applied."""
         return self.operands[1]
 
     def _expand(self):
@@ -361,9 +375,9 @@ class SuperOperatorTimesOperator(Operator, Operation):
 
 
 class SuperOperatorDerivative(QuantumDerivative, SuperOperator):
-    """Symbolic partial derivative of a super-operator
+    """Symbolic partial derivative of a super-operator.
 
-    See :class:`.QuantumDerivative`.
+    See {class}`.QuantumDerivative`.
     """
 
     pass
@@ -375,19 +389,16 @@ class SuperOperatorDerivative(QuantumDerivative, SuperOperator):
 
 
 def commutator(A, B=None):
-    """Commutator of `A` and `B`
+    r"""Commutator of `A` and `B`.
 
-    If ``B != None``, return the commutator :math:`[A,B]`, otherwise return
-    the super-operator :math:`[A,\cdot]`.  The super-operator :math:`[A,\cdot]`
-    maps any other operator ``B`` to the commutator :math:`[A, B] = A B - B A`.
+    If `B` is given, return the commutator $[A, B] = A B - B A$. Otherwise,
+    return the super-operator $[A, \cdot]$ that maps any other operator $B$ to
+    the commutator $[A, B]$.
 
-    Args:
-        A: The first operator to form the commutator of.
-        B: The second operator to form the commutator of, or None.
+    Arguments:
 
-    Returns:
-        SuperOperator: The linear superoperator :math:`[A,\cdot]`
-
+    - `A`: The first operator to form the commutator of.
+    - `B`: The second operator to form the commutator of, or None.
     """
     if B:
         return A * B - B * A
@@ -395,18 +406,16 @@ def commutator(A, B=None):
 
 
 def anti_commutator(A, B=None):
-    """If ``B != None``, return the anti-commutator :math:`\{A,B\}`, otherwise
-    return the super-operator :math:`\{A,\cdot\}`.  The super-operator
-    :math:`\{A,\cdot\}` maps any other operator ``B`` to the anti-commutator
-    :math:`\{A, B\} = A B + B A`.
+    r"""Anti-commutator of `A` and `B`.
 
-    Args:
-        A: The first operator to form all anti-commutators of.
-        B: The second operator to form the anti-commutator of, or None.
+    If `B` is given, return the anti-commutator $\{A, B\} = A B + B A$.
+    Otherwise, return the super-operator $\{A, \cdot\}$ that maps any other
+    operator $B$ to the anti-commutator $\{A, B\}$.
 
-    Returns:
-        SuperOperator: The linear superoperator :math:`[A,\cdot]`
+    Arguments:
 
+    - `A`: The first operator to form the anti-commutator of.
+    - `B`: The second operator to form the anti-commutator of, or None.
     """
     if B:
         return A * B + B * A
@@ -414,23 +423,22 @@ def anti_commutator(A, B=None):
 
 
 def lindblad(C):
-    """Return the super-operator Lindblad term of the Lindblad operator `C`
+    r"""Return the super-operator Lindblad term of the Lindblad operator `C`.
 
-    Return ``SPre(C) * SPost(C.adjoint()) - (1/2) *
-    santi_commutator(C.adjoint()*C)``.  These are the super-operators
-    :math:`\mathcal{D}[C]` that form the collapse terms of a Master-Equation.
-    Applied to an operator :math:`X` they yield
+    This is
+    `SPre(C) * SPost(C.adjoint()) - (1/2) * anti_commutator(C.adjoint() * C)`,
+    the super-operator $\mathcal{D}[C]$ that forms a collapse term of a master
+    equation. Applied to an operator $X$, it yields
 
-    .. math::
-        \mathcal{D}[C] X
-            = C X C^\dagger - {1\over 2} (C^\dagger C X + X C^\dagger C)
+    $$
+    \mathcal{D}[C] X
+        = C X C^\dagger - \frac{1}{2} (C^\dagger C X + X C^\dagger C)
+    $$
 
-    Args:
-        C (Operator): The associated collapse operator
+    Arguments:
 
-    Returns:
-        SuperOperator: The Lindblad collapse generator.
-
+    - `C`: The associated collapse {class}`.Operator`. For a scalar, the result
+      is {obj}`.ZeroSuperOperator`.
     """
     if is_scalar(C):
         return ZeroSuperOperator
@@ -440,21 +448,20 @@ def lindblad(C):
 
 
 def liouvillian(H, Ls=None):
-    r"""Return the Liouvillian super-operator associated with `H` and `Ls`
+    r"""Return the Liouvillian super-operator associated with `H` and `Ls`.
 
-    The Liouvillian :math:`\mathcal{L}` generates the Markovian-dynamics of a
-    system via the Master equation:
+    The Liouvillian $\mathcal{L}$ generates the Markovian dynamics of a system
+    via the master equation:
 
-    .. math::
-        \dot{\rho} = \mathcal{L}\rho
-            = -i[H,\rho] + \sum_{j=1}^n \mathcal{D}[L_j] \rho
+    $$
+    \dot{\rho} = \mathcal{L}\rho
+        = -i[H,\rho] + \sum_{j=1}^n \mathcal{D}[L_j] \rho
+    $$
 
-    Args:
-        H (Operator): The associated Hamilton operator
-        Ls (list or Matrix): A sequence of Lindblad operators.
+    Arguments:
 
-    Returns:
-        SuperOperator: The Liouvillian super-operator.
+    - `H`: The associated Hamiltonian {class}`.Operator`.
+    - `Ls`: A list or {class}`.Matrix` of Lindblad operators, or None.
     """
     if Ls is None:
         Ls = []

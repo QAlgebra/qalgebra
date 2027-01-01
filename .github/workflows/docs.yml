@@ -1,80 +1,168 @@
 name: Docs
 
-on: [push, ]
+on: [push]
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
 
   build_docs:
     name: Build Sphinx docs
-    runs-on: ubuntu-18.04
-    container:
-      image: docker.pkg.github.com/goerz-docker/docs-build-env/docs-build-env:scientific
-      credentials:
-        username: ${{ github.repository_owner }}
-        password: ${{ secrets.GITHUB_TOKEN }}
-
+    runs-on: ubuntu-latest
     steps:
 
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
-      - name: Build the docs
-        id: build
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.0.1
+
+      - name: Install Graphviz
+        # for the inheritance diagrams
+        run: sudo apt-get update && sudo apt-get install -y graphviz
+
+      - name: Generate HTML Documentation
+        run: make docs
+
+      - name: Get the version
+        id: get_version
+        shell: python
         run: |
-          set -x
-          python -m pip install -e .[dev]
-          python -m pip install zip-files
-          export VERSION=$(python -c 'import qalgebra; print(qalgebra.__version__, end="")')
-          python -m sphinx -W "docs/sources/" -d "docs/_build/doctree" "docs/_build/html"
-          python -m sphinx -W "docs/sources/" -d "docs/_build/doctree" -b latex "docs/_build/latex"
-          python docs/sources/build_pdf.py docs/_build/latex/qalgebra.tex
-          SPHINX_MATH_RENDERER=imgmath python -m sphinx -W "docs/sources/" -d "docs/_build/doctree" -b epub docs/_build/epub
-          zip-folder --debug --auto-root --outfile "qalgebra-docs-$VERSION.zip" docs/_build/html
-          mv docs/_build/latex/qalgebra.pdf "qalgebra-docs-$VERSION.pdf"
-          mv docs/_build/epub/QAlgebra.epub "qalgebra-docs-$VERSION.epub"
-          touch docs/_build/html/_downloads
-          echo ::set-output name=VERSION::$VERSION
+          import os
+          from pathlib import Path
+          version = "unknown"
+          with (Path("pyproject.toml")).open(encoding='utf8') as in_fh:
+              for line in in_fh:
+                  if line.startswith('version'):
+                      version = line.split('=')[1].strip()[1:-1]
+                      break
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out_fh:
+              out_fh.write("version=%s\n" % version)
 
-      - name: Make a Github release and set _downloads links
+      - name: Zip the HTML documentation
+        run: uvx --from zip-files zip-folder --debug --auto-root --outfile "qalgebra-docs-${{ steps.get_version.outputs.version }}.zip" docs/_build/html
+
+
+      - uses: actions/upload-artifact@v7
+        name: Upload documentation artifacts
+        with:
+          name: qalgebra-docs
+          # We need at least two files in the artifact to avoid a weird
+          # double-zip file. Hence README.md
+          path: |
+            README.md
+            ./qalgebra-docs-${{ steps.get_version.outputs.version }}.*
+
+
+  deploy_gh_pages:
+    name: Deploy documentation to gh-pages
+    if: always() && needs.build_docs.result == 'success' && (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/'))
+    runs-on: ubuntu-latest
+    needs: [build_docs]
+    permissions:
+      contents: write
+    steps:
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.0.1
+
+      - name: Get branch name
         shell: bash
-        if: startsWith(github.ref, 'refs/tags/v')
         run: |
-          set -x
-          git fetch --tags --force  # restore tag info that actions/checkout pruned
-          tag_name="${GITHUB_REF##*/}"
-          release_title=$(git tag -l --format='%(contents:subject)' "$tag_name")
-          git tag -l --format='%(contents:body)' "$tag_name" | tee RELEASE_NOTES.md
-          gh release create "$tag_name" ./qalgebra-docs-${{ steps.build.outputs.VERSION }}.* --notes-file RELEASE_NOTES.md --title="$release_title"
-          epub=$(gh api "repos/${{ github.repository }}/releases/tags/$tag_name" | jq '.assets[] | .browser_download_url' | sed 's/"//g' | grep 'epub$')
-          pdf=$(gh api "repos/${{ github.repository }}/releases/tags/$tag_name" | jq '.assets[] | .browser_download_url' | sed 's/"//g' | grep 'pdf$')
-          zip=$(gh api "repos/${{ github.repository }}/releases/tags/$tag_name" | jq '.assets[] | .browser_download_url' | sed 's/"//g' | grep 'zip$')
-          echo "[html]: $zip" >> docs/_build/html/_downloads
-          echo "[epub]: $epub" >> docs/_build/html/_downloads
-          echo "[pdf]: $pdf" >> docs/_build/html/_downloads
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          echo ${{ github.ref }}
+          echo "BRANCH_NAME=$(echo ${GITHUB_REF##*/} | tr / -)" >> $GITHUB_ENV
+          cat $GITHUB_ENV
 
-      - name: Deploy documentation to gh-pages
-        if: github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/')
+      - uses: actions/checkout@v7
+        name: Check out gh-pages branch (full history)
+        with:
+          ref: gh-pages
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v8
+        name: Download qalgebra-docs artifact
+        with:
+          name: qalgebra-docs
+          path: _qalgebra_docs
+
+      - name: Unzip html documentation
+        working-directory: _qalgebra_docs
         shell: bash
         run: |
-          set -x
-          # Clone gh-pages
-          git clone --branch gh-pages https://github.com/${{ github.repository }} gh-pages
-          # Run rsync
-          branch_name=$(echo ${GITHUB_REF##*/} | tr / -)
-          rsync -av --delete "./docs/_build/html/" "./gh-pages/$branch_name/"
-          # Run docs-versions-menu
-          cd gh-pages
-          docs-versions-menu
-          # Commit and push
+          unzip *.zip -d _unzip
+          mv _unzip/* _unzip/${{ env.BRANCH_NAME }}
+
+      - name: Rsync html documentation into place
+        run: rsync -av --delete _qalgebra_docs/_unzip/${{ env.BRANCH_NAME }}/ ./${{ env.BRANCH_NAME }}/
+
+      - name: Remove artifact files
+        shell: bash
+        run: rm -rf _qalgebra_docs
+
+      - name: Run docs-versions-menu
+        run: uvx docs-versions-menu
+
+      - name: Write root-level redirect stubs
+        # Pages exist only inside per-version folders, but the README
+        # (rendered on GitHub and PyPI) deep-links to version-less URLs
+        # like https://qalgebra.github.io/qalgebra/howto.html. For
+        # every page of the default (latest release) version, write a
+        # root-level stub that redirects there. The JavaScript redirect
+        # preserves URL fragments (#section anchors), which a plain
+        # meta refresh would drop.
+        shell: python
+        run: |
+          import json
+          from pathlib import Path
+
+          STUB = """<!DOCTYPE html>
+          <html>
+            <head>
+              <script>location.replace("{target}" + location.hash);</script>
+              <meta http-equiv="Refresh" content="0; url={target}" />
+            </head>
+            <body>
+              <p>Go to the <a href="{target}">default documentation</a>.</p>
+            </body>
+          </html>
+          """
+
+          versions = json.loads(Path("versions.json").read_text())
+          default = versions.get("latest") or versions["default-branch"]
+          for stub in Path(".").glob("*.html"):
+              if stub.name != "index.html":
+                  stub.unlink()  # clean up stubs for removed pages
+          for page in sorted(Path(default).glob("*.html")):
+              if page.name == "index.html":
+                  continue  # written by docs-versions-menu
+              target = f"{default}/{page.name}"
+              Path(page.name).write_text(STUB.format(target=target))
+              print(f"{page.name} -> {target}")
+
+      - name: Get the previous commit message
+        id: get_previous_commit
+        run: |
+          git log --format=%B -n 1 | tee .git/_github_actions_commit_msg
+          echo "lastline=$(cat .git/_github_actions_commit_msg | grep -v '^$' | tail -n1)" >> $GITHUB_OUTPUT
+          echo "author=$(git log --format=%an -n 1)" >> $GITHUB_OUTPUT
+
+      - name: Set git configuration
+        shell: bash
+        run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
+
+      - name: Commit changes
+        shell: bash
+        run: |
+          echo "Committing to gh-pages"
+          echo "# GIT ADD"
           git add -A --verbose
+          echo "# GIT STATUS"
           git status
-          git log --format=%B -n 1 | tee .git/_github_actions_commit_msg
-          loglastline=$(cat .git/_github_actions_commit_msg | grep -v '^$' | tail -n1)
-          logauthor=$(git log --format=%an -n 1)
-          if [[ "$logauthor" == "github-actions"* && "$loglastline" == *"${{ github.ref }}"* ]];
+          echo "# GIT COMMIT"
+          if [[ "${{ steps.get_previous_commit.outputs.author }}" == "github-actions"* && "${{ steps.get_previous_commit.outputs.lastline }}" == *"${{ github.ref }}"* ]];
           then
             # we ammend if the previous commit was down by Github Actions and was based on the same branch/tag name
             echo "Amending previous commit"
@@ -85,17 +173,6 @@ jobs:
             git commit --verbose -m "Auto-update from Github Actions Workflow" -m "Deployed from commit ${GITHUB_SHA} (${GITHUB_REF})"
           fi
           git log -n 1
-          git push --verbose --force https://$GITHUB_ACTOR:$GITHUB_TOKEN@github.com/${{ github.repository }} gh-pages
-        env:
-          DOCS_VERSIONS_MENU_DEBUG: 'true'
-          GITHUB_ACTOR: ${{ secrets.GITHUB_ACTOR }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: actions/upload-artifact@v2
-        name: Upload documentation artifacts
-        with:
-          name: qalgebra-docs
-          path: |
-            RELEASE_NOTES.md
-            ./docs/_build/html/_downloads
-            ./qalgebra-docs-${{ steps.build.outputs.VERSION }}.*
+      - name: Push changes
+        run: git push --verbose --force

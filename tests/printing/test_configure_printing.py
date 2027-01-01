@@ -1,6 +1,10 @@
+import io
+import sys
+
 import pytest
 from sympy import atan, symbols
 
+import qalgebra
 from qalgebra.core.operator_algebra import LocalSigma, OperatorSymbol
 from qalgebra.core.state_algebra import CoherentStateKet
 from qalgebra.printing import (
@@ -17,7 +21,7 @@ def test_sympy_tex_cached():
     are printed in tex"""
     a = symbols('a')
     A = OperatorSymbol("A", hs=1)
-    expr = (a ** 2 / 2) * A
+    expr = (a**2 / 2) * A
 
     assert latex(expr) == r'\frac{a^{2}}{2} \hat{A}^{(1)}'
 
@@ -146,3 +150,23 @@ def test_exception_teardown():
     finally:
         # Even if this failed we don't want to make a mess for other tests
         init_printing(reset=True)
+
+
+def test_tex():
+    """Test that `tex` is an alias for `latex`, including the settings"""
+    expr = qalgebra.OperatorSymbol('A', hs=1)
+    assert qalgebra.tex(expr) == qalgebra.latex(expr)
+    assert qalgebra.tex(expr, show_hs_label=False) == r'\hat{A}'
+
+
+@pytest.mark.parametrize(
+    "encoding, expected", [("utf-8", "A\u0302⁽¹⁾"), ("ascii", "A^(1)")]
+)
+def test_detect_unicode(monkeypatch, encoding, expected):
+    """Test that the default format depends on the encoding of stdout"""
+    expr = qalgebra.OperatorSymbol('A', hs=1)
+    stdout = io.TextIOWrapper(io.BytesIO(), encoding=encoding)
+    with configure_printing(str_format='ascii', repr_format='ascii'):
+        monkeypatch.setattr(sys, 'stdout', stdout)
+        init_printing(init_sympy=False)
+        assert str(expr) == expected

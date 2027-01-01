@@ -81,11 +81,11 @@ def test_diff():
     A = OperatorSymbol('A', hs=hs)
     B = OperatorSymbol('B', hs=hs)
     alpha, t = symbols('alpha, t')
-    assert Commutator(alpha * t ** 2 * A, t * B).diff(t) == (
-        3 * alpha * t ** 2 * Commutator(A, B)
+    assert Commutator(alpha * t**2 * A, t * B).diff(t) == (
+        3 * alpha * t**2 * Commutator(A, B)
     )
-    assert Commutator.create(alpha * t ** 2 * A, t * B).diff(t) == (
-        3 * alpha * t ** 2 * Commutator(A, B)
+    assert Commutator.create(alpha * t**2 * A, t * B).diff(t) == (
+        3 * alpha * t**2 * Commutator(A, B)
     )
     assert Commutator(A, B).diff(t) == ZeroOperator
 
@@ -98,8 +98,8 @@ def test_series_expand():
     a3, a2, a1, a0, b3, b2, b1, b0, t, t0 = symbols(
         'a_3, a_2, a_1, a_0, b_3, b_2, b_1, b_0, t, t_0'
     )
-    A_form = (a3 * t ** 3 + a2 * t ** 2 + a1 * t + a0) * A
-    B_form = (b3 * t ** 3 + b2 * t ** 2 + b1 * t + b0) * B
+    A_form = (a3 * t**3 + a2 * t**2 + a1 * t + a0) * A
+    B_form = (b3 * t**3 + b2 * t**2 + b1 * t + b0) * B
     comm = Commutator.create(A_form, B_form)
     terms = comm.series_expand(t, 0, 2)
     assert terms == (
@@ -114,7 +114,7 @@ def test_series_expand():
     terms = comm.series_expand(t, t0, 1)
     assert terms == (
         (
-            (a0 * b0 + a0 * b1 * t0 + a1 * b0 * t0 + a1 * b1 * t0 ** 2)
+            (a0 * b0 + a0 * b1 * t0 + a1 * b0 * t0 + a1 * b1 * t0**2)
             * Commutator(A, B)
         ),
         (a0 * b1 + a1 * b0 + 2 * a1 * b1 * t0) * Commutator(A, B),

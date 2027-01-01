@@ -1,5 +1,13 @@
-"""This file is automatically executed by pytest when testing anything in the
-docs folder"""
+"""Set up the environment for doctests in the documentation.
+
+This file is automatically evaluated by pytest when testing anything in the
+docs folder. It ensures that the examples can use all public names of the
+package without importing them, and that the printing system is initialized for
+each page separately.
+"""
+
+collect_ignore = ['conf.py']
+
 import pytest
 
 import qalgebra
@@ -7,29 +15,14 @@ import qalgebra
 
 @pytest.fixture(autouse=True)
 def set_doctest_env(doctest_namespace):
-    """Inject package itself into doctest namespace.
+    """Set up the doctest environment.
 
-    This is so we don't need
-
-    .. doctest::
-
-        >>> import qalgebra
-
-    in any doctests
+    Each page starts with unicode printing. Since `init_printing` changes
+    global state, it is reset to ASCII printing after each page.
     """
     doctest_namespace['qalgebra'] = qalgebra
-
-
-def pytest_collectstart(collector):
-    """Ignore stderr and javascript output when verifying notebooks.
-
-    Works around a test failure on Travis/AppVeyor (See Travis Build 56).
-
-    https://nbval.readthedocs.io/en/latest/#Skipping-certain-output-types
-    """
-    if collector.__class__.__name__ == 'IPyNbFile':
-        collector.skip_compare += (
-            'application/javascript',
-            'stderr',
-            'application/vnd.jupyter.widget-view+json',
-        )
+    for attr in qalgebra.__all__:
+        doctest_namespace[attr] = getattr(qalgebra, attr)
+    qalgebra.init_printing(repr_format='unicode', reset=True)
+    yield
+    qalgebra.init_printing(str_format='ascii', repr_format='ascii', reset=True)

@@ -1,26 +1,18 @@
-import unittest
-from collections import OrderedDict
-
 import pytest
 from sympy import Indexed, symbols
 
 from qalgebra import (
-    CannotSimplify,
     Commutator,
     Displace,
     IdxSym,
-    IndexedSum,
-    IndexOverRange,
     LocalOperator,
     LocalProjector,
     LocalSpace,
-    Operation,
     Operator,
     OperatorIndexedSum,
     OperatorPlus,
     OperatorSymbol,
     OperatorTimes,
-    ScalarTimesQuantumExpression,
     StrLabel,
     Sum,
     ZeroOperator,
@@ -29,16 +21,9 @@ from qalgebra import (
     wc,
 )
 from qalgebra.core.algebraic_properties import (
-    assoc,
-    assoc_indexed,
-    filter_neutral,
-    idem,
-    indexed_sum_over_const,
     match_replace,
     match_replace_binary,
-    orderby,
 )
-from qalgebra.utils.ordering import expr_order_key
 
 
 def test_match_replace_binary_complete():
@@ -61,12 +46,12 @@ def test_apply():
     A = OperatorSymbol('A', hs=0)
 
     def raise_to_power(x, y):
-        return x ** y
+        return x**y
 
     def plus_n(expr, *, n):
         return expr + n
 
-    assert A.apply(raise_to_power, 2).apply(plus_n, n=1) == A ** 2 + 1
+    assert A.apply(raise_to_power, 2).apply(plus_n, n=1) == A**2 + 1
 
 
 @pytest.mark.parametrize("cls", [Commutator, OperatorTimes])
@@ -86,7 +71,7 @@ def test_rule_manipulation(cls):
 
     cls.del_rules()
     assert len(cls.rules()) == 0
-    for (name, (pat, replacement)) in orig_rules.items():
+    for name, (pat, replacement) in orig_rules.items():
         cls.add_rule(name, pat, replacement)
     assert len(cls.rules()) == n_rules
     with pytest.raises(AttributeError):
@@ -95,13 +80,13 @@ def test_rule_manipulation(cls):
     for name in orig_rules.keys():
         cls.del_rules(name)
     assert len(cls.rules()) == 0
-    for (name, (pat, replacement)) in orig_rules.items():
+    for name, (pat, replacement) in orig_rules.items():
         cls.add_rule(name, pat, replacement)
     assert len(cls.rules()) == n_rules
 
     cls.del_rules(*cls.rules())
     assert len(cls.rules()) == 0
-    for (name, (pat, replacement)) in orig_rules.items():
+    for name, (pat, replacement) in orig_rules.items():
         cls.add_rule(name, pat, replacement)
     assert len(cls.rules()) == n_rules
 

@@ -1,4 +1,5 @@
-"""Matrices of Expressions."""
+"""Matrices of expressions."""
+
 import numpy as np
 import sympy
 from sympy import I, Symbol, sympify
@@ -9,7 +10,6 @@ from .exceptions import NoConjugateMatrix, NonSquareMatrix
 from .hilbert_space_algebra import ProductSpace, TrivialSpace
 from .operator_algebra import adjoint
 from .scalar_algebra import is_scalar
-
 
 __all__ = [
     'Matrix',
@@ -25,7 +25,22 @@ __private__ = []  # anything not in __all__ must be in __private__
 
 
 class Matrix:
-    """Matrix of Expressions."""
+    """Matrix of expressions.
+
+    Arguments:
+
+    - `m`: The entries of the matrix, as a two-dimensional numpy array, a
+      nested list, or another {class}`.Matrix`. One-dimensional data is
+      converted to a matrix with a single column.
+
+    Raises:
+
+    - {exc}`ValueError`: if `m` has more than two dimensions.
+
+    Attributes:
+
+    - `matrix`: The two-dimensional numpy array of the entries.
+    """
 
     matrix = None
     _hash = None
@@ -44,15 +59,19 @@ class Matrix:
 
     @property
     def shape(self):
-        """The shape of the matrix ``(nrows, ncols)``."""
+        """The shape of the matrix `(nrows, ncols)`."""
         return self.matrix.shape
 
     @property
     def block_structure(self):
-        """For square matrices this gives the block (-diagonal) structure of
-        the matrix as a tuple of integers that sum up to the full dimension.
+        """The block-diagonal structure of a square matrix.
 
-        :rtype: tuple
+        This is a tuple of integers (the sizes of the blocks) that sum up to
+        the full dimension.
+
+        Raises:
+
+        - {exc}`AttributeError`: if the matrix is not square.
         """
         n, m = self.shape
         if n != m:
@@ -95,7 +114,7 @@ class Matrix:
 
     @property
     def is_zero(self):
-        """Are all elements of the matrix zero?"""
+        """True if all elements of the matrix are zero."""
         for o in self.matrix.ravel():
             try:
                 if not o.is_zero:
@@ -153,20 +172,21 @@ class Matrix:
         )
 
     def transpose(self):
-        """The transpose matrix"""
+        """Return the transpose matrix."""
         return Matrix(self.matrix.T)
 
     def conjugate(self):
-        """The element-wise conjugate matrix.
+        """Return the element-wise conjugate matrix.
 
         This is defined only if all the entries in the matrix have a defined
         conjugate (i.e., they have a `conjugate` method). This is *not* the
-        case for a matrix of operators. In such a case, only an
-        elementwise :func:`adjoint` would be applicable, but this is
-        mathematically different from a complex conjugate.
+        case for a matrix of operators. In such a case, only an element-wise
+        {func}`.adjoint` would be applicable, but this is mathematically
+        different from a complex conjugate.
 
         Raises:
-            NoConjugateMatrix: if any entries have no `conjugate` method
+
+        - {exc}`.NoConjugateMatrix`: if any entries have no `conjugate` method.
         """
         try:
             return Matrix(np.conjugate(self.matrix))
@@ -181,18 +201,20 @@ class Matrix:
         """Element-wise real part.
 
         Raises:
-            NoConjugateMatrix: if entries have no `conjugate` method and no
-                other way to determine the real part
 
-        Note:
-            A mathematically equivalent way to obtain a real matrix from a
-            complex matrix ``M`` is::
+        - {exc}`.NoConjugateMatrix`: if entries have no `conjugate` method and
+          no other way to determine the real part.
 
-                (M.conjugate() + M) / 2
+        A mathematically equivalent way to obtain a real matrix from a complex
+        matrix `M` is
 
-            However, the result may not be identical to ``M.real``, as the
-            latter tries to convert elements of the matrix to real values
-            directly, if possible, and only uses the conjugate as a fall-back
+        ```python
+        (M.conjugate() + M) / 2
+        ```
+
+        However, the result may not be identical to `M.real`, as the latter
+        tries to convert elements of the matrix to real values directly, if
+        possible, and only uses the conjugate as a fallback.
         """
 
         def re(val):
@@ -218,16 +240,18 @@ class Matrix:
         """Element-wise imaginary part.
 
         Raises:
-            NoConjugateMatrix: if entries have no `conjugate` method and no
-                other way to determine the imaginary part
 
-        Note:
-            A mathematically equivalent way to obtain an imaginary matrix from
-            a complex matrix ``M`` is::
+        - {exc}`.NoConjugateMatrix`: if entries have no `conjugate` method and
+          no other way to determine the imaginary part.
 
-                (M.conjugate() - M) / (I * 2)
+        A mathematically equivalent way to obtain the imaginary part of a
+        complex matrix `M` is
 
-            with same same caveats as :attr:`real`.
+        ```python
+        (M - M.conjugate()) / (I * 2)
+        ```
+
+        with the same caveats as for {attr}`.Matrix.real`.
         """
 
         def im(val):
@@ -236,7 +260,7 @@ class Matrix:
             elif hasattr(val, 'as_real_imag'):
                 return val.as_real_imag()[1]
             elif hasattr(val, 'conjugate'):
-                return (val.conjugate() - val) / (2 * I)
+                return (val - val.conjugate()) / (2 * I)
             else:
                 raise NoConjugateMatrix(
                     "Matrix entry %s contains has no defined "
@@ -250,25 +274,35 @@ class Matrix:
 
     @property
     def T(self):
-        """Alias for :meth:`transpose`."""
+        """Alias for {meth}`.Matrix.transpose`."""
         return self.transpose()
 
     def adjoint(self):
-        """Adjoint of the matrix.
+        """Return the adjoint of the matrix.
 
-        This is the transpose and the Hermitian adjoint of all elements."""
+        This is the transpose of the matrix, with the Hermitian adjoint of all
+        elements.
+        """
         return self.T.element_wise(adjoint)
 
     dag = adjoint
+    """Alias for {meth}`.Matrix.adjoint`."""
 
     def trace(self):
+        """Return the trace of the matrix, i.e., the sum of its diagonal
+        elements.
+
+        Raises:
+
+        - {exc}`.NonSquareMatrix`: if the matrix is not square.
+        """
         if self.shape[0] == self.shape[1]:
             return sum(self.matrix[k, k] for k in range(self.shape[0]))
         raise NonSquareMatrix(repr(self))
 
     @property
     def H(self):
-        """Alias for :meth:`adjoint`."""
+        """Alias for {meth}`.Matrix.adjoint`."""
         return self.adjoint()
 
     def __getitem__(self, item_id):
@@ -278,34 +312,36 @@ class Matrix:
         return item
 
     def element_wise(self, func, *args, **kwargs):
-        """Apply a function to each matrix element and return the result in a
-        new operator matrix of the same shape.
+        """Apply a function to each matrix element.
 
-        Args:
-            func (callable): A function to be applied to each element. It
-                must take the element as its first argument.
-            args: Additional positional arguments to be passed to `func`
-            kwargs: Additional keyword arguments to be passed to `func`
+        Arguments:
 
-        Returns:
-            Matrix: Matrix with results of `func`, applied element-wise.
+        - `func`: A function to be applied to each element. It must take the
+          element as its first argument.
+        - `args`: Additional positional arguments to be passed to `func`.
+        - `kwargs`: Additional keyword arguments to be passed to `func`.
+
+        Returns a new {class}`.Matrix` of the same shape with the results of
+        `func`.
         """
         s = self.shape
         emat = [func(o, *args, **kwargs) for o in self.matrix.ravel()]
         return Matrix(np.array(emat).reshape(s))
 
     def series_expand(self, param: Symbol, about, order: int):
-        """Expand the matrix expression as a truncated power series in a scalar
-        parameter.
+        """Expand the matrix as a truncated power series in a scalar parameter.
 
-        Args:
-            param: Expansion parameter.
-            about (.Scalar): Point about which to expand.
-            order: Maximum order of expansion >= 0
+        Every element of the matrix must have a `series_expand` method, see
+        {meth}`.QuantumExpression.series_expand`.
 
-        Returns:
-            tuple of length (order+1), where the entries are the expansion
-            coefficients.
+        Arguments:
+
+        - `param`: Expansion parameter.
+        - `about`: Point about which to expand, as a scalar.
+        - `order`: Maximum order of the expansion (non-negative).
+
+        Returns a tuple of length `order + 1`, where the entries are the
+        expansion coefficients, each of them a {class}`.Matrix`.
         """
         s = self.shape
         emats = zip(
@@ -319,20 +355,24 @@ class Matrix:
     def expand(self):
         """Expand each matrix element distributively.
 
-        Returns:
-            Matrix: Expanded matrix.
+        Returns a new {class}`.Matrix` with the expanded elements.
         """
         return self.element_wise(
             lambda o: o.expand() if isinstance(o, QuantumExpression) else o
         )
 
     def substitute(self, var_map):
-        """Perform a substitution in all element of the matrix.
+        """Perform a substitution in all elements of the matrix.
 
-        Equivalent to applying :func:`.substitute` element-wise.
+        This is equivalent to applying {func}`.substitute` element-wise.
 
-        Returns:
-            Matrix: Matrix with substitutions
+        Arguments:
+
+        - `var_map`: Dictionary with entries of the form `{expr:
+          substitution}`. If the matrix itself is a key in `var_map`, the
+          corresponding value is returned.
+
+        Returns a new {class}`.Matrix` with the substitutions applied.
         """
         if self in var_map:
             return var_map[self]
@@ -341,7 +381,7 @@ class Matrix:
 
     @property
     def free_symbols(self):
-        """Free symbols, across all elements."""
+        """Set of free symbols, across all elements."""
         ret = set()
         for o in self.matrix.ravel():
             try:
@@ -354,8 +394,8 @@ class Matrix:
     def space(self):
         """Combined Hilbert space of all matrix elements.
 
-        If none of the elements have an associated hilbert space,
-        :obj:`.TrivialSpace`.
+        This is {obj}`.TrivialSpace` if none of the elements have an associated
+        Hilbert space.
         """
         arg_spaces = [
             o.space for o in self.matrix.ravel() if hasattr(o, 'space')
@@ -366,7 +406,11 @@ class Matrix:
             return ProductSpace.create(*arg_spaces)
 
     def simplify_scalar(self, func=sympy.simplify):
-        """Simplify all scalar expressions appearing in the Matrix."""
+        """Simplify all scalar expressions appearing in the matrix.
+
+        Returns a new {class}`.Matrix` in which `func` has been applied to all
+        SymPy elements and to all scalar coefficients of quantum expressions.
+        """
 
         def element_simplify(v):
             if isinstance(v, sympy.Basic):
@@ -385,12 +429,12 @@ class Matrix:
 
 
 def hstackm(matrices):
-    """Generalizes `numpy.hstack` to :class:`.Matrix` objects."""
+    """Generalize {func}`numpy.hstack` to {class}`.Matrix` objects."""
     return Matrix(np.hstack(tuple(m.matrix for m in matrices)))
 
 
 def vstackm(matrices):
-    """Generalizes `numpy.vstack` to :class:`.Matrix` objects."""
+    """Generalize {func}`numpy.vstack` to {class}`.Matrix` objects."""
     arr = np.vstack(tuple(m.matrix for m in matrices))
     #    print(tuple(m.matrix.dtype for m in matrices))
     #    print(arr.dtype)
@@ -398,43 +442,45 @@ def vstackm(matrices):
 
 
 def diagm(v, k=0):
-    """Generalizes the diagonal matrix creation capabilities of `numpy.diag` to
-    :class:`.Matrix` objects."""
+    """Generalize the diagonal matrix creation capabilities of
+    {func}`numpy.diag` to {class}`.Matrix` objects.
+
+    Arguments:
+
+    - `v`: The sequence of elements on the diagonal.
+    - `k`: The index of the diagonal, with 0 for the main diagonal, a positive
+      integer for a diagonal above it, or a negative integer for a diagonal
+      below it.
+    """
     return Matrix(np.diag(v, k))
 
 
 def block_matrix(A, B, C, D):
-    r"""Generate the operator matrix with quadrants
+    r"""Generate the block matrix with the given quadrants.
 
-    .. math::
+    The result is the matrix
 
-       \begin{pmatrix} A B \\ C D \end{pmatrix}
+    $$
+    \begin{pmatrix} A & B \\ C & D \end{pmatrix}
+    $$
 
-    Args:
-        A (Matrix): Matrix of shape ``(n, m)``
-        B (Matrix): Matrix of shape ``(n, k)``
-        C (Matrix): Matrix of shape ``(l, m)``
-        D (Matrix): Matrix of shape ``(l, k)``
+    Arguments:
 
-    Returns:
-        Matrix: The combined block matrix ``[[A, B], [C, D]]``.
+    - `A`: {class}`.Matrix` of shape `(n, m)`.
+    - `B`: {class}`.Matrix` of shape `(n, k)`.
+    - `C`: {class}`.Matrix` of shape `(l, m)`.
+    - `D`: {class}`.Matrix` of shape `(l, k)`.
+
+    Returns the combined {class}`.Matrix` of shape `(n + l, m + k)`.
     """
     return vstackm((hstackm((A, B)), hstackm((C, D))))
 
 
 def identity_matrix(N):
-    """Generate the N-dimensional identity matrix.
-
-    Args:
-        N (int): Dimension
-
-    Returns:
-        Matrix: Identity matrix in N dimensions
-
-    """
+    """Generate the `N`-dimensional identity {class}`.Matrix`."""
     return diagm(np.ones(N, dtype=int))
 
 
 def zerosm(shape, *args, **kwargs):
-    """Generalizes ``numpy.zeros`` to :class:`.Matrix` objects."""
+    """Generalize {func}`numpy.zeros` to {class}`.Matrix` objects."""
     return Matrix(np.zeros(shape, *args, **kwargs))

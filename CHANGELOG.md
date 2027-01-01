@@ -1,0 +1,32 @@
+# Changelog
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+* Added: support for Python 3.11 through 3.15
+* Removed: support for Python 3.10 and older
+* Removed: the `__git_version__` attribute
+* Changed: the minimum supported version of SymPy is now 1.13, and the conversion to QuTiP requires QuTiP 5
+* Changed: `watermark` is no longer a dependency
+* Changed: a floating point division of scalars, e.g. `One / 2`, no longer compares equal to the corresponding SymPy rational number, following SymPy 1.13
+* Changed: `init_algebra` is included in `__all__`
+* Fixed: conversion of `Displace`, `Squeeze`, `Phase`, superoperators, and of the adjoint of an `OperatorSymbol` to QuTiP
+* Fixed: comparing a SymPy object to a QAlgebra expression with `==` no longer raises a `SympifyError`
+* Fixed: `One - expr` returned `1 + expr`, and `complex(One)` returned `1j`
+* Fixed: the adjoint of a scalar times a superoperator returned `None`
+* Fixed: expanding the adjoint of a sum, and the imaginary part of a `Matrix` whose entries define only a `conjugate` method
+* Fixed: `tex` always raised a `TypeError`, as did `ascii` and `unicode` if called before `init_printing`
+* Fixed: Unicode output is the default again in terminals that support it
+* Fixed: the Unicode symbol for `Theta` was a capital tau
+
+## [v0.2.0] - 2020-12-30
+
+* Initial alpha release
+
+## v0.1.0 - 2018-12-06
+
+* Placeholder release
+
+[Unreleased]: https://github.com/QAlgebra/qalgebra/compare/v0.2.0..HEAD
+[v0.2.0]: https://github.com/QAlgebra/qalgebra/releases/tag/v0.2.0

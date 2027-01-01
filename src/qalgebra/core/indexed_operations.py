@@ -1,4 +1,4 @@
-"""Base classes for indexed operations (sums and products)"""
+"""Base classes for indexed operations (sums and products)."""
 
 from abc import ABCMeta
 
@@ -12,12 +12,24 @@ from ..utils.indices import (
 from .abstract_algebra import Expression, Operation
 from .exceptions import InfiniteSumError
 
-
 __all__ = ["IndexedSum"]
 
 
 class IndexedSum(Operation, metaclass=ABCMeta):
-    """Base class for indexed sums."""
+    """Base class for indexed sums.
+
+    Arguments:
+
+    - `term`: The expression to sum over, generally depending on the index
+      symbols of `ranges`.
+    - `ranges`: Tuple of index ranges over which the sum runs, e.g.
+      {class}`.IndexOverRange` instances. Each range must have a distinct index
+      symbol. A single index range is converted to a single-element tuple.
+
+    Attributes:
+
+    - `ranges`: The tuple of index ranges.
+    """
 
     _expanded_cls = None  # must be set by subclasses
     _expand_limit = 1000
@@ -26,11 +38,10 @@ class IndexedSum(Operation, metaclass=ABCMeta):
     def create(cls, term, *, ranges):
         """Instantiate the indexed sum while applying simplification rules.
 
-        The `ranges` parameter *should* be a tuple, but for convenience, we
-        also accept a single :class:`.IndexRangeBase` object, which will be
-        converted to a single-element tuple. Note that when applying rules for
-        the creation of an :class:`IndexedSum` object, `ranges` can be assumed
-        to be a tuple.
+        The `ranges` parameter *should* be a tuple, but for convenience, a
+        single index range object is also accepted, and converted to a
+        single-element tuple. Note that when applying rules for the creation of
+        an {class}`.IndexedSum` object, `ranges` can be assumed to be a tuple.
         """
         # Note that `ranges` *must* be a keyword argument to match the
         # requirement that the positional arguments of an Operation are the
@@ -68,12 +79,12 @@ class IndexedSum(Operation, metaclass=ABCMeta):
 
     @property
     def operands(self):
-        """Alias for :attr:`args`."""
+        """Alias for {attr}`.IndexedSum.args`."""
         return (self._term,)
 
     @property
     def args(self):
-        """Single-element tuple containing :attr:`term`."""
+        """Single-element tuple containing {attr}`.IndexedSum.term`."""
         return tuple([self._term])
 
     @property
@@ -85,21 +96,23 @@ class IndexedSum(Operation, metaclass=ABCMeta):
     def variables(self):
         """List of the dummy (index) variable symbols.
 
-        See also :attr:`bound_symbols` for a set of the same symbols
+        See also {attr}`.IndexedSum.bound_symbols` for a set of the same
+        symbols.
         """
         return [r.index_symbol for r in self.ranges]
 
     @property
     def bound_symbols(self):
-        """Set of bound variables, i.e. the index variable symbols.
+        """Set of bound variables, i.e., the index variable symbols.
 
-        See also :attr:`variables` for an ordered list of the same symbols
+        See also {attr}`.IndexedSum.variables` for an ordered list of the same
+        symbols.
         """
         return set(self.variables)
 
     @property
     def free_symbols(self):
-        """Set of all free symbols."""
+        """Set of all free symbols, excluding the index symbols of the sum."""
         return set(
             [
                 sym
@@ -112,9 +125,9 @@ class IndexedSum(Operation, metaclass=ABCMeta):
     def terms(self):
         """Iterator over the terms of the sum.
 
-        Yield from the (possibly) infinite list of terms of the indexed sum, if
-        the sum was written out explicitly. Each yielded term in an instance of
-        :class:`.Expression`
+        Yield from the (possibly infinite) list of terms of the indexed sum, as
+        if the sum was written out explicitly. Each yielded term is an instance
+        of {class}`.Expression`.
         """
         from qalgebra.core.scalar_algebra import ScalarValue
 
@@ -142,27 +155,35 @@ class IndexedSum(Operation, metaclass=ABCMeta):
         recursive=True,
         indices=None,
         max_terms=None,
-        **kwargs
+        **kwargs,
     ):
         """Write out the indexed sum explicitly.
 
-        If `classes` is None or :class:`IndexedSum` is in `classes`,
-        (partially) write out the indexed sum in to an explicit sum of terms.
-        If `recursive` is True, write out each of the new sum's summands by
-        calling its :meth:`doit` method.
+        If `classes` is None or {class}`.IndexedSum` is in `classes`,
+        (partially) write out the indexed sum into an explicit sum of terms. If
+        `recursive` is True, write out each of the new sum's summands by
+        calling its `doit` method.
 
-        Args:
-            classes (None or list): see :meth:`.Expression.doit`
-            recursive (bool): see :meth:`.Expression.doit`
-            indices (list): List of :class:`.IdxSym` indices for which the sum
-                should be expanded. If `indices` is a subset of the indices
-                over which the sum runs, it will be partially expanded. If not
-                given, expand the sum completely
-            max_terms (int): Number of terms after which to truncate the sum.
-                This is particularly useful for infinite sums. If not given,
-                expand all terms of the sum. Cannot be combined with `indices`
-            kwargs: keyword arguments for recursive calls to
-                :meth:`doit`. See :meth:`.Expression.doit`
+        Arguments:
+
+        - `classes`: See {meth}`.Expression.doit`.
+        - `recursive`: See {meth}`.Expression.doit`.
+        - `indices`: List of {class}`.IdxSym` indices for which the sum should
+          be expanded. If `indices` is a subset of the indices over which the
+          sum runs, the sum will be partially expanded. If not given, expand
+          the sum completely.
+        - `max_terms`: Number of terms after which to truncate the sum. This is
+          particularly useful for infinite sums. If not given, expand all terms
+          of the sum. Cannot be combined with `indices`.
+        - `kwargs`: Keyword arguments for recursive calls to `doit`, see
+          {meth}`.Expression.doit`.
+
+        Raises:
+
+        - {exc}`.InfiniteSumError`: if the sum has infinitely many terms, or
+          too many terms to write out.
+        - {exc}`ValueError`: if both `indices` and `max_terms` are given, or if
+          `max_terms` is too large.
         """
         return super().doit(
             classes, recursive, indices=indices, max_terms=max_terms, **kwargs
@@ -244,9 +265,10 @@ class IndexedSum(Operation, metaclass=ABCMeta):
         """Return a copy with modified indices to ensure disjunct indices with
         `others`.
 
-        Each element in `others` may be an index symbol (:class:`.IdxSym`),
-        a index-range object (:class:`.IndexRangeBase`) or list of index-range
-        objects, or an indexed operation (something with a ``ranges`` attribute)
+        Each element in `others` may be an index symbol ({class}`.IdxSym`), an
+        index range object (e.g. {class}`.IndexOverRange`) or a list of index
+        range objects, or an indexed operation (something with a `ranges`
+        attribute).
 
         Each index symbol is primed until it does not match any index symbol in
         `others`.

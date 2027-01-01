@@ -203,7 +203,7 @@ def test_coherent_state():
             BasisKet(0, hs=LocalSpace(0)),
             ScalarTimesKet(alpha, BasisKet(1, hs=LocalSpace(0))),
             ScalarTimesKet(
-                alpha ** 2 / sympy.sqrt(2), BasisKet(2, hs=LocalSpace(0))
+                alpha**2 / sympy.sqrt(2), BasisKet(2, hs=LocalSpace(0))
             ),
         )
     )

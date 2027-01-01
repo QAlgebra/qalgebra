@@ -1,10 +1,10 @@
-"""ASCII Printer"""
+"""ASCII printer."""
+
 from ..core.exceptions import BasisNotSetError
 from ..utils.singleton import Singleton
 from ._precedence import PRECEDENCE, precedence
 from .base import QalgebraBasePrinter
 from .sympy import SympyStrPrinter
-
 
 __all__ = []
 __private__ = ['QalgebraAsciiPrinter', 'QalgebraAsciiDefaultPrinter']
@@ -13,13 +13,13 @@ __private__ = ['QalgebraAsciiPrinter', 'QalgebraAsciiDefaultPrinter']
 class QalgebraAsciiPrinter(QalgebraBasePrinter):
     r"""Printer for a string (ASCII) representation.
 
-    Attributes:
-        _parenth_left (str): String to use for a left parenthesis
-            (e.g. '\left(' in LaTeX).
-        _parenth_left (str): String to use for a right parenthesis
-        _dagger_sym (str): Symbol that indicates the complex conjugate of an
-            operator.
-        _tensor_sym (str): Symbol to use for tensor products.
+    Subclasses may customize the following class attributes:
+
+    - `_parenth_left`: String to use for a left parenthesis (e.g., `\left(` in
+      LaTeX)
+    - `_parenth_right`: String to use for a right parenthesis
+    - `_dagger_sym`: Symbol that indicates the complex conjugate of an operator
+    - `_tensor_sym`: Symbol to use for tensor products
     """
 
     sympy_printer_cls = SympyStrPrinter
@@ -52,9 +52,10 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
             return " %s " % self._product_sym
 
     def _split_identifier(self, identifier):
-        """Split the given identifier at the first underscore into (rendered)
-        name and subscript. Both `name` and `subscript` are rendered as
-        strings"""
+        """Split the given identifier at the first underscore.
+
+        Returns the name and the subscript, both rendered as strings.
+        """
         try:
             name, subscript = identifier.split("_", 1)
         except (TypeError, ValueError, AttributeError):
@@ -63,23 +64,26 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
         return self._render_str(name), self._render_str(subscript)
 
     def _split_op(self, identifier, hs_label=None, dagger=False, args=None):
-        """Return `name`, total `subscript`, total `superscript` and
-        `arguments` str. All of the returned strings are fully rendered.
+        """Split an operator into its rendered components.
 
-        Args:
-            identifier (str or SymbolicLabelBase): A (non-rendered/ascii)
-                identifier that may include a subscript. The output `name` will
-                be the `identifier` without any subscript
-            hs_label (str): The rendered label for the Hilbert space of the
-                operator, or None. Returned unchanged.
-            dagger (bool): Flag to indicate whether the operator is daggered.
-                If True, :attr:`dagger_sym` will be included in the
-                `superscript` (or  `subscript`, depending on the settings)
-            args (list or None): List of arguments (expressions). Each element
-                will be rendered with :meth:`doprint`. The total list of args
-                will then be joined with commas, enclosed
-                with :attr:`_parenth_left` and :attr:`parenth_right`, and
-                returnd as the `arguments` string
+        Returns a tuple of the `name`, the total `subscript`, the total
+        `superscript`, and the `arguments`. All of the returned strings are
+        fully rendered.
+
+        Arguments:
+
+        - `identifier`: A (non-rendered/ASCII) identifier that may include a
+          subscript, as a string or `SymbolicLabelBase`. The output `name` will
+          be the `identifier` without any subscript.
+        - `hs_label`: The rendered label for the Hilbert space of the operator,
+          or None. It will be included in the `superscript` (or `subscript`,
+          depending on the settings).
+        - `dagger`: Flag to indicate whether the operator is daggered. If True,
+          `_dagger_sym` will be included in the `superscript`.
+        - `args`: List of arguments (expressions), or None. Each element will
+          be rendered with `doprint`. The total list of args will then be
+          joined with commas, enclosed with `_parenth_left` and
+          `_parenth_right`, and returned as the `arguments` string.
         """
         if self._isinstance(identifier, 'SymbolicLabelBase'):
             identifier = QalgebraAsciiDefaultPrinter()._print_SCALAR_TYPES(
@@ -111,7 +115,7 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
         return len(label) == 1
 
     def _render_hs_label(self, hs):
-        """Return the label of the given Hilbert space as a string"""
+        """Return the label of the given Hilbert space as a string."""
         if isinstance(hs.__class__, Singleton):
             return self._render_str(hs.label)
         else:
@@ -126,8 +130,10 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
             return self._render_str(label)
 
     def _braket_fmt(self, expr_type):
-        """Return a format string for printing an `expr_type`
-        ket/bra/ketbra/braket"""
+        """Return a format string for printing a ket/bra/ketbra/braket.
+
+        The `expr_type` is one of `'bra'`, `'ket'`, `'ketbra'`, or `'braket'`.
+        """
         mapping = {
             'bra': {
                 True: '<{label}|^({space})',
@@ -158,17 +164,18 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
     def _render_op(
         self, identifier, hs=None, dagger=False, args=None, superop=False
     ):
-        """Render an operator
+        """Render an operator.
 
-        Args:
-            identifier (str or SymbolicLabelBase): The identifier (name/symbol)
-                of the operator. May include a subscript, denoted by '_'.
-            hs (qalgebra.hilbert_space_algebra.HilbertSpace): The Hilbert
-                space in which the operator is defined
-            dagger (bool): Whether the operator should be daggered
-            args (list): A list of expressions that will be rendered with
-                :meth:`doprint`, joined with commas, enclosed in parenthesis
-            superop (bool): Whether the operator is a super-operator
+        Arguments:
+
+        - `identifier`: The identifier (name/symbol) of the operator, as a
+          string or `SymbolicLabelBase`. May include a subscript, denoted by
+          `_`.
+        - `hs`: The {class}`.HilbertSpace` in which the operator is defined
+        - `dagger`: Whether the operator should be daggered
+        - `args`: A list of expressions that will be rendered with `doprint`,
+          joined with commas, and enclosed in parentheses
+        - `superop`: Whether the operator is a super-operator
         """
         hs_label = None
         if hs is not None and self._settings['show_hs_label']:
@@ -186,10 +193,12 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
         return res
 
     def parenthesize(self, expr, level, *args, strict=False, **kwargs):
-        """Render `expr` and wrap the result in parentheses if the precedence
-        of `expr` is below the given `level` (or at the given `level` if
-        `strict` is True. Extra `args` and `kwargs` are passed to the internal
-        `doit` renderer"""
+        """Render `expr`, wrapped in parentheses if necessary.
+
+        The result is wrapped in parentheses if the precedence of `expr` is
+        below the given `level` (or at the given `level` if `strict` is True).
+        Extra `args` and `kwargs` are passed to `doprint`.
+        """
         needs_parenths = (precedence(expr) < level) or (
             strict and precedence(expr) == level
         )
@@ -813,9 +822,11 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
 
 
 class QalgebraAsciiDefaultPrinter(QalgebraAsciiPrinter):
-    """Printer for an ASCII representation that accepts no settings. This can
-    be used internally when a well-defined, static representation is needed
-    (e.g. as a sort key)"""
+    """Printer for an ASCII representation that accepts no settings.
+
+    This can be used internally when a well-defined, static representation is
+    needed (e.g., as a sort key).
+    """
 
     _default_settings = {}
 

@@ -1,7 +1,9 @@
 """Definitions for an algebra on spin (angular momentum) Hilbert spaces, both
-for integer and half-integer spin"""
+for integer and half-integer spin.
+"""
+
 from abc import ABCMeta
-from collections.__init__ import OrderedDict
+from collections import OrderedDict
 
 import sympy
 from sympy import sqrt, sympify
@@ -10,7 +12,6 @@ from ..core.hilbert_space_algebra import LocalSpace
 from ..core.operator_algebra import LocalOperator, PseudoInverse
 from ..core.state_algebra import BasisKet
 from ..utils.indices import SpinIndex
-
 
 __all__ = [
     'SpinSpace',
@@ -27,52 +28,79 @@ class SpinSpace(LocalSpace):
     """A Hilbert space for an integer or half-integer spin system.
 
     For a given spin $N$, the resulting Hilbert space has dimension $2 N + 1$
-    with levels labeled from $-N$ to $+N$ (as strings)
+    with levels labeled from $-N$ to $+N$ (as strings).
 
-    For an integer spin::
+    For an integer spin:
 
-        >>> hs = SpinSpace(label=0, spin=1)
-        >>> hs.dimension
-        3
-        >>> hs.basis_labels
-        ('-1', '0', '+1')
+    ```python
+    >>> hs = SpinSpace(label=0, spin=1)
+    >>> hs.dimension
+    3
+    >>> hs.basis_labels
+    ('-1', '0', '+1')
 
-    For a half-integer  spin::
+    ```
 
-        >>> hs = SpinSpace(label=0, spin=sympy.Rational(3, 2))
-        >>> hs.spin
-        3/2
-        >>> hs.dimension
-        4
-        >>> hs.basis_labels
-        ('-3/2', '-1/2', '+1/2', '+3/2')
+    For a half-integer spin:
 
-    For convenience, you may also give `spin` as a tuple or a string::
+    ```python
+    >>> hs = SpinSpace(label=0, spin=sympy.Rational(3, 2))
+    >>> hs.spin
+    3/2
+    >>> hs.dimension
+    4
+    >>> hs.basis_labels
+    ('-3/2', '-1/2', '+1/2', '+3/2')
 
-        >>> hs = SpinSpace(label=0, spin=(3, 2))
-        >>> assert hs == SpinSpace(label=0, spin=sympy.Rational(3, 2))
-        >>> hs = SpinSpace(label=0, spin='3/2')
-        >>> assert hs == SpinSpace(label=0, spin=(3, 2))
+    ```
 
-    You may use custom labels, e.g.::
+    For convenience, you may also give `spin` as a tuple or a string:
 
-        >>> hs = SpinSpace(label='s', spin='1/2', basis=('-', '+'))
-        >>> hs.basis_labels
-        ('-', '+')
+    ```python
+    >>> hs = SpinSpace(label=0, spin=(3, 2))
+    >>> assert hs == SpinSpace(label=0, spin=sympy.Rational(3, 2))
+    >>> hs = SpinSpace(label=0, spin='3/2')
+    >>> assert hs == SpinSpace(label=0, spin=(3, 2))
 
-    The labels "up" and "down" are recognized and printed as the appropritate
-    arrow symbols::
+    ```
 
-        >>> hs = SpinSpace(label='s', spin='1/2', basis=('down', 'up'))
-        >>> unicode(BasisKet('up', hs=hs))
-        '|↑⟩⁽ˢ⁾'
-        >>> unicode(BasisKet('down', hs=hs))
-        '|↓⟩⁽ˢ⁾'
+    You may use custom labels, e.g.:
+
+    ```python
+    >>> hs = SpinSpace(label='s', spin='1/2', basis=('-', '+'))
+    >>> hs.basis_labels
+    ('-', '+')
+
+    ```
+
+    The labels "up" and "down" are recognized and printed as the appropriate
+    arrow symbols:
+
+    ```python
+    >>> hs = SpinSpace(label='s', spin='1/2', basis=('down', 'up'))
+    >>> unicode(BasisKet('up', hs=hs))
+    '|↑⟩⁽ˢ⁾'
+    >>> unicode(BasisKet('down', hs=hs))
+    '|↓⟩⁽ˢ⁾'
+
+    ```
+
+    Arguments:
+
+    - `label`: The label (subscript) of the Hilbert space, as a `str`, `int`,
+      or {class}`.StrLabel`.
+    - `spin`: The spin quantum number, as a number, a string, or a tuple of
+      numerator and denominator.
+    - `basis`: A tuple of labels for the basis states, ordered from the lowest
+      to the highest level. If None, the labels are the spin quantum numbers.
+    - `local_identifiers`: See {class}`.LocalSpace`.
+    - `order_index`: See {class}`.LocalSpace`.
 
     Raises:
 
-        ValueError: if `spin` is not an integer or half-integer greater than
-            zero
+    - {exc}`ValueError`: if `spin` is not an integer or half-integer greater
+      than zero, or if `basis` is `('up', 'down')` or `('+', '-')`, which is
+      the wrong order.
     """
 
     _basis_label_types = (str, SpinIndex)  # acceptable types for labels
@@ -84,7 +112,7 @@ class SpinSpace(LocalSpace):
         spin,
         basis=None,
         local_identifiers=None,
-        order_index=None
+        order_index=None,
     ):
         if isinstance(spin, tuple):
             spin = sympy.sympify(spin[0]) / spin[1]
@@ -141,33 +169,31 @@ class SpinSpace(LocalSpace):
             del self._minimal_kwargs['order_index']
 
     def next_basis_label_or_index(self, label_or_index, n=1):
-        """Given the label or index of a basis state, return the label
-        the next basis state.
+        """Return the label of the basis state that follows the given one.
 
-        More generally, if `n` is given, return the `n`'th next basis state
-        label/index; `n` may also be negative to obtain previous basis state
-        labels. Returns a :class:`str` label if `label_or_index` is a
-        :class:`str` or :class:`int`, or a :class:`.SpinIndex` if
-        `label_or_index` is a :class:`.SpinIndex`.
+        More generally, if `n` is given, return the label of the `n`'th next
+        basis state; `n` may also be negative to obtain the labels of previous
+        basis states. Returns a `str` label if `label_or_index` is a `str` or
+        `int`, or a {class}`.SpinIndex` if `label_or_index` is a
+        {class}`.SpinIndex`.
 
-        Args:
-            label_or_index (int or str or SpinIndex): If `int`, the
-                zero-based index of a basis state; if `str`, the label of a
-                basis state
-            n (int): The increment
+        Arguments:
+
+        - `label_or_index`: If `int`, the zero-based index of a basis state; if
+          `str`, the label of a basis state; if {class}`.SpinIndex`, a symbolic
+          label.
+        - `n`: The increment (`int`).
 
         Raises:
-            IndexError: If going beyond the last or first basis state
-            ValueError: If `label` is not a label for any basis state in the
-                Hilbert space
-            .BasisNotSetError: If the Hilbert space has no defined basis
-            TypeError: if `label_or_index` is neither a :class:`str` nor an
-                :class:`int`, nor a :class:`.SpinIndex`
 
-        Note:
-            This differs from its super-method only by never returning an
-            integer index (which is not accepted when instantiating a
-            :class:`.BasisKet` for a :class:`.SpinSpace`)
+        - {exc}`IndexError`: if going beyond the last or first basis state.
+          This is not checked for a {class}`.SpinIndex`.
+        - {exc}`ValueError`: if `label_or_index` is a `str` that is not the
+          label of any basis state in the Hilbert space.
+
+        Unlike {meth}`.LocalSpace.next_basis_label_or_index`, this method never
+        returns an integer index, which would not be accepted when
+        instantiating a {class}`.BasisKet` for a {class}`.SpinSpace`.
         """
         if isinstance(label_or_index, int):
             new_index = label_or_index + n
@@ -193,9 +219,9 @@ class SpinSpace(LocalSpace):
 
     @property
     def spin(self) -> sympy.Rational:
-        """The spin-number associated with the :class:`.SpinSpace`
+        """The spin quantum number associated with the {class}`.SpinSpace`.
 
-        This can be a SymPy integer or a half-integer.
+        This is a SymPy integer or half-integer.
         """
         return self._spin
 
@@ -203,42 +229,63 @@ class SpinSpace(LocalSpace):
     def multiplicity(self) -> int:
         """The multiplicity of the Hilbert space, $2 S + 1$.
 
-        This is equivalent to the dimension::
+        This is equivalent to the dimension:
 
-            >>> hs = SpinSpace('s', spin=sympy.Rational(3, 2))
-            >>> hs.multiplicity == 4 == hs.dimension
-            True
+        ```python
+        >>> hs = SpinSpace('s', spin=sympy.Rational(3, 2))
+        >>> hs.multiplicity == 4 == hs.dimension
+        True
+
+        ```
         """
         return int(2 * self._spin) + 1
 
 
 def SpinBasisKet(*numer_denom, hs):
-    """Constructor for a :class:`.BasisKet` for a :class:`.SpinSpace`.
+    """Constructor for a {class}`.BasisKet` for a {class}`.SpinSpace`.
 
-    For a half-integer spin system::
+    For a half-integer spin system:
 
-        >>> hs = SpinSpace('s', spin=(3, 2))
-        >>> assert SpinBasisKet(1, 2, hs=hs) == BasisKet("+1/2", hs=hs)
+    ```python
+    >>> hs = SpinSpace('s', spin=(3, 2))
+    >>> assert SpinBasisKet(1, 2, hs=hs) == BasisKet("+1/2", hs=hs)
 
-    For an integer spin system::
+    ```
 
-        >>> hs = SpinSpace('s', spin=1)
-        >>> assert SpinBasisKet(1, hs=hs) == BasisKet("+1", hs=hs)
+    For an integer spin system:
 
-    Note that ``BasisKet(1, hs=hs)`` with an integer index (which would
-    hypothetically refer to ``BasisKet("0", hs=hs)`` is not allowed for spin
-    systems::
+    ```python
+    >>> hs = SpinSpace('s', spin=1)
+    >>> assert SpinBasisKet(1, hs=hs) == BasisKet("+1", hs=hs)
 
-        >>> BasisKet(1, hs=hs)
-        Traceback (most recent call last):
-            ...
-        TypeError: label_or_index must be an instance of one of str, SpinIndex; not int
+    ```
+
+    Note that `BasisKet(1, hs=hs)` with an integer index (which would
+    hypothetically refer to `BasisKet("0", hs=hs)`) is not allowed for spin
+    systems:
+
+    ```python
+    >>> BasisKet(1, hs=hs)
+    Traceback (most recent call last):
+        ...
+    TypeError: label_or_index must be an instance of one of str, SpinIndex; not int
+
+    ```
+
+    Arguments:
+
+    - `numer_denom`: For an integer spin, the quantum number of the basis state
+      as a single positional argument. For a half-integer spin, the numerator
+      and the denominator of the quantum number as two positional arguments,
+      where the denominator must be 2.
+    - `hs`: The {class}`.SpinSpace` in which the basis state is defined.
 
     Raises:
-        TypeError: if `hs` is not a :class:`.SpinSpace` or the wrong number of
-            positional arguments is given
-        ValueError: if any of the positional arguments are out range for the
-            given `hs`
+
+    - {exc}`TypeError`: if `hs` is not a {class}`.SpinSpace`, or if the wrong
+      number of positional arguments is given.
+    - {exc}`ValueError`: if any of the positional arguments are out of range
+      for the given `hs`.
     """
     try:
         spin_numer, spin_denom = hs.spin.as_numer_denom()
@@ -290,7 +337,18 @@ def SpinBasisKet(*numer_denom, hs):
 
 
 class SpinOperator(LocalOperator, metaclass=ABCMeta):
-    """Base class for operators in a spin space"""
+    """Base class for operators in a spin space.
+
+    Arguments:
+
+    - `args`: The positional arguments of the operator, see
+      {class}`.LocalOperator`.
+    - `hs`: The {class}`.SpinSpace` on which the operator acts.
+
+    Raises:
+
+    - {exc}`TypeError`: if `hs` is not a {class}`.SpinSpace`.
+    """
 
     _hs_cls = SpinSpace
 
@@ -303,42 +361,55 @@ class SpinOperator(LocalOperator, metaclass=ABCMeta):
 
 
 class Jz(SpinOperator):
-    """Spin (angular momentum) operator in z-direction
+    r"""Spin (angular momentum) operator in the z-direction.
 
-    $\Op{J}_z$ is the $z$ component of a general spin operator acting
-    on a particular :class:`SpinSpace` `hs` of freedom with well defined spin
-    quantum number $s$.  It is Hermitian::
+    $\Op{J}_z$ is the $z$ component of a general spin operator acting on a
+    particular {class}`.SpinSpace` `hs` with well-defined spin quantum number
+    $s$. It is Hermitian:
 
-        >>> hs = SpinSpace(1, spin=(1, 2))
-        >>> print(ascii(Jz(hs=hs).adjoint()))
-        J_z^(1)
+    ```python
+    >>> hs = SpinSpace(1, spin=(1, 2))
+    >>> print(ascii(Jz(hs=hs).adjoint()))
+    J_z^(1)
 
-    :class:`Jz`, :class:`Jplus` and :class:`Jminus` satisfy the angular
-    momentum commutator algebra::
+    ```
 
-        >>> print(ascii((Jz(hs=hs) * Jplus(hs=hs) -
-        ...              Jplus(hs=hs)*Jz(hs=hs)).expand()))
-        J_+^(1)
+    {class}`.Jz`, {class}`.Jplus`, and {class}`.Jminus` satisfy the angular
+    momentum commutator algebra:
 
-        >>> print(ascii((Jz(hs=hs) * Jminus(hs=hs) -
-        ...              Jminus(hs=hs)*Jz(hs=hs)).expand()))
-        -J_-^(1)
+    ```python
+    >>> print(ascii((Jz(hs=hs) * Jplus(hs=hs) -
+    ...              Jplus(hs=hs)*Jz(hs=hs)).expand()))
+    J_+^(1)
 
-        >>> print(ascii((Jplus(hs=hs) * Jminus(hs=hs)
-        ...              - Jminus(hs=hs)*Jplus(hs=hs)).expand()))
-        2 * J_z^(1)
-        >>> Jplus(hs=hs).dag() == Jminus(hs=hs)
-        True
-        >>> Jminus(hs=hs).dag() == Jplus(hs=hs)
-        True
+    >>> print(ascii((Jz(hs=hs) * Jminus(hs=hs) -
+    ...              Jminus(hs=hs)*Jz(hs=hs)).expand()))
+    -J_-^(1)
 
-    Printers should represent this operator with the default identifier::
+    >>> print(ascii((Jplus(hs=hs) * Jminus(hs=hs)
+    ...              - Jminus(hs=hs)*Jplus(hs=hs)).expand()))
+    2 * J_z^(1)
+    >>> Jplus(hs=hs).dag() == Jminus(hs=hs)
+    True
+    >>> Jminus(hs=hs).dag() == Jplus(hs=hs)
+    True
 
-        >>> Jz._identifier
-        'J_z'
+    ```
 
-    A custom identifier may be define using `hs`'s `local_identifiers`
-    argument.
+    Printers should represent this operator with the default identifier:
+
+    ```python
+    >>> Jz._identifier
+    'J_z'
+
+    ```
+
+    A custom identifier may be defined using the `local_identifiers` argument
+    of `hs`.
+
+    Arguments:
+
+    - `hs`: The {class}`.SpinSpace` on which the operator acts.
     """
 
     _identifier = 'J_z'
@@ -354,27 +425,36 @@ class Jz(SpinOperator):
 
 
 class Jplus(SpinOperator):
-    """Raising operator of a spin space
+    r"""Raising operator of a spin space.
 
-    $\Op{J}_{+} = \Op{J}_x + i \op{J}_y$ is the raising ladder operator
-    of a general spin operator acting on a particular :class:`SpinSpace` `hs`
-    with well defined spin quantum number $s$.  It's adjoint is the
-    lowering operator::
+    $\Op{J}_{+} = \Op{J}_x + i \Op{J}_y$ is the raising ladder operator of a
+    general spin operator acting on a particular {class}`.SpinSpace` `hs` with
+    well-defined spin quantum number $s$. Its adjoint is the lowering operator:
 
-        >>> hs = SpinSpace(1, spin=(1, 2))
-        >>> print(ascii(Jplus(hs=hs).adjoint()))
-        J_-^(1)
+    ```python
+    >>> hs = SpinSpace(1, spin=(1, 2))
+    >>> print(ascii(Jplus(hs=hs).adjoint()))
+    J_-^(1)
 
-    :class:`Jz`, :class:`Jplus` and :class:`Jminus` satisfy that angular
-    momentum commutator algebra, see :class:`Jz`
+    ```
 
-    Printers should represent this operator with the default identifier::
+    {class}`.Jz`, {class}`.Jplus`, and {class}`.Jminus` satisfy the angular
+    momentum commutator algebra, see {class}`.Jz`.
 
-        >>> Jplus._identifier
-        'J_+'
+    Printers should represent this operator with the default identifier:
 
-    A custom identifier may be define using `hs`'s `local_identifiers`
-    argument.
+    ```python
+    >>> Jplus._identifier
+    'J_+'
+
+    ```
+
+    A custom identifier may be defined using the `local_identifiers` argument
+    of `hs`.
+
+    Arguments:
+
+    - `hs`: The {class}`.SpinSpace` on which the operator acts.
     """
 
     _identifier = 'J_+'
@@ -390,27 +470,36 @@ class Jplus(SpinOperator):
 
 
 class Jminus(SpinOperator):
-    """Lowering operator on a spin space
+    r"""Lowering operator of a spin space.
 
-    $\Op{J}_{-} = \Op{J}_x - i \op{J}_y$ is the lowering ladder operator of
-    a general spin operator acting on a particular :class:`SpinSpace` `hs`
-    with well defined spin quantum number $s$.  It's adjoint is the raising
-    operator::
+    $\Op{J}_{-} = \Op{J}_x - i \Op{J}_y$ is the lowering ladder operator of a
+    general spin operator acting on a particular {class}`.SpinSpace` `hs` with
+    well-defined spin quantum number $s$. Its adjoint is the raising operator:
 
-        >>> hs = SpinSpace(1, spin=(1, 2))
-        >>> print(ascii(Jminus(hs=hs).adjoint()))
-        J_+^(1)
+    ```python
+    >>> hs = SpinSpace(1, spin=(1, 2))
+    >>> print(ascii(Jminus(hs=hs).adjoint()))
+    J_+^(1)
 
-    :class:`Jz`, :class:`Jplus` and :class:`Jminus` satisfy that angular
-    momentum commutator algebra, see :class:`Jz`.
+    ```
 
-    Printers should represent this operator with the default identifier::
+    {class}`.Jz`, {class}`.Jplus`, and {class}`.Jminus` satisfy the angular
+    momentum commutator algebra, see {class}`.Jz`.
 
-        >>> Jminus._identifier
-        'J_-'
+    Printers should represent this operator with the default identifier:
 
-    A custom identifier may be define using `hs`'s `local_identifiers`
-    argument.
+    ```python
+    >>> Jminus._identifier
+    'J_-'
+
+    ```
+
+    A custom identifier may be defined using the `local_identifiers` argument
+    of `hs`.
+
+    Arguments:
+
+    - `hs`: The {class}`.SpinSpace` on which the operator acts.
     """
 
     _identifier = 'J_-'
@@ -426,25 +515,27 @@ class Jminus(SpinOperator):
 
 
 def Jpjmcoeff(ls, m, shift=False) -> sympy.Expr:
-    r"""Eigenvalue of the $\Op{J}_{+}$ (:class:`Jplus`) operator
+    r"""Coefficient for the application of $\Op{J}_{+}$ ({class}`.Jplus`) to a
+    basis state.
 
-    .. math::
+    Returns the prefactor in
 
-        \Op{J}_{+} \ket{s, m} = \sqrt{s (s+1) - m (m+1)} \ket{s, m}
+    $$
+    \Op{J}_{+} \ket{s, m} = \sqrt{s (s+1) - m (m+1)} \ket{s, m+1}
+    $$
 
-    where the multiplicity $s$ is implied by the size of the Hilbert space
-    `ls`: there are $2s+1$ eigenstates with $m = -s, -s+1, \dots, s$.
+    where the spin quantum number $s$ is implied by the size of the Hilbert
+    space `ls`: there are $2s+1$ eigenstates with $m = -s, -s+1, \dots, s$.
 
-    Args:
-        ls (LocalSpace): The Hilbert space in which the $\Op{J}_{+}$ operator
-            acts.
-        m (str or int): If str, the label of the basis state of `hs` to which
-            the operator is applied. If integer together with ``shift=True``,
-            the zero-based index of the basis state. Otherwise, directly the
-            quantum number $m$.
-        shift (bool): If True for a integer value of `m`, treat `m` as the
-            zero-based index of the basis state (i.e., shift `m` down by $s$ to
-            obtain the quantum number $m$)
+    Arguments:
+
+    - `ls`: The {class}`.SpinSpace` in which the $\Op{J}_{+}$ operator acts.
+    - `m`: If `str`, the label of the basis state of `ls` to which the operator
+      is applied. If `int` together with `shift=True`, the zero-based index of
+      the basis state. Otherwise, directly the quantum number $m$.
+    - `shift`: If True, for an integer value of `m`, treat `m` as the
+      zero-based index of the basis state (i.e., shift `m` down by $s$ to
+      obtain the quantum number $m$).
     """
     assert isinstance(ls, SpinSpace)
     n = ls.dimension
@@ -460,13 +551,15 @@ def Jpjmcoeff(ls, m, shift=False) -> sympy.Expr:
 
 
 def Jzjmcoeff(ls, m, shift) -> sympy.Expr:
-    r"""Eigenvalue of the $\Op{J}_z$ (:class:`Jz`) operator
+    r"""Eigenvalue of the $\Op{J}_z$ ({class}`.Jz`) operator for a basis state.
 
-    .. math::
+    Returns the prefactor in
 
-        \Op{J}_{z} \ket{s, m} = m \ket{s, m}
+    $$
+    \Op{J}_{z} \ket{s, m} = m \ket{s, m}
+    $$
 
-    See also :func:`Jpjmcoeff`.
+    See `Jpjmcoeff` for the arguments.
     """
     assert isinstance(ls, SpinSpace)
     n = ls.dimension
@@ -483,13 +576,16 @@ def Jzjmcoeff(ls, m, shift) -> sympy.Expr:
 
 
 def Jmjmcoeff(ls, m, shift) -> sympy.Expr:
-    r"""Eigenvalue of the $\Op{J}_{-}$ (:class:`Jminus`) operator
+    r"""Coefficient for the application of $\Op{J}_{-}$ ({class}`.Jminus`) to a
+    basis state.
 
-    .. math::
+    Returns the prefactor in
 
-        \Op{J}_{-} \ket{s, m} = \sqrt{s (s+1) - m (m-1)} \ket{s, m}
+    $$
+    \Op{J}_{-} \ket{s, m} = \sqrt{s (s+1) - m (m-1)} \ket{s, m-1}
+    $$
 
-    See also :func:`Jpjmcoeff`.
+    See `Jpjmcoeff` for the arguments.
     """
     assert isinstance(ls, SpinSpace)
     n = ls.dimension

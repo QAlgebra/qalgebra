@@ -1,7 +1,8 @@
-r"""This module implements the algebra of states in a Hilbert space
+"""Implementation of the algebra of states in a Hilbert space.
 
-For more details see :ref:`state_algebra`.
+For more details, see {ref}`state_algebra`.
 """
+
 import re
 from abc import ABCMeta
 from collections import OrderedDict
@@ -49,7 +50,6 @@ from .hilbert_space_algebra import FullSpace, TrivialSpace
 from .operator_algebra import Operator, OperatorPlus, PseudoInverse
 from .scalar_algebra import ScalarExpression, is_scalar
 
-
 __all__ = [
     'BasisKet',
     'Bra',
@@ -78,7 +78,7 @@ __private__ = []  # anything not in __all__ must be in __private__
 
 
 class State(QuantumExpression, metaclass=ABCMeta):
-    """Base class for states in a Hilbert space"""
+    """Base class for states in a Hilbert space."""
 
     def _adjoint(self):
         if self.isket:
@@ -88,7 +88,7 @@ class State(QuantumExpression, metaclass=ABCMeta):
 
     @property
     def isket(self):
-        """Whether the state represents a ket"""
+        """Whether the state represents a ket."""
         # We enforce that all sub-classes of Ket except Bra are normal
         # Hilbert space vectors. For example, KetPlus(Bra(...), Bra(...))
         # is disallowed, and is represented as Bra(KetPlus(.., ...)). Thus,
@@ -98,12 +98,12 @@ class State(QuantumExpression, metaclass=ABCMeta):
 
     @property
     def isbra(self):
-        """Wether the state represents a bra (adjoint ket)"""
+        """Whether the state represents a bra (adjoint ket)."""
         return isinstance(self, Bra)
 
     @property
     def bra(self):
-        """The bra associated with a ket"""
+        """The bra associated with a ket."""
         if self.isbra:
             return self
         else:
@@ -111,7 +111,7 @@ class State(QuantumExpression, metaclass=ABCMeta):
 
     @property
     def ket(self):
-        """The ket associated with a bra"""
+        """The ket associated with a bra."""
         if self.isket:
             return self
         else:
@@ -206,7 +206,7 @@ class State(QuantumExpression, metaclass=ABCMeta):
 class KetSymbol(QuantumSymbol, State):
     """Symbolic state.
 
-    See :class:`.QuantumSymbol`.
+    See {class}`.QuantumSymbol`.
     """
 
     _rx_label = re.compile(
@@ -215,10 +215,17 @@ class KetSymbol(QuantumSymbol, State):
 
 
 class LocalKet(State, metaclass=ABCMeta):
-    """A state on a :class:`.LocalSpace`.
+    """A state on a {class}`.LocalSpace`.
 
     This does not include operations, even if these operations only involve
-    states acting on the same local space
+    states acting on the same local space.
+
+    Arguments:
+
+    - `args`: The positional arguments of the state, as defined by the
+      subclass.
+    - `hs`: The {class}`.LocalSpace` of the state, or an `int` or `str` label
+      for an implicit Hilbert space.
     """
 
     def __init__(self, *args, hs):
@@ -237,7 +244,10 @@ class LocalKet(State, metaclass=ABCMeta):
 
 @singleton_object
 class ZeroKet(State, Expression, metaclass=Singleton):
-    """ZeroKet constant (singleton) object for the null-state."""
+    """`ZeroKet` constant (singleton) object for the null-state.
+
+    This is the neutral element of state addition.
+    """
 
     _order_index = 2
 
@@ -255,7 +265,8 @@ class ZeroKet(State, Expression, metaclass=Singleton):
 
 @singleton_object
 class TrivialKet(State, Expression, metaclass=Singleton):
-    """TrivialKet constant (singleton) object.
+    """`TrivialKet` constant (singleton) object.
+
     This is the neutral element under the state tensor-product.
     """
 
@@ -277,44 +288,51 @@ class TrivialKet(State, Expression, metaclass=Singleton):
 
 
 class BasisKet(LocalKet, KetSymbol):
-    """Local basis state, identified by index or label
+    """Local basis state, identified by index or label.
 
-    Basis kets are orthornormal, and the :meth:`next` and :meth:`prev` methods
-    can be used to move between basis states.
+    Basis kets are orthonormal, and the {meth}`.BasisKet.next` and
+    {meth}`.BasisKet.prev` methods can be used to move between basis states.
 
-    Args:
-        label_or_index: If `str`, the label of the basis state (must be an
-            element of `hs.basis_labels`). If `int`, the (zero-based)
-            index of the basis state. This works if `hs` has an unknown
-            dimension. For a symbolic index, `label_or_index` can be an
-            instance of an appropriate subclass of
-            :class:`.SymbolicLabelBase`
-        hs (LocalSpace): The Hilbert space in which the basis is defined
+    Arguments:
+
+    - `label_or_index`: If `str`, the label of the basis state (must be an
+      element of `hs.basis_labels`). If `int`, the (zero-based) index of the
+      basis state. This works if `hs` has an unknown dimension. For a symbolic
+      index, `label_or_index` can be an instance of an appropriate symbolic
+      label class, e.g. {class}`.FockIndex` or {class}`.SpinIndex`.
+    - `hs`: The {class}`.LocalSpace` in which the basis is defined, or an `int`
+      or `str` label for an implicit Hilbert space.
 
     Raises:
-        ValueError: if `label_or_index` is not in the Hilbert space
-        TypeError: if `label_or_index` is not of an appropriate type
-        .BasisNotSetError: if `label_or_index` is a `str` but no basis is
-            defined for `hs`
 
-    Note:
-        Basis states that are instantiated via a label or via an index are
-        equivalent::
+    - {exc}`ValueError`: if `label_or_index` is not in the Hilbert space.
+    - {exc}`TypeError`: if `label_or_index` is not of an appropriate type.
+    - {exc}`.BasisNotSetError`: if `label_or_index` is a `str` but no basis is
+      defined for `hs`.
 
-            >>> hs = LocalSpace('tls', basis=('g', 'e'))
-            >>> BasisKet('g', hs=hs) == BasisKet(0, hs=hs)
-            True
-            >>> print(ascii(BasisKet(0, hs=hs)))
-            |g>^(tls)
+    Basis states that are instantiated via a label or via an index are
+    equivalent:
 
-        When instantiating the :class:`BasisKet` via
-        :meth:`~.Expression.create`, an integer label outside the range of the
-        underlying Hilbert space results in a :class:`ZeroKet`::
+    ```python
+    >>> hs = LocalSpace('tls', basis=('g', 'e'))
+    >>> BasisKet('g', hs=hs) == BasisKet(0, hs=hs)
+    True
+    >>> print(ascii(BasisKet(0, hs=hs)))
+    |g>^(tls)
 
-            >>> BasisKet.create(-1, hs=0)
-            ZeroKet
-            >>> BasisKet.create(2, hs=LocalSpace('tls', dimension=2))
-            ZeroKet
+    ```
+
+    When instantiating the {class}`.BasisKet` via {meth}`~.Expression.create`,
+    an integer label outside the range of the underlying Hilbert space results
+    in a {obj}`.ZeroKet`:
+
+    ```python
+    >>> BasisKet.create(-1, hs=0)
+    ZeroKet
+    >>> BasisKet.create(2, hs=LocalSpace('tls', dimension=2))
+    ZeroKet
+
+    ```
     """
 
     simplifications = [basis_ket_zero_outside_hs]
@@ -337,50 +355,61 @@ class BasisKet(LocalKet, KetSymbol):
     def index(self):
         """The index of the state in the Hilbert space basis.
 
-        ::
+        ```python
+        >>> hs = LocalSpace('tls', basis=('g', 'e'))
+        >>> BasisKet('g', hs=hs).index
+        0
+        >>> BasisKet('e', hs=hs).index
+        1
+        >>> BasisKet(1, hs=hs).index
+        1
 
-            >>> hs = LocalSpace('tls', basis=('g', 'e'))
-            >>> BasisKet('g', hs=hs).index
-            0
-            >>> BasisKet('e', hs=hs).index
-            1
-            >>> BasisKet(1, hs=hs).index
-            1
+        ```
 
-        For a :class:`BasisKet` with an indexed label, this may return a sympy
-        expression::
+        For a {class}`.BasisKet` with an indexed label, this may return a SymPy
+        expression:
 
-            >>> hs = SpinSpace('s', spin='3/2')
-            >>> i = symbols('i', cls=IdxSym)
-            >>> lbl = SpinIndex(i/2, hs)
-            >>> ket = BasisKet(lbl, hs=hs)
-            >>> ket.index
-            i/2 + 3/2
+        ```python
+        >>> hs = SpinSpace('s', spin='3/2')
+        >>> i = symbols('i', cls=IdxSym)
+        >>> lbl = SpinIndex(i/2, hs)
+        >>> ket = BasisKet(lbl, hs=hs)
+        >>> ket.index
+        i/2 + 3/2
+
+        ```
         """
         return self._index
 
     def next(self, n=1):
         """Move up by `n` steps in the Hilbert space.
 
-        ::
+        ```python
+        >>> hs =  LocalSpace('tls', basis=('g', 'e'))
+        >>> ascii(BasisKet('g', hs=hs).next())
+        '|e>^(tls)'
+        >>> ascii(BasisKet(0, hs=hs).next())
+        '|e>^(tls)'
 
-            >>> hs =  LocalSpace('tls', basis=('g', 'e'))
-            >>> ascii(BasisKet('g', hs=hs).next())
-            '|e>^(tls)'
-            >>> ascii(BasisKet(0, hs=hs).next())
-            '|e>^(tls)'
+        ```
 
-        We can also go multiple steps::
+        We can also go multiple steps:
 
-            >>> hs =  LocalSpace('ten', dimension=10)
-            >>> ascii(BasisKet(0, hs=hs).next(2))
-            '|2>^(ten)'
+        ```python
+        >>> hs =  LocalSpace('ten', dimension=10)
+        >>> ascii(BasisKet(0, hs=hs).next(2))
+        '|2>^(ten)'
 
-        An increment that leads out of the Hilbert space returns zero::
+        ```
 
-            >>> BasisKet(0, hs=hs).next(10)
-            ZeroKet
+        An increment that leads out of the Hilbert space returns
+        {obj}`.ZeroKet`:
 
+        ```python
+        >>> BasisKet(0, hs=hs).next(10)
+        ZeroKet
+
+        ```
         """
         if isinstance(self.label, SymbolicLabelBase):
             next_label = self.space.next_basis_label_or_index(self.label, n)
@@ -395,15 +424,17 @@ class BasisKet(LocalKet, KetSymbol):
                 return ZeroKet
 
     def prev(self, n=1):
-        """Move down by `n` steps in the Hilbert space, cf. :meth:`next`.
+        """Move down by `n` steps in the Hilbert space, cf.
+        {meth}`.BasisKet.next`.
 
-        ::
+        ```python
+        >>> hs =  LocalSpace('3l', basis=('g', 'e', 'r'))
+        >>> ascii(BasisKet('r', hs=hs).prev(2))
+        '|g>^(3l)'
+        >>> BasisKet('r', hs=hs).prev(3)
+        ZeroKet
 
-            >>> hs =  LocalSpace('3l', basis=('g', 'e', 'r'))
-            >>> ascii(BasisKet('r', hs=hs).prev(2))
-            '|g>^(3l)'
-            >>> BasisKet('r', hs=hs).prev(3)
-            ZeroKet
+        ```
         """
         return self.next(n=-n)
 
@@ -411,17 +442,19 @@ class BasisKet(LocalKet, KetSymbol):
 class CoherentStateKet(LocalKet):
     r"""Local coherent state, labeled by a complex amplitude $\alpha$.
 
-    .. math::
+    $$
+    \ket{\alpha}
+    = \exp\left[ \alpha \Op{a}^\dagger - \alpha^* \Op{a} \right] \ket{0}
+    = \Op{D}(\alpha) \ket{0}
+    $$
 
-        \ket{\alpha}
-        = \exp\left[ \alpha \Op{a}^\dagger - \alpha^* \Op{a} \right] \ket{0}
-        = \Op{D}(\alpha) \ket{0}
+    where $\Op{D}$ is the displacement operator, see {class}`.Displace`.
 
-    where $\Op{D}$ is the displacement operator, see :class:`.Displace`.
+    Arguments:
 
-    Args:
-        hs (LocalSpace): The local Hilbert space degree of freedom.
-        ampl (Scalar): The coherent displacement amplitude $\alpha$.
+    - `ampl`: The coherent displacement amplitude $\alpha$.
+    - `hs`: The {class}`.LocalSpace` degree of freedom, or an `int` or `str`
+      label for an implicit Hilbert space.
     """
 
     _rx_label = re.compile('^.*$')
@@ -436,6 +469,7 @@ class CoherentStateKet(LocalKet):
 
     @property
     def ampl(self):
+        r"""The coherent displacement amplitude $\alpha$."""
         return self._ampl
 
     def _diff(self, sym):
@@ -452,7 +486,15 @@ class CoherentStateKet(LocalKet):
 
     def to_fock_representation(self, index_symbol='n', max_terms=None):
         """Return the coherent state written out as an indexed sum over Fock
-        basis states"""
+        basis states.
+
+        Arguments:
+
+        - `index_symbol`: The summation index, as an {class}`.IdxSym` or the
+          name of the symbol.
+        - `max_terms`: The number of terms in the sum. If None, sum over the
+          entire Fock space.
+        """
         phase_factor = sympy.exp(
             sympy.Rational(-1, 2) * self.ampl * self.ampl.conjugate()
         )
@@ -463,7 +505,7 @@ class CoherentStateKet(LocalKet):
             index_range = IndexOverFockSpace(n, hs=self._hs)
         else:
             index_range = IndexOverRange(n, 0, max_terms - 1)
-        term = (self.ampl ** n / sympy.sqrt(sympy.factorial(n))) * BasisKet(
+        term = (self.ampl**n / sympy.sqrt(sympy.factorial(n))) * BasisKet(
             FockIndex(n), hs=self._hs
         )
         return phase_factor * KetIndexedSum(term, ranges=[index_range])
@@ -475,7 +517,13 @@ class CoherentStateKet(LocalKet):
 
 
 class KetPlus(State, QuantumPlus):
-    """Sum of states."""
+    """Sum of states.
+
+    Arguments:
+
+    - `operands`: The kets to sum over. They must all be in the same Hilbert
+      space.
+    """
 
     _neutral_element = ZeroKet
     _binary_rules = OrderedDict()
@@ -497,7 +545,12 @@ class KetPlus(State, QuantumPlus):
 class TensorKet(State, QuantumTimes):
     """A tensor product of kets.
 
-    Each ket must belong to different degree of freedom (:class:`.LocalSpace`).
+    Each ket must belong to a different degree of freedom
+    ({class}`.LocalSpace`).
+
+    Arguments:
+
+    - `operands`: The kets to multiply.
     """
 
     _binary_rules = OrderedDict()
@@ -518,17 +571,23 @@ class TensorKet(State, QuantumTimes):
 
     @classmethod
     def create(cls, *ops):
+        """Instantiate the tensor product while applying simplification rules.
+
+        The product is {obj}`.ZeroKet` if any of the operands is
+        {obj}`.ZeroKet`.
+        """
         if any(o == ZeroKet for o in ops):
             return ZeroKet
         return super().create(*ops)
 
 
 class ScalarTimesKet(State, ScalarTimesQuantumExpression):
-    """Product of a :class:`.Scalar` coefficient and a ket
+    """Product of a {class}`.Scalar` coefficient and a ket.
 
-    Args:
-        coeff (Scalar): coefficient
-        term (State): the ket that is multiplied
+    Arguments:
+
+    - `coeff`: The coefficient.
+    - `term`: The ket that is multiplied.
     """
 
     _rules = OrderedDict()
@@ -538,6 +597,10 @@ class ScalarTimesKet(State, ScalarTimesQuantumExpression):
 
     @classmethod
     def create(cls, coeff, term):
+        """Instantiate the product while applying simplification rules.
+
+        If `term` is a bra, the result is a {class}`.Bra`.
+        """
         if term.isbra:
             scalar_times_ket = coeff.conjugate() * term.ket
             return Bra.create(scalar_times_ket)
@@ -549,7 +612,18 @@ class ScalarTimesKet(State, ScalarTimesQuantumExpression):
 
 
 class OperatorTimesKet(State, Operation):
-    """Product of an operator and a state."""
+    """Product of an operator and a state.
+
+    Arguments:
+
+    - `operator`: The {class}`.Operator` to apply.
+    - `ket`: The ket to which to apply the `operator`.
+
+    Raises:
+
+    - {exc}`.SpaceTooLargeError`: if the Hilbert space of the `operator` is not
+      contained in the Hilbert space of the `ket`.
+    """
 
     _rules = OrderedDict()
     simplifications = [match_replace]
@@ -568,10 +642,12 @@ class OperatorTimesKet(State, Operation):
 
     @property
     def operator(self):
+        """The operator that is applied to the ket."""
         return self.operands[0]
 
     @property
     def ket(self):
+        """The ket to which the operator is applied."""
         return self.operands[1]
 
     def _expand(self):
@@ -605,16 +681,22 @@ class OperatorTimesKet(State, Operation):
 
 
 class StateDerivative(QuantumDerivative, State):
-    """Symbolic partial derivative of a state
+    """Symbolic partial derivative of a state.
 
-    See :class:`.QuantumDerivative`.
+    See {class}`.QuantumDerivative`.
     """
 
     pass
 
 
 class Bra(State, QuantumAdjoint):
-    """The associated dual/adjoint state for any ket"""
+    """The associated dual/adjoint state for any ket.
+
+    Arguments:
+
+    - `ket`: The {class}`.State` to take the adjoint of. It must not be a
+      {class}`.Bra` instance.
+    """
 
     def __init__(self, ket):
         if ket.isbra:
@@ -623,7 +705,7 @@ class Bra(State, QuantumAdjoint):
 
     @property
     def ket(self):
-        """The original :class:`State`"""
+        """The original {class}`.State`."""
         return self.operands[0]
 
     @property
@@ -634,12 +716,12 @@ class Bra(State, QuantumAdjoint):
 
     @property
     def isket(self):
-        """False, by defintion"""
+        """False, by definition."""
         return False
 
     @property
     def isbra(self):
-        """True, by definition"""
+        """True, by definition."""
         return True
 
     def _adjoint(self):
@@ -647,6 +729,7 @@ class Bra(State, QuantumAdjoint):
 
     @property
     def label(self):
+        """The label of the associated ket."""
         return self.ket.label
 
     def __add__(self, other):
@@ -666,21 +749,23 @@ class Bra(State, QuantumAdjoint):
 
 
 class BraKet(ScalarExpression, Operation):
-    r"""The symbolic inner product between two states
+    r"""The symbolic inner product between two states.
 
-    This mathermatically corresponds to:
+    This mathematically corresponds to
 
-    .. math::
-        \langle b | k \rangle
+    $$
+    \langle b | k \rangle
+    $$
 
-    which we define to be linear in the state :math:`k` and anti-linear in
-    :math:`b`.
+    which we define to be linear in the state $k$ and anti-linear in $b$.
 
-    Args:
-        bra (State): The anti-linear state argument. Note that this is *not* a
-            :class:`Bra` instance.
-        ket (State): The linear state argument.
+    Arguments:
+
+    - `bra`: The anti-linear {class}`.State` argument. Note that this is *not*
+      a {class}`.Bra` instance.
+    - `ket`: The linear {class}`.State` argument.
     """
+
     _rules = OrderedDict()
     _space = TrivialSpace
     simplifications = [match_replace]
@@ -691,12 +776,12 @@ class BraKet(ScalarExpression, Operation):
 
     @property
     def ket(self):
-        """The ket of the braket"""
+        """The ket of the braket."""
         return self.operands[1]
 
     @property
     def bra(self):
-        """The bra of the braket (:class:`Bra` instance)"""
+        """The bra of the braket ({class}`.Bra` instance)."""
         return Bra(self.operands[0])
 
     def _diff(self, sym):
@@ -724,12 +809,13 @@ class BraKet(ScalarExpression, Operation):
 
 
 class KetBra(Operator, Operation):
-    """Outer product of two states
+    """Outer product of two states.
 
-    Args:
-        ket (State): The left factor in the product
-        bra (State): The right factor in the product. Note that this is *not* a
-            :class:`Bra` instance.
+    Arguments:
+
+    - `ket`: The {class}`.State` that is the left factor in the product.
+    - `bra`: The {class}`.State` that is the right factor in the product. Note
+      that this is *not* a {class}`.Bra` instance.
     """
 
     _rules = OrderedDict()
@@ -741,21 +827,21 @@ class KetBra(Operator, Operation):
 
     @property
     def ket(self):
-        """The left factor in the product"""
+        """The left factor in the product."""
         return self.operands[0]
 
     @property
     def bra(self):
-        """The co-state right factor in the product
+        """The co-state right factor in the product.
 
-        This is a :class:`Bra` instance (unlike the `bra` given to the
-        constructor
+        This is a {class}`.Bra` instance (unlike the `bra` given to the
+        constructor).
         """
         return Bra(self.operands[1])
 
     @property
     def space(self):
-        """The Hilbert space of the states being multiplied"""
+        """The Hilbert space of the states being multiplied."""
         return self.operands[0].space
 
     def _adjoint(self):
@@ -776,7 +862,7 @@ class KetBra(Operator, Operation):
         kesummands = ke.operands if isinstance(ke, KetPlus) else (ke,)
         besummands = be.operands if isinstance(be, KetPlus) else (be,)
         res_summands = []
-        for (k, b) in cartesian_product(kesummands, besummands):
+        for k, b in cartesian_product(kesummands, besummands):
             res_summands.append(KetBra.create(k, b))
         return OperatorPlus.create(*res_summands)
 
@@ -789,7 +875,14 @@ class KetBra(Operator, Operation):
 
 
 class KetIndexedSum(State, QuantumIndexedSum):
-    """Indexed sum over Kets."""
+    """Indexed sum over kets.
+
+    Arguments:
+
+    - `term`: The ket to sum over.
+    - `ranges`: A tuple of index ranges, e.g. {class}`.IndexOverFockSpace`
+      instances.
+    """
 
     # Must inherit from State first, so that proper __mul__ is used
 
@@ -803,6 +896,10 @@ class KetIndexedSum(State, QuantumIndexedSum):
 
     @classmethod
     def create(cls, term, *, ranges):
+        """Instantiate the indexed sum while applying simplification rules.
+
+        If `term` is a bra, the result is a {class}`.Bra`.
+        """
         if term.isbra:
             return Bra.create(KetIndexedSum.create(term.ket, ranges=ranges))
         else:
@@ -814,7 +911,9 @@ class KetIndexedSum(State, QuantumIndexedSum):
 
 
 def _check_kets(*ops, same_space=False, disjunct_space=False):
-    """Check that all operands are Kets from the same Hilbert space."""
+    """Check that all operands are kets, optionally from the same or from
+    disjunct Hilbert spaces.
+    """
     if not all([(isinstance(o, State) and o.isket) for o in ops]):
         raise TypeError("All operands must be Kets")
     if same_space:

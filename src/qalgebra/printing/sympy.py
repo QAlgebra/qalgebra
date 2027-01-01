@@ -1,29 +1,31 @@
-r'''Custom Printers for Sympy expressions
+r"""Custom printers for SymPy expressions.
 
-These classes are used by default by the QAlgebra printing systems as
-sub-printers for SymPy objects (e.g. for symbolic coefficients). They fix some
+These classes are used by default by the QAlgebra printing system as
+sub-printers for SymPy objects (e.g., for symbolic coefficients). They fix some
 issues with SymPy's builtin printers:
 
-* factors like $\frac{1}{\sqrt{2}}$ occur very commonly in quantum mechanics,
+- Factors like $\frac{1}{\sqrt{2}}$ occur very commonly in quantum mechanics,
   and it is standard notation to write them as such. SymPy insists on
   rationalizing denominators, using $\frac{\sqrt{2}}{2}$ instead. Our custom
-  printers restore the canonical form. Note that internally, Sympy still uses
-  the rationalized structure; but in any case, Sympy makes no guarantees
-  between the algebraic structure of an expression and how it is printed.
-* Symbols (especially greek letters) are extremely common, and it's much more
+  printers restore the canonical form. Note that internally, SymPy still uses
+  the rationalized structure; in any case, SymPy makes no guarantees about the
+  relation between the algebraic structure of an expression and how it is
+  printed.
+- Symbols (especially Greek letters) are extremely common, and it's much more
   readable if the string representation of an expression uses unicode for
   these. SymPy supports unicode "pretty-printing"
-  (:func:`sympy.printing.pretty.pretty.pretty_print`) only in "2D", where
+  ({func}`sympy.printing.pretty.pretty.pretty_print`) only in "2D", where
   expressions are rendered as multiline unicode strings. While this is fine for
-  interactive display, it does not work so well for a simple ``str``. The
-  :class:`SympyUnicodePrinter` solves this by producing simple strings with
-  unicode symbols.
-* Some algebraic structures such as factorials, complex-conjugates and indexed
-  symbols have sub-optimal rendering in :class:`sympy.printing.str.StrPrinter`
-* QAlgebra contains some custom subclasses of SymPy objects (e.g.
-  :class:`.IdxSym`) that the default printers don't know how to deal with
-  (respectively, render incorrectly!)
-'''
+  interactive display, it does not work so well for a simple `str`. The
+  `SympyUnicodePrinter` solves this by producing simple strings with unicode
+  symbols.
+- Some algebraic structures such as factorials, complex conjugates, and indexed
+  symbols have sub-optimal rendering in {class}`sympy.printing.str.StrPrinter`.
+- QAlgebra contains some custom subclasses of SymPy objects (e.g.,
+  {class}`.IdxSym`) that the default printers don't know how to deal with (or
+  render incorrectly).
+"""
+
 from collections import OrderedDict
 
 import sympy
@@ -37,7 +39,6 @@ from sympy.printing.repr import ReprPrinter
 from sympy.printing.str import StrPrinter
 
 from ._unicode_mappings import _SUBSCRIPT_MAPPING, _SUPERSCRIPT_MAPPING
-
 
 __all__ = []
 __private__ = [
@@ -55,22 +56,24 @@ delattr(sympy.Indexed, '_sympystr')  # not sure how else to override printer
 def derationalize_denom(expr):
     """Try to de-rationalize the denominator of the given expression.
 
-    The purpose is to allow to reconstruct e.g. ``1/sqrt(2)`` from
-    ``sqrt(2)/2``.
+    The purpose is to allow reconstructing, e.g., `1/sqrt(2)` from `sqrt(2)/2`.
 
-    Specifically, this matches `expr` against the following pattern::
+    Specifically, this matches `expr` against the following pattern:
 
-        Mul(..., Rational(n, d), Pow(d, Rational(1, 2)), ...)
+    ```text
+    Mul(..., Rational(n, d), Pow(d, Rational(1, 2)), ...)
+    ```
 
-    and returns a tuple ``(numerator, denom_sq, post_factor)``, where
-    ``numerator`` and ``denom_sq`` are ``n`` and ``d`` in the above pattern (of
-    type `int`), respectively, and ``post_factor`` is the product of the
-    remaining factors (``...`` in `expr`). The result will fulfill the
-    following identity::
+    and returns a tuple `(numerator, denom_sq, post_factor)`, where `numerator`
+    and `denom_sq` are `n` and `d` in the above pattern (of type `int`),
+    respectively, and `post_factor` is the product of the remaining factors
+    (`...` in `expr`). The result will fulfill the following identity:
 
-        (numerator / sqrt(denom_sq)) * post_factor == expr
+    ```text
+    (numerator / sqrt(denom_sq)) * post_factor == expr
+    ```
 
-    If `expr` does not follow the appropriate pattern, a :exc:`ValueError` is
+    If `expr` does not follow the appropriate pattern, a {exc}`ValueError` is
     raised.
     """
     r_pos = -1
@@ -99,17 +102,17 @@ def derationalize_denom(expr):
 
 
 class SympyStrPrinter(StrPrinter):
-    """Variation of sympy ``StrPrinter`` that derationalizes denominators.
+    """Variation of SymPy's `StrPrinter` that derationalizes denominators.
 
     Additionally, it contains the following modifications:
 
-    * Support for :class:`.IdxSym`
-    * Rendering of :class:`sympy.tensor.indexed.Indexed` as subscripts
-    * Rendering of :class:`sympy.functions.combinatorial.factorials.factorial`
-      as ``!``
-    * Option `conjg_style` to configure how complex conjugates are rendered:
-      ``'func' renders it as ``conjugate(...)``, and ``'star'`` uses an
-      exponentiated asterisk
+    - Support for {class}`.IdxSym`
+    - Rendering of {class}`sympy.tensor.indexed.Indexed` as subscripts
+    - Rendering of {class}`sympy.functions.combinatorial.factorials.factorial`
+      as `!`
+    - Option `conjg_style` to configure how complex conjugates are rendered:
+      `'func'` (the default) renders them as `conjugate(...)`, and `'star'`
+      uses an exponentiated asterisk
     """
 
     printmethod = "_sympystr"
@@ -179,15 +182,14 @@ class SympyStrPrinter(StrPrinter):
 
 
 class SympyLatexPrinter(LatexPrinter):
-    """Variation of sympy ``LatexPrinter`` that derationalizes denominators.
+    """Variation of SymPy's `LatexPrinter` that derationalizes denominators.
 
     Additionally, it contains the following modifications:
 
-    * Support for :class:`.IdxSym`
-    * A setting `conjg_style` that allows to specify how complex conjugate are
-      rendered: ``'overline'`` (the default) draws a line over the number,
-      'star' uses an exponentiated asterisk, and 'func' renders a a
-      ``conjugate`` function
+    - Support for {class}`.IdxSym`
+    - Option `conjg_style` to configure how complex conjugates are rendered:
+      `'overline'` (the default) draws a line over the number, `'star'` uses an
+      exponentiated asterisk, and `'func'` renders a `conjugate` function
     """
 
     printmethod = "_latex"
@@ -276,12 +278,12 @@ class SympyLatexPrinter(LatexPrinter):
 
 
 class SympyUnicodePrinter(SympyStrPrinter):
-    """Printer that represents SymPy expressions as (single-line) unicode
-    strings.
+    """Printer for SymPy expressions as (single-line) unicode strings.
 
-    This is a mixture of SymPy's ``StrPrinter`` and
-    :class:`sympy.printing.pretty.pretty.PrettyPrinter` (minus the 2D
-    printing), with the same extensions as :class:`SympyStrPrinter`
+    This is a mixture of SymPy's `StrPrinter` and
+    {class}`sympy.printing.pretty.pretty.PrettyPrinter` (minus the 2D
+    printing), with the same extensions as `SympyStrPrinter`. The default
+    `conjg_style` is `'star'`.
     """
 
     printmethod = "_sympystr"
@@ -289,7 +291,7 @@ class SympyUnicodePrinter(SympyStrPrinter):
         "order": None,
         "full_prec": "auto",
         "sympy_integers": False,
-        "superscript_asterisk_sym": "\u00A0\u20F0",
+        "superscript_asterisk_sym": "\u00a0\u20f0",
         "conjg_style": 'star',
     }
 
@@ -493,16 +495,15 @@ class SympyUnicodePrinter(SympyStrPrinter):
 
 
 class SympyReprPrinter(ReprPrinter):
-    """Representation printer with support for
-    :class:`.IdxSym`"""
+    """Representation printer with support for {class}`.IdxSym`."""
 
     # _print_IdxSym(self, expr) is implemented in IdxSym._sympyrepr
 
     def _print_Symbol(self, expr):
-        d = expr._assumptions.generator
+        d = expr._assumptions_orig
 
-        d = OrderedDict([(key, d[key]) for key in sorted(d.keys())])
-        # the use of an OrderedDict is the only diffference between this and
+        d = {key: d[key] for key in sorted(d.keys())}
+        # the sorting of the keys is the only difference between this and
         # ReprPrinter._print_Symbol. It ensures that we always get the same
         # repr
 

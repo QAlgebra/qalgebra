@@ -9,17 +9,16 @@ from ..utils.singleton import Singleton
 
 
 def render_head_repr(expr: Any, sub_render=None, key_sub_render=None) -> str:
-    """Render a textual representation of `expr` using
-    Positional and keyword arguments are recursively
-    rendered using `sub_render`, which defaults to `render_head_repr` by
-    default.  If desired, a different renderer may be used for keyword
-    arguments by giving `key_sub_renderer`
+    """Render a textual representation of `expr`.
 
-    Raises:
-        AttributeError: if `expr` is not an instance of
-            :class:`Expression`, or more specifically, if `expr` does not
-            have `args` and `kwargs` (respectively `minimal_kwargs`)
-            properties
+    For an {class}`.Expression`, this is the name of the class, followed by the
+    positional and keyword arguments in parentheses. The arguments are
+    recursively rendered using `sub_render`, which defaults to
+    `render_head_repr`. If desired, a different renderer may be used for
+    keyword arguments by giving `key_sub_render`.
+
+    The elements of tuples and lists are also rendered recursively. Any other
+    object is rendered with SymPy's {func}`~sympy.printing.repr.srepr`.
     """
     head_repr_fmt = r'{head}({args}{kwargs})'
     if sub_render is None:
@@ -27,7 +26,7 @@ def render_head_repr(expr: Any, sub_render=None, key_sub_render=None) -> str:
     if key_sub_render is None:
         key_sub_render = sub_render
     if isinstance(expr.__class__, Singleton):
-        # We exploit that Singletons override __expr__ to directly return
+        # We exploit that Singletons override __repr__ to directly return
         # their name
         return repr(expr)
     if isinstance(expr, Expression):

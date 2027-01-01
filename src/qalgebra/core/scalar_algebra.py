@@ -1,4 +1,5 @@
-"""Implementation of the scalar (quantum) algebra"""
+"""Implementation of the scalar (quantum) algebra."""
+
 from abc import ABCMeta
 from collections import OrderedDict
 from itertools import product as cartesian_product
@@ -33,7 +34,6 @@ from .algebraic_properties import (
 )
 from .hilbert_space_algebra import TrivialSpace
 
-
 __all__ = [
     'Scalar',
     'ScalarValue',
@@ -55,31 +55,31 @@ _sympyOne = sympy.sympify(1)
 
 
 class Scalar(QuantumExpression, metaclass=ABCMeta):
-    """Base class for Scalars"""
+    """Base class for scalars."""
 
-    #: types that may be wrapped by :class:`ScalarValue`
+    #: types that may be wrapped by `ScalarValue`
     _val_types = (int, float, complex, sympy.Basic, int64, complex128, float64)
 
-    #: values that cannot be wrapped by :class:`ScalarValue`
+    #: values that cannot be wrapped by `ScalarValue`
     _invalid = {sympy.oo, sympy.zoo, numpy.nan, numpy.inf}
 
     @property
     def space(self):
-        """:obj:`.TrivialSpace`, by definition"""
+        """The Hilbert space, {obj}`.TrivialSpace` by definition."""
         return TrivialSpace
 
     def conjugate(self):
-        """Complex conjugate"""
+        """Return the complex conjugate."""
         return self._adjoint()
 
     @property
     def real(self):
-        """Real part"""
+        """Real part."""
         return (self.conjugate() + self) / 2
 
     @property
     def imag(self):
-        """Imaginary part"""
+        """Imaginary part."""
         return (self.conjugate() - self) * (sympy.I / 2)
 
     def __add__(self, other):
@@ -200,50 +200,78 @@ class Scalar(QuantumExpression, metaclass=ABCMeta):
 
 
 class ScalarValue(Scalar):
-    """Wrapper around a numeric or symbolic value
+    """Wrapper around a numeric or symbolic value.
 
-    The wrapped value may be of any of the following types::
+    The wrapped value may be of any of the following types:
 
-        >>> for t in ScalarValue._val_types:
-        ...     print(t)
-        <class 'int'>
-        <class 'float'>
-        <class 'complex'>
-        <class 'sympy.core.basic.Basic'>
-        <class 'numpy.int64'>
-        <class 'numpy.complex128'>
-        <class 'numpy.float64'>
+    ```python
+    >>> for t in ScalarValue._val_types:
+    ...     print(t)
+    <class 'int'>
+    <class 'float'>
+    <class 'complex'>
+    <class 'sympy.core.basic.Basic'>
+    <class 'numpy.int64'>
+    <class 'numpy.complex128'>
+    <class 'numpy.float64'>
 
-    A :class:`ScalarValue` behaves exactly like its wrapped value in all
-    algebraic contexts::
+    ```
 
-        >>> 5 * ScalarValue.create(2)
-        10
+    A {class}`.ScalarValue` behaves exactly like its wrapped value in all
+    algebraic contexts:
 
-    Any unknown attributes or methods will be forwarded to the wrapped value
-    to ensure complete "duck-typing"::
+    ```python
+    >>> 5 * ScalarValue.create(2)
+    10
 
-        >>> alpha = ScalarValue(sympy.symbols('alpha', positive=True))
-        >>> alpha.is_positive   # same as alpha.val.is_positive
-        True
-        >>> ScalarValue(5).is_positive
-        Traceback (most recent call last):
-          ...
-        AttributeError: 'int' object has no attribute 'is_positive'
+    ```
+
+    Any unknown attributes or methods will be forwarded to the wrapped value to
+    ensure complete "duck-typing":
+
+    ```python
+    >>> alpha = ScalarValue(sympy.symbols('alpha', positive=True))
+    >>> alpha.is_positive   # same as alpha.val.is_positive
+    True
+    >>> ScalarValue(5).is_positive
+    Traceback (most recent call last):
+      ...
+    AttributeError: 'int' object has no attribute 'is_positive'
+
+    ```
+
+    Arguments:
+
+    - `val`: The value to wrap.
+
+    Raises:
+
+    - {exc}`TypeError`: if `val` is not of a supported type.
     """
 
     @classmethod
     def create(cls, val):
-        """Instatiate the :class:`ScalarValue` while recognizing :class:`Zero`
-        and :class:`One`.
+        """Instantiate the {class}`.ScalarValue` while recognizing {obj}`.Zero`
+        and {obj}`.One`.
 
-        :class:`Scalar` instances as `val` (including
-        :class:`ScalarExpression` instances) are left unchanged. This makes
-        :meth:`ScalarValue.create` a safe method for converting unknown objects
-        to :class:`Scalar`.
+        {class}`.Scalar` instances as `val` (including
+        {class}`.ScalarExpression` instances) are left unchanged. This makes
+        {meth}`.ScalarValue.create` a safe method for converting unknown
+        objects to {class}`.Scalar`.
+
+        Raises:
+
+        - {exc}`ValueError`: if `val` is infinite or not a number.
+        - {exc}`TypeError`: if `val` is not of a supported type.
         """
         if val in cls._invalid:
             raise ValueError("Invalid value %r" % val)
+        if isinstance(val, sympy.Float):
+            # SymPy floats do not compare equal to integers
+            if val == 0.0:
+                return Zero
+            elif val == 1.0:
+                return One
         if val == 0:
             return Zero
         elif val == 1:
@@ -287,12 +315,12 @@ class ScalarValue(Scalar):
 
     @property
     def val(self):
-        """The wrapped scalar value"""
+        """The wrapped scalar value."""
         return self._val
 
     @property
     def args(self):
-        """Tuple containing the wrapped scalar value as its only element"""
+        """Tuple containing the wrapped scalar value as its only element."""
         return (self._val,)
 
     def _series_expand(self, param, about, order):
@@ -323,7 +351,7 @@ class ScalarValue(Scalar):
 
     @property
     def real(self):
-        """Real part"""
+        """Real part, as an unwrapped value."""
         if hasattr(self.val, 'real'):
             return self.val.real
         else:
@@ -332,7 +360,7 @@ class ScalarValue(Scalar):
 
     @property
     def imag(self):
-        """Imaginary part"""
+        """Imaginary part, as an unwrapped value."""
         if hasattr(self.val, 'imag'):
             return self.val.imag
         else:
@@ -440,9 +468,9 @@ class ScalarValue(Scalar):
 
     def __pow__(self, other):
         if isinstance(other, ScalarValue):
-            return self.create(self.val ** other.val)
+            return self.create(self.val**other.val)
         elif isinstance(other, self._val_types):
-            return self.create(self.val ** other)
+            return self.create(self.val**other)
         else:
             return super().__pow__(other)  # other == 0, 1
 
@@ -492,7 +520,7 @@ class ScalarValue(Scalar):
 
     def __rpow__(self, other):
         if isinstance(other, self._val_types):
-            return self.create(other ** self.val)
+            return self.create(other**self.val)
         else:
             return super().__rpow__(other)  # other == 0, 1
 
@@ -510,9 +538,9 @@ class ScalarValue(Scalar):
 
 
 class ScalarExpression(Scalar, metaclass=ABCMeta):
-    """Base class for scalars with non-scalar arguments
+    """Base class for scalars with non-scalar arguments.
 
-    For example, a :class:`.BraKet` is a :class:`Scalar`, but has arguments
+    For example, a {class}`.BraKet` is a {class}`.Scalar`, but has arguments
     that are states.
     """
 
@@ -524,12 +552,15 @@ class ScalarExpression(Scalar, metaclass=ABCMeta):
 
 @singleton_object
 class Zero(Scalar, metaclass=Singleton):
-    """The neutral element with respect to scalar addition
+    """The neutral element with respect to scalar addition.
 
-    Equivalent to the scalar value zero::
+    Equivalent to the scalar value zero:
 
-        >>> Zero == 0
-        True
+    ```python
+    >>> Zero == 0
+    True
+
+    ```
     """
 
     _order_name = 'ScalarValue'  # sort like ScalarValue(0)
@@ -541,16 +572,17 @@ class Zero(Scalar, metaclass=Singleton):
 
     @property
     def val(self):
+        """The equivalent Python value, 0."""
         return self._hash_val
 
     @property
     def real(self):
-        """Real part"""
+        """Real part."""
         return self
 
     @property
     def imag(self):
-        """Imaginary part"""
+        """Imaginary part."""
         return self
 
     @property
@@ -649,9 +681,9 @@ class Zero(Scalar, metaclass=Singleton):
 
     def __pow__(self, other):
         if isinstance(other, ScalarValue):
-            return ScalarValue.create(0 ** other.val)
+            return ScalarValue.create(0**other.val)
         elif isinstance(other, self._val_types):
-            return ScalarValue.create(0 ** other)
+            return ScalarValue.create(0**other)
         else:
             return super().__pow__(other)
 
@@ -698,12 +730,15 @@ class Zero(Scalar, metaclass=Singleton):
 
 @singleton_object
 class One(Scalar, metaclass=Singleton):
-    """The neutral element with respect to scalar multiplication
+    """The neutral element with respect to scalar multiplication.
 
-    Equivalent to the scalar value one::
+    Equivalent to the scalar value one:
 
-        >>> One == 1
-        True
+    ```python
+    >>> One == 1
+    True
+
+    ```
     """
 
     _order_name = 'ScalarValue'  # sort like ScalarValue(1)
@@ -715,16 +750,17 @@ class One(Scalar, metaclass=Singleton):
 
     @property
     def val(self):
+        """The equivalent Python value, 1."""
         return self._hash_val
 
     @property
     def real(self):
-        """Real part"""
+        """Real part."""
         return self
 
     @property
     def imag(self):
-        """Imaginary part"""
+        """Imaginary part."""
         return Zero
 
     @property
@@ -793,7 +829,7 @@ class One(Scalar, metaclass=Singleton):
         elif other == 1:
             return Zero
         else:
-            return super().__add__(other)
+            return super().__sub__(other)
 
     def __mul__(self, other):
         if isinstance(other, self._val_types):
@@ -827,9 +863,9 @@ class One(Scalar, metaclass=Singleton):
 
     def __pow__(self, other):
         if isinstance(other, ScalarValue):
-            return ScalarValue.create(1 ** other.val)
+            return ScalarValue.create(1**other.val)
         elif isinstance(other, self._val_types):
-            return ScalarValue.create(1 ** other)
+            return ScalarValue.create(1**other)
         else:
             return super().__pow__(other)
 
@@ -854,7 +890,7 @@ class One(Scalar, metaclass=Singleton):
             return super().__rmod__(other)
 
     def __complex__(self):
-        return 1j
+        return complex(1)
 
     def __int__(self):
         return 1
@@ -867,30 +903,36 @@ class One(Scalar, metaclass=Singleton):
 
 
 class ScalarPlus(QuantumPlus, Scalar):
-    """Sum of scalars
+    """Sum of scalars.
 
-    Generally, :class:`ScalarValue` instances are combined directly::
+    Generally, {class}`.ScalarValue` instances are combined directly:
 
-        >>> alpha = ScalarValue.create(sympy.symbols('alpha'))
-        >>> print(srepr(alpha + 1))
-        ScalarValue(Add(Symbol('alpha'), Integer(1)))
+    ```python
+    >>> alpha = ScalarValue.create(sympy.symbols('alpha'))
+    >>> print(srepr(alpha + 1))
+    ScalarValue(Add(Symbol('alpha'), Integer(1)))
 
-    An unevaluated :class:`ScalarPlus` remains only for
-    :class:`ScalarExpression` instaces::
+    ```
 
-        >>> braket = KetSymbol('Psi', hs=0).dag() * KetSymbol('Phi', hs=0)
-        >>> print(srepr(braket + 1, indented=True))
-        ScalarPlus(
-            One,
-            BraKet(
-                KetSymbol(
-                    'Psi',
-                    hs=LocalSpace(
-                        '0')),
-                KetSymbol(
-                    'Phi',
-                    hs=LocalSpace(
-                        '0'))))
+    An unevaluated {class}`.ScalarPlus` remains only for
+    {class}`.ScalarExpression` instances:
+
+    ```python
+    >>> braket = KetSymbol('Psi', hs=0).dag() * KetSymbol('Phi', hs=0)
+    >>> print(srepr(braket + 1, indented=True))
+    ScalarPlus(
+        One,
+        BraKet(
+            KetSymbol(
+                'Psi',
+                hs=LocalSpace(
+                    '0')),
+            KetSymbol(
+                'Phi',
+                hs=LocalSpace(
+                    '0'))))
+
+    ```
     """
 
     _neutral_element = Zero
@@ -904,7 +946,7 @@ class ScalarPlus(QuantumPlus, Scalar):
     ]
 
     def conjugate(self):
-        """Complex conjugate of of the sum"""
+        """Return the complex conjugate of the sum."""
         return self.__class__.create(*[arg.conjugate() for arg in self.args])
 
     def __pow__(self, other):
@@ -912,31 +954,37 @@ class ScalarPlus(QuantumPlus, Scalar):
 
 
 class ScalarTimes(QuantumTimes, Scalar):
-    """Product of scalars
+    """Product of scalars.
 
-    Generally, :class:`ScalarValue` instances are combined directly::
+    Generally, {class}`.ScalarValue` instances are combined directly:
 
-        >>> alpha = ScalarValue.create(sympy.symbols('alpha'))
-        >>> print(srepr(alpha * 2))
-        ScalarValue(Mul(Integer(2), Symbol('alpha')))
+    ```python
+    >>> alpha = ScalarValue.create(sympy.symbols('alpha'))
+    >>> print(srepr(alpha * 2))
+    ScalarValue(Mul(Integer(2), Symbol('alpha')))
 
-    An unevaluated :class:`ScalarTimes` remains only for
-    :class:`ScalarExpression` instaces::
+    ```
 
-        >>> braket = KetSymbol('Psi', hs=0).dag() * KetSymbol('Phi', hs=0)
-        >>> print(srepr(braket * 2, indented=True))
-        ScalarTimes(
-            ScalarValue(
-                2),
-            BraKet(
-                KetSymbol(
-                    'Psi',
-                    hs=LocalSpace(
-                        '0')),
-                KetSymbol(
-                    'Phi',
-                    hs=LocalSpace(
-                        '0'))))
+    An unevaluated {class}`.ScalarTimes` remains only for
+    {class}`.ScalarExpression` instances:
+
+    ```python
+    >>> braket = KetSymbol('Psi', hs=0).dag() * KetSymbol('Phi', hs=0)
+    >>> print(srepr(braket * 2, indented=True))
+    ScalarTimes(
+        ScalarValue(
+            2),
+        BraKet(
+            KetSymbol(
+                'Psi',
+                hs=LocalSpace(
+                    '0')),
+            KetSymbol(
+                'Phi',
+                hs=LocalSpace(
+                    '0'))))
+
+    ```
     """
 
     _neutral_element = One
@@ -945,7 +993,10 @@ class ScalarTimes(QuantumTimes, Scalar):
 
     @classmethod
     def create(cls, *operands, **kwargs):
-        """Instantiate the product while applying simplification rules"""
+        """Instantiate the product while applying simplification rules.
+
+        Any operand that is not a {class}`.Scalar` is converted to one first.
+        """
         converted_operands = []
         for op in operands:
             if not isinstance(op, Scalar):
@@ -954,7 +1005,7 @@ class ScalarTimes(QuantumTimes, Scalar):
         return super().create(*converted_operands, **kwargs)
 
     def conjugate(self):
-        """Complex conjugate of of the product"""
+        """Return the complex conjugate of the product."""
         return self.__class__.create(
             *[arg.conjugate() for arg in reversed(self.args)]
         )
@@ -989,7 +1040,14 @@ class ScalarTimes(QuantumTimes, Scalar):
 
 
 class ScalarIndexedSum(QuantumIndexedSum, Scalar):
-    """Indexed sum over scalars."""
+    """Indexed sum over scalars.
+
+    Arguments:
+
+    - `term`: The {class}`.Scalar` or scalar value to sum over.
+    - `ranges`: A tuple of index ranges, e.g. {class}`.IndexOverRange`
+      instances.
+    """
 
     _rules = OrderedDict()
     simplifications = [
@@ -1003,8 +1061,8 @@ class ScalarIndexedSum(QuantumIndexedSum, Scalar):
     def create(cls, term, *, ranges):
         """Instantiate the indexed sum while applying simplification rules.
 
-        This internally converts `term` to a :class:`Scalar` and `ranges` to a
-        tuple before applying any rules.
+        This internally converts `term` to a {class}`.Scalar` before applying
+        any rules.
         """
         if not isinstance(term, Scalar):
             term = ScalarValue.create(term)
@@ -1016,7 +1074,7 @@ class ScalarIndexedSum(QuantumIndexedSum, Scalar):
         super().__init__(term, ranges=ranges)
 
     def conjugate(self):
-        """Complex conjugate of of the indexed sum."""
+        """Return the complex conjugate of the indexed sum."""
         return self.__class__.create(self.term.conjugate(), ranges=self.ranges)
 
     @property
@@ -1092,14 +1150,22 @@ class ScalarIndexedSum(QuantumIndexedSum, Scalar):
 class ScalarPower(QuantumOperation, Scalar):
     """A scalar raised to a power.
 
-    Generally, :class:`ScalarValue` instances are exponentiated directly::
+    Generally, {class}`.ScalarValue` instances are exponentiated directly:
 
-        >>> alpha = ScalarValue.create(sympy.symbols('alpha'))
-        >>> print(srepr(alpha**2))
-        ScalarValue(Pow(Symbol('alpha'), Integer(2)))
+    ```python
+    >>> alpha = ScalarValue.create(sympy.symbols('alpha'))
+    >>> print(srepr(alpha**2))
+    ScalarValue(Pow(Symbol('alpha'), Integer(2)))
 
-    An unevaluated :class:`ScalarPower` remains only for
-    :class:`ScalarExpression` instaces, see e.g. :func:`sqrt`.
+    ```
+
+    An unevaluated {class}`.ScalarPower` remains only for
+    {class}`.ScalarExpression` instances, see e.g. {func}`.sqrt`.
+
+    Arguments:
+
+    - `b`: The base ({class}`.Scalar`).
+    - `e`: The exponent ({class}`.Scalar`).
     """
 
     _rules = OrderedDict()
@@ -1112,12 +1178,12 @@ class ScalarPower(QuantumOperation, Scalar):
 
     @property
     def base(self):
-        """The base of the exponential"""
+        """The base of the power."""
         return self._base
 
     @property
     def exp(self):
-        """The exponent"""
+        """The exponent."""
         return self._exp
 
     def __pow__(self, other):
@@ -1158,9 +1224,9 @@ class ScalarPower(QuantumOperation, Scalar):
 
 
 class ScalarDerivative(QuantumDerivative, Scalar):
-    """Symbolic partial derivative of a scalar
+    """Symbolic partial derivative of a scalar.
 
-    See :class:`.QuantumDerivative`.
+    See {class}`.QuantumDerivative`.
     """
 
     pass
@@ -1169,31 +1235,41 @@ class ScalarDerivative(QuantumDerivative, Scalar):
 def KroneckerDelta(i, j, simplify=True):
     """Kronecker delta symbol.
 
-    Return :class:`One` (`i` equals `j`)), :class:`Zero` (`i` and `j` are
-    non-symbolic an unequal), or a :class:`ScalarValue` wrapping SymPy's
-    :class:`~sympy.functions.special.tensor_functions.KroneckerDelta`.
+    Returns {obj}`.One` (`i` equals `j`), {obj}`.Zero` (`i` and `j` are
+    non-symbolic and unequal), or a {class}`.ScalarValue` wrapping SymPy's
+    {class}`~sympy.functions.special.tensor_functions.KroneckerDelta`.
 
-        >>> i, j = IdxSym('i'), IdxSym('j')
-        >>> KroneckerDelta(i, i)
-        One
-        >>> KroneckerDelta(1, 2)
-        Zero
-        >>> KroneckerDelta(i, j)
-        KroneckerDelta(i, j)
+    ```python
+    >>> i, j = IdxSym('i'), IdxSym('j')
+    >>> KroneckerDelta(i, i)
+    One
+    >>> KroneckerDelta(1, 2)
+    Zero
+    >>> KroneckerDelta(i, j)
+    KroneckerDelta(i, j)
 
-    By default, the Kronecker delta is returned in a simplified form, e.g::
+    ```
 
-        >>> KroneckerDelta((i+1)/2, (j+1)/2)
-        KroneckerDelta(i, j)
+    By default, the Kronecker delta is returned in a simplified form, e.g.:
 
-    This may be suppressed by setting `simplify` to False::
+    ```python
+    >>> KroneckerDelta((i+1)/2, (j+1)/2)
+    KroneckerDelta(i, j)
 
-        >>> KroneckerDelta((i+1)/2, (j+1)/2, simplify=False)
-        KroneckerDelta(i/2 + 1/2, j/2 + 1/2)
+    ```
+
+    This may be suppressed by setting `simplify` to False:
+
+    ```python
+    >>> KroneckerDelta((i+1)/2, (j+1)/2, simplify=False)
+    KroneckerDelta(i/2 + 1/2, j/2 + 1/2)
+
+    ```
 
     Raises:
-        TypeError: if `i` or `j` is not an integer or sympy expression. There
-            is no automatic sympification of `i` and `j`.
+
+    - {exc}`TypeError`: if `i` or `j` is not an integer or SymPy expression.
+      There is no automatic sympification of `i` and `j`.
     """
     from qalgebra.core.scalar_algebra import One, ScalarValue
 
@@ -1215,45 +1291,56 @@ def KroneckerDelta(i, j, simplify=True):
 
 
 def sqrt(scalar):
-    """Square root of a :class:`.Scalar` or scalar value.
+    """Square root of a {class}`.Scalar` or scalar value.
 
-    This always returns a :class:`Scalar`, and uses a symbolic square root if
-    possible (i.e., for non-floats)::
+    This always returns a {class}`.Scalar`, and uses a symbolic square root if
+    possible (i.e., for non-floats):
 
-        >>> sqrt(2)
-        sqrt(2)
+    ```python
+    >>> sqrt(2)
+    sqrt(2)
 
-        >>> sqrt(2.0)
-        1.414213...
+    >>> sqrt(2.0)
+    1.414213...
 
-    For a :class:`ScalarExpression` argument, it returns a
-    :class:`ScalarPower` instance::
+    ```
 
-        >>> braket = KetSymbol('Psi', hs=0).dag() * KetSymbol('Phi', hs=0)
-        >>> nrm = sqrt(braket * braket.dag())
-        >>> print(srepr(nrm, indented=True))
-        ScalarPower(
-            ScalarTimes(
-                BraKet(
-                    KetSymbol(
-                        'Phi',
-                        hs=LocalSpace(
-                            '0')),
-                    KetSymbol(
-                        'Psi',
-                        hs=LocalSpace(
-                            '0'))),
-                BraKet(
-                    KetSymbol(
-                        'Psi',
-                        hs=LocalSpace(
-                            '0')),
-                    KetSymbol(
-                        'Phi',
-                        hs=LocalSpace(
-                            '0')))),
-            ScalarValue(
-                Rational(1, 2)))
+    For a {class}`.ScalarExpression` argument, it returns a
+    {class}`.ScalarPower` instance:
+
+    ```python
+    >>> braket = KetSymbol('Psi', hs=0).dag() * KetSymbol('Phi', hs=0)
+    >>> nrm = sqrt(braket * braket.dag())
+    >>> print(srepr(nrm, indented=True))
+    ScalarPower(
+        ScalarTimes(
+            BraKet(
+                KetSymbol(
+                    'Phi',
+                    hs=LocalSpace(
+                        '0')),
+                KetSymbol(
+                    'Psi',
+                    hs=LocalSpace(
+                        '0'))),
+            BraKet(
+                KetSymbol(
+                    'Psi',
+                    hs=LocalSpace(
+                        '0')),
+                KetSymbol(
+                    'Phi',
+                    hs=LocalSpace(
+                        '0')))),
+        ScalarValue(
+            Rational(1, 2)))
+
+    ```
+
+    Raises:
+
+    - {exc}`TypeError`: if `scalar` is neither a {class}`.Scalar` nor a scalar
+      value.
     """
     if isinstance(scalar, ScalarValue):
         scalar = scalar.val
@@ -1272,11 +1359,11 @@ def sqrt(scalar):
 
 
 def is_scalar(scalar):
-    """Check if `scalar` is a :class:`Scalar` or a scalar value
+    """Check if `scalar` is a {class}`.Scalar` or a scalar value.
 
-    Specifically, whether `scalar` is an instance of :class:`Scalar` or an
+    Specifically, whether `scalar` is an instance of {class}`.Scalar` or an
     instance of a numeric or symbolic type that could be wrapped in
-    :class:`ScalarValue`.
+    {class}`.ScalarValue`.
 
     For internal use only.
     """

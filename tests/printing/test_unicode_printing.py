@@ -14,15 +14,11 @@ from qalgebra import (
     Commutator,
     Create,
     Destroy,
-    Displace,
     FockIndex,
     FullSpace,
     IdentityOperator,
     IdentitySuperOperator,
     IdxSym,
-    Jminus,
-    Jplus,
-    Jz,
     KetBra,
     KetSymbol,
     LocalProjector,
@@ -31,15 +27,10 @@ from qalgebra import (
     Matrix,
     NullSpaceProjector,
     OperatorSymbol,
-    OperatorTimesKet,
-    OverlappingSpaces,
-    Phase,
     PseudoInverse,
     QuantumDerivative,
     Scalar,
     ScalarExpression,
-    ScalarTimesKet,
-    SpaceTooLargeError,
     SpinSpace,
     SPost,
     SPre,
@@ -50,7 +41,6 @@ from qalgebra import (
     SuperOperatorTimesOperator,
     TrivialKet,
     TrivialSpace,
-    UnequalSpaces,
     ZeroKet,
     ZeroOperator,
     ZeroSuperOperator,
@@ -247,9 +237,9 @@ def test_unicode_operator_operations():
     #                          2j Â^(q₁)
     assert unicode((1 + 2j) * A) == '(1+2j) A\u0302^(q\u2081)'
     #                              (1+2j) Â^(q₁)
-    assert unicode(gamma ** 2 * A) == '\u03b3\xb2 A\u0302^(q\u2081)'
+    assert unicode(gamma**2 * A) == '\u03b3\xb2 A\u0302^(q\u2081)'
     #                                γ² Â^(q₁)
-    assert unicode(-(gamma ** 2) / 2 * A) == '-\u03b3\xb2/2 A\u0302^(q\u2081)'
+    assert unicode(-(gamma**2) / 2 * A) == '-\u03b3\xb2/2 A\u0302^(q\u2081)'
     #                                   -γ²/2 Â^(q₁)
     assert (
         unicode(tr(A * C, over_space=hs2))
@@ -462,7 +452,7 @@ def test_unicode_sop_operations():
     assert unicode(A * B) == 'A^(q₁) B^(q₁)'
     assert unicode(A * C) == 'A^(q₁) C^(q₂)'
     assert unicode(2j * A) == '2j A^(q₁)'
-    assert unicode(gamma ** 2 * A) == 'γ² A^(q₁)'
+    assert unicode(gamma**2 * A) == 'γ² A^(q₁)'
     assert unicode(SuperAdjoint(A)) == 'A^(q₁)†'
     assert unicode(A - B + C) == 'A^(q₁) - B^(q₁) + C^(q₂)'
     assert unicode(2 * A - sqrt(gamma) * (B + C)) in [

@@ -2,7 +2,7 @@ import unittest
 
 import pytest
 from numpy import array as np_array
-from numpy import float_ as np_float
+from numpy import float64 as np_float
 from numpy import int_ as np_int
 from sympy import I, exp, sqrt, symbols, sympify
 
@@ -475,7 +475,7 @@ class TestScalarTimesOperator(unittest.TestCase):
         a = Destroy(hs="1")
 
         # Test for a finite polynomial with some vanishing terms
-        X = (1 + l + 2 * k + k ** 3 / 2) * a
+        X = (1 + l + 2 * k + k**3 / 2) * a
         half = sympify(1) / 2
         assert X.series_expand(k, 0, 0) == ((1 + l) * a,)
         assert X.series_expand(k, 0, 1) == ((1 + l) * a, 2 * a)
@@ -533,17 +533,17 @@ class TestDifferentiation(unittest.TestCase):
         X = OperatorSymbol.create("X", hs=1)
         Y = OperatorSymbol.create("Y", hs=1)
         assert (x * X).diff(x) == X
-        assert ((2 * x ** 2) * X).diff(x) == 4 * x * X
+        assert ((2 * x**2) * X).diff(x) == 4 * x * X
         assert (x * X).dag().diff(x) == X.dag()
         assert (x * X + X).diff(x) == X
 
-        assert (x * X + (x ** 2) * Y).diff(x) == X + 2 * x * Y
-        assert (x * X + (x ** 2) * Y).diff(x, 2) == 2 * Y
+        assert (x * X + (x**2) * Y).diff(x) == X + 2 * x * Y
+        assert (x * X + (x**2) * Y).diff(x, 2) == 2 * Y
 
-        assert ((x * X) * (x ** 2) * Y).diff(x) == 3 * x ** 2 * X * Y
-        assert ((x * X + Y) * (x ** 2) * Y).diff(
+        assert ((x * X) * (x**2) * Y).diff(x) == 3 * x**2 * X * Y
+        assert ((x * X + Y) * (x**2) * Y).diff(
             x
-        ) == 3 * x ** 2 * X * Y + 2 * x * Y * Y
+        ) == 3 * x**2 * X * Y + 2 * x * Y * Y
 
 
 class TestLocalOperatorRelations(unittest.TestCase):
@@ -914,3 +914,12 @@ def test_issue76():
     assert expr == bra_1
     expr = bra_1 * P0
     assert expr == ZeroBra
+
+
+def test_adjoint_expand():
+    """Test expanding the adjoint of a product that expands into a sum"""
+    A, B, C = (OperatorSymbol(s, hs=1) for s in ("A", "B", "C"))
+    expr = Adjoint(
+        A * (B + C)
+    )  # create would apply the adjoint to the factors
+    assert expr.expand() == (A * B).adjoint() + (A * C).adjoint()

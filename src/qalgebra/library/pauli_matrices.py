@@ -1,9 +1,9 @@
-"""Constructors for Pauli-Matrix operators on any two levels of a system"""
+"""Constructors for Pauli-matrix operators on any two levels of a system."""
+
 from sympy import I
 
 from ..core.hilbert_space_algebra import LocalSpace
 from ..core.operator_algebra import LocalProjector, LocalSigma
-
 
 __all__ = ['PauliX', 'PauliY', 'PauliZ']
 
@@ -20,28 +20,25 @@ def _get_pauli_args(local_space, states):
 
 
 def PauliX(local_space, states=None):
-    r"""Pauli-type X-operator.
+    r"""Pauli-type X-operator on an arbitrary two-level system.
 
-    .. math::
+    $$
+    \hat{\sigma}_x = \begin{pmatrix}
+        0 & 1 \\
+        1 & 0
+    \end{pmatrix}
+    $$
 
-        \hat{\sigma}_x = \begin{pmatrix}
-            0 & 1 \\
-            1 & 0
-        \end{pmatrix}
+    Arguments:
 
-    on an arbitrary two-level system.
+    - `local_space`: The associated {class}`.LocalSpace`. For a `str` or `int`,
+      a {class}`.LocalSpace` with a matching label will be created.
+    - `states`: A tuple with the labels (`int` or `str`) of the two basis
+      states on which the operator acts. If None, the two lowest levels are
+      used.
 
-    Args:
-        local_space (str or int or LocalSpace): Associated Hilbert space.
-            If :class:`str` or :class:`int`, a :class:`.LocalSpace` with a
-            matching label will be created.
-        states (None or tuple[int or str]): The labels for the basis states
-            for the two levels on which the operator acts. If None, the two
-            lowest levels are used.
-
-    Returns:
-        Operator: Local X-operator as a linear combination of
-        :class:`.LocalSigma`
+    Returns an {class}`.Operator`, as a linear combination of
+    {class}`.LocalSigma` instances.
     """
     local_space, states = _get_pauli_args(local_space, states)
     g, e = states
@@ -51,19 +48,16 @@ def PauliX(local_space, states=None):
 
 
 def PauliY(local_space, states=None):
-    r""" Pauli-type Y-operator
+    r"""Pauli-type Y-operator on an arbitrary two-level system.
 
-    .. math::
+    $$
+    \hat{\sigma}_y = \begin{pmatrix}
+        0 & -i \\
+        i & 0
+    \end{pmatrix}
+    $$
 
-        \hat{\sigma}_x = \begin{pmatrix}
-            0 & -i \\
-            i & 0
-        \end{pmatrix}
-
-    on an arbitrary two-level system.
-
-
-    See :func:`PauliX`
+    See {func}`.PauliX` for the arguments.
     """
     local_space, states = _get_pauli_args(local_space, states)
     g, e = states
@@ -74,18 +68,16 @@ def PauliY(local_space, states=None):
 
 
 def PauliZ(local_space, states=None):
-    r"""Pauli-type Z-operator
+    r"""Pauli-type Z-operator on an arbitrary two-level system.
 
-    .. math::
+    $$
+    \hat{\sigma}_z = \begin{pmatrix}
+        1 & 0 \\
+        0 & -1
+    \end{pmatrix}
+    $$
 
-        \hat{\sigma}_x = \begin{pmatrix}
-            1 & 0 \\
-            0 & -1
-        \end{pmatrix}
-
-    on an arbitrary two-level system.
-
-    See :func:`PauliX`
+    See {func}`.PauliX` for the arguments.
     """
     local_space, states = _get_pauli_args(local_space, states)
     g, e = states

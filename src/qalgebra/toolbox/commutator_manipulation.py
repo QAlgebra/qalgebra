@@ -1,3 +1,5 @@
+"""Tools for manipulating commutators."""
+
 from collections.__init__ import OrderedDict
 from functools import partial
 
@@ -5,20 +7,19 @@ from ..core.abstract_algebra import _apply_rules
 from ..core.operator_algebra import Commutator, Operator, OperatorTimes
 from ..pattern_matching import pattern, wc
 
-
 __all__ = ['expand_commutators_leibniz']
 
 
 def expand_commutators_leibniz(expr, expand_expr=True):
     """Recursively expand commutators in `expr` according to the Leibniz rule.
 
-    .. math::
+    $$
+    [A B, C] = A [B, C] + [A, C] B
+    $$
 
-        [A B, C] = A [B, C] + [A, C] B
-
-    .. math::
-
-        [A, B C] = [A, B] C + B [A, C]
+    $$
+    [A, B C] = [A, B] C + B [A, C]
+    $$
 
     If `expand_expr` is True, expand products of sums in `expr`, as well as in
     the result.
@@ -36,7 +37,7 @@ def expand_commutators_leibniz(expr, expand_expr=True):
         return Commutator.create(A, B) * C + B * Commutator.create(A, C)
 
     def leibniz_left(AB, C):
-        """[AB, C] -> A [B, C] C + [A, C] B"""
+        """[AB, C] -> A [B, C] + [A, C] B"""
         A = AB.operands[0]
         B = OperatorTimes(*AB.operands[1:])
         return A * Commutator.create(B, C) + Commutator.create(A, C) * B

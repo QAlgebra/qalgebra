@@ -30,14 +30,11 @@ from qalgebra import (
     Matrix,
     NullSpaceProjector,
     OperatorSymbol,
-    OperatorTimesKet,
-    OverlappingSpaces,
     Phase,
     PseudoInverse,
     QuantumDerivative,
     Scalar,
     ScalarExpression,
-    ScalarTimesKet,
     SpinBasisKet,
     SpinSpace,
     SPost,
@@ -49,7 +46,6 @@ from qalgebra import (
     SuperOperatorTimesOperator,
     TrivialKet,
     TrivialSpace,
-    UnequalSpaces,
     ZeroKet,
     ZeroOperator,
     ZeroSuperOperator,
@@ -321,9 +317,9 @@ def test_tex_operator_operations():
     assert latex(2 * A) == r'2 \hat{A}^{(q_{1})}'
     assert latex(2j * A) == r'2i \hat{A}^{(q_{1})}'
     assert latex((1 + 2j) * A) == r'(1+2i) \hat{A}^{(q_{1})}'
-    assert latex(gamma ** 2 * A) == r'\gamma^{2} \hat{A}^{(q_{1})}'
+    assert latex(gamma**2 * A) == r'\gamma^{2} \hat{A}^{(q_{1})}'
     assert (
-        latex(-(gamma ** 2) / 2 * A)
+        latex(-(gamma**2) / 2 * A)
         == r'- \frac{\gamma^{2}}{2} \hat{A}^{(q_{1})}'
     )
     assert (
@@ -333,7 +329,7 @@ def test_tex_operator_operations():
     )
     assert latex(Adjoint(A)) == r'\hat{A}^{(q_{1})\dagger}'
     assert (
-        latex(Adjoint(A ** 2))
+        latex(Adjoint(A**2))
         == r'\left(\hat{A}^{(q_{1})} \hat{A}^{(q_{1})}\right)^\dagger'
     )
     assert (
@@ -779,9 +775,9 @@ def test_tex_sop_operations():
     assert latex(2 * A) == r'2 \mathrm{A}^{(q_{1})}'
     assert latex(2j * A) == r'2i \mathrm{A}^{(q_{1})}'
     assert latex((1 + 2j) * A) == r'(1+2i) \mathrm{A}^{(q_{1})}'
-    assert latex(gamma ** 2 * A) == r'\gamma^{2} \mathrm{A}^{(q_{1})}'
+    assert latex(gamma**2 * A) == r'\gamma^{2} \mathrm{A}^{(q_{1})}'
     assert (
-        latex(-(gamma ** 2) / 2 * A)
+        latex(-(gamma**2) / 2 * A)
         == r'- \frac{\gamma^{2}}{2} \mathrm{A}^{(q_{1})}'
     )
     assert latex(SuperAdjoint(A)) == r'\mathrm{A}^{(q_{1})\dagger}'

@@ -1,4 +1,4 @@
-"""Provides printers for a full-structured representation"""
+"""Printers for a full-structured representation."""
 
 from textwrap import dedent, indent
 
@@ -10,7 +10,6 @@ from ._render_head_repr import render_head_repr
 from .base import QalgebraBasePrinter
 from .sympy import SympyReprPrinter
 
-
 __all__ = []
 __private__ = [
     'QalgebraSReprPrinter',
@@ -20,7 +19,10 @@ __private__ = [
 
 
 class QalgebraSReprPrinter(QalgebraBasePrinter):
-    """Printer for a string (ASCII) representation."""
+    """Printer for a string (ASCII) representation that can be evaluated.
+
+    This implements `srepr(expr)`.
+    """
 
     sympy_printer_cls = SympyReprPrinter
 
@@ -28,7 +30,7 @@ class QalgebraSReprPrinter(QalgebraBasePrinter):
         return repr(string)
 
     def emptyPrinter(self, expr):
-        """Fallback printer"""
+        """Fallback printer."""
         return render_head_repr(expr, sub_render=self.doprint)
 
     def _render_matrix(self, data, prefix='', postfix=''):
@@ -52,7 +54,7 @@ class QalgebraSReprPrinter(QalgebraBasePrinter):
 
 
 class IndentedSympyReprPrinter(SympyReprPrinter):
-    """Indented repr printer for Sympy objects."""
+    """Indented `repr` printer for SymPy objects."""
 
     def doprint(self, expr):
         res = super().doprint(expr)
@@ -60,17 +62,17 @@ class IndentedSympyReprPrinter(SympyReprPrinter):
 
 
 class IndentedSReprPrinter(QalgebraBasePrinter):
-    """Printer for rendering an expression in such a way that the resulting
-    string can be evaluated in an appropriate context to re-instantiate an
-    identical object, using nested indentation (implementing
-    ``srepr(expr, indented=True)``
+    """Printer for an indented representation that can be evaluated.
+
+    The resulting string can be evaluated in an appropriate context to
+    re-instantiate an identical object, and uses nested indentation. This
+    implements `srepr(expr, indented=True)`.
     """
 
     sympy_printer_cls = IndentedSympyReprPrinter
 
     def _get_from_cache(self, expr):
-        """Obtain cached result, prepend with the keyname if necessary, and
-        indent for the current level"""
+        """Obtain the cached result, and indent it for the current level."""
         is_cached, res = super()._get_from_cache(expr)
         if is_cached:
             indent_str = "    " * self._print_level
@@ -79,8 +81,7 @@ class IndentedSReprPrinter(QalgebraBasePrinter):
             return False, None
 
     def _write_to_cache(self, expr, res):
-        """Store the cached result without indentation, and without the
-        keyname"""
+        """Store the result without indentation."""
         res = dedent(res)
         super()._write_to_cache(expr, res)
 
@@ -88,11 +89,11 @@ class IndentedSReprPrinter(QalgebraBasePrinter):
         return "    " * self._print_level + repr(string)
 
     def emptyPrinter(self, expr):
-        """Fallback printer"""
+        """Fallback printer."""
         indent_str = "    " * (self._print_level - 1)
         lines = []
         if isinstance(expr.__class__, Singleton):
-            # We exploit that Singletons override __expr__ to directly return
+            # We exploit that Singletons override __repr__ to directly return
             # their name
             return indent_str + repr(expr)
         if isinstance(expr, Expression):

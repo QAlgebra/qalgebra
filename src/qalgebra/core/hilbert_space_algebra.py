@@ -1,11 +1,11 @@
-r"""Core class hierarchy for Hilbert spaces
+"""Core class hierarchy for Hilbert spaces.
 
-This module defines some simple classes to describe simple and
-*composite/tensor* (i.e., multiple degree of freedom)
-Hilbert spaces of quantum systems.
+This module defines classes to describe simple and *composite/tensor* (i.e.,
+multiple degree of freedom) Hilbert spaces of quantum systems.
 
-For more details see :ref:`hilbert_space_algebra`.
+For more details see {ref}`hilbert_space_algebra`.
 """
+
 import functools
 import operator
 import re
@@ -26,7 +26,6 @@ from .algebraic_properties import (
 )
 from .exceptions import AlgebraError, BasisNotSetError
 
-
 __all__ = [
     'HilbertSpace',
     'LocalSpace',
@@ -44,10 +43,10 @@ __private__ = []  # anything not in __all__ must be in __private__
 
 
 class HilbertSpace(metaclass=ABCMeta):
-    """Base class for Hilbert spaces"""
+    """Base class for Hilbert spaces."""
 
     def tensor(self, *others):
-        """Tensor product between Hilbert spaces"""
+        """Return the tensor product with one or more other Hilbert spaces."""
         return ProductSpace.create(self, *others)
 
     @abstractmethod
@@ -63,15 +62,20 @@ class HilbertSpace(metaclass=ABCMeta):
     @property
     @abstractmethod
     def local_factors(self):
-        """Return tuple of LocalSpace objects that tensored together yield this
-        Hilbert space."""
+        """Tuple of {class}`.LocalSpace` objects that tensored together yield
+        this Hilbert space.
+        """
         raise NotImplementedError(self.__class__.__name__)
 
     def isdisjoint(self, other):
-        """Check whether two Hilbert spaces are disjoint (do not have any
-        common local factors). Note that `FullSpace` is *not* disjoint with any
-        other Hilbert space, while `TrivialSpace` *is* disjoint with any other
-        HilbertSpace (even itself)
+        """Check whether two Hilbert spaces are disjoint.
+
+        Disjoint Hilbert spaces do not have any common local factors. Note that
+        no Hilbert space is disjoint from {obj}`.FullSpace`, while
+        {obj}`.TrivialSpace` is disjoint from any local or product space, and
+        even from itself. A Hilbert space with a symbolic label (a
+        {class}`.StrLabel`) is never considered to be disjoint from another
+        space.
         """
         if other == FullSpace:
             return False
@@ -86,17 +90,16 @@ class HilbertSpace(metaclass=ABCMeta):
 
     def is_tensor_factor_of(self, other):
         """Test if a space is included within a larger tensor product space.
-        Also ``True`` if ``self == other``.
 
-        :param other: Other Hilbert space
-        :type other: HilbertSpace
-        :rtype: bool
+        Also True if `self == other`.
         """
         return self <= other
 
     def is_strict_tensor_factor_of(self, other):
         """Test if a space is included within a larger tensor product space.
-        Not ``True`` if ``self == other``."""
+
+        Not True if `self == other`.
+        """
         return self < other
 
     @property
@@ -104,7 +107,8 @@ class HilbertSpace(metaclass=ABCMeta):
         """Full dimension of the Hilbert space.
 
         Raises:
-            .BasisNotSetError: if the Hilbert space has no defined basis
+
+        - {exc}`.BasisNotSetError`: if the Hilbert space has no defined basis.
         """
         raise BasisNotSetError(
             "Hilbert space %s has no defined basis" % str(self)
@@ -112,16 +116,17 @@ class HilbertSpace(metaclass=ABCMeta):
 
     @property
     def has_basis(self):
-        """True if the Hilbert space has a basis"""
+        """True if the Hilbert space has a basis."""
         return False
 
     @property
     def basis_states(self):
-        """Yield an iterator over the states (:class:`.State` instances) that
-        form the canonical basis of the Hilbert space
+        """Iterator over the states ({class}`.State` instances) that form the
+        canonical basis of the Hilbert space.
 
         Raises:
-            .BasisNotSetError: if the Hilbert space has no defined basis
+
+        - {exc}`.BasisNotSetError`: if the Hilbert space has no defined basis.
         """
         raise BasisNotSetError(
             "Hilbert space %s has no defined basis" % str(self)
@@ -131,9 +136,10 @@ class HilbertSpace(metaclass=ABCMeta):
         """Return the basis state with the given index or label.
 
         Raises:
-            .BasisNotSetError: if the Hilbert space has no defined basis
-            IndexError: if there is no basis state with the given index
-            KeyError: if there is not basis state with the given label
+
+        - {exc}`.BasisNotSetError`: if the Hilbert space has no defined basis.
+        - {exc}`IndexError`: if there is no basis state with the given index.
+        - {exc}`KeyError`: if there is no basis state with the given label.
         """
         raise BasisNotSetError(
             "Hilbert space %s has no defined basis" % str(self)
@@ -144,7 +150,8 @@ class HilbertSpace(metaclass=ABCMeta):
         """Tuple of basis labels.
 
         Raises:
-            .BasisNotSetError: if the Hilbert space has no defined basis
+
+        - {exc}`.BasisNotSetError`: if the Hilbert space has no defined basis.
         """
         raise BasisNotSetError(
             "Hilbert space %s has no defined basis" % str(self)
@@ -152,12 +159,13 @@ class HilbertSpace(metaclass=ABCMeta):
 
     @abstractmethod
     def is_strict_subfactor_of(self, other):
-        """Test whether a Hilbert space occures as a strict sub-factor in
-        a (larger) Hilbert space"""
+        """Test whether a Hilbert space occurs as a strict sub-factor in a
+        (larger) Hilbert space.
+        """
         raise NotImplementedError(self.__class__.__name__)
 
     def __len__(self):
-        """The number of LocalSpace factors / degrees of freedom."""
+        """The number of {class}`.LocalSpace` factors / degrees of freedom."""
         return len(self.local_factors)
 
     def __mul__(self, other):
@@ -190,41 +198,50 @@ class HilbertSpace(metaclass=ABCMeta):
 class LocalSpace(HilbertSpace, Expression):
     """Hilbert space for a single degree of freedom.
 
-    Args:
-        label (str or int or StrLabel): label (subscript) of the
-            Hilbert space
-        basis (tuple or None): Set an explicit basis for the Hilbert space
-            (tuple of labels for the basis states)
-        dimension (int or None): Specify the dimension $n$ of the Hilbert
-            space.  This implies a basis numbered from 0  to $n-1$.
-        local_identifiers (dict): Mapping of class names of
-            :class:`.LocalOperator` subclasses to identifier names. Used e.g.
-            'b' instead of the default 'a' for the anihilation operator. This
-            can be a dict or a dict-compatible structure, e.g. a list/tuple of
-            key-value tuples.
-        order_index (int or None): An optional key that determines the
-            preferred order of Hilbert spaces. This also changes the order of
-            e.g. sums or products of Operators. Hilbert spaces will be ordered
-            from left to right be increasing `order_index`; Hilbert spaces
-            without an explicit `order_index` are sorted by their label
+    Arguments:
 
-    A :class:`LocalSpace` fundamentally has a Fock-space like structure,
-    in that its basis states may be understood as an "excitation".
-    The spectrum can be infinite, with levels labeled by integers 0, 1, ...::
+    - `label`: Label (subscript) of the Hilbert space, as a string, an integer,
+      or a {class}`.StrLabel`.
+    - `basis`: An explicit basis for the Hilbert space, as a tuple of labels
+      for the basis states.
+    - `dimension`: The dimension $n$ of the Hilbert space. Unless `basis` is
+      given, this implies a basis numbered from 0 to $n-1$.
+    - `local_identifiers`: Mapping of class names of {class}`.LocalOperator`
+      subclasses to identifier names. This may be used e.g. to set "b" instead
+      of the default "a" for the annihilation operator. The mapping can be a
+      dictionary or a compatible structure, e.g. a list or tuple of key-value
+      tuples.
+    - `order_index`: An optional integer that determines the preferred order of
+      Hilbert spaces. This also changes the order of e.g. sums or products of
+      operators. Hilbert spaces will be ordered from left to right by
+      increasing `order_index`. Hilbert spaces without an explicit
+      `order_index` come last, sorted by their label.
 
-        >>> hs = LocalSpace(label=0)
+    A {class}`.LocalSpace` fundamentally has a Fock-space-like structure, in
+    that its basis states may be understood as an "excitation". The spectrum
+    can be infinite, with levels labeled by integers 0, 1, ...:
 
-    or truncated to a finite dimension::
+    ```python
+    >>> hs = LocalSpace(label=0)
 
-        >>> hs = LocalSpace(0, dimension=5)
-        >>> hs.basis_labels
-        ('0', '1', '2', '3', '4')
+    ```
+
+    or truncated to a finite dimension:
+
+    ```python
+    >>> hs = LocalSpace(0, dimension=5)
+    >>> hs.basis_labels
+    ('0', '1', '2', '3', '4')
+
+    ```
 
     For finite-dimensional (truncated) Hilbert spaces, we also allow an
-    arbitrary alternative labeling of the canonical basis::
+    arbitrary alternative labeling of the canonical basis:
 
-        >>> hs = LocalSpace('rydberg', dimension=3, basis=('g', 'e', 'r'))
+    ```python
+    >>> hs = LocalSpace('rydberg', dimension=3, basis=('g', 'e', 'r'))
 
+    ```
     """
 
     _rx_label = re.compile('^[A-Za-z0-9.+-]+(_[A-Za-z0-9().+-]+)?$')
@@ -239,7 +256,7 @@ class LocalSpace(HilbertSpace, Expression):
         basis=None,
         dimension=None,
         local_identifiers=None,
-        order_index=None
+        order_index=None,
     ):
 
         default_args = []
@@ -327,10 +344,13 @@ class LocalSpace(HilbertSpace, Expression):
 
     @classmethod
     def _check_basis_label_type(cls, label_or_index):
-        """Every object (BasisKet, LocalSigma) that contains a label or index
-        for an eigenstate of some LocalSpace should call this routine to check
-        the type of that label or index (or, use
-        :meth:`_unpack_basis_label_or_index`"""
+        """Check the type of a basis label or index.
+
+        Every object (`BasisKet`, `LocalSigma`) that contains a label or index
+        for an eigenstate of some `LocalSpace` should call this routine to
+        check the type of that label or index (or, use
+        `_unpack_basis_label_or_index`).
+        """
         if not isinstance(label_or_index, cls._basis_label_types):
             raise TypeError(
                 "label_or_index must be an instance of one of %s; not %s"
@@ -341,25 +361,24 @@ class LocalSpace(HilbertSpace, Expression):
             )
 
     def _unpack_basis_label_or_index(self, label_or_index):
-        """return tuple (label, ind) from `label_or_index`
+        """Return a tuple `(label, ind)` from `label_or_index`.
 
-        If `label_or_int` is a :class:`.SymbolicLabelBase` sub-instance, it
-        will be stored in the `label` attribute, and the `ind` attribute will
-        return the value of the label's :attr:`.FockIndex.fock_index`
-        attribute.  No checks are performed for symbolic labels.
+        If `label_or_index` is a `SymbolicLabelBase` sub-instance, it will be
+        used as the `label`, and `ind` will be the value of the label's
+        `fock_index` attribute. No checks are performed for symbolic labels.
 
-        :meth:`_check_basis_label_type` is called on `label_or_index`.
+        The type of `label_or_index` is checked with `_check_basis_label_type`.
 
         Raises:
-            ValueError: if `label_or_index` is a :class:`str` referencing an
-                invalid basis state; or, if `label_or_index` is an :class:`int`
-                < 0 or >= the dimension of the Hilbert space
-            BasisNotSetError: if `label_or_index` is a :class:`str`, but the
-                Hilbert space has no defined basis
-            TypeError: if `label_or_int` is not a :class:`str`, :class:`int`,
-                or :class:`.SymbolicLabelBase`, or more generally whatever
-                types are allowed through the `_basis_label_types` attribute of
-                the Hilbert space.
+
+        - {exc}`ValueError`: if `label_or_index` is a string referencing an
+          invalid basis state; or, if `label_or_index` is an integer that is
+          negative or not smaller than the dimension of the Hilbert space.
+        - {exc}`.BasisNotSetError`: if `label_or_index` is a string, but the
+          Hilbert space has no defined basis.
+        - {exc}`TypeError`: if `label_or_index` is not a string, an integer, or
+          a `SymbolicLabelBase`, or more generally whatever types are allowed
+          through the `_basis_label_types` attribute of the Hilbert space.
         """
         self._check_basis_label_type(label_or_index)
         if isinstance(label_or_index, str):
@@ -406,7 +425,7 @@ class LocalSpace(HilbertSpace, Expression):
 
     @property
     def args(self):
-        """List of arguments, consisting only of `label`"""
+        """Tuple of positional arguments, consisting only of `label`."""
         return (self._label,)
 
     @property
@@ -421,11 +440,12 @@ class LocalSpace(HilbertSpace, Expression):
 
     @property
     def basis_states(self):
-        """Yield an iterator over the states (:class:`.BasisKet` instances)
-        that form the canonical basis of the Hilbert space
+        """Iterator over the states ({class}`.BasisKet` instances) that form
+        the canonical basis of the Hilbert space.
 
         Raises:
-            BasisNotSetError: if the Hilbert space has no defined basis
+
+        - {exc}`.BasisNotSetError`: if the Hilbert space has no defined basis.
         """
         from qalgebra.core.state_algebra import BasisKet  # avoid circ. import
 
@@ -436,9 +456,11 @@ class LocalSpace(HilbertSpace, Expression):
         """Return the basis state with the given index or label.
 
         Raises:
-            BasisNotSetError: if the Hilbert space has no defined basis
-            IndexError: if there is no basis state with the given index
-            KeyError: if there is not basis state with the given label
+
+        - {exc}`.BasisNotSetError`: if `index_or_label` is a label, but the
+          Hilbert space has no defined basis.
+        - {exc}`IndexError`: if there is no basis state with the given index.
+        - {exc}`KeyError`: if there is no basis state with the given label.
         """
         from qalgebra.core.state_algebra import BasisKet  # avoid circ. import
 
@@ -457,7 +479,8 @@ class LocalSpace(HilbertSpace, Expression):
         """Tuple of basis labels (strings).
 
         Raises:
-            .BasisNotSetError: if the Hilbert space has no defined basis
+
+        - {exc}`.BasisNotSetError`: if the Hilbert space has no defined basis.
         """
         if self._basis is None:
             raise BasisNotSetError(
@@ -470,7 +493,8 @@ class LocalSpace(HilbertSpace, Expression):
         """Dimension of the Hilbert space.
 
         Raises:
-            .BasisNotSetError: if the Hilbert space has no defined basis
+
+        - {exc}`.BasisNotSetError`: if the Hilbert space has no defined basis.
         """
         if self._dimension is not None:
             return self._dimension
@@ -510,27 +534,32 @@ class LocalSpace(HilbertSpace, Expression):
         return False
 
     def next_basis_label_or_index(self, label_or_index, n=1):
-        """Given the label or index of a basis state, return the label/index of
-        the next basis state.
+        """Given the label or index of a basis state, return the label or index
+        of the next basis state.
 
         More generally, if `n` is given, return the `n`'th next basis state
-        label/index; `n` may also be negative to obtain previous basis state
-        labels/indices.
+        label or index; `n` may also be negative to obtain previous basis state
+        labels or indices.
 
         The return type is the same as the type of `label_or_index`.
 
-        Args:
-            label_or_index (int or str or SymbolicLabelBase): If `int`, the
-                index of a basis state; if `str`, the label of a basis state
-            n (int): The increment
+        Arguments:
+
+        - `label_or_index`: If an integer, the index of a basis state; if a
+          string, the label of a basis state. This may also be a symbolic label
+          such as {class}`.FockIndex`.
+        - `n`: The increment.
 
         Raises:
-            IndexError: If going beyond the last or first basis state
-            ValueError: If `label` is not a label for any basis state in the
-                Hilbert space
-            .BasisNotSetError: If the Hilbert space has no defined basis
-            TypeError: if `label_or_index` is neither a :class:`str` nor an
-                :class:`int`, nor a :class:`.SymbolicLabelBase`
+
+        - {exc}`IndexError`: if going beyond the last or first basis state.
+          This is not checked for symbolic labels.
+        - {exc}`ValueError`: if `label_or_index` is a string that is not a
+          label for any basis state in the Hilbert space.
+        - {exc}`.BasisNotSetError`: if `label_or_index` is a string, but the
+          Hilbert space has no defined basis.
+        - {exc}`TypeError`: if `label_or_index` is neither a string, nor an
+          integer, nor a symbolic label.
         """
         if isinstance(label_or_index, int):
             new_index = label_or_index + n
@@ -563,7 +592,7 @@ class LocalSpace(HilbertSpace, Expression):
 
 @singleton_object
 class TrivialSpace(HilbertSpace, Expression, metaclass=Singleton):
-    """The 'nullspace', i.e. a one dimensional Hilbert space, which is a factor
+    """The "nullspace", i.e., a one-dimensional Hilbert space that is a factor
     space of every other Hilbert space.
 
     This is the Hilbert space of scalars.
@@ -574,7 +603,7 @@ class TrivialSpace(HilbertSpace, Expression, metaclass=Singleton):
 
     @property
     def args(self):
-        """Empty tuple (no arguments)"""
+        """Empty tuple (no arguments)."""
         return ()
 
     @property
@@ -587,13 +616,12 @@ class TrivialSpace(HilbertSpace, Expression, metaclass=Singleton):
 
     @property
     def has_basis(self):
-        """True, by definition (the basis is defined as
-        :obj:`~qalgebra.state_algebra.TrivialKet`)"""
+        """True, by definition (the basis consists of {obj}`.TrivialKet`)."""
         return True
 
     @property
     def basis_states(self):
-        """Yield the :obj:`~qalgebra.state_algebra.TrivialKet`"""
+        """Iterator that yields only {obj}`.TrivialKet`."""
         from qalgebra.core.state_algebra import TrivialKet
 
         yield TrivialKet
@@ -604,8 +632,9 @@ class TrivialSpace(HilbertSpace, Expression, metaclass=Singleton):
         All other indices or labels raise an exception.
 
         Raises:
-            IndexError: if index is different from 0
-            KeyError: if label is differnt from ""
+
+        - {exc}`IndexError`: if the index is different from 0.
+        - {exc}`KeyError`: if the label is different from "0".
         """
         from qalgebra.core.state_algebra import TrivialKet
 
@@ -623,11 +652,11 @@ class TrivialSpace(HilbertSpace, Expression, metaclass=Singleton):
 
     @property
     def basis_labels(self):
-        """The one-element tuple containing the label '0'."""
+        """The one-element tuple containing the label "0"."""
         return ("0",)
 
     def remove(self, other):
-        """Return :obj:`TrivialSpace` again.
+        """Return {obj}`.TrivialSpace` again.
 
         Removing any Hilbert space from the trivial space yields the trivial
         space again.
@@ -635,41 +664,45 @@ class TrivialSpace(HilbertSpace, Expression, metaclass=Singleton):
         return self
 
     def intersect(self, other):
-        """Return :obj:`TrivialSpace` again.
+        """Return {obj}`.TrivialSpace` again.
 
-        The intersection of the trivial space with any other space is only
-        the trivial space
+        The intersection of the trivial space with any other space is only the
+        trivial space.
         """
         return self
 
     @property
     def local_factors(self):
-        """Empty list (the trivial space has no factors)."""
+        """Empty tuple (the trivial space has no factors)."""
         return ()
 
     def is_strict_subfactor_of(self, other):
-        """The trivial space is a subfactor of any other space."""
+        """Test whether `other` is different from the trivial space.
+
+        The trivial space is a strict sub-factor of any space except itself.
+        """
         if other is TrivialSpace:
             return False
         return True
 
     @property
     def label(self):
+        """The fixed label "null"."""
         return "null"
 
 
 @singleton_object
 class FullSpace(HilbertSpace, Expression, metaclass=Singleton):
-    """The 'full space', i.e. a Hilbert space that includes any other Hilbert
+    """The "full space", i.e., a Hilbert space that includes any other Hilbert
     space as a tensor factor.
 
-    The `FullSpace` has no defined basis, any related properties will raise
-    :class:`.BasisNotSetError`
+    The full space has no defined basis. Any related properties will raise a
+    {exc}`.BasisNotSetError`.
     """
 
     @property
     def args(self):
-        """Empty tuple (no arguments)"""
+        """Empty tuple (no arguments)."""
         return ()
 
     def __hash__(self):
@@ -680,26 +713,29 @@ class FullSpace(HilbertSpace, Expression, metaclass=Singleton):
         return KeyTuple((-1, '_'))
 
     def remove(self, other):
-        """Raise AlgebraError, as the remaining space is undefined"""
+        """Raise {exc}`.AlgebraError`, as the remaining space is undefined."""
         raise AlgebraError("Cannot remove anything from FullSpace")
 
     @property
     def local_factors(self):
-        """Raise AlgebraError, as the the factors of the full space are
-        undefined"""
+        """Raise {exc}`.AlgebraError`, as the factors of the full space are
+        undefined.
+        """
         raise AlgebraError("FullSpace has no local_factors")
 
     def intersect(self, other):
-        """Return `other`"""
+        """Return `other`."""
         return other
 
     def is_strict_subfactor_of(self, other):
         """False, as the full space by definition is not contained in any other
-        space"""
+        space.
+        """
         return False
 
     @property
     def label(self):
+        """The fixed label "total"."""
         return "total"
 
 
@@ -711,13 +747,21 @@ class FullSpace(HilbertSpace, Expression, metaclass=Singleton):
 class ProductSpace(HilbertSpace, Operation):
     """Tensor product of local Hilbert spaces.
 
-    For example::
+    For example:
 
-        >>> hs1 = LocalSpace('1', basis=(0,1))
-        >>> hs2 = LocalSpace('2', basis=(0,1))
-        >>> hs = hs1 * hs2
-        >>> hs.basis_labels
-        ('0,0', '0,1', '1,0', '1,1')
+    ```python
+    >>> hs1 = LocalSpace('1', basis=(0,1))
+    >>> hs2 = LocalSpace('2', basis=(0,1))
+    >>> hs = hs1 * hs2
+    >>> hs.basis_labels
+    ('0,0', '0,1', '1,0', '1,1')
+
+    ```
+
+    Arguments:
+
+    - `local_spaces`: The {class}`.LocalSpace` instances that are the factors
+      of the product. These must all be different.
     """
 
     _neutral_element = TrivialSpace
@@ -759,17 +803,19 @@ class ProductSpace(HilbertSpace, Operation):
 
     @property
     def has_basis(self):
-        """True if the all the local factors of the `ProductSpace` have a
-        defined basis"""
+        """True if all the local factors of the product space have a defined
+        basis.
+        """
         return self._basis is not None
 
     @property
     def basis_states(self):
-        """Yield an iterator over the states (:class:`.TensorKet` instances)
-        that form the canonical basis of the Hilbert space
+        """Iterator over the states ({class}`.TensorKet` instances) that form
+        the canonical basis of the Hilbert space.
 
         Raises:
-            .BasisNotSetError: if the Hilbert space has no defined basis
+
+        - {exc}`.BasisNotSetError`: if the Hilbert space has no defined basis.
         """
         # fmt: off
         from qalgebra.core.state_algebra import BasisKet, TensorKet   # isort:skip
@@ -786,12 +832,14 @@ class ProductSpace(HilbertSpace, Operation):
 
     @property
     def basis_labels(self):
-        """Tuple of basis labels. Each basis label consists of the labels of
-        the :class:`.BasisKet` states that factor the basis state, separated by
-        commas.
+        """Tuple of basis labels.
+
+        Each basis label consists of the labels of the {class}`.BasisKet`
+        states that factor the basis state, separated by commas.
 
         Raises:
-            .BasisNotSetError: if the Hilbert space has no defined basis
+
+        - {exc}`.BasisNotSetError`: if the Hilbert space has no defined basis.
         """
         if self._basis is None:
             raise BasisNotSetError(
@@ -803,9 +851,10 @@ class ProductSpace(HilbertSpace, Operation):
         """Return the basis state with the given index or label.
 
         Raises:
-            .BasisNotSetError: if the Hilbert space has no defined basis
-            IndexError: if there is no basis state with the given index
-            KeyError: if there is not basis state with the given label
+
+        - {exc}`.BasisNotSetError`: if the Hilbert space has no defined basis.
+        - {exc}`IndexError`: if there is no basis state with the given index.
+        - {exc}`KeyError`: if there is no basis state with the given label.
         """
         from qalgebra.core.state_algebra import BasisKet, TensorKet
 
@@ -845,7 +894,8 @@ class ProductSpace(HilbertSpace, Operation):
         """Dimension of the Hilbert space.
 
         Raises:
-            .BasisNotSetError: if the Hilbert space has no defined basis
+
+        - {exc}`.BasisNotSetError`: if the Hilbert space has no defined basis.
         """
         if self._dimension is not None:
             return self._dimension
@@ -870,12 +920,12 @@ class ProductSpace(HilbertSpace, Operation):
 
     @property
     def local_factors(self):
-        """The :class:`LocalSpace` instances that make up the product"""
+        """The {class}`.LocalSpace` instances that make up the product."""
         return self.operands
 
     @classmethod
     def order_key(cls, obj):
-        """Key by which operands are sorted"""
+        """Key by which operands are sorted."""
         assert isinstance(obj, HilbertSpace)
         return obj._order_key
 
@@ -896,7 +946,7 @@ class ProductSpace(HilbertSpace, Operation):
     def is_strict_subfactor_of(self, other):
         """Test if a space is included within a larger tensor product space.
 
-        Not ``True`` if ``self == other``.
+        Not True if `self == other`.
         """
         if isinstance(other, ProductSpace):
             return set(self.operands) < set(other.operands)

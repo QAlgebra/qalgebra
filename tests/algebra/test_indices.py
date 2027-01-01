@@ -33,9 +33,9 @@ def test_idx_sym():
     assert not IdxSym('i', integer=False).is_integer
     assert IdxSym('i', positive=True).is_positive
 
-    assert sympy.sqrt(i ** 2) == sympy.Abs(i)
+    assert sympy.sqrt(i**2) == sympy.Abs(i)
     i_pos = IdxSym('i', positive=True)
-    assert sympy.sqrt(i_pos ** 2) == i_pos
+    assert sympy.sqrt(i_pos**2) == i_pos
 
     assert i.primed == 0
     assert IdxSym('i', primed=1).primed == 1

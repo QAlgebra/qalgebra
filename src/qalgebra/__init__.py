@@ -1,73 +1,71 @@
-"""Main QAlgebra package
+"""Main QAlgebra package.
 
-The :mod:`qalgebra` package exposes all of QAlgebra's functionality for easy
+The {mod}`qalgebra` package exposes all of QAlgebra's functionality for easy
 interactive or programmative use.
 
-For interactive usage, the package should be initialized as follows::
+For interactive usage, the package should be initialized as follows:
 
-    >>> import qalgebra
-    >>> qalgebra.init_printing()
+```python
+>>> import qalgebra
+>>> qalgebra.init_printing()
 
+```
+
+The package provides a "flat" API. That is, after
+
+```python
+>>> import qalgebra
+
+```
+
+all submodules are directly accessible, e.g.
+
+```python
+>>> qalgebra.core.operator_algebra.OperatorSymbol
+<class 'qalgebra.core.operator_algebra.OperatorSymbol'>
+
+```
+
+Furthermore, every package exports the "public" symbols of any of its
+submodules and subpackages (public symbols are those listed in [`__all__`][]):
+
+```python
+>>> (qalgebra.core.operator_algebra.OperatorSymbol is
+...  qalgebra.core.OperatorSymbol is qalgebra.OperatorSymbol)
+True
+
+```
+
+In an interactive context (and only there!), a star import such as
+
+```python
+from qalgebra import *
+```
+
+may be useful.
+
+[`__all__`]: https://docs.python.org/3/tutorial/modules.html#importing-from-a-package
 """
+
 import importlib
+from importlib.metadata import version
 
 import qalgebra._flat_api_tools
 import qalgebra._rules
 
+__all__ = ['init_algebra']  # will be extended by _import_submodules
 
-__doc__ += qalgebra._flat_api_tools.__doc__
-
-__all__ = []  # will be extended by _import_submodules
-
-__known_refs__ = {}
-
-__version__ = '0.2.0+dev'
-
-
-def _git_version():
-    """If installed with 'pip installe -e .' from inside a git repo, the
-    current git revision as a string"""
-
-    import os
-    import subprocess
-
-    def _minimal_ext_cmd(cmd):
-        # construct minimal environment
-        env = {}
-        for k in ['SYSTEMROOT', 'PATH']:
-            v = os.environ.get(k)
-            if v is not None:
-                env[k] = v
-        # LANGUAGE is used on win32
-        env['LANGUAGE'] = 'C'
-        env['LANG'] = 'C'
-        env['LC_ALL'] = 'C'
-        FNULL = open(os.devnull, 'w')
-        cwd = os.path.dirname(os.path.realpath(__file__))
-        proc = subprocess.Popen(
-            cmd, stdout=subprocess.PIPE, stderr=FNULL, env=env, cwd=cwd
-        )
-        out = proc.communicate()[0]
-        return out
-
-    try:
-        out = _minimal_ext_cmd(['git', 'rev-parse', 'HEAD'])
-        return out.strip().decode('ascii')
-    except OSError:
-        return "unknown"
-
-
-__git_version__ = _git_version()
+__version__ = version("qalgebra")
 
 
 def init_algebra(*, default_hs_cls='LocalSpace'):
     """Initialize the algebra system.
 
-    Args:
-        default_hs_cls (str): The name of the :class:`.LocalSpace` subclass
-            that should be used when implicitly creating Hilbert spaces, e.g.
-            in :class:`.OperatorSymbol`
+    Arguments:
 
+    - `default_hs_cls`: The name (`str`) of the {class}`.LocalSpace` subclass
+      that should be used when implicitly creating Hilbert spaces, e.g., in
+      {class}`.OperatorSymbol`.
     """
     from qalgebra.core.abstract_quantum_algebra import QuantumExpression
     from qalgebra.core.hilbert_space_algebra import LocalSpace

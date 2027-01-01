@@ -1,4 +1,5 @@
 """Test for PauliX, PauliY, PauliZ"""
+
 import pytest
 from sympy import I
 

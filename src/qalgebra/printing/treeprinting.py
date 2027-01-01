@@ -1,17 +1,20 @@
-"""Tree printer for Expressions
+"""Tree printer for expressions.
 
 This is mainly for interactive use.
 """
-from ._render_head_repr import render_head_repr
 
+from ._render_head_repr import render_head_repr
 
 __all__ = []
 __private__ = ['tree', 'print_tree']
 
 
 def _shorten_render(renderer, max_len):
-    """Return a modified that returns the representation of expr, or '...' if
-    that representation is longer than `max_len`"""
+    """Return a modified `renderer` that abbreviates long representations.
+
+    The modified renderer returns the representation of an expression, or
+    `'...'` if that representation is longer than `max_len`.
+    """
 
     def short_renderer(expr):
         res = renderer(expr)
@@ -48,23 +51,26 @@ def print_tree(
     _level=0,
     _print=True,
 ):
-    """Print a tree representation of the structure of `expr`
+    """Print a tree representation of the structure of `expr`.
 
-    Args:
-        expr (Expression): expression to render
-        attr (str): The attribute from which to get the children of `expr`
-        padding (str): Whitespace by which the entire tree is idented
-        exclude_type (type): Type (or list of types) which should never be
-            expanded recursively
-        depth (int or None): Maximum depth of the tree to be printed
-        unicode (bool): If True, use unicode line-drawing symbols for the tree,
-            and print expressions in a unicode representation.
-            If False, use an ASCII approximation.
-        srepr_leaves (bool): Whether or not to render leaves with `srepr`,
-            instead of `ascii`/`unicode`
+    Arguments:
 
-    See also:
-        :func:`tree` return the result as a string, instead of printing it
+    - `expr`: {class}`.Expression` to render
+    - `attr`: The name of the attribute from which to get the children of
+      `expr`
+    - `padding`: Whitespace by which the entire tree is indented
+    - `exclude_type`: Type (or tuple of types) that should never be expanded
+      recursively
+    - `depth`: Maximum depth (`int`) of the tree to be printed, or None for no
+      limit
+    - `unicode`: If True, use unicode line-drawing symbols for the tree, and
+      print expressions in a unicode representation. If False, use an ASCII
+      approximation.
+    - `srepr_leaves`: Whether or not to render leaves with {func}`.srepr`,
+      instead of {func}`.ascii` or {func}`.unicode`
+
+    To obtain the result as a string, instead of printing it, use
+    {func}`.tree`.
     """
     from qalgebra.printing import srepr
 
@@ -145,13 +151,14 @@ def print_tree(
 
 
 def tree(expr, **kwargs):
-    """Give the output of `tree` as a multiline string, using line drawings to
-    visualize the hierarchy of expressions (similar to the ``tree`` unix
-    command line program for showing directory trees)
+    """Return the output of {func}`.print_tree` as a multiline string.
 
-    See also:
-        :func:`qalgebra.printing.srepr` with ``indented=True`` produces a
-        similar tree-like rendering of the given expression that can be
-        re-evaluated to the original expression.
+    The output uses line drawings to visualize the hierarchy of expressions
+    (similar to the `tree` Unix command line program for showing directory
+    trees). All keyword arguments are passed to {func}`.print_tree`.
+
+    Calling {func}`.srepr` with `indented=True` produces a similar tree-like
+    rendering of the given expression that can be re-evaluated to the original
+    expression.
     """
     return "\n".join(print_tree(expr, _print=False, **kwargs))

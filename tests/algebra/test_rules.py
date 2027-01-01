@@ -17,7 +17,6 @@ from qalgebra import (
     IndexOverRange,
     KetIndexedSum,
     KetSymbol,
-    KroneckerDelta,
     LocalSpace,
     OperatorPlus,
     OperatorSymbol,
@@ -27,7 +26,6 @@ from qalgebra import (
     ZeroOperator,
     no_instance_caching,
 )
-
 
 One = sympy.S.One
 Half = One / 2

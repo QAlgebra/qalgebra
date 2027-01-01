@@ -1,5 +1,3 @@
-import pytest
-
 from qalgebra.core.algebraic_properties import scalars_to_op
 from qalgebra.core.hilbert_space_algebra import LocalSpace
 from qalgebra.core.operator_algebra import (

@@ -19,7 +19,6 @@ from qalgebra.printing.sympy import SympyStrPrinter
 from qalgebra.printing.unicodeprinter import QalgebraUnicodePrinter
 from qalgebra.utils.testing import QalgebraAsciiTestPrinter, datadir
 
-
 datadir = pytest.fixture(datadir)
 
 

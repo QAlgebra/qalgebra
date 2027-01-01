@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 import qutip
 from numpy import sqrt
+from scipy.linalg import expm
 from sympy import symbols
 
 from qalgebra.convert.to_qutip import (
@@ -10,7 +11,6 @@ from qalgebra.convert.to_qutip import (
 )
 from qalgebra.core.exceptions import AlgebraError
 from qalgebra.core.hilbert_space_algebra import LocalSpace
-from qalgebra.core.matrix_algebra import Matrix, identity_matrix
 from qalgebra.core.operator_algebra import (
     LocalProjector,
     LocalSigma,
@@ -18,8 +18,18 @@ from qalgebra.core.operator_algebra import (
     ScalarTimesOperator,
     ZeroOperator,
 )
-from qalgebra.library.fock_operators import Create, Destroy
-
+from qalgebra.core.super_operator_algebra import (
+    IdentitySuperOperator,
+    SPost,
+    SPre,
+)
+from qalgebra.library.fock_operators import (
+    Create,
+    Destroy,
+    Displace,
+    Phase,
+    Squeeze,
+)
 
 _hs_counter = 0
 
@@ -37,14 +47,14 @@ def test_create_destoy():
     aq = convert_to_qutip(a)
     for k in range(H.dimension - 1):
         assert abs(aq[k, k + 1] - sqrt(k + 1)) < 1e-10
-    assert convert_to_qutip(ad) == qutip.dag(convert_to_qutip(a))
+    assert convert_to_qutip(ad) == convert_to_qutip(a).dag()
 
 
 def test_N():
     H = LocalSpace(hs_name(), dimension=5)
     ad = Create(hs=H)
     a = Create(hs=H).adjoint()
-    aq = qutip.dag(convert_to_qutip(a))
+    aq = convert_to_qutip(a).dag()
     assert aq == qutip.create(5)
     n = ad * a
     nq = convert_to_qutip(n)
@@ -52,12 +62,46 @@ def test_N():
         assert abs(nq[k, k] - k) < 1e-10
 
 
+@pytest.mark.parametrize("amplitude", [0.3, 0.2 + 0.1j])
+def test_displace_squeeze_phase(amplitude):
+    """Test the conversion of exponentials of Fock operators.
+
+    The result must match the definition of the respective operator, up to the
+    truncation of the Hilbert space.
+    """
+    N = 40
+    low = slice(0, 10)  # levels that are unaffected by truncation
+    H = LocalSpace(hs_name(), dimension=N)
+    a = qutip.destroy(N).full()
+    ad = a.conj().T
+    c = np.conj(amplitude)
+
+    op = convert_to_qutip(Displace(amplitude, hs=H)).full()
+    expected = expm(amplitude * ad - c * a)
+    assert np.allclose(op[low, low], expected[low, low])
+
+    op = convert_to_qutip(Squeeze(amplitude, hs=H)).full()
+    expected = expm(amplitude / 2 * ad @ ad - c / 2 * a @ a)
+    assert np.allclose(op[low, low], expected[low, low])
+
+    op = convert_to_qutip(Phase(0.3, hs=H)).full()
+    assert np.allclose(op, expm(0.3j * ad @ a))
+
+
+def test_adjoint_symbol():
+    """Test the conversion of the adjoint of a mapped symbol"""
+    H = LocalSpace(hs_name(), dimension=5)
+    A = OperatorSymbol("A", hs=H)
+    mapping = {A: qutip.create(5)}
+    assert convert_to_qutip(A.dag(), mapping=mapping) == qutip.destroy(5)
+
+
 def test_sigma():
     H = LocalSpace(hs_name(), basis=("e", "g", "h"))
     sigma = LocalSigma('g', 'e', hs=H)
     sq = convert_to_qutip(sigma)
     assert sq[1, 0] == 1
-    assert (sq ** 2).norm() == 0
+    assert (sq**2).norm() == 0
 
 
 def test_Pi():
@@ -128,9 +172,7 @@ def test_symbol():
     expNq = convert_to_qutip(expN, mapping=converter1)
 
     assert (
-        np.linalg.norm(
-            expNq.data.toarray() - (convert_to_qutip(N).expm().data.toarray())
-        )
+        np.linalg.norm(expNq.full() - (convert_to_qutip(N).expm().full()))
         < 1e-8
     )
 
@@ -138,11 +180,11 @@ def test_symbol():
 
     assert (
         np.linalg.norm(
-            expNMq.data.toarray()
+            expNMq.full()
             - (
                 qutip.tensor(
                     convert_to_qutip(N).expm(), convert_to_qutip(M)
-                ).data.toarray()
+                ).full()
             )
         )
         < 1e-8
@@ -152,9 +194,7 @@ def test_symbol():
     expNq = convert_to_qutip(expN, mapping=converter2)
 
     assert (
-        np.linalg.norm(
-            expNq.data.toarray() - (convert_to_qutip(N).expm().data.toarray())
-        )
+        np.linalg.norm(expNq.full() - (convert_to_qutip(N).expm().full()))
         < 1e-8
     )
 
@@ -162,11 +202,11 @@ def test_symbol():
 
     assert (
         np.linalg.norm(
-            expNMq.data.toarray()
+            expNMq.full()
             - (
                 qutip.tensor(
                     convert_to_qutip(N).expm(), convert_to_qutip(M)
-                ).data.toarray()
+                ).full()
             )
         )
         < 1e-8
@@ -230,4 +270,18 @@ def test_trivial_space_conversion():
     assert "Cannot convert object in TrivialSpace" in str(excinfo.value)
 
     O = convert_to_qutip(ZeroOperator, full_space=LocalSpace(0, dimension=10))
-    assert np.linalg.norm((O.data.todense() - np.zeros((10, 10)))) == 0.0
+    assert np.linalg.norm((O.full() - np.zeros((10, 10)))) == 0.0
+
+
+def test_superoperators():
+    """Test the conversion of superoperators"""
+    H = LocalSpace(hs_name(), dimension=5)
+    a = qutip.destroy(5)
+    A = Destroy(hs=H)
+    assert convert_to_qutip(SPre(A)) == qutip.spre(a)
+    assert convert_to_qutip(SPost(A)) == qutip.spost(a)
+    assert convert_to_qutip(SPre(A) + 2 * SPost(A)) == (
+        qutip.spre(a) + 2 * qutip.spost(a)
+    )
+    identity = convert_to_qutip(IdentitySuperOperator, full_space=H)
+    assert identity == qutip.spre(qutip.qeye(5))

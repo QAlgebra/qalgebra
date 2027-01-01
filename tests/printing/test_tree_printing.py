@@ -1,53 +1,17 @@
-from functools import partial
 from textwrap import dedent
 
 import pytest
 from sympy import I, exp, sqrt, symbols
 
 from qalgebra import (
-    Adjoint,
     BasisKet,
-    Bra,
-    BraKet,
-    CoherentStateKet,
-    Create,
-    Destroy,
-    Displace,
-    FullSpace,
-    IdentityOperator,
-    IdentitySuperOperator,
-    Jminus,
-    Jplus,
-    Jz,
     KetBra,
-    KetSymbol,
-    LocalSigma,
     LocalSpace,
-    Matrix,
-    NullSpaceProjector,
     OperatorSymbol,
-    OperatorTimesKet,
-    OverlappingSpaces,
-    Phase,
-    PseudoInverse,
     QuantumDerivative,
     Scalar,
     ScalarExpression,
-    ScalarTimesKet,
-    SpaceTooLargeError,
-    SPost,
-    SPre,
-    Squeeze,
-    SuperAdjoint,
     SuperOperatorSymbol,
-    SuperOperatorTimesOperator,
-    TrivialKet,
-    TrivialSpace,
-    UnequalSpaces,
-    ZeroKet,
-    ZeroOperator,
-    ZeroSuperOperator,
-    tr,
 )
 from qalgebra import tree as tree_str
 
@@ -57,16 +21,11 @@ def test_hilbert_tree():
     H1 = LocalSpace(1)
     H2 = LocalSpace(2)
     tree = tree_str(H1 * H2)
-    assert (
-        tree
-        == dedent(
-            r'''
+    assert tree == dedent(r'''
     . ProductSpace(ℌ₁, ℌ₂)
       ├─ LocalSpace(1)
       └─ LocalSpace(2)
-    '''
-        ).strip()
-    )
+    ''').strip()
 
 
 def test_operator_tree():
@@ -79,10 +38,7 @@ def test_operator_tree():
     gamma = symbols('gamma', positive=True)
     expr = 2 * A - sqrt(gamma) * (B + C)
     tree = tree_str(expr, unicode=False)
-    assert (
-        tree
-        == dedent(
-            r'''
+    assert tree == dedent(r'''
     . OperatorPlus(2 * A^(q_1), ...)
       +- ScalarTimesOperator(2, A^(q_1))
       |  +- ScalarValue(2)
@@ -92,9 +48,7 @@ def test_operator_tree():
          +- OperatorPlus(B^(q_1), C^(q_2))
             +- OperatorSymbol(B, hs=H_q_1)
             +- OperatorSymbol(C, hs=H_q_2)
-    '''
-        ).strip()
-    )
+    ''').strip()
 
 
 def test_ket_tree():
@@ -110,10 +64,7 @@ def test_ket_tree():
     bell1 = (ket_e1 * ket_g2 - phase * ket_g1 * ket_e2) / sqrt(2)
     bell2 = (ket_e1 * ket_e2 - ket_g1 * ket_g2) / sqrt(2)
     tree = tree_str(KetBra.create(bell1, bell2))
-    assert (
-        tree
-        == dedent(
-            r'''
+    assert tree == dedent(r'''
     . ScalarTimesOperator(1/2, ...)
       ├─ ScalarValue(1/2)
       └─ KetBra(..., ...)
@@ -135,9 +86,7 @@ def test_ket_tree():
                └─ TensorKet(|g⟩^(q₁), |g⟩^(q₂))
                   ├─ BasisKet(g, hs=ℌ_q₁)
                   └─ BasisKet(g, hs=ℌ_q₂)
-    '''
-        ).strip()
-    )
+    ''').strip()
 
 
 def test_sop_operations():
@@ -149,10 +98,7 @@ def test_sop_operations():
     C = SuperOperatorSymbol("C", hs=hs2)
     gamma = symbols('gamma', positive=True)
     tree = tree_str(2 * A - sqrt(gamma) * (B + C))
-    assert (
-        tree
-        == dedent(
-            r'''
+    assert tree == dedent(r'''
         . SuperOperatorPlus(2 A^(q₁), ...)
           ├─ ScalarTimesSuperOperator(2, A^(q₁))
           │  ├─ ScalarValue(2)
@@ -162,9 +108,7 @@ def test_sop_operations():
              └─ SuperOperatorPlus(B^(q₁), C^(q₂))
                 ├─ SuperOperatorSymbol(B, hs=ℌ_q₁)
                 └─ SuperOperatorSymbol(C, hs=ℌ_q₂)
-        '''
-        ).strip()
-    )
+        ''').strip()
 
 
 @pytest.fixture
@@ -207,13 +151,8 @@ def test_derivative_tree(MyScalarFunc):
         .diff(t0)
     )
     tree = tree_str(expr)
-    assert (
-        tree
-        == dedent(
-            r'''
+    assert tree == dedent(r'''
         . MyScalarDerivative(..., derivs=((t₀, 1)))
           └─ MyScalarDerivative(..., derivs=..., vals=((t, t₀)))
              └─ ScalarFunc(f, s, t)
-        '''
-        ).strip()
-    )
+        ''').strip()

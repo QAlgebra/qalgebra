@@ -498,7 +498,7 @@ def test_coherent_state_to_fock_representation():
         sum = expr.term
         assert len(sum.ranges) == 1
         n = sum.ranges[0].index_symbol
-        assert sum.term.coeff == alpha ** n / sqrt(factorial(n))
+        assert sum.term.coeff == alpha**n / sqrt(factorial(n))
         assert sum.term.term == BasisKet(
             FockIndex(IdxSym('n')), hs=LocalSpace('1')
         )

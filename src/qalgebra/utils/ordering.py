@@ -1,24 +1,23 @@
-r"""
-The `ordering` package implements the default canonical ordering for sums and
-products of operators, states, and superoperators.
+"""Default canonical ordering for sums and products of quantum objects.
 
-To the extent that commutativity rules allow this, the ordering defined here
-groups objects of the same Hilbert space together, and orders these groups in
-the same order that the Hilbert spaces occur in a `ProductSpace`
-(lexicographically/by `order_index`/by complexity). Objects within the same
-Hilbert space (again, assuming they commute) are ordered by the `KeyTuple`
+The ordering applies to sums and products of operators, states, and
+super-operators. To the extent that commutativity rules allow this, it groups
+objects of the same Hilbert space together, and orders these groups in the same
+order that the Hilbert spaces occur in a {class}`.ProductSpace`
+(lexicographically, by `order_index`, or by complexity). Objects within the
+same Hilbert space (again, assuming they commute) are ordered by the `KeyTuple`
 value that `expr_order_key` returns for each object. Note that `expr_order_key`
 defers to the object's `_order_key` property, if available. This property
-should be defined for all QAlgebra Expressions, generally ordering objects
-according to their type, then their label (if any), then their pre-factor then
-any other properties.
+should be defined for all QAlgebra expressions, generally ordering objects
+according to their type, then their label (if any), then their prefactor, and
+then any other properties.
 
 We assume that quantum operations have either full commutativity (sums, or
 products of states), or commutativity of objects only in different Hilbert
-spaces (e.g. products of operators). The former is handled by
-`FullCommutativeHSOrder`, the latter by `DisjunctCommutativeHSOrder`. Theses
-classes serve as the `order_key` for sums and products (e.g. `OperatorPlus` and
-similar classes)
+spaces (e.g., products of operators). The former is handled by
+`FullCommutativeHSOrder`, the latter by `DisjunctCommutativeHSOrder`. These
+classes serve as the `order_key` for sums and products (e.g.,
+{class}`.OperatorPlus` and similar classes).
 
 A user may implement a custom ordering by subclassing (or replacing)
 `FullCommutativeHSOrder` and/or `DisjunctCommutativeHSOrder`, and assigning
@@ -26,7 +25,6 @@ their replacements to all the desired algebraic classes.
 """
 
 from collections import OrderedDict
-
 
 __all__ = []
 
@@ -39,12 +37,14 @@ __private__ = [  # anything not in __all__ must be in __private__
 
 
 class KeyTuple(tuple):
-    """A tuple that allows for ordering, facilitating the default ordering of
-    Operations. It differs from a normal tuple in that it falls back to string
-    comparison if any elements are not directly comparable"""
+    """A tuple that facilitates the default ordering of operations.
+
+    It differs from a normal tuple in that it falls back to string comparison
+    if any elements are not directly comparable.
+    """
 
     def __lt__(self, other):
-        for (a, b) in zip(self, other):
+        for a, b in zip(self, other):
             try:
                 if a < b:
                     return True
@@ -66,7 +66,7 @@ class KeyTuple(tuple):
 
 
 def expr_order_key(expr):
-    """A default order key for arbitrary expressions"""
+    """A default order key for arbitrary expressions."""
     if hasattr(expr, '_order_key'):
         return expr._order_key
     try:
@@ -84,11 +84,11 @@ def expr_order_key(expr):
 
 
 class DisjunctCommutativeHSOrder:
-    """Auxiliary class that generates the correct pseudo-order relation for
-    operator products.  Only operators acting on disjoint Hilbert spaces
-    are commuted to reflect the order the local factors have in the total
-    Hilbert space. I.e., ``sorted(factors, key=DisjunctCommutativeHSOrder)``
-    achieves this ordering.
+    """Auxiliary class with the pseudo-order relation for operator products.
+
+    Only operators acting on disjoint Hilbert spaces are commuted to reflect
+    the order the local factors have in the total Hilbert space. That is,
+    `sorted(factors, key=DisjunctCommutativeHSOrder)` achieves this ordering.
     """
 
     def __init__(self, op, space_order=None, op_order=None):
@@ -128,10 +128,10 @@ class DisjunctCommutativeHSOrder:
 
 
 class FullCommutativeHSOrder:
-    """Auxiliary class that generates the correct pseudo-order relation for
-    operator sums.  Operators are first ordered by their Hilbert space, then by
-    their order-key; ``sorted(factors, key=FullCommutativeHSOrder)``
-    achieves this ordering.
+    """Auxiliary class with the pseudo-order relation for operator sums.
+
+    Operators are first ordered by their Hilbert space, then by their order
+    key; `sorted(factors, key=FullCommutativeHSOrder)` achieves this ordering.
     """
 
     def __init__(self, op, space_order=None, op_order=None):

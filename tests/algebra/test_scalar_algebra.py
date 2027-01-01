@@ -214,18 +214,18 @@ def test_scalar_numeric_methods(braket):
         v = three % spZero
     with pytest.raises(ZeroDivisionError):
         v = three % 0
-    v = three ** 2
+    v = three**2
     assert v == 9
     assert isinstance(v, ScalarValue)
-    v = three ** two
+    v = three**two
     assert v == 9
     assert isinstance(v, ScalarValue)
-    v = three ** One
+    v = three**One
     assert v is three
-    assert three ** spOne == three
-    v = three ** Zero
+    assert three**spOne == three
+    v = three**Zero
     assert v is One
-    assert three ** spZero is One
+    assert three**spZero is One
     v = 1 + three
     assert v == 4
     assert isinstance(v, ScalarValue)
@@ -322,28 +322,28 @@ def test_scalar_numeric_methods(braket):
     assert isinstance(v, SympyBasic)
     with pytest.raises(TypeError):
         None / three
-    v = 2 ** three
+    v = 2**three
     assert v == 8
     assert isinstance(v, ScalarValue)
-    v = 0 ** three
+    v = 0**three
     assert v is Zero
-    v = two ** three
+    v = two**three
     assert v == 8
     assert isinstance(v, ScalarValue)
-    v = One ** three
+    v = One**three
     assert v is One
     with pytest.raises(TypeError):
-        None ** three
-    v = 1 ** three
+        None**three
+    v = 1**three
     assert v is One
-    v = One ** spHalf
+    v = One**spHalf
     assert v is One
-    v = spOne ** three
+    v = spOne**three
     assert v == One
     assert isinstance(v, SympyBasic)
-    v = Zero ** three
+    v = Zero**three
     assert v is Zero
-    v = spZero ** three
+    v = spZero**three
     assert v == Zero
     assert isinstance(v, SympyBasic)
     v = complex(three)
@@ -511,12 +511,12 @@ def test_scalar_numeric_methods(braket):
         assert One % None
     with pytest.raises(TypeError):
         assert None % One
-    assert Zero ** 2 is Zero
-    assert Zero ** spHalf is Zero
+    assert Zero**2 is Zero
+    assert Zero**spHalf is Zero
     with pytest.raises(TypeError):
-        Zero ** None
+        Zero**None
     with pytest.raises(ZeroDivisionError):
-        v = Zero ** -1
+        v = Zero**-1
     with pytest.raises(ZeroDivisionError):
         v = 1 / Zero
     v = spOne / Zero
@@ -544,8 +544,8 @@ def test_scalar_numeric_methods(braket):
     assert v == 2
     with pytest.raises(TypeError):
         None % three
-    assert 3 ** Zero is One
-    v = 3 ** One
+    assert 3**Zero is One
+    v = 3**One
     assert v == 3
     assert isinstance(v, ScalarValue)
     v = complex(Zero)
@@ -558,7 +558,7 @@ def test_scalar_numeric_methods(braket):
     assert v == 0.0
     assert isinstance(v, float)
     v = complex(One)
-    assert v == 1j
+    assert v == 1 + 0j
     assert isinstance(v, complex)
     v = int(One)
     assert v == 1
@@ -566,10 +566,10 @@ def test_scalar_numeric_methods(braket):
     v = float(One)
     assert v == 1.0
     assert isinstance(v, float)
-    assert braket ** Zero is One
-    assert braket ** 0 is One
-    assert braket ** One is braket
-    assert braket ** 1 is braket
+    assert braket**Zero is One
+    assert braket**0 is One
+    assert braket**One is braket
+    assert braket**1 is braket
     v = 1 / braket
     assert v == braket ** (-1)
     assert isinstance(v, ScalarPower)
@@ -596,12 +596,12 @@ def test_scalar_numeric_methods(braket):
     with pytest.raises(TypeError):
         3 % braket
     with pytest.raises(TypeError):
-        3 ** braket
-    assert 0 ** braket is Zero
-    assert 1 ** braket is One
-    assert spZero ** braket is Zero
-    assert spOne ** braket is One
-    assert One ** braket is One
+        3**braket
+    assert 0**braket is Zero
+    assert 1**braket is One
+    assert spZero**braket is Zero
+    assert spOne**braket is One
+    assert One**braket is One
     assert 0 // braket is Zero
     assert 0 / braket is Zero
     assert 0 % braket is Zero
@@ -613,7 +613,7 @@ def test_scalar_numeric_methods(braket):
     A = OperatorSymbol('A', hs=0)
     v = A / braket
     assert isinstance(v, ScalarTimesOperator)
-    assert v.coeff == braket ** -1
+    assert v.coeff == braket**-1
     assert v.term == A
     with pytest.raises(TypeError):
         v = None / braket
@@ -622,12 +622,12 @@ def test_scalar_numeric_methods(braket):
     v = braket / 0.25
     assert v == 4 * braket  # 0.25 and 4 are exact floats
     assert braket / sympify(3) == (1 / three) * braket
-    assert 3 / braket == 3 * braket ** -1
-    assert three / braket == 3 * braket ** -1
-    assert spOne / braket == braket ** -1
+    assert 3 / braket == 3 * braket**-1
+    assert three / braket == 3 * braket**-1
+    assert spOne / braket == braket**-1
     braket2 = BraKet.create(KetSymbol("Chi", hs=0), KetSymbol("Psi", hs=0))
     v = braket / braket2
-    assert v == braket * braket2 ** -1
+    assert v == braket * braket2**-1
     with pytest.raises(ZeroDivisionError):
         braket / Zero
     with pytest.raises(ZeroDivisionError):
@@ -741,7 +741,7 @@ def test_scalar_power(braket):
     expr = braket * braket
     assert expr == ScalarPower(braket, ScalarValue(2))
 
-    expr = braket ** 5
+    expr = braket**5
     assert expr == ScalarPower(braket, ScalarValue(5))
 
     expr = (1 + braket) ** 5
@@ -752,8 +752,8 @@ def test_scalar_power(braket):
         ScalarValue(2), ScalarPower(braket, ScalarValue(-1))
     )
 
-    assert braket ** 0 is One
-    assert braket ** 1 == braket
+    assert braket**0 is One
+    assert braket**1 == braket
 
 
 def test_scalar_indexed_sum(braket):
@@ -801,7 +801,7 @@ def test_scalar_indexed_sum(braket):
         ranges=(IndexOverRange(i, 1, 2), IndexOverRange(ip, 1, 2)),
     )
 
-    sum3 = expr ** 3
+    sum3 = expr**3
     assert sum3 == ScalarIndexedSum(
         ScalarValue(i * ip * ipp),
         ranges=(
@@ -811,12 +811,12 @@ def test_scalar_indexed_sum(braket):
         ),
     )
 
-    assert expr ** 0 is One
-    assert expr ** 1 is expr
-    assert (expr ** alpha).exp == alpha
-    assert expr ** -1 == 1 / expr
+    assert expr**0 is One
+    assert expr**1 is expr
+    assert (expr**alpha).exp == alpha
+    assert expr**-1 == 1 / expr
     assert (1 / expr).exp == -1
-    assert (expr ** -alpha).exp == -alpha
+    assert (expr**-alpha).exp == -alpha
 
     sqrt_sum = sqrt(expr)
     assert sqrt_sum == ScalarPower(expr, ScalarValue(half))
@@ -840,7 +840,7 @@ def test_sqrt(braket):
 
     braket_abssq = braket * braket.dag()
     expr = sqrt(braket_abssq)
-    assert expr ** 2 == braket_abssq
+    assert expr**2 == braket_abssq
 
     assert sqrt(half) == sympy_sqrt(half)
     assert isinstance(sqrt(half), ScalarValue)
@@ -867,12 +867,29 @@ def test_sympify_scalar(braket):
     """Test that ScalarValue can be converted to sympy"""
     two = ScalarValue.create(2)
     half = sympify(1) / 2
-    assert One / 2 == half
+    assert One / 2 == 0.5
+    assert ScalarValue.create(half) == half
     alpha = symbols('alpha')
     assert sympify(two) == sympify(2)
     assert sympify(ScalarValue.create(alpha)) == alpha
     with pytest.raises(SympifyError):
         sympify(braket)
+
+
+def test_compare_sympy_to_expression(braket):
+    """Test that comparing a SymPy object to an expression does not raise"""
+    alpha = symbols('alpha')
+    op = OperatorSymbol('A', hs=0)
+    for expr in (braket, op, 2 * op):
+        assert not (alpha == expr)
+        assert not (expr == alpha)
+        assert not (ScalarValue(alpha) == expr)
+
+
+def test_float_one():
+    """Test that a SymPy float with unit value is recognized as One"""
+    assert ScalarValue.create(sympify(1.0)) is One
+    assert ScalarValue.create(sympify(0.0)) is Zero
 
 
 def test_zero():
@@ -999,7 +1016,7 @@ def test_scalar_conjugate(braket):
     expr = braket ** (I * phi)
     assert expr.conjugate() == braket.adjoint() ** (-I * phi)
 
-    expr = braket ** alpha
+    expr = braket**alpha
     assert expr.conjugate() == braket.adjoint() ** (alpha.conjugate())
 
 
@@ -1036,7 +1053,7 @@ def test_scalar_real_imag(braket):
     assert expr.real.expand() == (-I / 2) * braket_dag + (I / 2) * braket
     assert expr.imag.expand() == braket / 2 + braket_dag / 2
 
-    expr = braket ** alpha
+    expr = braket**alpha
     assert expr.real == (expr.adjoint() + expr) / 2
     assert expr.imag == (I / 2) * (expr.adjoint() - expr)
 
@@ -1045,7 +1062,7 @@ def test_differentiation(braket):
     """Test symbolic differentiation of scalars"""
     t = symbols('t', real=True)
     alpha = symbols('alpha')
-    expr = ScalarValue(alpha * t ** 2 / 2 + 2 * t)
+    expr = ScalarValue(alpha * t**2 / 2 + 2 * t)
     half = sympify(1) / 2
     assert expr.diff(t, 1) == alpha * t + 2
     assert expr.diff(t, 2) == alpha
@@ -1056,17 +1073,17 @@ def test_differentiation(braket):
     assert Zero.diff(t, 1) is Zero
     assert Zero._diff(t) is Zero
 
-    expr = braket * t ** 2 / 2 + 2 * t
+    expr = braket * t**2 / 2 + 2 * t
     assert isinstance(expr, Scalar)
     assert expr.diff(t, 1) == braket * t + 2
 
     expr = sqrt(braket * t)
     assert expr.diff(t, 1) == half * braket * (braket * t) ** (-half)
-    assert expr.diff(t, 2) == -(half * half) * braket ** 2 * (braket * t) ** (
+    assert expr.diff(t, 2) == -(half * half) * braket**2 * (braket * t) ** (
         -3 * half
     )
 
-    expr = braket ** 2
+    expr = braket**2
     assert expr.diff(t, 1) is Zero
 
 
@@ -1075,7 +1092,7 @@ def test_series_expand(braket):
     t = symbols('t', real=True)
     alpha = symbols('alpha')
     three = ScalarValue(3)
-    expr = ScalarValue(alpha * t ** 2 / 2 + 2 * t)
+    expr = ScalarValue(alpha * t**2 / 2 + 2 * t)
 
     assert expr.series_expand(t, about=0, order=4) == (
         Zero,
@@ -1097,7 +1114,7 @@ def test_series_expand(braket):
 
     assert expr.series_expand(alpha, about=0, order=4) == (
         2 * t,
-        t ** 2 / 2,
+        t**2 / 2,
         Zero,
         Zero,
         Zero,
@@ -1121,7 +1138,11 @@ def test_series_expand(braket):
     assert "singular" in str(exc_info.value)
 
     expr = sqrt(ScalarValue(t))
-    assert expr.series_expand(t, 1, 2) == (One, One / 2, -One / 8)
+    assert expr.series_expand(t, 1, 2) == (
+        One,
+        sympify(1) / 2,
+        -sympify(1) / 8,
+    )
     with pytest.raises(ValueError) as exc_info:
         expr.series_expand(t, 0, 2)
     assert "singular" in str(exc_info.value)
@@ -1140,7 +1161,7 @@ def test_series_expand(braket):
     assert expr.series_expand(t, 0, 2) == (Zero, braket, Zero)
 
     expr = (1 + t * braket) ** 2
-    assert expr.series_expand(t, 0, 2) == (One, 2 * braket, braket ** 2)
+    assert expr.series_expand(t, 0, 2) == (One, 2 * braket, braket**2)
 
     expr = (1 + t * braket) ** (sympify(1) / 2)
     with pytest.raises(ValueError):
@@ -1164,6 +1185,13 @@ def test_forwarded_attributes():
         five.is_positive
     with pytest.raises(AttributeError):
         five.as_numer_denom()
+
+
+def test_one_arithmetic(braket):
+    """Test conversion and subtraction for One"""
+    assert complex(One) == 1
+    assert One - braket == 1 - braket
+    assert One - braket == One + (-1) * braket
 
 
 def test_kronecker_delta():

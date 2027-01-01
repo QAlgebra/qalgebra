@@ -1,19 +1,21 @@
-"""Class decorator for adding properties for arguments"""
-from functools import partial
+"""Class decorator for adding properties for arguments."""
 
+from functools import partial
 
 __all__ = []
 __private__ = ['properties_for_args']
 
 
 def properties_for_args(cls, arg_names='_arg_names'):
-    """For a class with an attribute `arg_names` containing a list of names,
-    add a property for every name in that list.
+    """Add a property to `cls` for every name in a class attribute.
 
-    It is assumed that there is an instance attribute  ``self._<arg_name>``,
-    which is returned by the `arg_name` property. The decorator also adds a
-    class attribute ``_has_properties_for_args`` that may be used to ensure
-    that a class is decorated.
+    The `arg_names` argument is the name of the class attribute that contains
+    the list of property names.
+
+    It is assumed that for every name `<arg_name>` in that list, there is an
+    instance attribute `self._<arg_name>`, which is returned by the property.
+    The decorator also adds a class attribute `_has_properties_for_args` that
+    may be used to ensure that a class is decorated.
     """
     from qalgebra.core.scalar_algebra import Scalar
 
@@ -31,7 +33,7 @@ def properties_for_args(cls, arg_names='_arg_names'):
         prop = property(partial(get_arg, name=arg_name))
         doc = "The `%s` argument" % arg_name
         if scalar_args:
-            doc += ", as a :class:`.Scalar` instance."
+            doc += ", as a {class}`.Scalar` instance."
         else:
             doc += "."
         prop.__doc__ = doc

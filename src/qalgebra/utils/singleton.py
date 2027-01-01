@@ -1,40 +1,18 @@
-r"""
+"""Tools for declaring constant algebraic objects as singletons.
+
 Constant algebraic objects are best implemented as singletons (i.e., they only
 exist as a single object). This module provides the means to declare
 singletons:
 
-* The :class:`Singleton` metaclass ensures that every class based on it
-  produces the same object every time it is instantiated
-* The :func:`singleton_object` class decorator converts a singleton class
-  definition into the actual singleton object
+- The {class}`.Singleton` metaclass ensures that every class based on it
+  produces the same object every time it is instantiated.
+- The {func}`.singleton_object` class decorator converts a singleton class
+  definition into the actual singleton object.
 
 Singletons in QAlgebra should use both of these.
-
-.. note::
-
-    In order for the Sphinx autodoc extension to correctly recognize
-    singletons, a custom documenter will have to be registered. The Sphinx
-    ``conf.py`` file must contain the following::
-
-        from sphinx.ext.autodoc import DataDocumenter
-
-        class SingletonDocumenter(DataDocumenter):
-            directivetype = 'data'
-            objtype = 'singleton'
-            priority = 20
-
-            @classmethod
-            def can_document_member(cls, member, membername, isattr, parent):
-                return isinstance(
-                    member, qalgebra.utils.singleton.SingletonType
-                )
-
-        def setup(app):
-            # ... (other hook settings)
-            app.add_autodocumenter(SingletonDocumenter)
 """
-from abc import ABCMeta
 
+from abc import ABCMeta
 
 __all__ = ['singleton_object', 'Singleton', 'SingletonType']
 
@@ -42,12 +20,13 @@ __private__ = []
 
 
 def singleton_object(cls):
-    """Class decorator that transforms (and replaces) a class definition (which
-    must have a Singleton metaclass) with the actual singleton object. Ensures
-    that the resulting object can still be "instantiated" (i.e., called),
-    returning the same object. Also ensures the object can be pickled, is
-    hashable, and has the correct string representation (the name of the
-    singleton)
+    """Class decorator that replaces a class with the actual singleton object.
+
+    The class definition must have a {class}`.Singleton` metaclass. The
+    decorator ensures that the resulting object can still be "instantiated"
+    (i.e., called), returning the same object. It also ensures that the object
+    can be pickled, is hashable, and has the correct string representation (the
+    name of the singleton).
 
     If the class defines a `_hash_val` class attribute, the hash of the
     singleton will be the hash of that value, and the singleton will compare
@@ -79,19 +58,25 @@ def singleton_object(cls):
 class Singleton(ABCMeta):
     """Metaclass for singletons.
 
-    Any instantiation of a singleton class yields the exact same object, e.g.::
+    Any instantiation of a singleton class yields the exact same object, e.g.:
 
-        >>> class MyClass(metaclass=Singleton):
-        ...     pass
-        >>> a = MyClass()
-        >>> b = MyClass()
-        >>> a is b
-        True
+    ```python
+    >>> class MyClass(metaclass=Singleton):
+    ...     pass
+    >>> a = MyClass()
+    >>> b = MyClass()
+    >>> a is b
+    True
 
-    You can check that an object is a singleton using::
+    ```
 
-        >>> isinstance(a, SingletonType)
-        True
+    You can check that an object is a singleton using {class}`.SingletonType`:
+
+    ```python
+    >>> isinstance(a, SingletonType)
+    True
+
+    ```
     """
 
     _instances = {}
@@ -110,9 +95,9 @@ class Singleton(ABCMeta):
 
 
 class SingletonType(metaclass=Singleton):
-    """A dummy type that for checking whether an object is a Singleton.
+    """A dummy type for checking whether an object is a singleton.
 
-    ::
-
-        isinstance(obj, SingletonType)
+    ```python
+    isinstance(obj, SingletonType)
+    ```
     """

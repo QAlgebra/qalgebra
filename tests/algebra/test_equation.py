@@ -3,6 +3,7 @@
 This is maintained as an external package, but we want to test that it
 integrates well with qalgebra
 """
+
 import pytest
 import sympy
 from symbolic_equation import Eq
@@ -16,7 +17,6 @@ from qalgebra import (
     ZeroOperator,
     latex,
 )
-
 
 # These only cover things not already coveraged in the doctest
 

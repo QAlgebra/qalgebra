@@ -1,5 +1,5 @@
-"""A module providing information about the necessity of parenthesis when
-printing"""
+"""Information about the necessity of parentheses when printing."""
+
 __all__ = []
 __private__ = [
     'PRECEDENCE_VALUES',
@@ -17,7 +17,6 @@ from sympy.printing.precedence import (
 from sympy.printing.precedence import (
     PRECEDENCE_VALUES as SYMPY_PRECEDENCE_VALUES,
 )
-
 
 # A dictionary assigning precedence values to certain classes. These values are
 # treated like they were inherited, so not every single class has to be named
@@ -102,7 +101,7 @@ PRECEDENCE_FUNCTIONS.update(SYMPY_PRECEDENCE_FUNCTIONS)
 
 
 def precedence(item):
-    """Returns the precedence of a given object."""
+    """Return the precedence of a given object."""
     try:
         mro = item.__class__.__mro__
     except AttributeError:

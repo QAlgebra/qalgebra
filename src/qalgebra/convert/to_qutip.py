@@ -1,5 +1,5 @@
-"""Conversion of QAlgebra expressions to qutip objects.
-"""
+"""Conversion of QAlgebra expressions to QuTiP objects."""
+
 import re
 from functools import reduce
 
@@ -55,12 +55,11 @@ from ..core.super_operator_algebra import (
 from ..library.fock_operators import Create, Destroy, Displace, Phase, Squeeze
 from ..library.spin_algebra import Jminus, Jplus, Jz
 
-
 try:
     import qutip
 except ImportError:
     # we want QAlgebra to be importable even if qutip is not installed. In this
-    # case, and exception will occur when any of the qutip conversion routines
+    # case, an exception will occur when any of the qutip conversion routines
     # are called
     pass
 
@@ -71,21 +70,31 @@ __all__ = ['convert_to_qutip']
 
 
 def convert_to_qutip(expr, full_space=None, mapping=None):
-    """Convert a QAlgebra expression to a qutip object
+    """Convert a QAlgebra expression to a QuTiP object.
 
-    Args:
-        expr: a QAlgebra expression
-        full_space (HilbertSpace): The
-            Hilbert space in which `expr` is defined. If not given,
-            ``expr.space`` is used. The Hilbert space must have a well-defined
-            basis.
-        mapping (dict): A mapping of any (sub-)expression to either a
-            `quip.Qobj` directly, or to a callable that will convert the
-            expression into a `qutip.Qobj`. Useful for e.g. supplying objects
-            for symbols
+    Arguments:
+
+    - `expr`: A QAlgebra expression
+    - `full_space`: The {class}`.HilbertSpace` in which `expr` is defined. If
+      not given, `expr.space` is used. The Hilbert space must have a
+      well-defined basis.
+    - `mapping`: A dictionary that maps any (sub-)expression to either a
+      `qutip.Qobj` directly, or to a callable that will convert the expression
+      into a `qutip.Qobj`. Useful for, e.g., supplying objects for symbols.
+
+    Returns a `qutip.Qobj`.
+
     Raises:
-        ValueError: if `expr` is not in `full_space`, or if `expr` cannot be
-            converted.
+
+    - {exc}`ValueError`: if `expr` is not in `full_space`, or if `expr` cannot
+      be converted
+    - {exc}`TypeError`: if `expr` contains an operator with a scalar
+      coefficient that is not numerical
+    - {exc}`.AlgebraError`: if `full_space` is the {obj}`.TrivialSpace`
+    - {exc}`NotImplementedError`: if `expr` contains an
+      {class}`.OperatorTrace`, or a {class}`.PseudoInverse` or
+      {class}`.NullSpaceProjector` in a Hilbert space with a dimension larger
+      than 1000
     """
     if full_space is None:
         full_space = expr.space
@@ -148,7 +157,7 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
 
 
 def _convert_local_operator_to_qutip(expr, full_space, mapping):
-    """Convert a LocalOperator instance to qutip."""
+    """Convert a {class}`.LocalOperator` instance to QuTiP."""
     n = full_space.dimension
     if full_space != expr.space:
         all_spaces = full_space.local_factors
@@ -174,15 +183,14 @@ def _convert_local_operator_to_qutip(expr, full_space, mapping):
     elif isinstance(expr, Destroy):
         return qutip.destroy(n)
     elif isinstance(expr, Phase):
-        arg = complex(expr.operands[1]) * arange(n)
+        arg = complex(expr.phase) * arange(n)
         d = np_cos(arg) + 1j * np_sin(arg)
         return qutip.Qobj(np_diag(d))
     elif isinstance(expr, Displace):
-        alpha = expr.operands[1]
-        return qutip.displace(n, alpha)
+        return qutip.displace(n, complex(expr.displacement))
     elif isinstance(expr, Squeeze):
-        eta = expr.operands[1]
-        return qutip.displace(n, eta)
+        # QuTiP defines the squeezing factor with the opposite sign
+        return qutip.squeeze(n, -complex(expr.squeezing_factor))
     elif isinstance(expr, LocalSigma):
         j = expr.j
         k = expr.k
@@ -239,8 +247,8 @@ def _convert_operator_operation_to_qutip(expr, full_space, mapping):
         return qutip.tensor(*by_space)
     elif isinstance(expr, Adjoint):
         return convert_to_qutip(
-            qutip.dag(expr.operands[0]), full_space, mapping=mapping
-        )
+            expr.operand, full_space, mapping=mapping
+        ).dag()
     elif isinstance(expr, ScalarTimesOperator):
         try:
             coeff = complex(expr.coeff)
@@ -256,13 +264,7 @@ def _convert_operator_operation_to_qutip(expr, full_space, mapping):
             expr.operand, full_space=full_space, mapping=mapping
         )
         if full_space.dimension <= DENSE_DIMENSION_LIMIT:
-            arr = mo.data.toarray()
-            piarr = pinv(arr)
-            pimo = qutip.Qobj(piarr)
-            pimo.dims = mo.dims
-            pimo.isherm = mo.isherm
-            pimo.type = 'oper'
-            return pimo
+            return qutip.Qobj(pinv(mo.full()), dims=mo.dims, isherm=mo.isherm)
         raise NotImplementedError(
             "Only implemented for smaller state " "spaces"
         )
@@ -271,18 +273,14 @@ def _convert_operator_operation_to_qutip(expr, full_space, mapping):
             expr.operand, full_space=full_space, mapping=mapping
         )
         if full_space.dimension <= DENSE_DIMENSION_LIMIT:
-            arr = mo.data.toarray()
+            arr = mo.full()
             # compute Singular Value Decomposition
             U, s, Vh = svd(arr)
             tol = 1e-8 * s[0]
             zero_svs = s < tol
             Vhzero = Vh[zero_svs, :]
             PKarr = Vhzero.conjugate().transpose().dot(Vhzero)
-            PKmo = qutip.Qobj(PKarr)
-            PKmo.dims = mo.dims
-            PKmo.isherm = True
-            PKmo.type = 'oper'
-            return PKmo
+            return qutip.Qobj(PKarr, dims=mo.dims, isherm=True)
         raise NotImplementedError(
             "Only implemented for smaller state " "spaces"
         )
@@ -372,6 +370,16 @@ def _convert_ket_to_qutip(expr, full_space, mapping):
 
 
 def _convert_superoperator_to_qutip(expr, full_space, mapping):
+    if expr is IdentitySuperOperator:
+        return qutip.spre(
+            qutip.tensor(
+                *[qutip.qeye(s.dimension) for s in full_space.local_factors]
+            )
+        )
+    elif expr is ZeroSuperOperator:
+        return qutip.spre(
+            convert_to_qutip(ZeroOperator, full_space, mapping=mapping)
+        )
     if full_space != expr.space:
         all_spaces = full_space.local_factors
         own_space_index = all_spaces.index(expr.space)
@@ -385,13 +393,7 @@ def _convert_superoperator_to_qutip(expr, full_space, mapping):
                 ]
             )
         )
-    if isinstance(expr, IdentitySuperOperator):
-        return qutip.spre(
-            qutip.tensor(
-                *[qutip.qeye(s.dimension) for s in full_space.local_factors]
-            )
-        )
-    elif isinstance(expr, SuperOperatorPlus):
+    if isinstance(expr, SuperOperatorPlus):
         return sum(
             (
                 convert_to_qutip(op, full_space, mapping=mapping)
@@ -422,10 +424,6 @@ def _convert_superoperator_to_qutip(expr, full_space, mapping):
         return convert_to_qutip(
             sop, full_space, mapping=mapping
         ) * convert_to_qutip(op, full_space, mapping=mapping)
-    elif isinstance(expr, ZeroSuperOperator):
-        return qutip.spre(
-            convert_to_qutip(ZeroOperator, full_space, mapping=mapping)
-        )
     else:
         raise ValueError(
             "Cannot convert '%s' of type %s" % (str(expr), type(expr))
@@ -438,8 +436,11 @@ def _time_dependent_to_qutip(
     time_symbol=symbols("t", real=True),
     convert_as='pyfunc',
 ):
-    """Convert a possiblty time-dependent operator into the nested-list
-    structure required by QuTiP"""
+    """Convert a possibly time-dependent operator for use in QuTiP.
+
+    Returns the nested-list structure required by QuTiP if `op` depends on
+    `time_symbol`, and a `qutip.Qobj` otherwise.
+    """
     if full_space is None:
         full_space = op.space
     if time_symbol in op.free_symbols:

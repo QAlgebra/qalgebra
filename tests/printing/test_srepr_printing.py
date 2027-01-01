@@ -190,19 +190,16 @@ def test_indented_srepr():
     hs1 = LocalSpace('q_1', basis=('g', 'e'))
     A = OperatorSymbol("A", hs=1)
     res = srepr(hs1, indented=True)
-    expected = dedent(
-        r'''
+    expected = dedent(r'''
         LocalSpace(
             'q_1',
-            basis=('g', 'e'))'''
-    ).strip()
+            basis=('g', 'e'))''').strip()
     assert res == expected
 
     # test that caching doesn't mess up indentation
     expr = OperatorPlus(A, A)
     res = srepr(expr, indented=True)
-    expected = dedent(
-        r'''
+    expected = dedent(r'''
     OperatorPlus(
         OperatorSymbol(
             'A',
@@ -211,8 +208,7 @@ def test_indented_srepr():
         OperatorSymbol(
             'A',
             hs=LocalSpace(
-                '1')))'''
-    ).strip()
+                '1')))''').strip()
     assert res == expected
 
 
@@ -254,8 +250,7 @@ def test_foreign_srepr(matrix_expr, bell1_expr):
     assert res == expected
 
     res = srepr(matrix_expr, indented=True)
-    expected = dedent(
-        r'''
+    expected = dedent(r'''
     Matrix([
         [
             ScalarTimesOperator(
@@ -282,8 +277,7 @@ def test_foreign_srepr(matrix_expr, bell1_expr):
                     'D',
                     hs=LocalSpace(
                         '1')))
-        ]])'''
-    ).strip()
+        ]])''').strip()
     assert res == expected
 
     expected = (
@@ -298,8 +292,7 @@ def test_foreign_srepr(matrix_expr, bell1_expr):
     assert srepr(bell1_expr) == expected
 
     res = srepr(bell1_expr, indented=True)
-    expected = dedent(
-        r'''
+    expected = dedent(r'''
     ScalarTimesKet(
         ScalarValue(
             Mul(Rational(1, 2), Pow(Integer(2), Rational(1, 2)))),
@@ -328,8 +321,7 @@ def test_foreign_srepr(matrix_expr, bell1_expr):
                         'e',
                         hs=LocalSpace(
                             'q_2',
-                            basis=('g', 'e')))))))'''
-    ).strip()
+                            basis=('g', 'e')))))))''').strip()
     assert res == expected
 
 
@@ -355,8 +347,7 @@ def test_cached_srepr(bell1_expr):
     cache = {hs1: 'hs1', hs2: 'hs2', 1 / sqrt(2): '1/sqrt(2)', -I: '-I'}
     # note that we *must* use a different cache
     res = srepr(bell1_expr, cache=cache, indented=True)
-    expected = dedent(
-        r'''
+    expected = dedent(r'''
     ScalarTimesKet(
         1/sqrt(2),
         KetPlus(
@@ -375,8 +366,7 @@ def test_cached_srepr(bell1_expr):
                         hs=hs1),
                     BasisKet(
                         'e',
-                        hs=hs2)))))'''
-    ).strip()
+                        hs=hs2)))))''').strip()
     assert res == expected
 
     assert ket_g1 in cache
@@ -454,8 +444,8 @@ def operator_exprs():
         2 * A,
         2j * A,
         (1 + 2j) * A,
-        gamma ** 2 * A,
-        -(gamma ** 2) / 2 * A,
+        gamma**2 * A,
+        -(gamma**2) / 2 * A,
         tr(A * C, over_space=hs2),
         Adjoint(A),
         Adjoint(A + B),
@@ -558,7 +548,7 @@ def sop_exprs():
         A * C,
         2 * A,
         (1 + 2j) * A,
-        -(gamma ** 2) / 2 * A,
+        -(gamma**2) / 2 * A,
         SuperAdjoint(A + B),
         2 * A - sqrt(gamma) * (B + C),
         SPre(A_op),

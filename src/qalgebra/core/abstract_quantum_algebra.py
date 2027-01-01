@@ -7,6 +7,7 @@ The algebra defined in this module is the superset of the Hilbert space algebra
 of states (augmented by the tensor product), and the C* algebras of operators
 and superoperators.
 """
+
 import re
 from abc import ABCMeta, abstractmethod
 from collections import OrderedDict, defaultdict
@@ -14,6 +15,7 @@ from itertools import product as cartesian_product
 
 import sympy
 from sympy import Symbol, sympify
+from sympy.core.sympify import CantSympify
 
 from ..utils.indices import (
     IndexOverFockSpace,
@@ -30,7 +32,6 @@ from .abstract_algebra import Expression, Operation, substitute
 from .algebraic_properties import derivative_via_diff
 from .hilbert_space_algebra import LocalSpace, ProductSpace, TrivialSpace
 from .indexed_operations import IndexedSum
-
 
 __all__ = [
     'ScalarTimesQuantumExpression',
@@ -52,7 +53,7 @@ _sympyOne = sympify(1)
 
 
 class QuantumExpression(Expression, metaclass=ABCMeta):
-    """Base class for expressions associated with a Hilbert space"""
+    """Base class for expressions associated with a Hilbert space."""
 
     _zero = None  # The neutral element for addition
     _one = None  # The neutral element for multiplication
@@ -97,10 +98,13 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         neutral element for the addition within the algebra. This does not
         generally imply equality with a scalar zero:
 
+        ```python
         >>> ZeroOperator.is_zero
         True
         >>> ZeroOperator == 0
         False
+
+        ```
         """
         return self == self._zero
 
@@ -119,16 +123,18 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
     @property
     @abstractmethod
     def space(self):
-        """The :class:`.HilbertSpace` on which the operator acts
-        non-trivially"""
+        """The {class}`.HilbertSpace` associated with the expression.
+
+        For an operator, this is the space on which it acts non-trivially.
+        """
         raise NotImplementedError(self.__class__.__name__)
 
     def adjoint(self):
-        """The Hermitian adjoint of the Expression"""
+        """Return the Hermitian adjoint of the expression."""
         return self._adjoint()
 
     def dag(self):
-        """Alias for :meth:`adjoint`"""
+        """Alias for {meth}`.QuantumExpression.adjoint`."""
         return self._adjoint()
 
     @abstractmethod
@@ -138,9 +144,9 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
     def expand(self):
         """Expand out distributively all products of sums.
 
-        Note:
-            This does not expand out sums of scalar coefficients. You may use
-            :meth:`simplify_scalar` for this purpose.
+        Returns the expanded expression. This does not expand out sums of
+        scalar coefficients. You may use
+        {meth}`.QuantumExpression.simplify_scalar` for this purpose.
         """
         return self._expand()
 
@@ -148,26 +154,32 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         return self
 
     def simplify_scalar(self, func=sympy.simplify):
-        """Simplify all scalar symbolic (SymPy) coefficients by appyling `func`
-        to them"""
+        """Simplify all scalar symbolic (SymPy) coefficients by applying `func`
+        to them.
+
+        Returns the simplified expression.
+        """
         return self._simplify_scalar(func=func)
 
     def _simplify_scalar(self, func):
         return self
 
     def diff(self, sym: Symbol, n: int = 1, expand_simplify: bool = True):
-        """Differentiate by scalar parameter `sym`.
+        """Differentiate by the scalar parameter `sym`.
 
-        The derivative is trivially zero if `sym` is not in
-        :attr:`~.Expression.free_symbols`.
+        Arguments:
 
-        Args:
-            sym: What to differentiate by.
-            n: How often to differentiate
-            expand_simplify: Whether to simplify the result.
+        - `sym`: The symbol by which to differentiate.
+        - `n`: How often to differentiate.
+        - `expand_simplify`: Whether to expand the result and to simplify its
+          scalar coefficients.
 
-        Returns:
-            The n-th derivative.
+        Returns the `n`-th derivative. The derivative is trivially zero if
+        `sym` is not in {attr}`.Expression.free_symbols`.
+
+        Raises:
+
+        - {exc}`TypeError`: if `sym` is not a SymPy object.
         """
         # Note: subclasses must not override the diff method, only _diff
         if not isinstance(sym, sympy.Basic):
@@ -191,34 +203,36 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         raise NotImplementedError()
 
     def series_expand(self, param: Symbol, about, order: int) -> tuple:
-        r"""Expand the expression as a truncated power series in a
-        scalar parameter.
+        r"""Expand the expression as a truncated power series in a scalar
+        parameter.
 
-        When expanding an expr for a parameter $x$ about the point $x_0$ up to
-        order $N$, the resulting coefficients $(c_1, \dots, c_N)$ fulfill
+        When expanding an expression for a parameter $x$ about the point $x_0$
+        up to order $N$, the resulting coefficients $(c_0, \dots, c_N)$ fulfill
 
-        .. math::
+        $$
+        \text{expr}
+            = \sum_{n=0}^{N} c_n (x - x_0)^n + O\left((x - x_0)^{N+1}\right)
+        $$
 
-            \text{expr} = \sum_{n=0}^{N} c_n (x - x_0)^n + O(N+1)
+        Arguments:
 
-        Args:
-            param: Expansion parameter $x$
-            about (Scalar): Point $x_0$ about which to expand
-            order: Maximum order $N$ of expansion (>= 0)
+        - `param`: Expansion parameter $x$.
+        - `about`: Point $x_0$ about which to expand, as a scalar.
+        - `order`: Maximum order $N \ge 0$ of the expansion.
 
-        Returns:
-            tuple of length ``order + 1``, where the entries are the
-            expansion coefficients, $(c_0, \dots, c_N)$.
+        Returns a tuple of length `order + 1`, where the entries are the
+        expansion coefficients $(c_0, \dots, c_N)$.
 
-        Note:
-            The expansion coefficients are
-            "type-stable", in that they share a common base class with the
-            original expression. In particular, this applies to "zero"
-            coefficients::
+        The expansion coefficients are "type-stable", in that they share a
+        common base class with the original expression. In particular, this
+        applies to "zero" coefficients:
 
-                >>> expr = KetSymbol("Psi", hs=0)
-                >>> t = sympy.symbols("t")
-                >>> assert expr.series_expand(t, 0, 1) == (expr, ZeroKet)
+        ```python
+        >>> expr = KetSymbol("Psi", hs=0)
+        >>> t = sympy.symbols("t")
+        >>> assert expr.series_expand(t, 0, 1) == (expr, ZeroKet)
+
+        ```
         """
         expansion = self._series_expand(param, about, order)
         # _series_expand is generally not "type-stable", so we continue to
@@ -332,16 +346,18 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
 class QuantumSymbol(QuantumExpression, metaclass=ABCMeta):
     """Symbolic element of an algebra.
 
-    Args:
-        label (str or SymbolicLabelBase): Label for the symbol
-        sym_args (Scalar): optional scalar arguments. With zero `sym_args`, the
-            resulting symbol is a constant. With one or more `sym_args`, it
-            becomes a function.
-        hs (HilbertSpace, str, int, tuple): the Hilbert space associated with
-            the symbol. If a `str` or an `int`, an implicit (sub-)instance of
-            :class:`.LocalSpace` with a corresponding label will be created,
-            or, for a tuple of `str` or `int`, a :class:`.ProductSpace`. The
-            type of the implicit Hilbert space is set by :func:`.init_algebra`.
+    Arguments:
+
+    - `label`: Label for the symbol, as a string or a symbolic label such as
+      {class}`.StrLabel`.
+    - `sym_args`: Optional scalar arguments. With zero `sym_args`, the
+      resulting symbol is a constant. With one or more `sym_args`, it becomes a
+      function.
+    - `hs`: The {class}`.HilbertSpace` associated with the symbol. If a string
+      or an integer, an implicit (sub-)instance of {class}`.LocalSpace` with a
+      corresponding label will be created, or, for a tuple of strings or
+      integers, a {class}`.ProductSpace`. The type of the implicit Hilbert
+      space is set by {func}`.init_algebra`.
     """
 
     _rx_label = re.compile('^[A-Za-z][A-Za-z0-9]*(_[A-Za-z0-9().+-=]+)?$')
@@ -380,7 +396,8 @@ class QuantumSymbol(QuantumExpression, metaclass=ABCMeta):
     @property
     def args(self):
         """Tuple of positional arguments, consisting of the label and possible
-        `sym_args`."""
+        `sym_args`.
+        """
         return (self.label,) + self._sym_args
 
     @property
@@ -390,7 +407,7 @@ class QuantumSymbol(QuantumExpression, metaclass=ABCMeta):
 
     @property
     def sym_args(self):
-        """Tuple of :class:`.Scalar` arguments of the symbol."""
+        """Tuple of {class}`.Scalar` arguments of the symbol."""
         return self._sym_args
 
     @property
@@ -413,8 +430,8 @@ class QuantumSymbol(QuantumExpression, metaclass=ABCMeta):
     def free_symbols(self):
         """Set of free SymPy symbols contained within the expression.
 
-        These are all the symbol with respect to which the symbol has a
-        non-zero derivative, see :meth:`~.QuantumExpression.diff`.
+        These are all the symbols with respect to which the expression has a
+        non-zero derivative, see {meth}`.QuantumExpression.diff`.
         """
         if self._free_symbols is None:
             try:
@@ -433,10 +450,11 @@ class QuantumSymbol(QuantumExpression, metaclass=ABCMeta):
 
 
 class QuantumOperation(QuantumExpression, Operation, metaclass=ABCMeta):
-    """Base class for operations on quantum expression
+    """Base class for operations on quantum expressions.
 
     These are operations on quantum expressions within the same fundamental
-    set."""
+    set.
+    """
 
     # "same fundamental set" means all operandas are instances of _base_cls
     # Operations that involve objects from different sets (e.g.,
@@ -454,7 +472,7 @@ class QuantumOperation(QuantumExpression, Operation, metaclass=ABCMeta):
 
     @property
     def space(self):
-        """Hilbert space of the operation result"""
+        """Hilbert space of the operation result."""
         return self._space
 
     def _simplify_scalar(self, func):
@@ -472,7 +490,7 @@ class QuantumOperation(QuantumExpression, Operation, metaclass=ABCMeta):
 
 
 class SingleQuantumOperation(QuantumOperation, metaclass=ABCMeta):
-    """Base class for operations on a single quantum expression"""
+    """Base class for operations on a single quantum expression."""
 
     def __init__(self, op, **kwargs):
         if not isinstance(op, self._base_cls):
@@ -484,7 +502,7 @@ class SingleQuantumOperation(QuantumOperation, metaclass=ABCMeta):
 
     @property
     def operand(self):
-        """The operator that the operation acts on"""
+        """The expression that the operation acts on."""
         return self.operands[0]
 
     def _diff(self, sym):
@@ -498,12 +516,12 @@ class SingleQuantumOperation(QuantumOperation, metaclass=ABCMeta):
 
 
 class QuantumAdjoint(SingleQuantumOperation, metaclass=ABCMeta):
-    """Base class for adjoints of quantum expressions"""
+    """Base class for adjoints of quantum expressions."""
 
     def _expand(self):
         eo = self.operand.expand()
         if isinstance(eo, self.__class__._plus_cls):
-            summands = [eoo.adjoin() for eoo in eo.operands]
+            summands = [eoo.adjoint() for eoo in eo.operands]
             return self.__class__._plus_cls.create(*summands)
         return eo.adjoint()
 
@@ -512,7 +530,7 @@ class QuantumAdjoint(SingleQuantumOperation, metaclass=ABCMeta):
 
 
 class QuantumPlus(QuantumOperation, metaclass=ABCMeta):
-    """General implementation of addition of quantum expressions"""
+    """General implementation of the addition of quantum expressions."""
 
     order_key = FullCommutativeHSOrder
     _neutral_element = None
@@ -541,7 +559,7 @@ class QuantumPlus(QuantumOperation, metaclass=ABCMeta):
 
 
 class QuantumTimes(QuantumOperation, metaclass=ABCMeta):
-    """General implementation of product of quantum expressions"""
+    """General implementation of the product of quantum expressions."""
 
     order_key = DisjunctCommutativeHSOrder
     _neutral_element = None
@@ -554,8 +572,12 @@ class QuantumTimes(QuantumOperation, metaclass=ABCMeta):
         super().__init__(*operands, **kwargs)
 
     def factor_for_space(self, spc):
-        """Return a tuple of two products, where the first product contains the
-        given Hilbert space, and the second product is disjunct from it."""
+        """Factor the product with respect to the given Hilbert space `spc`.
+
+        Returns a tuple of two products, where the first product contains the
+        operands whose Hilbert space overlaps with `spc`, and the second
+        product contains the remaining operands, which are disjunct from it.
+        """
         if spc == TrivialSpace:
             ops_on_spc = [o for o in self.operands if o.space is TrivialSpace]
             ops_not_on_spc = [
@@ -602,9 +624,16 @@ class QuantumTimes(QuantumOperation, metaclass=ABCMeta):
 
 
 class ScalarTimesQuantumExpression(
-    QuantumExpression, Operation, metaclass=ABCMeta
+    CantSympify, QuantumExpression, Operation, metaclass=ABCMeta
 ):
-    """Product of a :class:`.Scalar` and a :class:`.QuantumExpression`"""
+    """Product of a {class}`.Scalar` and a {class}`.QuantumExpression`.
+
+    Arguments:
+
+    - `coeff`: The scalar coefficient. Any value that is not already a
+      {class}`.Scalar` is converted to a {class}`.ScalarValue`.
+    - `term`: The quantum expression that is multiplied by `coeff`.
+    """
 
     @classmethod
     def create(cls, coeff, term):
@@ -625,10 +654,12 @@ class ScalarTimesQuantumExpression(
 
     @property
     def coeff(self):
+        """The scalar coefficient, as a {class}`.Scalar`."""
         return self.operands[0]
 
     @property
     def term(self):
+        """The quantum expression that is multiplied by the coefficient."""
         return self.operands[1]
 
     def _substitute(self, var_map, safe=False):
@@ -706,36 +737,38 @@ class ScalarTimesQuantumExpression(
 class QuantumDerivative(SingleQuantumOperation):
     r"""Symbolic partial derivative.
 
-    .. math::
+    This is the derivative
 
-        \frac{\partial^n}{\partial x_1^{n_1} \dots \partial x_N^{n_N}}
-            A(x_1, \dots, x_N); \qquad
-        \text{with} \quad n = \sum_i n_i
+    $$
+    \frac{\partial^n}{\partial x_1^{n_1} \dots \partial x_N^{n_N}}
+        A(x_1, \dots, x_N); \qquad
+    \text{with} \quad n = \sum_i n_i
+    $$
 
-    Alternatively, if `vals` is given, a symbolic representation of the
-    derivative (partially) evaluated at a specific point.
+    or, if `vals` is given, a symbolic representation of the derivative
+    (partially) evaluated at a specific point:
 
-    .. math::
+    $$
+    \left.\frac{\partial^n}{\partial x_1^{n_1} \dots \partial x_N^{n_N}}
+        A(x_1, \dots, x_N) \right\vert_{x_1=v_1, \dots}
+    $$
 
-        \left.\frac{\partial^n}{\partial x_1^{n_1} \dots \partial x_N^{n_N}}
-            A(x_1, \dots, x_N) \right\vert_{x_1=v_1, \dots}
+    Arguments:
 
-    Args:
-        op (QuantumExpression): the expression $A(x_1, \dots, x_N)$ that is
-            being derived
-        derivs (dict): a map of symbols $x_i$ to the order $n_i$ of the
-            derivate with respect to that symbol
-        vals (dict or None): If not ``None``,  a map of symbols $x_i$ to values
-            $v_i$ for the point at which the derivative should be evaluated.
+    - `op`: The {class}`.QuantumExpression` $A(x_1, \dots, x_N)$ of which to
+      take the derivative.
+    - `derivs`: A dictionary that maps symbols $x_i$ to the order $n_i$ of the
+      derivative with respect to that symbol.
+    - `vals`: If not None, a dictionary that maps symbols $x_i$ to values $v_i$
+      for the point at which the derivative should be evaluated.
 
-    Note:
-        :class:`QuantumDerivative` is intended to be instantiated only inside
-        the ``_diff`` method to which :meth:`.QuantumExpression.diff`
-        delegates, for expressions that depend on scalar arguments in an
-        implicit way.  Generally, if a derivative can be calculated
-        explicitly, the explicit form is preferred over the abstract
-        :class:`.QuantumDerivative`.
+    A {class}`.QuantumDerivative` is intended to be instantiated only inside
+    the `_diff` method to which {meth}`.QuantumExpression.diff` delegates, for
+    expressions that depend on scalar arguments in an implicit way. Generally,
+    if a derivative can be calculated explicitly, the explicit form is
+    preferred over the abstract {class}`.QuantumDerivative`.
     """
+
     simplifications = [
         derivative_via_diff,
     ]  # create -> ._diff
@@ -746,9 +779,10 @@ class QuantumDerivative(SingleQuantumOperation):
     def create(cls, op, *, derivs, vals=None):
         """Instantiate the derivative.
 
-        This is done by repeatedly calling the ``_diff`` method of a
-        :class:`.QuantumExpression` `op` and evaluating the result at the given
-        `vals`.
+        This is done by repeatedly calling the `_diff` method of the
+        {class}`.QuantumExpression` `op` and evaluating the result at the given
+        `vals`. The arguments are the same as for the direct instantiation of
+        {class}`.QuantumDerivative`.
         """
         # To ensure stable ordering in Expression._get_instance_key, we
         # explicitly convert `derivs` and `vals` to a tuple structure with a
@@ -797,7 +831,7 @@ class QuantumDerivative(SingleQuantumOperation):
 
     @property
     def kwargs(self):
-        """Keyword arguments for the instantiation of the derivative"""
+        """Keyword arguments for the instantiation of the derivative."""
         return OrderedDict(
             [
                 ('derivs', self._ordered_derivs),
@@ -808,7 +842,8 @@ class QuantumDerivative(SingleQuantumOperation):
     @property
     def minimal_kwargs(self):
         """Minimal keyword arguments for the instantiation of the derivative
-        (excluding defaults)"""
+        (excluding defaults).
+        """
         if len(self._vals) == 0:
             return {'derivs': self._ordered_derivs}
         else:
@@ -824,7 +859,15 @@ class QuantumDerivative(SingleQuantumOperation):
         return tuple([(s, d[s]) for s in sorted(d.keys(), key=sort_key)])
 
     def evaluate_at(self, vals):
-        """Evaluate the derivative at a specific point"""
+        """Evaluate the derivative at a specific point.
+
+        Arguments:
+
+        - `vals`: A dictionary that maps symbols to values. These are combined
+          with any values at which the derivative is already evaluated.
+
+        Returns a new {class}`.QuantumDerivative`.
+        """
         new_vals = self._vals.copy()
         new_vals.update(vals)
         return self.__class__(self.operand, derivs=self._derivs, vals=new_vals)
@@ -832,18 +875,24 @@ class QuantumDerivative(SingleQuantumOperation):
     @property
     def derivs(self):
         """Mapping of symbols to the order of the derivative with respect to
-        that symbol. Keys are ordered alphanumerically."""
+        that symbol.
+
+        Keys are ordered alphanumerically.
+        """
         return OrderedDict(self._ordered_derivs)
 
     @property
     def syms(self):
-        """Set of symbols with respect to which the derivative is taken"""
+        """Set of symbols with respect to which the derivative is taken."""
         return set(self._syms)
 
     @property
     def vals(self):
         """Mapping of symbols to values for which the derivative is to be
-        evaluated. Keys are ordered alphanumerically."""
+        evaluated.
+
+        Keys are ordered alphanumerically.
+        """
         return OrderedDict(self._ordered_vals)
 
     @property
@@ -869,7 +918,7 @@ class QuantumDerivative(SingleQuantumOperation):
 
     @property
     def bound_symbols(self):
-        """Set of Sympy symbols that are eliminated by evaluation."""
+        """Set of SymPy symbols that are eliminated by evaluation."""
         if self._bound_symbols is None:
             res = set()
             self._bound_symbols = res.union(
@@ -881,7 +930,8 @@ class QuantumDerivative(SingleQuantumOperation):
     def n(self):
         """The total order of the derivative.
 
-        This is the sum of the order values in :attr:`derivs`
+        This is the sum of the order values in
+        {attr}`.QuantumDerivative.derivs`.
         """
         return self._n
 
@@ -961,7 +1011,7 @@ class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
         elif is_scalar(other):
             return self.__class__._scalar_times_expr_cls.create(other, self)
         elif isinstance(other, ScalarTimesQuantumExpression):
-            return self._class__._scalar_times_expr_cls(
+            return self.__class__._scalar_times_expr_cls(
                 other.coeff, other.term * self
             )
         else:
@@ -1003,74 +1053,100 @@ def Sum(idx, *args, **kwargs):
     """Instantiator for an arbitrary indexed sum.
 
     This returns a function that instantiates the appropriate
-    :class:`QuantumIndexedSum` subclass for a given term expression. It is the
+    {class}`.QuantumIndexedSum` subclass for a given term expression. It is the
     preferred way to "manually" create indexed sum expressions, closely
     resembling the normal mathematical notation for sums.
 
-    Args:
-        idx (IdxSym): The index symbol over which the sum runs
-        args: arguments that describe the values over which `idx` runs,
-        kwargs: keyword-arguments, used in addition to `args`
+    Arguments:
 
-    Returns:
-        callable: an instantiator function that takes a
-        arbitrary `term` that should generally contain the `idx` symbol, and
-        returns an indexed sum over that `term` with the index range specified
-        by the original `args` and `kwargs`.
+    - `idx`: The index symbol over which the sum runs, as an {class}`.IdxSym`.
+    - `args`: Arguments that describe the values over which `idx` runs.
+    - `kwargs`: Keyword arguments, used in addition to `args`.
+
+    Returns an instantiator function that takes an arbitrary `term` that should
+    generally contain the `idx` symbol, and returns an indexed sum over that
+    `term` with the index range specified by the original `args` and `kwargs`.
+
+    Raises:
+
+    - {exc}`TypeError`: if `args` does not match any of the supported
+      specifications of an index range.
 
     There is considerable flexibility to specify concise `args` for a variety
-    of index ranges.
+    of index ranges. Assume the following setup:
 
-    Assume the following setup::
+    ```python
+    >>> i = IdxSym('i'); j = IdxSym('j')
+    >>> ket_i = BasisKet(FockIndex(i), hs=0)
+    >>> ket_j = BasisKet(FockIndex(j), hs=0)
+    >>> hs0 = LocalSpace('0')
 
-        >>> i = IdxSym('i'); j = IdxSym('j')
-        >>> ket_i = BasisKet(FockIndex(i), hs=0)
-        >>> ket_j = BasisKet(FockIndex(j), hs=0)
-        >>> hs0 = LocalSpace('0')
+    ```
 
     Giving `i` as the only argument will sum over the indices of the basis
-    states of the Hilbert space of `term`::
+    states of the Hilbert space of `term`:
 
-        >>> s = Sum(i)(ket_i)
-        >>> unicode(s)
-        '∑_{i ∈ ℌ₀} |i⟩⁽⁰⁾'
+    ```python
+    >>> s = Sum(i)(ket_i)
+    >>> unicode(s)
+    '∑_{i ∈ ℌ₀} |i⟩⁽⁰⁾'
 
-    You may also specify a Hilbert space manually::
+    ```
 
-        >>> Sum(i, hs0)(ket_i) == Sum(i, hs=hs0)(ket_i) == s
-        True
+    You may also specify a Hilbert space manually:
 
-    Note that using :func:`Sum` is vastly more readable than the equivalent
-    "manual" instantiation::
+    ```python
+    >>> Sum(i, hs0)(ket_i) == Sum(i, hs=hs0)(ket_i) == s
+    True
 
-        >>> s == KetIndexedSum.create(
-        ...     ket_i, ranges=(IndexOverFockSpace(i, hs=hs0),))
-        True
+    ```
 
-    By nesting calls to `Sum`, you can instantiate sums running over multiple
-    indices::
+    Note that using {func}`.Sum` is much more readable than the equivalent
+    "manual" instantiation:
 
-        >>> unicode( Sum(i)(Sum(j)(ket_i * ket_j.dag())) )
-        '∑_{i,j ∈ ℌ₀} |i⟩⟨j|⁽⁰⁾'
+    ```python
+    >>> s == KetIndexedSum.create(
+    ...     ket_i, ranges=(IndexOverFockSpace(i, hs=hs0),))
+    True
+
+    ```
+
+    By nesting calls to {func}`.Sum`, you can instantiate sums running over
+    multiple indices:
+
+    ```python
+    >>> unicode( Sum(i)(Sum(j)(ket_i * ket_j.dag())) )
+    '∑_{i,j ∈ ℌ₀} |i⟩⟨j|⁽⁰⁾'
+
+    ```
 
     Giving two integers in addition to the index `i` in `args`, the index will
-    run between the two values::
+    run between the two values:
 
-        >>> unicode( Sum(i, 1, 10)(ket_i) )
-        '∑_{i=1}^{10} |i⟩⁽⁰⁾'
-        >>> Sum(i, 1, 10)(ket_i) == Sum(i, 1, to=10)(ket_i)
-        True
+    ```python
+    >>> unicode( Sum(i, 1, 10)(ket_i) )
+    '∑_{i=1}^{10} |i⟩⁽⁰⁾'
+    >>> Sum(i, 1, 10)(ket_i) == Sum(i, 1, to=10)(ket_i)
+    True
+
+    ```
 
     You may also include an optional step width, either as a third integer or
     using the `step` keyword argument.
 
-        >>> #unicode( Sum(i, 1, 10, step=2)(ket_i) ) # TODO
+    ```python
+    >>> #unicode( Sum(i, 1, 10, step=2)(ket_i) ) # TODO
+
+    ```
 
     Lastly, by passing a tuple or list of values, the index will run over all
-    the elements in that tuple or list::
+    the elements in that tuple or list:
 
-        >>> unicode( Sum(i, (1, 2, 3))(ket_i) )
-        '∑_{i ∈ {1,2,3}} |i⟩⁽⁰⁾'
+    ```python
+    >>> unicode( Sum(i, (1, 2, 3))(ket_i) )
+    '∑_{i ∈ {1,2,3}} |i⟩⁽⁰⁾'
+
+    ```
     """
     from qalgebra.core.hilbert_space_algebra import LocalSpace
     from qalgebra.core.scalar_algebra import ScalarValue
@@ -1102,40 +1178,42 @@ def Sum(idx, *args, **kwargs):
 
 
 def ensure_local_space(hs, cls=LocalSpace):
-    """Ensure that the given `hs` is an instance of :class:`.LocalSpace`.
+    """Ensure that the given `hs` is an instance of {class}`.LocalSpace`.
 
-    If `hs` an instance of :class:`str` or :class:`int`, it will be converted
-    to a `cls` (if possible). If it already is an instace of `cls`, `hs`
-    will be returned unchanged.
+    Arguments:
 
-    Args:
-        hs (HilbertSpace or str or int): The Hilbert space (or label) to
-            convert/check
-        cls (type): The class to which an int/str label for a Hilbert space
-            should be converted. Must be a subclass of :class:`.LocalSpace`.
+    - `hs`: The Hilbert space to check, or a label (string or integer) to
+      convert.
+    - `cls`: The class to which a string or integer label should be converted.
+      Must be a subclass of {class}`.LocalSpace`.
+
+    Returns `hs` unchanged if it already is a {class}`.LocalSpace`, or the
+    instance of `cls` that results from the conversion of a label.
 
     Raises:
-        TypeError: If `hs` is not a :class:`.LocalSpace`, :class:`str`, or
-            :class:`int`.
 
-    Returns:
-        LocalSpace: original or converted `hs`
+    - {exc}`TypeError`: if `hs` is not a {class}`.LocalSpace`, a string, or an
+      integer, or if a label cannot be converted to `cls`.
 
-    Examples:
-        >>> srepr(ensure_local_space(0))
-        "LocalSpace('0')"
-        >>> srepr(ensure_local_space('tls'))
-        "LocalSpace('tls')"
-        >>> srepr(ensure_local_space(0, cls=LocalSpace))
-        "LocalSpace('0')"
-        >>> srepr(ensure_local_space(LocalSpace(0)))
-        "LocalSpace('0')"
-        >>> srepr(ensure_local_space(LocalSpace(0)))
-        "LocalSpace('0')"
-        >>> srepr(ensure_local_space(LocalSpace(0) * LocalSpace(1)))
-        Traceback (most recent call last):
-           ...
-        TypeError: hs must be an instance of LocalSpace
+    For example:
+
+    ```python
+    >>> srepr(ensure_local_space(0))
+    "LocalSpace('0')"
+    >>> srepr(ensure_local_space('tls'))
+    "LocalSpace('tls')"
+    >>> srepr(ensure_local_space(0, cls=LocalSpace))
+    "LocalSpace('0')"
+    >>> srepr(ensure_local_space(LocalSpace(0)))
+    "LocalSpace('0')"
+    >>> srepr(ensure_local_space(LocalSpace(0)))
+    "LocalSpace('0')"
+    >>> srepr(ensure_local_space(LocalSpace(0) * LocalSpace(1)))
+    Traceback (most recent call last):
+       ...
+    TypeError: hs must be an instance of LocalSpace
+
+    ```
     """
     if isinstance(hs, (str, int)):
         try:
@@ -1151,9 +1229,9 @@ def ensure_local_space(hs, cls=LocalSpace):
 
 
 def _series_expand_combine_prod(c1, c2, order):
-    """Given the result of the ``c1._series_expand(...)`` and
-    ``c2._series_expand(...)``, construct the result of
-    ``(c1*c2)._series_expand(...)``
+    """Given the result of the `c1._series_expand(...)` and
+    `c2._series_expand(...)`, construct the result of
+    `(c1*c2)._series_expand(...)`.
     """
     from qalgebra.core.scalar_algebra import Zero
 

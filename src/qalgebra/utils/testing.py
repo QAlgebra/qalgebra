@@ -1,14 +1,14 @@
-"""Collection of routines needed for testing. This includes proto-fixtures,
-i.e. routines that should be imported and then turned into a fixture with the
-pytest.fixture decorator.
+"""Collection of routines needed for testing.
 
-See <https://pytest.org/latest/fixture.html>
+This includes proto-fixtures, i.e., routines that should be imported and then
+turned into a fixture with the `pytest.fixture` decorator. See the [pytest
+documentation](https://docs.pytest.org/en/stable/how-to/fixtures.html).
 """
+
 import os
-from distutils import dir_util
+import shutil
 
 from qalgebra.printing.asciiprinter import QalgebraAsciiPrinter
-
 
 __all__ = []
 __private__ = [
@@ -19,7 +19,7 @@ __private__ = [
 
 
 class QalgebraAsciiTestPrinter(QalgebraAsciiPrinter):
-    """A Printer subclass for testing"""
+    """A printer subclass for testing."""
 
     _default_settings = {
         'show_hs_label': True,  # alternatively: False, 'subscript'
@@ -28,38 +28,37 @@ class QalgebraAsciiTestPrinter(QalgebraAsciiPrinter):
 
 
 def datadir(tmpdir, request):
-    """Proto-fixture responsible for searching a folder with the same name of
-    test module and, if available, moving all contents to a temporary directory
-    so tests can use them freely.
+    """Proto-fixture that provides a test module's data in a temporary folder.
 
-    In any test, import the datadir routine and turn it into a fixture::
+    This looks for a folder with the same name as the test module and, if
+    available, copies all contents to a temporary directory so that tests can
+    use them freely. Returns the path of the temporary directory as a string.
 
-        >>> import pytest
-        >>> import qalgebra.utils.testing
-        >>> datadir = pytest.fixture(qalgebra.utils.testing.datadir)
+    In any test, import the `datadir` routine and turn it into a fixture:
+
+    ```python
+    >>> import pytest
+    >>> import qalgebra.utils.testing
+    >>> datadir = pytest.fixture(qalgebra.utils.testing.datadir)
+
+    ```
     """
     # http://stackoverflow.com/questions/29627341/pytest-where-to-store-expected-data
     filename = request.module.__file__
     test_dir, _ = os.path.splitext(filename)
 
     if os.path.isdir(test_dir):
-        dir_util.copy_tree(test_dir, str(tmpdir))
+        shutil.copytree(test_dir, str(tmpdir), dirs_exist_ok=True)
 
     return str(tmpdir)
 
 
 def check_idempotent_create(expr):
-    """Check that an expression is 'idempotent'"""
+    """Check that re-creating an expression does not change it."""
     from qalgebra.core.abstract_algebra import Expression
 
     print("*** CHECKING IDEMPOTENCY of %s" % expr)
     if isinstance(expr, Expression):
         new_expr = expr.create(*expr.args, **expr.kwargs)
-        if new_expr != expr:
-            # noinspection PyPackageRequirements
-            from IPython.core.debugger import Tracer
-
-            Tracer()()
-            print(expr)
-            print(new_expr)
+        assert new_expr == expr, f"{expr!r} re-creates as {new_expr!r}"
     print("*** IDEMPOTENCY OK")

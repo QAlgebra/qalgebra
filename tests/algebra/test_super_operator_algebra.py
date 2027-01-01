@@ -1,15 +1,7 @@
 import unittest
 
-from sympy import I, conjugate, sqrt, symbols
-
 from qalgebra.core.hilbert_space_algebra import LocalSpace
-from qalgebra.core.operator_algebra import (
-    OperatorPlus,
-    OperatorSymbol,
-    OperatorTimes,
-    ScalarTimesOperator,
-    ZeroOperator,
-)
+from qalgebra.core.operator_algebra import OperatorSymbol, ZeroOperator
 from qalgebra.core.super_operator_algebra import (
     IdentitySuperOperator,
     ScalarTimesSuperOperator,
@@ -21,9 +13,7 @@ from qalgebra.core.super_operator_algebra import (
     SuperOperatorTimes,
     SuperOperatorTimesOperator,
     ZeroSuperOperator,
-    liouvillian,
 )
-from qalgebra.library.fock_operators import Create
 from qalgebra.pattern_matching import ProtoExpr, pattern_head, wc
 
 
@@ -224,3 +214,9 @@ class TestSuperOperatorTimesOperator(unittest.TestCase):
         a = SuperOperatorSymbol("a", hs=h1)
         b = SuperOperatorSymbol("b", hs=h2)
         assert (5 * (a * b)).space == h1 * h2
+
+
+def test_scalar_times_superoperator_adjoint():
+    """Test the adjoint of a scaled superoperator"""
+    S = SuperOperatorSymbol('S', hs=0)
+    assert (2j * S).adjoint() == -2j * S.adjoint()

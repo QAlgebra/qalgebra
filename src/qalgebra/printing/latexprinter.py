@@ -1,6 +1,5 @@
-"""
-Routines for rendering expressions to LaTeX
-"""
+"""Routines for rendering expressions to LaTeX."""
+
 import re
 
 from numpy import complex128
@@ -13,7 +12,6 @@ from ._precedence import PRECEDENCE, precedence
 from .asciiprinter import QalgebraAsciiPrinter
 from .sympy import SympyLatexPrinter
 
-
 __all__ = []
 __private__ = ['QalgebraLatexPrinter', 'render_latex_sub_super']
 
@@ -21,13 +19,13 @@ __private__ = ['QalgebraLatexPrinter', 'render_latex_sub_super']
 class QalgebraLatexPrinter(QalgebraAsciiPrinter):
     """Printer for a LaTeX representation.
 
-    See :func:`qalgebra.printing.latex` for documentation of `settings`.
+    See {func}`.latex` for documentation of the `settings`.
     """
 
     sympy_printer_cls = SympyLatexPrinter
     printmethod = '_latex'
 
-    _default_settings = {  # documented in :func:`latex`
+    _default_settings = {  # documented in `latex`
         'show_hs_label': True,  # alternatively: False, 'subscript'
         'sig_as_ketbra': True,
         'tex_op_macro': r'\hat{{{name}}}',
@@ -75,7 +73,7 @@ class QalgebraLatexPrinter(QalgebraAsciiPrinter):
         return len(label) == 1 or label in _TEX_SINGLE_LETTER_SYMBOLS
 
     def _render_str(self, string):
-        """Returned a texified version of the string"""
+        """Return a texified version of the string."""
         if isinstance(string, StrLabel):
             string = string._render(string.expr)
         string = str(string)
@@ -87,7 +85,7 @@ class QalgebraLatexPrinter(QalgebraAsciiPrinter):
         )
 
     def _render_hs_label(self, hs):
-        """Return the label of the given Hilbert space as a string"""
+        """Return the label of the given Hilbert space as a string."""
         if isinstance(hs.__class__, Singleton):
             return self._render_str(hs.label)
         else:
@@ -97,8 +95,10 @@ class QalgebraLatexPrinter(QalgebraAsciiPrinter):
             )
 
     def _braket_fmt(self, expr_type):
-        """Return a format string for printing an `expr_type`
-        ket/bra/ketbra/braket"""
+        """Return a format string for printing a ket/bra/ketbra/braket.
+
+        The `expr_type` is one of `'bra'`, `'ket'`, `'ketbra'`, or `'braket'`.
+        """
         mapping = {
             True: {  # use braket package
                 'bra': {
@@ -159,17 +159,18 @@ class QalgebraLatexPrinter(QalgebraAsciiPrinter):
     def _render_op(
         self, identifier, hs=None, dagger=False, args=None, superop=False
     ):
-        """Render an operator
+        """Render an operator.
 
-        Args:
-            identifier (str): The identifier (name/symbol) of the operator. May
-                include a subscript, denoted by '_'.
-            hs (qalgebra.hilbert_space_algebra.HilbertSpace): The Hilbert
-                space in which the operator is defined
-            dagger (bool): Whether the operator should be daggered
-            args (list): A list of expressions that will be rendered with
-                :meth:`doprint`, joined with commas, enclosed in parenthesis
-            superop (bool): Whether the operator is a super-operator
+        Arguments:
+
+        - `identifier`: The identifier (name/symbol) of the operator, as a
+          string or `SymbolicLabelBase`. May include a subscript, denoted by
+          `_`.
+        - `hs`: The {class}`.HilbertSpace` in which the operator is defined
+        - `dagger`: Whether the operator should be daggered
+        - `args`: A list of expressions that will be rendered with `doprint`,
+          joined with commas, and enclosed in parentheses
+        - `superop`: Whether the operator is a super-operator
         """
         hs_label = None
         if hs is not None and self._settings['show_hs_label']:
@@ -486,8 +487,11 @@ _TEX_SINGLE_LETTER_SYMBOLS = [
 
 
 def _translate_symbols(string):
-    """Given a description of a Greek letter or other special character,
-    return the appropriate latex."""
+    r"""Translate the names of special characters in `string` to LaTeX.
+
+    This includes Greek letters, and wraps any other word of four or more
+    letters in `\text`.
+    """
     res = []
     for s in re.split(r'([,.:\s=]+)', string):
         tex_str = _TEX_GREEK_DICTIONARY.get(s)
@@ -508,24 +512,28 @@ def _translate_symbols(string):
 def render_latex_sub_super(
     name, subs=None, supers=None, translate_symbols=True, sep=','
 ):
-    r"""Assemble a string from the primary name and the given sub- and
-    superscripts::
+    r"""Assemble a string from a name, subscripts, and superscripts.
 
-        >>> render_latex_sub_super(name='alpha', subs=['mu', 'nu'], supers=[2])
-        '\\alpha_{\\mu,\\nu}^{2}'
+    For example:
 
-        >>> render_latex_sub_super(
-        ...     name='alpha', subs=['1', '2'], supers=['(1)'], sep='')
-        '\\alpha_{12}^{(1)}'
+    ```python
+    >>> render_latex_sub_super(name='alpha', subs=['mu', 'nu'], supers=[2])
+    '\\alpha_{\\mu,\\nu}^{2}'
 
-    Args:
-        name (str):  the string without the subscript/superscript
-        subs (list or None): list of subscripts
-        supers (list or None): list of superscripts
-        translate_symbols (bool): If True, try to translate (Greek) symbols in
-            `name, `subs`, and `supers` to unicode
-        sep (str): Separator to use if there are multiple
-            subscripts/superscripts
+    >>> render_latex_sub_super(
+    ...     name='alpha', subs=['1', '2'], supers=['(1)'], sep='')
+    '\\alpha_{12}^{(1)}'
+
+    ```
+
+    Arguments:
+
+    - `name`: The string without the subscript/superscript
+    - `subs`: List of subscripts, or None
+    - `supers`: List of superscripts, or None
+    - `translate_symbols`: If True, try to translate (Greek) symbols in `name`,
+      `subs`, and `supers` to LaTeX macros
+    - `sep`: Separator to use if there are multiple subscripts/superscripts
     """
     if subs is None:
         subs = []

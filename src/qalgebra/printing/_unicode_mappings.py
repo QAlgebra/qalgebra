@@ -1,6 +1,6 @@
-"""Mappings between ASCII and unicode"""
-import re
+"""Mappings between ASCII and unicode."""
 
+import re
 
 _GREEK_DICTIONARY = {
     'Alpha': 'Α',
@@ -10,7 +10,7 @@ _GREEK_DICTIONARY = {
     'Epsilon': 'Ε',
     'Zeta': 'Ζ',
     'Eta': 'Η',
-    'Theta': r'Τ',
+    'Theta': r'Θ',
     'Iota': 'Ι',
     'Kappa': 'Κ',
     'Lambda': r'Λ',
@@ -187,9 +187,11 @@ def render_unicode_sub_super(
     sep=',',
     subscript_max_len=1,
 ):
-    """Assemble a string from the primary name and the given sub- and
-    superscripts::
+    """Assemble a string from a name, subscripts, and superscripts.
 
+    For example:
+
+    ```python
     >>> render_unicode_sub_super(name='alpha', subs=['mu', 'nu'], supers=[2])
     'α_μ,ν^2'
 
@@ -202,20 +204,23 @@ def render_unicode_sub_super(
     ...     unicode_sub_super=False)
     'α_12^(1)'
 
-    Args:
-        name (str):  the string without the subscript/superscript
-        subs (list or None): list of subscripts
-        supers (list or None): list of superscripts
-        translate_symbols (bool): If True, try to translate (Greek) symbols in
-            `name, `subs`, and `supers` to unicode
-        unicode_sub_super (bool): It True, try to use unicode
-            subscript/superscript symbols
-        sep (str): Separator to use if there are multiple
-            subscripts/superscripts
-        subscript_max_len (int): Maximum character length of subscript that is
-            eligible to be rendered in unicode. This defaults to 1, because
-            spelling out enire words as a unicode subscript looks terrible in
-            monospace (letter spacing too large)
+    ```
+
+    Arguments:
+
+    - `name`: The string without the subscript/superscript
+    - `subs`: List of subscripts, or None
+    - `supers`: List of superscripts, or None
+    - `sub_first`: Whether to place the subscripts before the superscripts
+    - `translate_symbols`: If True, try to translate (Greek) symbols in `name`,
+      `subs`, and `supers` to unicode
+    - `unicode_sub_super`: If True, try to use unicode subscript/superscript
+      symbols
+    - `sep`: Separator to use if there are multiple subscripts/superscripts
+    - `subscript_max_len`: Maximum character length of a subscript that is
+      eligible to be rendered in unicode. This defaults to 1, because spelling
+      out entire words as a unicode subscript looks terrible in monospace
+      (letter spacing too large).
     """
     if subs is None:
         subs = []
@@ -266,8 +271,11 @@ def render_unicode_sub_super(
 
 
 def _unicode_sub_super(string, mapping, max_len=None):
-    """Try to render a subscript or superscript string in unicode, fall back on
-    ascii if this is not possible"""
+    """Render a subscript or superscript string in unicode.
+
+    Raises a {exc}`KeyError` if this is not possible, or if the string is
+    longer than `max_len` (not counting enclosing parentheses).
+    """
     string = str(string)
     if string.startswith('(') and string.endswith(')'):
         len_string = len(string) - 2
@@ -283,8 +291,7 @@ def _unicode_sub_super(string, mapping, max_len=None):
 
 
 def _translate_symbols(string):
-    """Given a description of a Greek letter or other special character,
-    return the appropriate unicode letter."""
+    """Translate the names of Greek letters in `string` to unicode."""
     res = []
     string = str(string)
     for s in re.split(r'(\W+)', string, flags=re.UNICODE):

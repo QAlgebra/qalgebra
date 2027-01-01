@@ -1,9 +1,8 @@
 from functools import partial
-from textwrap import dedent
 
 import pytest
 from symbolic_equation import Eq
-from sympy import I, Idx, IndexedBase, exp, sqrt, symbols
+from sympy import I, IndexedBase, exp, sqrt, symbols
 
 from qalgebra import (
     Adjoint,
@@ -135,8 +134,7 @@ def test_ascii_equation():
     # fmt: on
     assert ascii(eq_1) == 'H^(0) = a^(0)H * a^(0)'
     assert ascii(eq_1.tag(1).reset()) == 'H^(0) = a^(0)H * a^(0)    (1)'
-    assert ascii(eq, show_hs_label=False).strip() == (
-        r'''
+    assert ascii(eq, show_hs_label=False).strip() == (r'''
                                                        H = a^H * a
                                                    1 + H = a^H * a
                                                          = 1 + a^H * a
@@ -148,8 +146,7 @@ def test_ascii_equation():
                (4 + 4 * H + H * H) * (4 + 4 * H + H * H) = 2 + a^H * a^H * a * a + 3 * a^H * a    (6)
 16 + 32 * H + H * H * H * H + 8 * H * H * H + 24 * H * H = 2 + a^H * a^H * a * a + 3 * a^H * a
                                                          = 3 + a^H * a^H * a * a + 3 * a^H * a
-    '''.strip()
-    )
+    '''.strip())
 
 
 def test_ascii_operator_elements():
@@ -235,8 +232,8 @@ def test_ascii_operator_operations():
     assert ascii(2 * A) == '2 * A^(q_1)'
     assert ascii(2j * A) == '2j * A^(q_1)'
     assert ascii((1 + 2j) * A) == '(1+2j) * A^(q_1)'
-    assert ascii(gamma ** 2 * A) == 'gamma**2 * A^(q_1)'
-    assert ascii(-(gamma ** 2) / 2 * A) == '-gamma**2/2 * A^(q_1)'
+    assert ascii(gamma**2 * A) == 'gamma**2 * A^(q_1)'
+    assert ascii(-(gamma**2) / 2 * A) == '-gamma**2/2 * A^(q_1)'
     assert ascii(tr(A * C, over_space=hs2)) == 'tr_(q_2)[C^(q_2)] * A^(q_1)'
     expr = A + OperatorPlusMinusCC(B * D)
     assert ascii(expr, show_hs_label=False) == 'A + (B * D + c.c.)'
@@ -492,8 +489,8 @@ def test_ascii_sop_operations():
     assert ascii(2 * A) == '2 * A^(q_1)'
     assert ascii(2j * A) == '2j * A^(q_1)'
     assert ascii((1 + 2j) * A) == '(1+2j) * A^(q_1)'
-    assert ascii(gamma ** 2 * A) == 'gamma**2 * A^(q_1)'
-    assert ascii(-(gamma ** 2) / 2 * A) == '-gamma**2/2 * A^(q_1)'
+    assert ascii(gamma**2 * A) == 'gamma**2 * A^(q_1)'
+    assert ascii(-(gamma**2) / 2 * A) == '-gamma**2/2 * A^(q_1)'
     assert ascii(SuperAdjoint(A)) == 'A^(q_1)H'
     assert ascii(SuperAdjoint(A + B)) == '(A^(q_1) + B^(q_1))^H'
     assert ascii(A - B) == 'A^(q_1) - B^(q_1)'

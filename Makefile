@@ -1,13 +1,34 @@
-.PHONY: help clean clean-build clean-pyc clean-test clean-venv flake8-check pylint-check test test38 test39 docs docs-pdf docs-epub clean-docs black-check black isort-check isort coverage test-upload upload release dist dist-check notebooks jupyter-notebook jupyter-lab
+# Makefile for qalgebra development, built around uv.
+#
+# Run `make help` for an overview of the available targets.
+
+.PHONY: help develop repl jupyter-lab test test-lowest coverage coverage-xml docs \
+        black black-check isort isort-check flake8 pylint lint pre-commit \
+        check-changelog changelog \
+        dist dist-check test-upload upload release \
+        upgrade clean distclean
 
 .DEFAULT_GOAL := help
 
-TOXOPTIONS ?=
-TOXINI ?= tox.ini
-TOX = tox -c $(TOXINI) $(TOXOPTIONS)
+# Python version for the development environment. Override on the command line,
+# e.g. `make PYTHON=3.11 test`. uv downloads the interpreter if it is missing.
+# If unset, uv picks the highest Python compatible with requires-python.
+ifdef PYTHON
+  PYTHON_ARG := --python $(PYTHON)
+endif
 
-# empty TESTS delegates to TOXINI
-TESTS ?=
+# Dependency resolution strategy. Use `make test-lowest` to verify the project
+# against the lowest declared dependency versions.
+RESOLUTION ?= highest
+
+# All development tooling lives in dependency groups (see pyproject.toml).
+# `uv run` transparently creates and syncs the environment before running, and
+# installs this project *editable*, so every target below picks up uncommitted
+# source changes immediately, with no rebuild or reinstall step.
+UV := uv run $(PYTHON_ARG) --resolution $(RESOLUTION) --all-groups
+
+# Locations passed to the linters and formatters.
+SOURCES ?= src tests
 
 define PRINT_HELP_PYSCRIPT
 import re, sys
@@ -23,103 +44,85 @@ export PRINT_HELP_PYSCRIPT
 help:  ## show this help
 	@python -c "$$PRINT_HELP_PYSCRIPT" < $(MAKEFILE_LIST)
 
-bootstrap: ## verify that tox is available and pre-commit hooks are active
-	python scripts/bootstrap.py
+develop:  ## create or sync the development environment
+	uv sync $(PYTHON_ARG) --resolution $(RESOLUTION) --all-groups
 
-clean: ## remove all build, docs, test, and coverage artifacts, as well as tox environments
-	python scripts/clean.py all
+repl:  ## start an IPython REPL in the development environment
+	$(UV) --with ipython ipython
 
-clean-build: ## remove build artifacts
-	python scripts/clean.py build
+jupyter-lab:  ## start a JupyterLab server in the development environment
+	$(UV) --with jupyterlab jupyter lab
 
-clean-tests: ## remove test and coverage artifacts
-	python scripts/clean.py tests
+test:  ## run the test suite
+	$(UV) pytest -vvv --doctest-modules --doctest-glob="*.rst" --doctest-glob="*.md" --cov=qalgebra --durations=10 -x -s src tests docs README.md CONTRIBUTING.md
 
-clean-venv: ## remove tox virtual environments
-	python scripts/clean.py venv
+test-lowest:  ## run the test suite against the lowest supported Python and dependencies
+	$(MAKE) PYTHON=3.11 RESOLUTION=lowest-direct test
 
-clean-docs: ## remove documentation artifacts
-	python scripts/clean.py docs
-
-flake8-check: bootstrap ## check style with flake8
-	$(TOX) -e run-flake8
-
-pylint-check: bootstrap ## check style with pylint
-	$(TOX) -e run-pylint
-
-
-test: bootstrap ## run tests for all supported Python versions
-	$(TOX) -e py38-test -- $(TESTS)
-
-test38: bootstrap ## run tests for Python 3.8
-	$(TOX) -e py38-test -- $(TESTS)
-
-test39: bootstrap ## run tests for Python 3.9
-	$(TOX) -e py39-test -- $(TESTS)
-
-docs: bootstrap ## generate Sphinx HTML documentation, including API docs
-	$(TOX) -e docs
-	@echo "open docs/_build/html/index.html"
-
-docs-pdf: bootstrap ## generate Sphinx PDF documentation, via latex
-	$(TOX) -e docs -- -b latex docs/_build/latex
-	$(TOX) -e run-cmd -- python docs/sources/build_pdf.py docs/_build/latex/qalgebra.tex
-
-docs-epub: bootstrap ## generate Sphinx EPUB documentation
-	SPHINX_MATH_RENDERER=imgmath $(TOX) -e docs -- -b epub docs/_build/epub
-
-black-check: bootstrap ## Check all src and test files for complience to "black" code style
-	$(TOX) -e run-blackcheck
-
-black: bootstrap ## Apply 'black' code style to all src and test files
-	$(TOX) -e run-black
-
-isort-check: bootstrap ## Check all src and test files for correctly sorted imports
-	$(TOX) -e run-isortcheck
-
-isort: bootstrap ## Sort imports in all src and test files
-	$(TOX) -e run-isort
-
-coverage: test38  ## generate coverage report in ./htmlcov
-	$(TOX) -e coverage
+coverage:  ## generate coverage report in ./htmlcov
+	$(UV) pytest --cov=qalgebra --cov-report=term --cov-report=html src tests
 	@echo "open htmlcov/index.html"
 
-test-upload: bootstrap clean-build dist ## package and upload a release to test.pypi.org
-	$(TOX) -e run-cmd -- twine check dist/*
-	$(TOX) -e run-cmd -- twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+coverage-xml:  ## convert .coverage data to coverage.xml (for CI upload)
+	$(UV) coverage xml
 
-upload: bootstrap clean-build dist ## package and upload a release to pypi.org
-	$(TOX) -e run-cmd -- twine check dist/*
-	$(TOX) -e run-cmd -- twine upload dist/*
+docs:  ## generate Sphinx HTML documentation, including API docs
+	$(UV) sphinx-build -W -b html docs/sources docs/_build/html
+	@echo "open docs/_build/html/index.html"
 
-release: bootstrap ## Create a new version, package and upload it
-	python3.8 -m venv .venv/release
-	.venv/release/bin/python -m pip install click gitpython pytest
-	.venv/release/bin/python ./scripts/release.py
+black:  ## apply 'black' code style to all src and test files
+	$(UV) black $(SOURCES)
 
-dist: bootstrap ## builds source and wheel package
-	$(TOX) -e run-cmd -- python setup.py sdist
-	$(TOX) -e run-cmd -- python setup.py bdist_wheel
+black-check:  ## check all src and test files for compliance to 'black' code style
+	$(UV) black --check --diff $(SOURCES)
+
+isort:  ## sort imports in all src and test files
+	$(UV) isort $(SOURCES)
+
+isort-check:  ## check all src and test files for correctly sorted imports
+	$(UV) isort --check-only --diff $(SOURCES)
+
+flake8:  ## check style with flake8 (advisory)
+	-$(UV) flake8 $(SOURCES)  # leading '-' ignores a non-zero exit
+
+pylint:  ## check the code with pylint (advisory)
+	-$(UV) pylint src  # leading '-' ignores a non-zero exit
+
+lint: black-check isort-check flake8 pylint check-changelog  ## run all linters
+
+check-changelog:  ## validate the reference links in CHANGELOG.md (no network)
+	python scripts/check_changelog.py
+
+changelog:  ## validate CHANGELOG.md and add any missing issue/PR link targets
+	python scripts/check_changelog.py --fix
+
+pre-commit:  ## install the pre-commit git hooks
+	$(UV) pre-commit install
+
+dist:  ## build a source distribution and wheel into ./dist
+	uv build
 	ls -l dist
 
-dist-check: bootstrap ## Check all dist files for correctness
-	$(TOX) -e run-cmd -- twine check dist/*
+dist-check: dist  ## check all dist files for correctness
+	uvx twine check dist/*
 
-# How to execute notebook files
-%.ipynb.log: %.ipynb
-	@echo ""
-	$(TOX) -e run-cmd -- jupyter nbconvert --to notebook --execute --inplace --allow-errors --ExecutePreprocessor.kernel_name='python3'  --ExecutePreprocessor.timeout=-1 --config=/dev/null $< 2>&1 | tee $@
+test-upload: dist-check  ## package and upload a release to test.pypi.org
+	uvx twine upload --repository-url https://test.pypi.org/legacy/ dist/*
 
-notebooks: docs/tutorial.ipynb.log
+upload: dist-check  ## package and upload a release to pypi.org
+	uvx twine upload dist/*
 
-install-kernel: bootstrap  ## Install Jupyter 'qalgebra' kernel into user environment
-	$(TOX) -e run-cmd -- python -m ipykernel install --user --name qalgebra --display-name "QAlgebra"
+release:  ## create a new version, package and upload it
+	$(UV) python scripts/release.py
 
-uninstall-kernel: bootstrap   ## Remove Jupyter 'qalgebra' kernel from user environment
-	$(TOX) -e run-cmd -- jupyter kernelspec remove -f afioct || true
+upgrade:  ## upgrade locked dependency versions to the latest compatible release
+	uv lock --upgrade
 
-jupyter-notebook: install-kernel ## run a notebook server (inside the user environment) for editing the examples
-	jupyter notebook
+clean:  ## remove build, test, and documentation artifacts
+	rm -rf build dist .eggs *.egg-info
+	rm -rf .pytest_cache .coverage htmlcov .mypy_cache .ruff_cache
+	rm -rf docs/_build docs/sources/apidocs
+	find . -type d -name __pycache__ -exec rm -rf {} +
 
-jupyter-lab: install-kernel ## run a jupyterlab server (inside the user environment) for editing the examples
-	jupyter lab
+distclean: clean  ## remove all generated files, including the .venv environments
+	rm -rf .venv uv.lock

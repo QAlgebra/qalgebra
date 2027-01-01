@@ -27,7 +27,7 @@ def H_JC():
 
 
 def test_substitute_basis(H_JC):
-    """"Test that we can assign an expression's Hilbert space a basis"""
+    """ "Test that we can assign an expression's Hilbert space a basis"""
     H = H_JC
     with pytest.raises(BasisNotSetError):
         H.space.dimension
@@ -166,7 +166,7 @@ def test_substitute_sympy():
     """Test that the substitute function can directly modify sympy
     expressions"""
     g, kappa = symbols('g, kappa')
-    assert substitute(g ** 2 / 2, {g ** 2: kappa}) == kappa / 2
+    assert substitute(g**2 / 2, {g**2: kappa}) == kappa / 2
 
 
 def test_singleton_substitute():

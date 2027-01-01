@@ -1,3 +1,13 @@
+"""Simplification rules that implement algebraic properties.
+
+The functions in this module are used in the `simplifications` class attribute
+of the {class}`.Expression` subclasses. Except for those that return a
+simplification or are documented as auxiliary routines, they receive the class
+`cls`, the positional arguments `ops`, and the keyword arguments `kwargs` of an
+expression that is being created. They return either modified `ops` and
+`kwargs`, or the simplified expression.
+"""
+
 import itertools
 import logging
 from collections import OrderedDict
@@ -11,7 +21,6 @@ from ..pattern_matching import Pattern, ProtoExpr, match_pattern
 from ..utils.indices import IdxSym
 from .abstract_algebra import LEVEL, LOG, LOG_NO_MATCH
 from .exceptions import CannotSimplify
-
 
 __all__ = []
 __private__ = [
@@ -44,12 +53,13 @@ __private__ = [
 _RESOLVE_KRONECKER_WITH_PIECEWISE = False
 # Handling indexed sums over Kronecker deltas correctly in the most general
 # cases requires substituting it with a Piecewise function (the delta is zero
-# outside of the range covered by the summmation index). This incurrs
+# outside of the range covered by the summation index). This incurs
 # considerable numerical overhead. In many cases, one gets correct results
 # while ignoring the range of the summation, with less effort. In that case,
-# you may speed calculations by settings this flag to False, at your own risk.
+# you may speed up calculations by setting this flag to False, at your own
+# risk.
 #
-# An exmple where one gets the wrong result by ignoring the summation range is
+# An example where one gets the wrong result by ignoring the summation range is
 # this:
 #
 #   i, j = symbols('i, j', cls=IdxSym)
@@ -61,12 +71,15 @@ _RESOLVE_KRONECKER_WITH_PIECEWISE = False
 def assoc(cls, ops, kwargs):
     """Associatively expand out nested arguments of the flat class.
 
-    For example::
+    For example:
 
-        >>> class Plus(Operation):
-        ...     simplifications = [assoc, ]
-        >>> Plus.create(1,Plus(2,3))
-        Plus(1, 2, 3)
+    ```python
+    >>> class Plus(Operation):
+    ...     simplifications = [assoc, ]
+    >>> Plus.create(1,Plus(2,3))
+    Plus(1, 2, 3)
+
+    ```
     """
     expanded = [(o,) if not isinstance(o, cls) else o.operands for o in ops]
     return sum(expanded, ()), kwargs
@@ -75,11 +88,11 @@ def assoc(cls, ops, kwargs):
 def assoc_indexed(cls, ops, kwargs):
     r"""Flatten nested indexed structures while pulling out prefactors.
 
-    For example, for an :class:`.IndexedSum`:
+    For example, for an {class}`.IndexedSum`:
 
-    .. math::
-
-        \sum_j \left( a \sum_i \dots \right) = a \sum_{j, i} \dots
+    $$
+    \sum_j \left( a \sum_i \dots \right) = a \sum_{j, i} \dots
+    $$
     """
     from qalgebra.core.abstract_quantum_algebra import (
         ScalarTimesQuantumExpression,
@@ -114,45 +127,54 @@ def assoc_indexed(cls, ops, kwargs):
 
 
 def idem(cls, ops, kwargs):
-    """Remove duplicate arguments and order them via the cls's order_key key
-    object/function.
+    """Remove duplicate arguments and order them via the `order_key` of `cls`.
 
-    E.g.::
+    For example:
 
-        >>> class Set(Operation):
-        ...     order_key = lambda val: val
-        ...     simplifications = [idem, ]
-        >>> Set.create(1,2,3,1,3)
-        Set(1, 2, 3)
+    ```python
+    >>> class Set(Operation):
+    ...     order_key = lambda val: val
+    ...     simplifications = [idem, ]
+    >>> Set.create(1,2,3,1,3)
+    Set(1, 2, 3)
+
+    ```
     """
     return sorted(set(ops), key=cls.order_key), kwargs
 
 
 def orderby(cls, ops, kwargs):
-    """Re-order arguments via the class's ``order_key`` key object/function.
-    Use this for commutative operations:
-    E.g.::
+    """Re-order arguments via the `order_key` of `cls`.
 
-        >>> class Times(Operation):
-        ...     order_key = lambda val: val
-        ...     simplifications = [orderby, ]
-        >>> Times.create(2,1)
-        Times(1, 2)
+    Use this for commutative operations. For example:
+
+    ```python
+    >>> class Times(Operation):
+    ...     order_key = lambda val: val
+    ...     simplifications = [orderby, ]
+    >>> Times.create(2,1)
+    Times(1, 2)
+
+    ```
     """
     return sorted(ops, key=cls.order_key), kwargs
 
 
 def filter_neutral(cls, ops, kwargs):
-    """Remove occurrences of a neutral element from the argument/operand list,
-    if that list has at least two elements.  To use this, one must also specify
-    a neutral element, which can be anything that allows for an equality check
-    with each argument.  E.g.::
+    """Remove occurrences of a neutral element from the operands.
 
-        >>> class X(Operation):
-        ...     _neutral_element = 1
-        ...     simplifications = [filter_neutral, ]
-        >>> X.create(2,1,3,1)
-        X(2, 3)
+    This only applies to a list of at least two operands. To use this, one must
+    also specify a neutral element, which can be anything that allows for an
+    equality check with each argument. For example:
+
+    ```python
+    >>> class X(Operation):
+    ...     _neutral_element = 1
+    ...     simplifications = [filter_neutral, ]
+    >>> X.create(2,1,3,1)
+    X(2, 3)
+
+    ```
     """
     c_n = cls._neutral_element
     if len(ops) == 0:
@@ -169,19 +191,21 @@ def filter_neutral(cls, ops, kwargs):
 
 
 def collect_summands(cls, ops, kwargs):
-    """Collect summands that occur multiple times into a single summand
+    """Collect summands that occur multiple times into a single summand.
 
-    Also filters out zero-summands.
+    This also filters out zero-summands. For example:
 
-    Example:
-        >>> A, B, C = (OperatorSymbol(s, hs=0) for s in ('A', 'B', 'C'))
-        >>> collect_summands(
-        ...     OperatorPlus, (A, B, C, ZeroOperator, 2 * A, B, -C) , {})
-        ((3 * A^(0), 2 * B^(0)), {})
-        >>> collect_summands(OperatorPlus, (A, -A), {})
-        ZeroOperator
-        >>> collect_summands(OperatorPlus, (B, A, -B), {})
-        A^(0)
+    ```python
+    >>> A, B, C = (OperatorSymbol(s, hs=0) for s in ('A', 'B', 'C'))
+    >>> collect_summands(
+    ...     OperatorPlus, (A, B, C, ZeroOperator, 2 * A, B, -C) , {})
+    ((3 * A^(0), 2 * B^(0)), {})
+    >>> collect_summands(OperatorPlus, (A, -A), {})
+    ZeroOperator
+    >>> collect_summands(OperatorPlus, (B, A, -B), {})
+    A^(0)
+
+    ```
     """
     from qalgebra.core.abstract_quantum_algebra import (
         ScalarTimesQuantumExpression,
@@ -198,7 +222,7 @@ def collect_summands(cls, ops, kwargs):
         else:
             coeff_map[term] = coeff
     fops = []
-    for (term, coeff) in coeff_map.items():
+    for term, coeff in coeff_map.items():
         op = coeff * term
         if not op.is_zero:
             fops.append(op)
@@ -211,30 +235,34 @@ def collect_summands(cls, ops, kwargs):
 
 
 def collect_scalar_summands(cls, ops, kwargs):
-    """Collect :class:`.ScalarValue` and :class:`.ScalarExpression` summands.
+    """Collect {class}`.ScalarValue` and {class}`.ScalarExpression` summands.
 
-    Example::
-        >>> srepr(collect_scalar_summands(Scalar, (1, 2, 3), {}))
-        'ScalarValue(6)'
-        >>> collect_scalar_summands(Scalar, (1, 1, -1), {})
-        One
-        >>> collect_scalar_summands(Scalar, (1, -1), {})
-        Zero
+    For example:
 
-        >>> Psi = KetSymbol("Psi", hs=0)
-        >>> Phi = KetSymbol("Phi", hs=0)
-        >>> braket = BraKet.create(Psi, Phi)
+    ```python
+    >>> srepr(collect_scalar_summands(Scalar, (1, 2, 3), {}))
+    'ScalarValue(6)'
+    >>> collect_scalar_summands(Scalar, (1, 1, -1), {})
+    One
+    >>> collect_scalar_summands(Scalar, (1, -1), {})
+    Zero
 
-        >>> collect_scalar_summands(Scalar, (1, braket, -1), {})
-        <Psi|Phi>^(0)
-        >>> collect_scalar_summands(Scalar, (1, 2 * braket, 2, 2 * braket), {})
-        ((3, 4 * <Psi|Phi>^(0)), {})
-        >>> collect_scalar_summands(Scalar, (2 * braket, -braket, -braket), {})
-        Zero
+    >>> Psi = KetSymbol("Psi", hs=0)
+    >>> Phi = KetSymbol("Phi", hs=0)
+    >>> braket = BraKet.create(Psi, Phi)
+
+    >>> collect_scalar_summands(Scalar, (1, braket, -1), {})
+    <Psi|Phi>^(0)
+    >>> collect_scalar_summands(Scalar, (1, 2 * braket, 2, 2 * braket), {})
+    ((3, 4 * <Psi|Phi>^(0)), {})
+    >>> collect_scalar_summands(Scalar, (2 * braket, -braket, -braket), {})
+    Zero
+
+    ```
     """
     # This routine is required because there is no
     # "ScalarTimesQuantumExpression" for scalars: we have to extract
-    # coefficiencts from ScalarTimes instead
+    # coefficients from ScalarTimes instead
     from qalgebra.core.scalar_algebra import (
         One,
         Scalar,
@@ -267,7 +295,7 @@ def collect_scalar_summands(cls, ops, kwargs):
         fops = []
     else:
         fops = [a_0]
-    for (term, coeff) in coeff_map.items():
+    for term, coeff in coeff_map.items():
         op = coeff * term
         if not op.is_zero:
             fops.append(op)
@@ -280,48 +308,60 @@ def collect_scalar_summands(cls, ops, kwargs):
 
 
 def match_replace(cls, ops, kwargs):
-    """Match and replace a full operand specification to a function that
-    provides a replacement for the whole expression
-    or raises a :exc:`.CannotSimplify` exception.
-    E.g.
+    """Apply the first matching rule in `cls._rules` to the full operand
+    specification.
 
-    First define an operation::
+    Each rule consists of a pattern and a function that provides a replacement
+    for the whole expression or raises a {exc}`.CannotSimplify` exception.
 
-        >>> class Invert(Operation):
-        ...     _rules = OrderedDict()
-        ...     simplifications = [match_replace, ]
+    First, define an operation:
 
-    Then some _rules::
+    ```python
+    >>> class Invert(Operation):
+    ...     _rules = OrderedDict()
+    ...     simplifications = [match_replace, ]
 
-        >>> A = wc("A")
-        >>> A_float = wc("A", head=float)
-        >>> Invert_A = pattern(Invert, A)
-        >>> Invert._rules.update([
-        ...     ('r1', (pattern_head(Invert_A), lambda A: A)),
-        ...     ('r2', (pattern_head(A_float), lambda A: 1./A)),
-        ... ])
+    ```
 
-    Check rule application::
+    Then, define some rules:
 
-        >>> print(srepr(Invert.create("hallo")))  # matches no rule
-        Invert('hallo')
-        >>> Invert.create(Invert("hallo"))        # matches first rule
-        'hallo'
-        >>> Invert.create(.2)                     # matches second rule
-        5.0
+    ```python
+    >>> A = wc("A")
+    >>> A_float = wc("A", head=float)
+    >>> Invert_A = pattern(Invert, A)
+    >>> Invert._rules.update([
+    ...     ('r1', (pattern_head(Invert_A), lambda A: A)),
+    ...     ('r2', (pattern_head(A_float), lambda A: 1./A)),
+    ... ])
 
-    A pattern can also have the same wildcard appear twice::
+    ```
 
-        >>> class X(Operation):
-        ...     _rules = {
-        ...         'r1': (pattern_head(A, A), lambda A: A),
-        ...     }
-        ...     simplifications = [match_replace, ]
-        >>> X.create(1,2)
-        X(1, 2)
-        >>> X.create(1,1)
-        1
+    Check the rule application:
 
+    ```python
+    >>> print(srepr(Invert.create("hallo")))  # matches no rule
+    Invert('hallo')
+    >>> Invert.create(Invert("hallo"))        # matches first rule
+    'hallo'
+    >>> Invert.create(.2)                     # matches second rule
+    5.0
+
+    ```
+
+    A pattern can also have the same wildcard appear twice:
+
+    ```python
+    >>> class X(Operation):
+    ...     _rules = {
+    ...         'r1': (pattern_head(A, A), lambda A: A),
+    ...     }
+    ...     simplifications = [match_replace, ]
+    >>> X.create(1,2)
+    X(1, 2)
+    >>> X.create(1,1)
+    1
+
+    ```
     """
     expr = ProtoExpr(ops, kwargs)
     if LOG:
@@ -366,7 +406,7 @@ def match_replace(cls, ops, kwargs):
 
 
 def _get_binary_replacement(first, second, cls):
-    """Helper function for match_replace_binary"""
+    """Helper function for `match_replace_binary`."""
     expr = ProtoExpr([first, second], {})
     if LOG:
         logger = logging.getLogger('QAlgebra.create')
@@ -409,28 +449,36 @@ def _get_binary_replacement(first, second, cls):
 
 
 def match_replace_binary(cls, ops, kwargs):
-    """Similar to func:`match_replace`, but for arbitrary length operations,
-    such that each two pairs of subsequent operands are matched pairwise.
+    """Apply the rules in `cls._binary_rules` to pairs of subsequent operands.
 
-        >>> A = wc("A")
-        >>> class FilterDupes(Operation):
-        ...     _binary_rules = {
-        ...          'filter_dupes': (pattern_head(A,A), lambda A: A)}
-        ...     simplifications = [match_replace_binary, assoc]
-        ...     _neutral_element = 0
-        >>> FilterDupes.create(1,2,3,4)         # No duplicates
-        FilterDupes(1, 2, 3, 4)
-        >>> FilterDupes.create(1,2,2,3,4)       # Some duplicates
-        FilterDupes(1, 2, 3, 4)
+    This is similar to `match_replace`, but for operations of arbitrary length,
+    such that subsequent operands are matched pairwise. For example:
+
+    ```python
+    >>> A = wc("A")
+    >>> class FilterDupes(Operation):
+    ...     _binary_rules = {
+    ...          'filter_dupes': (pattern_head(A,A), lambda A: A)}
+    ...     simplifications = [match_replace_binary, assoc]
+    ...     _neutral_element = 0
+    >>> FilterDupes.create(1,2,3,4)         # No duplicates
+    FilterDupes(1, 2, 3, 4)
+    >>> FilterDupes.create(1,2,2,3,4)       # Some duplicates
+    FilterDupes(1, 2, 3, 4)
+
+    ```
 
     Note that this only works for *subsequent* duplicate entries:
 
-        >>> FilterDupes.create(1,2,3,2,4)       # No *subsequent* duplicates
-        FilterDupes(1, 2, 3, 2, 4)
+    ```python
+    >>> FilterDupes.create(1,2,3,2,4)       # No *subsequent* duplicates
+    FilterDupes(1, 2, 3, 2, 4)
+
+    ```
 
     Any operation that uses binary reduction must be associative and define a
     neutral element. The binary rules must be compatible with associativity,
-    i.e. there is no specific order in which the rules are applied to pairs of
+    i.e., there is no specific order in which the rules are applied to pairs of
     operands.
     """
     assert assoc in cls.simplifications, (
@@ -450,7 +498,7 @@ def match_replace_binary(cls, ops, kwargs):
 
 
 def _match_replace_binary(cls, ops: list) -> list:
-    """Reduce list of `ops`"""
+    """Reduce the list of `ops`."""
     n = len(ops)
     if n <= 1:
         return ops
@@ -464,7 +512,7 @@ def _match_replace_binary(cls, ops: list) -> list:
 
 
 def _match_replace_binary_combine(cls, a: list, b: list) -> list:
-    """combine two fully reduced lists a, b"""
+    """Combine the two fully reduced lists `a` and `b`."""
     if len(a) == 0 or len(b) == 0:
         return a + b
     r = _get_binary_replacement(a[-1], b[0], cls)
@@ -491,11 +539,12 @@ def check_cdims(cls, ops, kwargs):
 
 
 def convert_to_spaces(cls, ops, kwargs):
-    """Allow for :class:`str`, :class:`int` as :class:`.LocalSpace` shorthand.
+    """Allow for `str` and `int` as {class}`.LocalSpace` shorthand.
 
-    For all operands that are merely of type str or int, substitute
-    :class:`.LocalSpace` objects with corresponding labels:
-    For a string, just itself, for an int, a string version of that int.
+    For all operands that are not a {class}`.HilbertSpace` (i.e., that are of
+    type `str` or `int`), substitute {class}`.LocalSpace` objects with the
+    corresponding labels: for a string, just itself; for an int, a string
+    version of that int.
     """
     from qalgebra.core.hilbert_space_algebra import HilbertSpace, LocalSpace
 
@@ -504,7 +553,7 @@ def convert_to_spaces(cls, ops, kwargs):
 
 
 def empty_trivial(cls, ops, kwargs):
-    """A ProductSpace of zero Hilbert spaces should yield the TrivialSpace."""
+    """Convert a product of zero Hilbert spaces to the {obj}`.TrivialSpace`."""
     from qalgebra.core.hilbert_space_algebra import TrivialSpace
 
     if len(ops) == 0:
@@ -514,22 +563,23 @@ def empty_trivial(cls, ops, kwargs):
 
 
 def implied_local_space(*, arg_index=None, keys=None):
-    """Return a simplification that converts the positional argument
-    `arg_index` from (str, int) to a subclass of :class:`.LocalSpace`, as well
-    as any keyword argument with one of the given keys.
+    """Return a simplification that converts labels to Hilbert spaces.
 
-    The exact type of the resulting Hilbert space is determined by
-    the `default_hs_cls` argument of :func:`.init_algebra`.
+    The simplification converts the positional argument `arg_index` from `str`
+    or `int` to a subclass of {class}`.LocalSpace`, as well as any keyword
+    argument with one of the given `keys`.
 
-    In many cases, we have :func:`implied_local_space` (in ``create``) in
-    addition to a conversion in ``__init__``, so
-    that :func:`match_replace` etc can rely on the relevant arguments being a
-    :class:`.HilbertSpace` instance.
+    The exact type of the resulting Hilbert space is determined by the
+    `default_hs_cls` argument of {func}`.init_algebra`.
+
+    In many cases, we have `implied_local_space` (in `create`) in addition to a
+    conversion in `__init__`, so that `match_replace` etc. can rely on the
+    relevant arguments being a {class}`.HilbertSpace` instance.
     """
     from qalgebra.core.hilbert_space_algebra import HilbertSpace, LocalSpace
 
     def args_to_local_space(cls, args, kwargs):
-        """Convert (str, int) of selected args to :class:`.LocalSpace`"""
+        """Convert `str`, `int` of selected args to {class}`.LocalSpace`."""
         if isinstance(args[arg_index], LocalSpace):
             new_args = args
         else:
@@ -547,7 +597,7 @@ def implied_local_space(*, arg_index=None, keys=None):
         return new_args, kwargs
 
     def kwargs_to_local_space(cls, args, kwargs):
-        """Convert (str, int) of selected kwargs to LocalSpace"""
+        """Convert `str`, `int` of selected kwargs to {class}`.LocalSpace`."""
         if all([isinstance(kwargs[key], LocalSpace) for key in keys]):
             new_kwargs = kwargs
         else:
@@ -564,7 +614,9 @@ def implied_local_space(*, arg_index=None, keys=None):
         return args, new_kwargs
 
     def to_local_space(cls, args, kwargs):
-        """Convert (str, int) of selected args and kwargs to LocalSpace"""
+        """Convert `str`, `int` of selected args and kwargs to
+        {class}`.LocalSpace`.
+        """
         new_args, __ = args_to_local_space(args, kwargs, arg_index)
         __, new_kwargs = kwargs_to_local_space(args, kwargs, keys)
         return new_args, new_kwargs
@@ -580,8 +632,12 @@ def implied_local_space(*, arg_index=None, keys=None):
 
 
 def delegate_to_method(mtd):
-    """Create a simplification rule that delegates the instantiation to the
-    method `mtd` of the operand (if defined)"""
+    """Return a simplification that delegates to the method `mtd` of the
+    operand.
+
+    The simplification leaves an operand that does not define the method
+    unchanged.
+    """
 
     def _delegate_to_method(cls, ops, kwargs):
         assert len(ops) == 1
@@ -595,8 +651,9 @@ def delegate_to_method(mtd):
 
 
 def scalars_to_op(cls, ops, kwargs):
-    r"""Convert any scalar $\alpha$ in `ops` into an operator $\alpha
-    \identity$"""
+    r"""Convert any scalar $\alpha$ in `ops` into an operator
+    $\alpha \identity$.
+    """
     from qalgebra.core.scalar_algebra import is_scalar
 
     op_ops = []
@@ -609,8 +666,11 @@ def scalars_to_op(cls, ops, kwargs):
 
 
 def convert_to_scalars(cls, ops, kwargs):
-    """Convert any entry in `ops` that is not a :class:`.Scalar` instance into
-    a :class:`.ScalarValue` instance"""
+    """Convert all `ops` to {class}`.Scalar` instances.
+
+    Any entry that is not a {class}`.Scalar` is wrapped in a
+    {class}`.ScalarValue`.
+    """
     from qalgebra.core.scalar_algebra import Scalar, ScalarValue
 
     scalar_ops = []
@@ -623,8 +683,9 @@ def convert_to_scalars(cls, ops, kwargs):
 
 
 def disjunct_hs_zero(cls, ops, kwargs):
-    """Return ZeroOperator if all the operators in `ops` have a disjunct
-    Hilbert space, or an unchanged `ops`, `kwargs` otherwise
+    """Return {obj}`.ZeroOperator` if all `ops` have disjunct Hilbert spaces.
+
+    Otherwise, return `ops` and `kwargs` unchanged.
     """
     from qalgebra.core.hilbert_space_algebra import TrivialSpace
     from qalgebra.core.operator_algebra import ZeroOperator
@@ -643,8 +704,9 @@ def disjunct_hs_zero(cls, ops, kwargs):
 
 
 def commutator_order(cls, ops, kwargs):
-    """Apply anti-commutative property of the commutator to apply a standard
-    ordering of the commutator arguments
+    """Apply the anti-commutative property of the commutator.
+
+    This establishes a standard ordering of the commutator arguments.
     """
     from qalgebra.core.operator_algebra import Commutator
 
@@ -656,8 +718,11 @@ def commutator_order(cls, ops, kwargs):
 
 
 def accept_bras(cls, ops, kwargs):
-    """Accept operands that are all bras, and turn that into to bra of the
-    operation applied to all corresponding kets"""
+    """Accept operands that are all bras.
+
+    These are turned into the bra of the operation applied to all corresponding
+    kets.
+    """
     from qalgebra.core.state_algebra import Bra
 
     kets = []
@@ -670,9 +735,11 @@ def accept_bras(cls, ops, kwargs):
 
 
 def basis_ket_zero_outside_hs(cls, ops, kwargs):
-    """For ``BasisKet.create(ind, hs)`` with an integer label `ind`, return a
-    :obj:`.ZeroKet` if `ind` is outside of the range of the underlying Hilbert
-    space
+    """Return {obj}`.ZeroKet` for an index outside the Hilbert space.
+
+    For `BasisKet.create(ind, hs=hs)` with an integer label `ind`, return
+    {obj}`.ZeroKet` if `ind` is outside of the range of the underlying Hilbert
+    space.
     """
     from qalgebra.core.state_algebra import ZeroKet
 
@@ -688,16 +755,21 @@ def indexed_sum_over_const(cls, ops, kwargs):
     r"""Execute an indexed sum over a term that does not depend on the
     summation indices.
 
-    .. math::
+    $$
+    \sum_{j=1}^{N} a = N a
+    $$
 
-        \sum_{j=1}^{N} a = N a
+    For example:
 
+    ```python
     >>> a = symbols('a')
     >>> i, j  = (IdxSym(s) for s in ('i', 'j'))
     >>> unicode(Sum(i, 1, 2)(a))
     '2 a'
     >>> unicode(Sum(j, 1, 2)(Sum(i, 1, 2)(a * i)))
     '∑_{i=1}^{2} 2 i a'
+
+    ```
     """
     assert len(ops) == 1  # only 'term'
     assert len(kwargs) == 1  # only 'ranges'
@@ -722,9 +794,9 @@ def indexed_sum_over_const(cls, ops, kwargs):
 def _ranges_key(r, delta_indices):
     """Sorting key for ranges.
 
-    When used with ``reverse=True``, this can be used to sort index ranges into
-    the order we would prefer to eliminate them by evaluating KroneckerDeltas:
-    First, eliminate primed indices, then indices names higher in the alphabet.
+    When used with `reverse=True`, this can be used to sort index ranges into
+    the order we would prefer to eliminate them by evaluating Kronecker deltas:
+    first, eliminate primed indices, then index names higher in the alphabet.
     """
     idx = r.index_symbol
     if idx in delta_indices:
@@ -736,7 +808,7 @@ def _ranges_key(r, delta_indices):
 
 
 def indexed_sum_over_kronecker(cls, ops, kwargs):
-    """Execute sums over KroneckerDelta prefactors"""
+    """Execute sums over {func}`.KroneckerDelta` prefactors."""
     from qalgebra.core.abstract_quantum_algebra import QuantumExpression
 
     assert len(ops) == 1  # only 'term'
@@ -798,11 +870,11 @@ def indexed_sum_over_kronecker(cls, ops, kwargs):
         if len(buffer) == 1 and buffer[0] == (term, ranges):
             return ops, kwargs  # couldn't resolve deltas
         else:
-            (t, rs) = buffer[0]
+            t, rs = buffer[0]
             res = t
             if len(rs) > 0:
                 res = cls.create(t, ranges=rs)
-            for (t, rs) in buffer[1:]:
+            for t, rs in buffer[1:]:
                 if len(rs) > 0:
                     t = cls.create(t, ranges=rs)
                 res += t
@@ -810,9 +882,9 @@ def indexed_sum_over_kronecker(cls, ops, kwargs):
 
 
 def _factors_for_expand_delta(expr):
-    """Yield factors from expr, mixing sympy and QAlgebra
+    """Yield factors from `expr`, mixing SymPy and QAlgebra.
 
-    Auxiliary routine for :func:`_expand_delta`.
+    Auxiliary routine for `_expand_delta`.
     """
     from qalgebra.core.abstract_quantum_algebra import (
         ScalarTimesQuantumExpression,
@@ -831,17 +903,17 @@ def _factors_for_expand_delta(expr):
 
 
 def _expand_delta(expr, idx):
-    """Expand the first :class:`sympy.Add` containing a simple
-    :class:`sympy.KroneckerDelta`.
+    """Expand the first SymPy `Add` containing a simple SymPy `KroneckerDelta`.
 
-    Auxiliary routine for :func:`_deltasummation`. Adapted from SymPy. The
-    input `expr` may be a :class:`.QuantumExpression` or a
-    `:class:`sympy.Basic` instance.
+    Auxiliary routine for `_deltasummation`. Adapted from SymPy. The input
+    `expr` may be a {class}`.QuantumExpression` or a
+    {class}`sympy.core.basic.Basic` instance.
 
     Returns a list of summands. The elements of the list may be
-    :class:`.QuantumExpression` or a `:class:`sympy.Basic` instances. There is
-    no guarantee of type stability: an input :class:`.QuantumExpression` may
-    result in a :class:`sympy.Basic` instance in the `summands`.
+    {class}`.QuantumExpression` or {class}`sympy.core.basic.Basic` instances.
+    There is no guarantee of type stability: an input
+    {class}`.QuantumExpression` may result in a {class}`sympy.core.basic.Basic`
+    instance in the returned list.
     """
     found_first_delta = False
     summands = None
@@ -867,14 +939,16 @@ def _expand_delta(expr, idx):
 
 
 def _split_sympy_quantum_factor(expr):
-    """Split a product into sympy and QAlgebra factors
+    """Split a product into SymPy and QAlgebra factors.
 
-    This is a helper routine for applying some sympy transformation on an
-    arbitrary product-like expression in QAlgebra. The idea is this::
+    This is a helper routine for applying some SymPy transformation on an
+    arbitrary product-like expression in QAlgebra. The idea is this:
 
-        expr -> sympy_factor, quantum_factor
-        sympy_factor -> sympy_function(sympy_factor)
-        expr -> sympy_factor * quantum_factor
+    ```text
+    expr -> sympy_factor, quantum_factor
+    sympy_factor -> sympy_function(sympy_factor)
+    expr -> sympy_factor * quantum_factor
+    ```
     """
     from qalgebra.core.abstract_quantum_algebra import (
         QuantumExpression,
@@ -909,14 +983,14 @@ def _split_sympy_quantum_factor(expr):
 def _extract_delta(expr, idx):
     """Extract a "simple" Kronecker delta containing `idx` from `expr`.
 
-    Assuming `expr` can be written as the product of a Kronecker Delta and a
-    `new_expr`, return a tuple of the sympy.KroneckerDelta instance and
+    Assuming `expr` can be written as the product of a Kronecker delta and a
+    `new_expr`, return a tuple of the SymPy `KroneckerDelta` instance and
     `new_expr`. Otherwise, return a tuple of None and the original `expr`
-    (possibly converted to a :class:`.QuantumExpression`).
+    (possibly converted to a {class}`.QuantumExpression`).
 
-    On input, `expr` can be a :class:`QuantumExpression` or a
-    :class:`sympy.Basic` object. On output, `new_expr` is guaranteed to be a
-    :class:`QuantumExpression`.
+    On input, `expr` can be a {class}`.QuantumExpression` or a
+    {class}`sympy.core.basic.Basic` object. On output, `new_expr` is guaranteed
+    to be a {class}`.QuantumExpression`.
     """
     from qalgebra.core.abstract_quantum_algebra import QuantumExpression
     from qalgebra.core.scalar_algebra import ScalarValue
@@ -934,72 +1008,87 @@ def _extract_delta(expr, idx):
 
 
 def _deltasummation(term, ranges, i_range):
-    """Partially execute a summation for `term` with a Kronecker Delta for one
+    """Partially execute a summation for `term` with a Kronecker delta for one
     of the summation indices.
 
     This implements the solution to the core sub-problem in
-    :func:`indexed_sum_over_kronecker`
+    `indexed_sum_over_kronecker`.
 
-    Args:
-        term (QuantumExpression): term of the sum
-        ranges (list): list of all summation index ranges
-            (class:`IndexRangeBase` instances)
-        i_range (int): list-index of element in `ranges` which should be
-            eliminated
+    Arguments:
 
-    Returns:
-        ``(result, flag)`` where `result` is a list
-        of ``(new_term, new_ranges)`` tuples and `flag` is an integer.
+    - `term`: The term of the sum ({class}`.QuantumExpression`).
+    - `ranges`: The list of all summation index ranges (`IndexRangeBase`
+      instances).
+    - `i_range`: The list-index of the element in `ranges` that should be
+      eliminated.
+
+    Returns a tuple `(result, flag)` where `result` is a list of
+    `(new_term, new_ranges)` tuples and `flag` is an integer.
 
     There are three possible cases, indicated by the returned `flag`. Consider
-    the following setup::
+    the following setup:
 
-        >>> i, j, k = symbols('i, j, k', cls=IdxSym)
-        >>> i_range = IndexOverList(i, (0, 1))
-        >>> j_range = IndexOverList(j, (0, 1))
-        >>> ranges = [i_range, j_range]
-        >>> def A(i, j):
-        ...    from sympy import IndexedBase
-        ...    return OperatorSymbol(StrLabel(IndexedBase('A')[i, j]), hs=0)
+    ```python
+    >>> i, j, k = symbols('i, j, k', cls=IdxSym)
+    >>> i_range = IndexOverList(i, (0, 1))
+    >>> j_range = IndexOverList(j, (0, 1))
+    >>> ranges = [i_range, j_range]
+    >>> def A(i, j):
+    ...    from sympy import IndexedBase
+    ...    return OperatorSymbol(StrLabel(IndexedBase('A')[i, j]), hs=0)
 
-    1. If executing the sum produces a single non-zero term, result will be
-    ``[(new_term, new_ranges)]`` where `new_ranges` contains the input `ranges`
-    without the eliminated range specified by `i_range`.  This should be the
-    most common case for calls to:func:`_deltasummation`::
+    ```
 
-        >>> term = KroneckerDelta(i, j) * A(i, j)
-        >>> result, flag = _deltasummation(term, [i_range, j_range], 1)
-        >>> assert result == [(A(i, i), [i_range])]
-        >>> assert flag == 1
+    If executing the sum produces a single non-zero term, `flag` is 1, and
+    `result` is `[(new_term, new_ranges)]` where `new_ranges` contains the
+    input `ranges` without the eliminated range specified by `i_range`. This
+    should be the most common case for calls to `_deltasummation`:
 
-    2. If executing the sum for the index symbol specified via `index_range`
-    does not reduce the sum, the result will be the list ``[(term, ranges)]``
-    with unchanged `term` and `ranges`::
+    ```python
+    >>> term = KroneckerDelta(i, j) * A(i, j)
+    >>> result, flag = _deltasummation(term, [i_range, j_range], 1)
+    >>> assert result == [(A(i, i), [i_range])]
+    >>> assert flag == 1
 
-        >>> term = KroneckerDelta(j, k) * A(i, j)
-        >>> result, flag = _deltasummation(term, [i_range, j_range], 0)
-        >>> assert result == [(term, [i_range, j_range])]
-        >>> assert flag == 2
+    ```
 
-    This case also covers if there is no Kroncker delta in the term::
+    If executing the sum for the index symbol specified via `i_range` does not
+    reduce the sum, `flag` is 2, and `result` is the list `[(term, ranges)]`
+    with unchanged `term` and `ranges`:
 
-        >>> term = A(i, j)
-        >>> result, flag = _deltasummation(term, [i_range, j_range], 0)
-        >>> assert result == [(term, [i_range, j_range])]
-        >>> assert flag == 2
+    ```python
+    >>> term = KroneckerDelta(j, k) * A(i, j)
+    >>> result, flag = _deltasummation(term, [i_range, j_range], 0)
+    >>> assert result == [(term, [i_range, j_range])]
+    >>> assert flag == 2
 
-    3. If `term` does not contain a Kronecker delta as a factor, but in a
-    sum that can be expanded, the result will be a list of
-    ``[(summand1, ranges), (summand2, ranges), ...]`` for the summands of that
-    expansion. In this case, `:func:`_deltasummation` should be called again
-    for every tuple in the list, with the same `i_range`::
+    ```
 
-        >>> term = (KroneckerDelta(i, j) + 1) * A(i, j)
-        >>> result, flag = _deltasummation(term, [i_range, j_range], 1)
-        >>> assert result == [
-        ...     (A(i, j), [i_range, j_range]),
-        ...     (KroneckerDelta(i,j) * A(i, j), [i_range, j_range])]
-        >>> assert flag == 3
+    This also covers the case where there is no Kronecker delta in the term:
+
+    ```python
+    >>> term = A(i, j)
+    >>> result, flag = _deltasummation(term, [i_range, j_range], 0)
+    >>> assert result == [(term, [i_range, j_range])]
+    >>> assert flag == 2
+
+    ```
+
+    If `term` does not contain a Kronecker delta as a factor, but in a sum that
+    can be expanded, `flag` is 3, and `result` is a list
+    `[(summand1, ranges), (summand2, ranges), ...]` for the summands of that
+    expansion. In this case, `_deltasummation` should be called again for every
+    tuple in the list, with the same `i_range`:
+
+    ```python
+    >>> term = (KroneckerDelta(i, j) + 1) * A(i, j)
+    >>> result, flag = _deltasummation(term, [i_range, j_range], 1)
+    >>> assert result == [
+    ...     (A(i, j), [i_range, j_range]),
+    ...     (KroneckerDelta(i,j) * A(i, j), [i_range, j_range])]
+    >>> assert flag == 3
+
+    ```
     """
     from qalgebra.core.abstract_quantum_algebra import QuantumExpression
 
@@ -1026,11 +1115,11 @@ def _deltasummation(term, ranges, i_range):
 
 
 def derivative_via_diff(cls, ops, kwargs):
-    """Delegate :meth:`.QuantumDerivative.create` to the ``_diff`` method.
+    """Delegate {meth}`.QuantumDerivative.create` to the `_diff` method.
 
-    Thus, by having :meth:`.QuantumExpression.diff` delegate to
-    :meth:`.QuantumDerivative.create`, instead of the ``_diff`` method
-    directly, we get automatic caching of derivatives
+    Thus, by having {meth}`.QuantumExpression.diff` delegate to
+    {meth}`.QuantumDerivative.create`, instead of the `_diff` method directly,
+    we get automatic caching of derivatives.
     """
     assert len(ops) == 1
     op = ops[0]
@@ -1038,7 +1127,7 @@ def derivative_via_diff(cls, ops, kwargs):
     vals = kwargs['vals']
     # both `derivs` and `vals` are guaranteed to be tuples, via the conversion
     # that's happening in `QuantumDerivative.create`
-    for (sym, n) in derivs:
+    for sym, n in derivs:
         if sym.free_symbols.issubset(op.free_symbols):
             for _ in range(n):
                 op = op._diff(sym)

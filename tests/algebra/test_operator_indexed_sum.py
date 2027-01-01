@@ -1,8 +1,9 @@
 """Test indexed sums over operators"""
-import pytest
+
 from sympy import IndexedBase, symbols
 
 from qalgebra import (
+    BasisKet,
     FockIndex,
     IdxSym,
     IndexOverFockSpace,
@@ -14,6 +15,7 @@ from qalgebra import (
     OperatorSymbol,
     ScalarTimesOperator,
     StrLabel,
+    Sum,
 )
 
 
@@ -90,3 +92,13 @@ def test_operator_kronecker_sum():
     sum = OperatorIndexedSum.create(term, ranges=(i_range, j_range))
     expected = LocalSigma('g', 'e', hs=hs) + LocalSigma('e', 'g', hs=hs)
     assert sum == expected
+
+
+def test_rmul_scalar_times_operator():
+    """Test that a scaled operator multiplies a sum via `__rmul__`"""
+    i = IdxSym('i')
+    hs = LocalSpace('x', dimension=3)
+    ket = BasisKet(FockIndex(i), hs=hs)
+    op_sum = Sum(i, 0, 2)(ket * ket.dag())
+    A = OperatorSymbol('A', hs=hs)
+    assert op_sum.__rmul__(2 * A) == 2 * (A * op_sum)

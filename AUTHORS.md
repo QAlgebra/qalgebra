@@ -1,12 +1,9 @@
-Credits
-=======
+# Credits
 
-Development Lead
-----------------
+## Development Lead
 
--   Michael Goerz <mail@michaelgoerz.net>
+- [Michael Goerz](mailto:mail@michaelgoerz.net)
 
-Contributors
-------------
+## Contributors
 
 None yet. Why not be the first?

@@ -1,4 +1,5 @@
-"""Unicode Printer"""
+"""Unicode printer."""
+
 from sympy.printing.conventions import split_super_sub
 from sympy.printing.pretty.pretty_symbology import modifier_dict
 
@@ -8,7 +9,6 @@ from ._unicode_mappings import render_unicode_sub_super
 from .asciiprinter import QalgebraAsciiPrinter
 from .sympy import SympyUnicodePrinter
 
-
 __all__ = []
 __private__ = ['QalgebraUnicodePrinter', 'SubSupFmt', 'SubSupFmtNoUni']
 
@@ -16,12 +16,15 @@ __private__ = ['QalgebraUnicodePrinter', 'SubSupFmt', 'SubSupFmtNoUni']
 class SubSupFmt:
     """A format string that divides into a name, subscript, and superscript.
 
+    ```python
     >>> fmt = SubSupFmt('{name}', sub='({i},{j})', sup='({sup})')
     >>> fmt.format(name='alpha', i='mu', j='nu', sup=1)
     'α_(μ,ν)^(1)'
     >>> fmt = SubSupFmt('{name}', sub='{sub}', sup='({sup})')
     >>> fmt.format(name='alpha', sub='1', sup=1)
     'α₁⁽¹⁾'
+
+    ```
     """
 
     def __init__(self, name, sub=None, sup=None, unicode_sub_super=True):
@@ -61,7 +64,7 @@ class SubSupFmt:
 
 
 class SubSupFmtNoUni(SubSupFmt):
-    """SubSupFmt with default unicode_sub_super=False."""
+    """Variant of `SubSupFmt` with default `unicode_sub_super=False`."""
 
     def __init__(self, name, sub=None, sup=None, unicode_sub_super=False):
         super().__init__(name, sub, sup, unicode_sub_super)
@@ -87,7 +90,7 @@ class QalgebraUnicodePrinter(QalgebraAsciiPrinter):
     _ellipsis = '…'
 
     def _render_str(self, string):
-        """Returned a unicodified version of the string."""
+        """Return a unicodified version of the string."""
         if isinstance(string, StrLabel):
             string = string._render(string.expr)
         string = str(string)
@@ -104,8 +107,10 @@ class QalgebraUnicodePrinter(QalgebraAsciiPrinter):
         )
 
     def _braket_fmt(self, expr_type):
-        """Return a format string for printing an `expr_type`
-        ket/bra/ketbra/braket"""
+        """Return a format string for printing a ket/bra/ketbra/braket.
+
+        The `expr_type` is one of `'bra'`, `'ket'`, `'ketbra'`, or `'braket'`.
+        """
         if self._settings['unicode_sub_super']:
             sub_sup_fmt = SubSupFmt
         else:
@@ -144,17 +149,18 @@ class QalgebraUnicodePrinter(QalgebraAsciiPrinter):
     def _render_op(
         self, identifier, hs=None, dagger=False, args=None, superop=False
     ):
-        """Render an operator
+        """Render an operator.
 
-        Args:
-            identifier (str or SymbolicLabelBase): The identifier (name/symbol)
-                of the operator. May include a subscript, denoted by '_'.
-            hs (HilbertSpace): The Hilbert space in which the operator is
-                defined
-            dagger (bool): Whether the operator should be daggered
-            args (list): A list of expressions that will be rendered with
-                :meth:`doprint`, joined with commas, enclosed in parenthesis
-            superop (bool): Whether the operator is a super-operator
+        Arguments:
+
+        - `identifier`: The identifier (name/symbol) of the operator, as a
+          string or `SymbolicLabelBase`. May include a subscript, denoted by
+          `_`.
+        - `hs`: The {class}`.HilbertSpace` in which the operator is defined
+        - `dagger`: Whether the operator should be daggered
+        - `args`: A list of expressions that will be rendered with `doprint`,
+          joined with commas, and enclosed in parentheses
+        - `superop`: Whether the operator is a super-operator
         """
         hs_label = None
         if hs is not None and self._settings['show_hs_label']:

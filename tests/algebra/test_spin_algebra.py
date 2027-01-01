@@ -1,4 +1,5 @@
 """Test the spin algebra"""
+
 import pytest
 
 from qalgebra import LocalSpace, SpinBasisKet, SpinSpace

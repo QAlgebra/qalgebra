@@ -1,4 +1,5 @@
-"""Collection of operators that act on a bosonic Fock space"""
+"""Collection of operators that act on a bosonic Fock space."""
+
 import re
 from abc import ABCMeta
 from collections import OrderedDict
@@ -8,19 +9,26 @@ from ..core.hilbert_space_algebra import LocalSpace
 from ..core.operator_algebra import LocalOperator, PseudoInverse
 from ..utils.properties_for_args import properties_for_args
 
-
 __all__ = ['Destroy', 'Create', 'Phase', 'Displace', 'Squeeze']
 
 
 class Destroy(LocalOperator):
-    """Bosonic annihilation operator
+    """Bosonic annihilation operator.
 
-    It obeys the bosonic commutation relation::
+    It obeys the bosonic commutation relation:
 
-        >>> Destroy(hs=1) * Create(hs=1) - Create(hs=1) * Destroy(hs=1)
-        IdentityOperator
-        >>> Destroy(hs=1) * Create(hs=2) - Create(hs=2) * Destroy(hs=1)
-        ZeroOperator
+    ```python
+    >>> Destroy(hs=1) * Create(hs=1) - Create(hs=1) * Destroy(hs=1)
+    IdentityOperator
+    >>> Destroy(hs=1) * Create(hs=2) - Create(hs=2) * Destroy(hs=1)
+    ZeroOperator
+
+    ```
+
+    Arguments:
+
+    - `hs`: The {class}`.LocalSpace` on which the operator acts, or an `int` or
+      `str` label for an implicit Hilbert space.
     """
 
     _identifier = 'a'
@@ -39,16 +47,21 @@ class Destroy(LocalOperator):
     @property
     def identifier(self):
         """The identifier (symbol) that is used when printing the annihilation
-        operator. This is identical to the identifier of :class:`Create`. A
-        custom identifier for both :class:`Destroy` and :class:`Create` can be
-        set through the `local_identifiers` parameter of the associated Hilbert
-        space::
+        operator.
 
-            >>> hs_custom = LocalSpace(0, local_identifiers={'Destroy': 'b'})
-            >>> Create(hs=hs_custom).identifier
-            'b'
-            >>> Destroy(hs=hs_custom).identifier
-            'b'
+        This is identical to the identifier of {class}`.Create`. A custom
+        identifier for both {class}`.Destroy` and {class}`.Create` can be set
+        through the `local_identifiers` parameter of the associated Hilbert
+        space:
+
+        ```python
+        >>> hs_custom = LocalSpace(0, local_identifiers={'Destroy': 'b'})
+        >>> Create(hs=hs_custom).identifier
+        'b'
+        >>> Destroy(hs=hs_custom).identifier
+        'b'
+
+        ```
         """
         identifier = self._hs._local_identifiers.get(
             self.__class__.__name__,
@@ -63,9 +76,14 @@ class Destroy(LocalOperator):
 
 
 class Create(LocalOperator):
-    """Bosonic creation operator
+    """Bosonic creation operator.
 
-    This is the adjoint of :class:`Destroy`.
+    This is the adjoint of {class}`.Destroy`.
+
+    Arguments:
+
+    - `hs`: The {class}`.LocalSpace` on which the operator acts, or an `int` or
+      `str` label for an implicit Hilbert space.
     """
 
     _identifier = 'a'
@@ -83,8 +101,11 @@ class Create(LocalOperator):
 
     @property
     def identifier(self):
-        """The identifier (symbols) that is used when printing the creation
-        operator. This is identical to the identifier of :class:`Destroy`"""
+        """The identifier (symbol) that is used when printing the creation
+        operator.
+
+        This is identical to the identifier of {class}`.Destroy`.
+        """
         identifier = self._hs._local_identifiers.get(
             self.__class__.__name__,
             self._hs._local_identifiers.get('Destroy', self._identifier),
@@ -99,29 +120,35 @@ class Create(LocalOperator):
 
 @properties_for_args
 class Phase(LocalOperator):
-    r"""Unitary "phase" operator
+    r"""Unitary "phase" operator.
 
-    .. math::
+    $$
+    \Op{P}_{\rm hs}(\phi) =
+    \exp\left(i \phi \Op{a}_{\rm hs}^\dagger \Op{a}_{\rm hs}\right)
+    $$
 
-        \op{P}_{\rm hs}(\phi) =
-        \exp\left(i \phi \Op{a}_{\rm hs}^\dagger \Op{a}_{\rm hs}\right)
+    where $\Op{a}_{\rm hs}$ is the annihilation operator acting on the
+    {class}`.LocalSpace` `hs`.
 
-    where :math:`a_{\rm hs}` is the annihilation operator acting on the
-    :class:`.LocalSpace` `hs`.
+    Arguments:
 
-    Args:
-        phase (Scalar): the phase $\phi$
-        hs (HilbertSpace or int or str): The Hilbert space on which the
-            operator acts
+    - `phase`: The phase $\phi$, as a {class}`.Scalar` or scalar value. It is
+      available as the property `phase`.
+    - `hs`: The {class}`.LocalSpace` on which the operator acts, or an `int` or
+      `str` label for an implicit Hilbert space.
 
-    Printers should represent this operator with the default identifier::
+    Printers should represent this operator with the default identifier:
 
-        >>> Phase._identifier
-        'Phase'
+    ```python
+    >>> Phase._identifier
+    'Phase'
 
-    A custom identifier may be define using `hs`'s `local_identifiers`
-    argument.
+    ```
+
+    A custom identifier may be defined using the `local_identifiers` argument
+    of `hs`.
     """
+
     _identifier = 'Phase'
     _arg_names = ('phase',)
     _rules = OrderedDict()
@@ -141,28 +168,35 @@ class Phase(LocalOperator):
 class Displace(LocalOperator):
     r"""Unitary coherent displacement operator.
 
-    .. math::
+    $$
+    \Op{D}_{\rm hs}(\alpha) =
+    \exp\left({\alpha \Op{a}_{\rm hs}^\dagger -
+               \alpha^* \Op{a}_{\rm hs}}\right)
+    $$
 
-        \op{D}_{\rm hs}(\alpha) =
-        \exp\left({\alpha \Op{a}_{\rm hs}^\dagger -
-                   \alpha^* \Op{a}_{\rm hs}}\right)
+    where $\Op{a}_{\rm hs}$ is the annihilation operator acting on the
+    {class}`.LocalSpace` `hs`.
 
-    where :math:`\Op{a}_{\rm hs}` is the annihilation operator acting on the
-    :class:`.LocalSpace` `hs`.
+    Arguments:
 
-    Args:
-        displacement (Scalar): the displacement amplitude $\alpha$
-        hs (HilbertSpace or int or str): The Hilbert space on which the
-            operator acts
+    - `displacement`: The displacement amplitude $\alpha$, as a
+      {class}`.Scalar` or scalar value. It is available as the property
+      `displacement`.
+    - `hs`: The {class}`.LocalSpace` on which the operator acts, or an `int` or
+      `str` label for an implicit Hilbert space.
 
-    Printers should represent this operator with the default identifier::
+    Printers should represent this operator with the default identifier:
 
-        >>> Displace._identifier
-        'D'
+    ```python
+    >>> Displace._identifier
+    'D'
 
-    A custom identifier may be define using `hs`'s `local_identifiers`
-    argument.
+    ```
+
+    A custom identifier may be defined using the `local_identifiers` argument
+    of `hs`.
     """
+
     _identifier = 'D'
     _nargs = 1
     _arg_names = ('displacement',)
@@ -182,28 +216,34 @@ class Displace(LocalOperator):
 class Squeeze(LocalOperator):
     r"""Unitary squeezing operator.
 
-    .. math::
+    $$
+    \Op{S}_{\rm hs}(\eta) =
+    \exp {\left( \frac{\eta}{2} \left(\Op{a}_{\rm hs}^\dagger\right)^2 -
+                 \frac{\eta^*}{2} {\Op{a}_{\rm hs}}^2 \right)}
+    $$
 
-        \Op{S}_{\rm hs}(\eta) =
-        \exp {\left( \frac{\eta}{2} \left(\Op{a}_{\rm hs}^\dagger\right)^2 -
-                     \frac{\eta^*}{2} {\Op{a}_{\rm hs}}^2 \right)}
+    where $\Op{a}_{\rm hs}$ is the annihilation operator acting on the
+    {class}`.LocalSpace` `hs`.
 
-    where :math:`\Op{a}_{\rm hs}` is the annihilation operator acting on the
-    :class:`.LocalSpace` `hs`.
+    Arguments:
 
-    Args:
-        squeezing_factor (Scalar): the squeezing factor $\eta$
-        hs (HilbertSpace or int or str): The Hilbert space on which the
-            operator acts
+    - `squeezing_factor`: The squeezing factor $\eta$, as a {class}`.Scalar` or
+      scalar value. It is available as the property `squeezing_factor`.
+    - `hs`: The {class}`.LocalSpace` on which the operator acts, or an `int` or
+      `str` label for an implicit Hilbert space.
 
-    Printers should represent this operator with the default identifier::
+    Printers should represent this operator with the default identifier:
 
-        >>> Squeeze._identifier
-        'Squeeze'
+    ```python
+    >>> Squeeze._identifier
+    'Squeeze'
 
-    A custom identifier may be define using `hs`'s `local_identifiers`
-    argument.
+    ```
+
+    A custom identifier may be defined using the `local_identifiers` argument
+    of `hs`.
     """
+
     _identifier = "Squeeze"
     _arg_names = ('squeezing_factor',)
     _rules = OrderedDict()

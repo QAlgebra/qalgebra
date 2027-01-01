@@ -1,21 +1,21 @@
-r'''QNET's pattern matching engine.
+"""QAlgebra's pattern matching engine.
 
-Patterns may be constructed by either instantiating a :class:`Pattern` instance
-directly, or (preferred) by calling the :func:`pattern`, :func:`pattern_head`,
-or :func:`wc` helper routines.
+Patterns may be constructed by either instantiating a {class}`.Pattern`
+directly, or (preferred) by calling the {func}`.pattern`,
+{func}`.pattern_head`, or {func}`.wc` helper routines.
 
 The pattern may then be matched against an expression using
-:func:`match_pattern`. The result of a match is a :class:`MatchDict` object,
+{func}`.match_pattern`. The result of a match is a {class}`.MatchDict` object,
 which evaluates to True or False in a boolean context to indicate the success
-or failure of the match (or alternatively, through the `success` attribute).
-The :class:`MatchDict` object also maps any wildcard names to the expression
-that the corresponding wildcard Pattern matches.
-'''
+or failure of the match (or alternatively, through its `success` attribute).
+The {class}`.MatchDict` object also maps any wildcard names to the expression
+that the corresponding wildcard pattern matches.
+"""
+
 import re
 import unittest.mock
 from collections import OrderedDict
 from collections.abc import Sequence
-
 
 __all__ = [
     'MatchDict',
@@ -30,28 +30,27 @@ __private__ = ['ProtoExpr']  # anything not in __all__ must be in __private__
 
 
 class MatchDict(OrderedDict):
-    """Result of a :meth:`.Pattern.match`.
+    """Result of a {meth}`.Pattern.match`.
 
     Dictionary of wildcard names to expressions. Once the value for a key is
     set, attempting to set it again with a different value raises a
-    :exc:`KeyError`.  The attribute `merge_lists` may be set to modify this
+    {exc}`KeyError`. The attribute `merge_lists` may be set to modify this
     behavior for values that are lists: If it is set to a value different from
     zero, two lists that are set via the same key are merged. If `merge_lists`
     is negative, the new values are appended to the existing values; if it is
-    positive, the new values are prepended.
+    positive, the new values are prepended. Keys cannot be deleted.
 
-    In a boolean context, a :class:`MatchDict` always evaluates as True (even
+    In a boolean context, a {class}`.MatchDict` always evaluates as True (even
     if empty, unlike a normal dictionary), unless the `success` attribute is
-    explicitly set to False (which a failed :meth:`Pattern.match` should
-    do)
+    explicitly set to False (as a failed {meth}`.Pattern.match` does).
 
     Attributes:
-        success (bool):  Value of the :class:`MatchDict` object in a boolean
-            context: ``bool(match) == match.success``
-        reason (str):  If `success` is False, string explaining why the match
-            failed
-        merge_lists (int): Code that indicates how to combine multiple values
-            that are lists
+
+    - `success`: Value (`bool`) of the {class}`.MatchDict` object in a boolean
+      context: `bool(match) == match.success`
+    - `reason`: If `success` is False, a string explaining why the match failed
+    - `merge_lists`: Integer code that indicates how to combine multiple values
+      that are lists
     """
 
     def __init__(self, *args):
@@ -87,10 +86,10 @@ class MatchDict(OrderedDict):
         return self.success
 
     def update(self, *others):
-        """Update dict with entries from `other`
+        """Update the dictionary with the entries from each of the `others`.
 
-        If `other` has an attribute ``success=False`` and ``reason``, those
-        attributes are copied as well
+        If any of the `others` has an attribute `success` that is False, its
+        `success` and `reason` attributes are copied as well.
         """
         for other in others:
             for key, val in other.items():
@@ -108,36 +107,39 @@ class MatchDict(OrderedDict):
 class Pattern:
     """Pattern for matching an expression.
 
-    Args:
-        head (type or None):  The type (or tuple of types) of the expression
-            that can be matched. If None, any type of Expression
-            matches
-        args (list or None): List or tuple of positional arguments of the
-            matched Expression (cf. `Expression.args`). Each element is an
-            expression (to be matched exactly) or another Pattern instance
-            (matched recursively). If None, no arguments are checked
-        kwargs (dict or None): Dictionary of keyword arguments of the
-            expression (cf. `Expression.kwargs`). As for `args`, each value is
-            an expression or Pattern instance.
-        mode (int): If the pattern is used to match the arguments of an
-            expression, code to indicate how many arguments the Pattern can
-            consume: `Pattern.single`, `Pattern.one_or_more`,
-            `Pattern.zero_or_more`
-        wc_name (str or None): If pattern matches an expression, key in the
-            resulting :class:`MatchDict` for the expression. If None, the match
-            will not be recorded in the result
-        conditions (List[callable], or None): If not None, a list of
-            callables that take `expr` and return a boolean value. If the
-            return value is False, the pattern is determined not to match
-            `expr`.
+    Arguments:
 
-    Note:
-        For (sub-)patterns that occur nested in the `args` attribute of another
-        pattern, only the first or last sub-pattern may have a `mode` other
-        than `Pattern.single`. This also implies that only one of the `args`
-        may have a `mode` other than `Pattern.single`. This restrictions
-        ensures that patterns can be matched without backtracking, thus
-        guaranteeing numerical efficiency.
+    - `head`: The type (or tuple of types) of the expression that can be
+      matched. If None, any type of expression matches.
+    - `args`: List or tuple of patterns for the positional arguments of the
+      matched expression (cf. {attr}`.Expression.args`). Each element is an
+      expression (to be matched exactly) or another {class}`.Pattern` instance
+      (matched recursively). If None, no arguments are checked.
+    - `kwargs`: Dictionary of patterns for the keyword arguments of the
+      expression (cf. {attr}`.Expression.kwargs`). As for `args`, each value is
+      an expression or a {class}`.Pattern` instance. If None, no keyword
+      arguments are checked.
+    - `mode`: If the pattern is used to match the arguments of an expression,
+      code to indicate how many arguments the pattern can consume:
+      `Pattern.single`, `Pattern.one_or_more`, or `Pattern.zero_or_more`
+    - `wc_name`: If the pattern matches an expression, the key (`str`) in the
+      resulting {class}`.MatchDict` for the expression. If None, the match will
+      not be recorded in the result.
+    - `conditions`: If not None, a list of callables that take `expr` and
+      return a boolean value. If any return value is False, the pattern is
+      determined not to match `expr`.
+
+    For (sub-)patterns that occur nested in the `args` attribute of another
+    pattern, only the first or last sub-pattern may have a `mode` other than
+    `Pattern.single`, and only one of the `args` may have such a `mode`. This
+    restriction ensures that patterns can be matched without backtracking, thus
+    guaranteeing numerical efficiency.
+
+    Raises:
+
+    - {exc}`TypeError`: if `head` is not a class or a tuple of classes
+    - {exc}`ValueError`: if `mode` is invalid, or if an element of `args` other
+      than the first or last has a `mode` other than `Pattern.single`
     """
 
     # Note: if we ever need to allow Patterns that have backtracking (i.e.
@@ -157,7 +159,7 @@ class Pattern:
         *,
         mode=1,
         wc_name=None,
-        conditions=None
+        conditions=None,
     ):
         self._str = None
         self._repr = None
@@ -215,10 +217,11 @@ class Pattern:
             self._arg_iterator = reversed
 
     def extended_arg_patterns(self):
-        """Iterator over patterns for positional arguments to be matched.
+        """Iterate over the patterns for the positional arguments.
 
-        This yields the elements of :attr:`~.Expression.args`, extended by
-        their `mode` value.
+        This yields the elements of `args`. Any element with a `mode` other
+        than `Pattern.single` is repeated indefinitely. If that element is the
+        first one, the iteration is in reverse order.
         """
         for arg in self._arg_iterator(self.args):
             if isinstance(arg, Pattern):
@@ -231,11 +234,15 @@ class Pattern:
                 yield arg
 
     def _check_last_arg_pattern(self, current_arg_pattern, last_arg_pattern):
-        """Given a "current" arg pattern (that was used to match the last
-        actual argument of an expression), and another ("last") argument
-        pattern, raise a ValueError, unless the "last" argument pattern is a
-        "zero or more" wildcard. In that case, return a dict that maps the
-        wildcard name to an empty list
+        """Check that there are no missing arguments.
+
+        Given a "current" arg pattern (that was used to match the last actual
+        argument of an expression), and another ("last") argument pattern,
+        raise a {exc}`ValueError`, unless the "last" argument pattern is a
+        "zero or more" wildcard, or a "one or more" wildcard equal to the
+        "current" pattern. For a "zero or more" wildcard different from the
+        "current" pattern, return a dict that maps the wildcard name (if any)
+        to an empty list. Otherwise, return an empty dict.
         """
         try:
             if last_arg_pattern.mode == self.single:
@@ -255,15 +262,17 @@ class Pattern:
     def match(self, expr) -> MatchDict:
         """Match the given expression (recursively).
 
-        Returns a :class:`MatchDict` instance that maps any wildcard names to
+        Returns a {class}`.MatchDict` instance that maps any wildcard names to
         the expressions that the corresponding wildcard pattern matches. For
-        (sub-)pattern that have a `mode` attribute other than `Pattern.single`,
-        the wildcard name is mapped to a list of all matched expression.
+        (sub-)patterns that have a `mode` attribute other than
+        `Pattern.single`, the wildcard name is mapped to a list of all matched
+        expressions.
 
-        If the match is successful, the resulting :class:`MatchDict` instance
+        If the match is successful, the resulting {class}`.MatchDict` instance
         will evaluate to True in a boolean context. If the match is not
-        successful, it will evaluate as False, and the reason for failure is
-        available in the `reason` attribute of the :class:`MatchDict` object.
+        successful, it will evaluate to False, and the reason for the failure
+        is available in the `reason` attribute of the {class}`.MatchDict`
+        object.
         """
         res = MatchDict()
         if self._has_non_single_arg:
@@ -346,11 +355,10 @@ class Pattern:
         return res
 
     def findall(self, expr):
-        """list of all matching (sub-)expressions in `expr`
+        """Return a list of all matching (sub-)expressions in `expr`.
 
-        See also:
-            :meth:`finditer` yields the matches (:class:`MatchDict` instances)
-            for the matched expressions.
+        To obtain the matches ({class}`.MatchDict` instances) for the matched
+        expressions, use {meth}`.Pattern.finditer`.
         """
         result = []
         try:
@@ -365,11 +373,12 @@ class Pattern:
         return result
 
     def finditer(self, expr):
-        """Return an iterator over all matches in `expr`
+        """Return an iterator over all matches in `expr`.
 
-        Iterate over all :class:`MatchDict` results of matches for any
+        Iterate over all {class}`.MatchDict` results of matches for any
         matching (sub-)expressions in `expr`. The order of the matches conforms
-        to the equivalent matched expressions returned by :meth:`findall`.
+        to the equivalent matched expressions returned by
+        {meth}`.Pattern.findall`.
         """
         try:
             for arg in expr.args:
@@ -457,11 +466,12 @@ class Pattern:
 def pattern(
     head, *args, mode=1, wc_name=None, conditions=None, **kwargs
 ) -> Pattern:
-    """'Flat' constructor for :class:`.Pattern`.
+    """Construct a {class}`.Pattern` from "flat" arguments.
 
     Positional and keyword arguments are mapped into `args` and `kwargs`,
-    respectively. Useful for defining rules that match an instantiated
-    Expression with specific arguments
+    respectively. This is useful for defining rules that match an instantiated
+    expression with specific arguments. See {class}`.Pattern` for the remaining
+    arguments.
     """
     if len(args) == 0:
         args = None
@@ -473,14 +483,18 @@ def pattern(
 
 
 def pattern_head(*args, conditions=None, wc_name=None, **kwargs) -> Pattern:
-    """Constructor for a :class:`.Pattern` matching a :class:`.ProtoExpr`.
+    """Construct a {class}`.Pattern` for the arguments of an expression.
 
-    The patterns associated with ``_rules`` and `_binary_rules``
-    of an :class:`.Expression` subclass, or those passed to
-    :meth:`.Expression.add_rule`, must be instantiated through this
-    routine. The function does not allow to set a wildcard name
-    (`wc_name` must not be given / be None)"""
-    # This routine is indented for the _rules and _binary_rules class
+    The resulting pattern matches a `ProtoExpr`, which holds the positional and
+    keyword arguments of an {class}`.Expression` that has not been instantiated
+    yet. The patterns associated with the `_rules` and `_binary_rules` of an
+    {class}`.Expression` subclass, or those passed to
+    {meth}`.Expression.add_rule`, must be instantiated through this routine.
+
+    The function does not allow setting a wildcard name: It raises a
+    {exc}`ValueError` if `wc_name` is not None.
+    """
+    # This routine is intended for the _rules and _binary_rules class
     # attributes of algebraic objects, which the match_replace and
     # match_replace_binary match against a ProtoExpr
     if len(args) == 0:
@@ -505,26 +519,30 @@ def pattern_head(*args, conditions=None, wc_name=None, **kwargs) -> Pattern:
 def wc(
     name_mode="_", head=None, args=None, kwargs=None, *, conditions=None
 ) -> Pattern:
-    """Constructor for a wildcard-:class:`.Pattern`.
+    """Construct a wildcard {class}`.Pattern`.
 
-    Helper function to create a Pattern object with an emphasis on wildcard
-    patterns, if we don't care about the arguments of the matched expressions
-    (otherwise, use :func:`pattern`)
+    This is a helper function to create a {class}`.Pattern` object with an
+    emphasis on wildcard patterns, if we don't care about the arguments of the
+    matched expressions (otherwise, use {func}`.pattern`).
 
-    Args:
-        name_mode (str): Combined `wc_name` and `mode` for :class:`Pattern`
-            constructor argument. See below for syntax
-        head (type, or None): See :class:`Pattern`
-        args (list or None): See :class:`Pattern`
-        kwargs (dict or None): See :class:`Pattern`
-        conditions (list or None): See :class:`Pattern`
+    Arguments:
 
-    The `name_mode` argument uses trailing underscored to indicate the `mode`:
+    - `name_mode`: String that combines the `wc_name` and `mode` arguments of
+      {class}`.Pattern`. See below for the syntax.
+    - `head`: See {class}`.Pattern`
+    - `args`: See {class}`.Pattern`
+    - `kwargs`: See {class}`.Pattern`
+    - `conditions`: See {class}`.Pattern`
 
-        * ``A`` -> ``Pattern(wc_name="A", mode=Pattern.single, ...)``
-        * ``A_`` -> ``Pattern(wc_name="A", mode=Pattern.single, ...)``
-        * ``B__`` -> ``Pattern(wc_name="B", mode=Pattern.one_or_more, ...)``
-        * ``B___`` -> ``Pattern(wc_name="C", mode=Pattern.zero_or_more, ...)``
+    The `name_mode` argument uses trailing underscores to indicate the `mode`:
+
+    - `A` -> `Pattern(wc_name="A", mode=Pattern.single, ...)`
+    - `A_` -> `Pattern(wc_name="A", mode=Pattern.single, ...)`
+    - `B__` -> `Pattern(wc_name="B", mode=Pattern.one_or_more, ...)`
+    - `B___` -> `Pattern(wc_name="B", mode=Pattern.zero_or_more, ...)`
+
+    If there is nothing before the underscores, the `wc_name` is None. A
+    {exc}`ValueError` is raised if `name_mode` does not follow this syntax.
     """
     rx = re.compile(r"^([A-Za-z]?[A-Za-z0-9]*)(_{0,3})$")
     m = rx.match(name_mode)
@@ -540,25 +558,26 @@ def wc(
 
 
 # In order to match Expressions before they are instantiated, we define
-# Proto-Expressions the provide just the 'args' and 'kwargs' properties,
+# Proto-Expressions that provide just the 'args' and 'kwargs' properties,
 # allowing `match_pattern` to match them via duck typing
 class ProtoExpr(Sequence):
-    """Object representing an un-instantiated :class:`.Expression`.
+    """Object representing an un-instantiated {class}`.Expression`.
 
-    A :class:`.ProtoExpr` may be matched by a :class:`.Pattern` created via
-    :func:`pattern_head`. This is used in :meth:`.Expression.create`: before an
-    expression is instantiated, a :class:`ProtoExpr` is constructed with the
-    positional and keyword arguments passed to :meth:`~.Expression.create`.
-    Then, this :class:`ProtoExpr` is matched against all the automatic rules
-    :meth:`~.Expression.create` knows about.
+    A `ProtoExpr` may be matched by a {class}`.Pattern` created via
+    {func}`.pattern_head`. This is used in {meth}`.Expression.create`: before
+    an expression is instantiated, a `ProtoExpr` is constructed with the
+    positional and keyword arguments passed to {meth}`.Expression.create`.
+    Then, this `ProtoExpr` is matched against all the automatic rules
+    {meth}`.Expression.create` knows about.
 
-    Args:
-        args (list): positional arguments that would be used in the
-            instantiation of the Expression
-        kwargs (dict):  keyword arguments. Will we converted to an
-            :class:`~.collections.OrderedDict`
-        cls: The class of the Expression that will ultimately
-            be instantiated, or None if the class is unknown.
+    Arguments:
+
+    - `args`: List of positional arguments that would be used in the
+      instantiation of the expression
+    - `kwargs`: Dictionary of keyword arguments. Will be converted to an
+      {class}`~collections.OrderedDict`.
+    - `cls`: The class of the expression that will ultimately be instantiated,
+      or None if the class is unknown
 
     The combined values of `args` and `kwargs` are accessible as a (mutable)
     sequence.
@@ -612,13 +631,18 @@ class ProtoExpr(Sequence):
         )
 
     def instantiate(self, cls=None):
-        """Return an instantiated Expression.
+        """Return an instantiated expression.
 
-        Equivalent to ``cls.create(*self.args, **self.kwargs)``.
+        Equivalent to `cls.create(*self.args, **self.kwargs)`.
 
-        Args:
-            cls: The class of the instantiated expression. If not
-                given, ``self.cls`` will be used.
+        Arguments:
+
+        - `cls`: The class of the instantiated expression. If not given,
+          `self.cls` will be used.
+
+        Raises:
+
+        - {exc}`TypeError`: if neither `cls` nor `self.cls` is given
         """
         if cls is None:
             cls = self.cls
@@ -628,7 +652,7 @@ class ProtoExpr(Sequence):
 
     @classmethod
     def from_expr(cls, expr):
-        """Instantiate proto-expression from the given Expression."""
+        """Instantiate a proto-expression from the given expression."""
         return cls(expr.args, expr.kwargs, cls=expr.__class__)
 
     def __hash__(self):
@@ -642,10 +666,14 @@ class ProtoExpr(Sequence):
 def match_pattern(expr_or_pattern: object, expr: object) -> MatchDict:
     """Recursively match `expr` with the given `expr_or_pattern`.
 
-    Args:
-        expr_or_pattern: either a direct expression (equal to `expr` for a
-            successful match), or an instance of :class:`Pattern`.
-        expr: the expression to be matched
+    Arguments:
+
+    - `expr_or_pattern`: Either a direct expression (equal to `expr` for a
+      successful match), or an instance of {class}`.Pattern`
+    - `expr`: The expression to be matched
+
+    Returns a {class}`.MatchDict` that evaluates to True if the match is
+    successful.
     """
     try:  # first try expr_or_pattern as a Pattern
         return expr_or_pattern.match(expr)

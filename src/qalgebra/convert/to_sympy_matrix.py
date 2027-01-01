@@ -1,7 +1,9 @@
-"""Conversion of QAlgebra expressions to sympy matrices. For small Hilbert
-spaces, this facilitates some analytic treatments, such as decomposition into a
-basis.
+"""Conversion of QAlgebra expressions to SymPy matrices.
+
+For small Hilbert spaces, this facilitates some analytic treatments, such as
+decomposition into a basis.
 """
+
 import sympy
 from sympy.physics.quantum import TensorProduct as tensor
 
@@ -22,22 +24,26 @@ from ..core.operator_algebra import (
 from ..library.fock_operators import Create, Destroy, Displace, Phase, Squeeze
 from ..library.spin_algebra import Jminus, Jplus, Jz
 
-
 __all__ = ['convert_to_sympy_matrix']
 __private__ = ['SympyCreate', 'basis_state']
 
 
 def basis_state(i, n):
-    """``n x 1`` `sympy.Matrix` representing the `i`'th eigenstate of an
-    `n`-dimensional Hilbert space (`i` >= 0)"""
+    """Column vector for a basis state.
+
+    Returns an `n` x 1 `sympy.Matrix` representing the `i`'th eigenstate of an
+    `n`-dimensional Hilbert space (`i` >= 0).
+    """
     v = sympy.zeros(n, 1)
     v[i] = 1
     return v
 
 
 def SympyCreate(n):
-    """Creation operator for a Hilbert space of dimension `n`, as an instance
-    of `sympy.Matrix`"""
+    """Creation operator for a Hilbert space of dimension `n`.
+
+    Returns an instance of `sympy.Matrix`.
+    """
     a = sympy.zeros(n)
     for i in range(1, n):
         a += sympy.sqrt(i) * basis_state(i, n) * basis_state(i - 1, n).H
@@ -45,21 +51,26 @@ def SympyCreate(n):
 
 
 def convert_to_sympy_matrix(expr, full_space=None):
-    """Convert a QAlgebra expression to an explicit ``n x n`` instance of
-    `sympy.Matrix`, where ``n`` is the dimension of `full_space`. The entries
-    of the matrix may contain symbols.
+    r"""Convert a QAlgebra expression to an explicit SymPy matrix.
 
-    Parameters:
-        expr: a QAlgebra expression
-        full_space (HilbertSpace): The
-            Hilbert space in which `expr` is defined. If not given,
-            ``expr.space`` is used. The Hilbert space must have a well-defined
-            basis.
+    Returns an $n \times n$ instance of `sympy.Matrix`, where $n$ is the
+    dimension of `full_space`. The entries of the matrix may contain symbols.
+    As an exception, the {obj}`.ZeroOperator` is converted to the number 0.
+
+    Arguments:
+
+    - `expr`: A QAlgebra expression
+    - `full_space`: The {class}`.HilbertSpace` in which `expr` is defined. If
+      not given, `expr.space` is used. The Hilbert space must have a
+      well-defined basis.
 
     Raises:
-        BasisNotSetError: if `full_space` does not have a defined basis
-        ValueError: if `expr` is not in `full_space`, or if `expr` cannot be
-            converted.
+
+    - {exc}`.BasisNotSetError`: if `full_space` does not have a defined basis
+    - {exc}`ValueError`: if `expr` is not in `full_space`, or if `expr` cannot
+      be converted
+    - {exc}`NotImplementedError`: if `expr` contains a {class}`.PseudoInverse`
+      or {class}`.NullSpaceProjector`
     """
     if full_space is None:
         full_space = expr.space
@@ -103,7 +114,7 @@ def convert_to_sympy_matrix(expr, full_space=None):
             eta = expr.operands[1]
             a = SympyCreate(n)
             return (
-                (eta / 2) * a ** 2 - (eta.conjugate() / 2) * (a.H) ** 2
+                (eta / 2) * a**2 - (eta.conjugate() / 2) * (a.H) ** 2
             ).exp()
         elif isinstance(expr, LocalSigma):
             ket = basis_state(expr.index_j, n)

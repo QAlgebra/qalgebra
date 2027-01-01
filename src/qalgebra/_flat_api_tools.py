@@ -1,31 +1,4 @@
-"""
-QNET provides a "flat" API. That is, after
-
-    >>> import qalgebra
-
-all submodules are directly accessible, e.g.
-
-    >>> qalgebra.core.operator_algebra.OperatorSymbol
-    <class 'qalgebra.core.operator_algebra.OperatorSymbol'>
-
-Furthermore, every package exports the "public" symbols of any of its
-submodules/subpackages (public symbols are those listed in
-`__all__ <https://docs.python.org/3.8/tutorial/modules.html#importing-from-a-package>`_)
-
-    >>> (qalgebra.core.operator_algebra.OperatorSymbol is
-    ...  qalgebra.core.OperatorSymbol is qalgebra.OperatorSymbol is
-    ...  qalgebra.OperatorSymbol)
-    True
-
-In an interactive context (and only there!), a star import such as
-
-.. code-block:: python
-
-    from qalgebra import *
-
-may be useful.
-
-"""
+"""Tools for constructing the "flat" API of the {mod}`qalgebra` package."""
 
 import importlib
 import pkgutil
@@ -42,32 +15,42 @@ def _import_submodules(
     require__all__=True,
     recursive=True,
 ):
-    """
-    Import all available submodules, all objects defined in the `__all__` lists
-    of those submodules, and extend `__all__` with the imported objects.
+    """Import all available submodules and their public objects.
 
-    Args:
-        __all__ (list): The list of public objects in the "root" module
-        __path__ (str): The path where the ``__init__.py`` file for the "root"
-            module is located in the file system (every module has a global
-            `__path__` variable which should be passed here)
-        __name__ (str): The full name of the "root" module. Again, every module
-            has a global `__name__` variable.
-        include (list or None): If not None, list of full module names to be
-            included. That is, every module not in the `include` list is
-            ignored
-        exclude (list or None): List of full module names to be
-            excluded from the (recursive) input
-        include_private_modules (bool): Whether to include modules whose name
-            starts with an underscore
-        recursive (bool): Whether to recursively act on submodules of the
-            "root" module. This will make sub-submodules available both in the
-            submodule, and in the "root" module
+    This imports all objects defined in the `__all__` lists of the submodules,
+    and extends `__all__` with the names of the imported objects.
+
+    Arguments:
+
+    - `__all__`: The list of the names of public objects in the "root" module
+    - `__path__`: The path where the `__init__.py` file for the "root" module
+      is located in the file system (every package has a global `__path__`
+      variable which should be passed here)
+    - `__name__`: The full name of the "root" module. Again, every module has a
+      global `__name__` variable.
+    - `include`: If not None, a list of full module names to be included. That
+      is, every module not in the `include` list is ignored.
+    - `exclude`: If not None, a list of full module names to be excluded from
+      the import
+    - `include_private_modules`: Whether to include modules whose name starts
+      with an underscore
+    - `require__all__`: Has no effect. A submodule without an `__all__` list is
+      treated as having no public objects.
+    - `recursive`: Whether to recursively act on submodules of the "root"
+      module. This will make sub-submodules available both in the submodule,
+      and in the "root" module. The `include`, `exclude`, and
+      `include_private_modules` arguments only apply to the direct submodules
+      of the "root" module.
+
+    Raises:
+
+    - {exc}`ImportError`: if two submodules define different public objects
+      with the same name
     """
     mod = sys.modules[__name__]
     if exclude is None:
         exclude = []
-    for (_, submodname, ispkg) in pkgutil.iter_modules(path=__path__):
+    for _, submodname, ispkg in pkgutil.iter_modules(path=__path__):
         if submodname.startswith('_') and not include_private_modules:
             continue
         submod = importlib.import_module('.' + submodname, __name__)
