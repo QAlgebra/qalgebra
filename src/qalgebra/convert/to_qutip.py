@@ -84,8 +84,9 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
       into a `qutip.Qobj`. Useful for, e.g., supplying objects for symbols.
       The `qutip.Qobj` must have one tensor factor for each local factor of the
       Hilbert space of the (sub-)expression. It is extended to `full_space`
-      with an identity for each additional factor. Alternatively, it may
-      already have all the tensor factors of `full_space`.
+      with an identity for each additional factor. An object that is only
+      used as a term in a sum may also have all the tensor factors of
+      `full_space` already.
 
     Returns a `qutip.Qobj`.
 
@@ -276,11 +277,15 @@ def _convert_operator_operation_to_qutip(expr, full_space, mapping):
         # if any factor acts non-locally, we need to expand distributively.
         if any(len(op.space) > 1 for op in expr.operands):
             se = expr.expand()
-            if se == expr:
-                raise ValueError(
-                    "Cannot represent as QuTiP object: {!s}".format(expr)
-                )
-            return convert_to_qutip(se, full_space, mapping=mapping)
+            if se != expr:
+                return convert_to_qutip(se, full_space, mapping=mapping)
+            # a factor that cannot be split into local operators, such as a
+            # symbol in the `mapping`
+            factors = [
+                convert_to_qutip(o, full_space, mapping=mapping)
+                for o in expr.operands
+            ]
+            return reduce(lambda a, b: a * b, factors)
         all_spaces = full_space.local_factors
         by_space = []
         ck = 0
@@ -404,11 +409,21 @@ def _convert_ket_to_qutip(expr, full_space, mapping):
     elif isinstance(expr, TensorKet):
         if any(len(op.space) > 1 for op in expr.operands):
             se = expr.expand()
-            if se == expr:
-                raise ValueError(
-                    "Cannot represent as QuTiP " "object: {!s}".format(expr)
-                )
-            return convert_to_qutip(se, full_space, mapping=mapping)
+            if se != expr:
+                return convert_to_qutip(se, full_space, mapping=mapping)
+            # a factor that cannot be split into local states, such as a symbol
+            # in the `mapping`
+            ket = qutip.tensor(
+                *[
+                    convert_to_qutip(o, o.space, mapping=mapping)
+                    for o in expr.operands
+                ]
+            )
+            spaces = [s for o in expr.operands for s in o.space.local_factors]
+            order = [spaces.index(s) for s in expr.space.local_factors]
+            return _extend_to_full_space(
+                ket.permute(order), expr.space, full_space
+            )
         factors = {
             o.space: convert_to_qutip(o, o.space, mapping=mapping)
             for o in expr.operands

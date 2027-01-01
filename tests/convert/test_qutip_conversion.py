@@ -451,6 +451,110 @@ def test_mapping_full_space():
     assert "Cannot extend object" in str(exc_info.value)
 
 
+def test_mapping_nonlocal_products():
+    """Test products with mapped symbols on a product space.
+
+    The spaces of the factors may overlap, and the local factors of a space do
+    not have to be adjacent in the full space.
+    """
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    hs3 = LocalSpace('3', dimension=4)
+    hs4 = LocalSpace('4', dimension=2)
+    one1, one2, one3, one4 = (qutip.qeye(n) for n in (3, 2, 4, 2))
+    A = OperatorSymbol('A', hs=hs1 * hs3)
+    B = OperatorSymbol('B', hs=hs2 * hs3)
+    b2, b3 = Destroy(hs=hs2), Destroy(hs=hs3)
+    # operators of the form ∑ᵢ xᵢ ⊗ yᵢ that do not factorize
+    x = [qutip.rand_unitary(3, seed=n) for n in (1, 2)]
+    y = [qutip.rand_unitary(4, seed=n) for n in (3, 4)]
+    u = [qutip.rand_unitary(2, seed=n) for n in (5, 6)]
+    v = [qutip.rand_unitary(4, seed=n) for n in (7, 8)]
+    mapping = {
+        A: sum(qutip.tensor(x[i], y[i]) for i in range(2)),
+        B: sum(qutip.tensor(u[i], v[i]) for i in range(2)),
+    }
+    a = sum(qutip.tensor(x[i], one2, y[i]) for i in range(2))
+    b = sum(qutip.tensor(one1, u[i], v[i]) for i in range(2))
+    b2q = qutip.tensor(one1, qutip.destroy(2), one3)
+    b3q = qutip.tensor(one1, one2, qutip.destroy(4))
+    full_space = hs1 * hs2 * hs3
+    for expr, expected in [
+        (A * b2, a * b2q),
+        (A * b3, a * b3q),
+        (b3 * A, b3q * a),
+        (A * B, a * b),
+        (B * A, b * a),
+        (b3 * B * A.dag() * b2, b3q * b * a.dag() * b2q),
+        (A * (b2 + 2j * b3), a * (b2q + 2j * b3q)),
+        (2j * A * b2 + b3, 2j * a * b2q + b3q),
+    ]:
+        for space, ext in [(full_space, None), (full_space * hs4, one4)]:
+            res = convert_to_qutip(expr, full_space=space, mapping=mapping)
+            if ext is not None:
+                expected = qutip.tensor(expected, ext)
+            assert res.dims == expected.dims
+            assert np.allclose(res.full(), expected.full())
+    # the full space is implied by the product
+    res = convert_to_qutip(A * b2, mapping=mapping)
+    assert res.dims == b2q.dims
+    assert np.allclose(res.full(), (a * b2q).full())
+
+    with pytest.raises(ValueError) as exc_info:
+        convert_to_qutip(A * b2)
+    assert "Cannot convert" in str(exc_info.value)
+
+
+def test_mapping_nonlocal_tensor_ket():
+    """Test tensor products with mapped kets on a product space"""
+    spaces = [LocalSpace(str(n), dimension=n) for n in (2, 3, 4, 5)]
+    hs2, hs3, hs4, hs5 = spaces
+    phi = KetSymbol('Phi', hs=hs2 * hs4)
+    chi = KetSymbol('Chi', hs=hs3 * hs5)
+    ket = BasisKet(1, hs=hs3)
+    x = [qutip.rand_ket(2, seed=n) for n in (1, 2)]
+    y = [qutip.rand_ket(4, seed=n) for n in (3, 4)]
+    u = [qutip.rand_ket(3, seed=n) for n in (5, 6)]
+    v = [qutip.rand_ket(5, seed=n) for n in (7, 8)]
+    mapping = {
+        phi: sum(qutip.tensor(x[i], y[i]) for i in range(2)),
+        chi: sum(qutip.tensor(u[i], v[i]) for i in range(2)),
+    }
+
+    expected = sum(
+        qutip.tensor(x[i], qutip.basis(3, 1), y[i]) for i in range(2)
+    )
+    res = convert_to_qutip(phi * ket, mapping=mapping)
+    assert res.isket
+    assert res.dims == expected.dims
+    assert np.allclose(res.full(), expected.full())
+    res = convert_to_qutip((phi * ket).dag(), mapping=mapping)
+    assert np.allclose(res.full(), expected.dag().full())
+
+    expected = sum(
+        qutip.tensor(x[i], qutip.basis(3, 1), y[i], qutip.qeye(5))
+        for i in range(2)
+    )
+    res = convert_to_qutip(
+        phi * ket, full_space=hs2 * hs3 * hs4 * hs5, mapping=mapping
+    )
+    assert res.dims == expected.dims
+    assert np.allclose(res.full(), expected.full())
+
+    expected = sum(
+        qutip.tensor(x[i], u[j], y[i], v[j])
+        for i in range(2)
+        for j in range(2)
+    )
+    res = convert_to_qutip(phi * chi, mapping=mapping)
+    assert res.dims == expected.dims
+    assert np.allclose(res.full(), expected.full())
+
+    with pytest.raises(ValueError) as exc_info:
+        convert_to_qutip(phi * ket)
+    assert "Cannot convert" in str(exc_info.value)
+
+
 def test_time_dependent_to_qutip():
     """Test conversion of a time-dependent Hamiltonian"""
     Hil = LocalSpace(hs_name(), dimension=5)
