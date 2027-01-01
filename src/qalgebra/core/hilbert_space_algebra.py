@@ -647,7 +647,7 @@ class TrivialSpace(HilbertSpace, Expression, metaclass=Singleton):
                 )
             else:
                 raise KeyError(
-                    "No label %d in basis for TrivialSpace" % index_or_label
+                    "No label %r in basis for TrivialSpace" % (index_or_label,)
                 )
 
     @property

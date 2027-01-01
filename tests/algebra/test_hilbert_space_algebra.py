@@ -235,6 +235,11 @@ def test_hs_basis_states():
         TrivialKet,
     ]
     assert TrivialSpace.basis_state(0) == TrivialKet
+    assert TrivialSpace.basis_state('0') == TrivialKet
+    with pytest.raises(IndexError, match="No index 1 in basis"):
+        TrivialSpace.basis_state(1)
+    with pytest.raises(KeyError, match="No label 'g' in basis"):
+        TrivialSpace.basis_state('g')
 
     basis = spin.basis_states
     ket = next(basis)
