@@ -48,6 +48,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: the settings of `configure_printing` were not undone if `init_printing` had not been called before, if they included `reset=True`, or if they were invalid
 * Fixed: the derivative and the series expansion of a derivative that is evaluated at a point depending on a symbol, e.g. `A(x, y).diff(x).evaluate_at({x: y**2})`, ignored that dependency, or were zero if the point contained `x` itself
 * Fixed: the adjoint of the derivative of a state is a `Bra`, so that it can be multiplied with and added to other states. Previously, this raised an exception, as did the second-order series expansion of a `KetBra` or `BraKet` of states that depend on the expansion parameter
+* Fixed: substituting a number for the index in a `SpinIndex` gives the label of the basis state if the `SpinSpace` has a custom `basis`, instead of raising a `ValueError`
+* Fixed: substituting a number in a `BasisKet` or `LocalSigma` with a symbolic label gives zero for a state outside of the Hilbert space, for all types of labels. This makes it possible to call `doit` after applying `Jplus` or `Jminus` to an indexed sum over all states
+* Fixed: products of `Create`, `Destroy`, or `Phase` with a `LocalSigma` that has a symbolic `FockIndex` or `FockLabel` no longer raise an exception
 
 ## [v0.2.0] - 2020-12-30
 

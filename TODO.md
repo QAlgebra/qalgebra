@@ -25,9 +25,6 @@ All of these bugs were reproduced by running the code, unless marked otherwise. 
 
 - Adding anything to an indexed sum from the right raises a `NotImplementedError`, as does the difference of two sums. `A + Sum(...)` works. This also affects the creation of some nested sums over a `KroneckerDelta`.
 - Multiplying an indexed sum with a derivative that is evaluated at a point raises a `TypeError`.
-- `Destroy * LocalSigma`, and `LocalSigma * Create`, raise a `SympifyError` if the `LocalSigma` has a symbolic `FockIndex`.
-- Applying `Jplus` or `Jminus` to an indexed sum over all states of a `SpinSpace`, and then calling `doit`, raises a `ValueError` for the term outside of the Hilbert space. That term should be zero.
-- Substituting a number for the index in a `SpinIndex` raises a `ValueError` if the `SpinSpace` has a custom `basis`.
 - Calling `doit` for a sum over an empty range, e.g. `Sum(i, 2, 1)(i)`, raises an `AttributeError`.
 - `TensorKet.create()` without operands raises a `RecursionError`.
 - `commutator` and `anti_commutator` with a plain number as the only argument raise an `AttributeError`.

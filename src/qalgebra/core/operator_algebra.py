@@ -421,6 +421,19 @@ class LocalSigma(LocalOperator):
 
     ```
 
+    The parameters may also be symbolic labels, such as {class}`.FockIndex`. If
+    a substitution evaluates a symbolic label to a state outside of the Hilbert
+    space, the result is the {obj}`.ZeroOperator`:
+
+    ```python
+    >>> i = symbols('i', cls=IdxSym)
+    >>> print(ascii(LocalSigma(FockIndex(i), 0, hs=hs).substitute({i: 1})))
+    |e><g|^(tls)
+    >>> LocalSigma(FockIndex(i), 0, hs=hs).substitute({i: 2})
+    ZeroOperator
+
+    ```
+
     Printers should represent this operator either in braket notation, or using
     the operator identifier:
 
@@ -462,6 +475,13 @@ class LocalSigma(LocalOperator):
             if isinstance(k, int):
                 k = hs.basis_labels[k]
         super().__init__(j, k, hs=hs)
+
+    def _substitute(self, var_map, safe=False):
+        if not safe and self not in var_map:
+            for label in (self.j, self.k):
+                if self.space._evaluates_outside(label, var_map):
+                    return ZeroOperator
+        return super()._substitute(var_map, safe=safe)
 
     @property
     def args(self):

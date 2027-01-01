@@ -1,8 +1,22 @@
 """Test properties of SymbolicLabelBase and its subclasses"""
 
+import pytest
 from sympy import IndexedBase
 
-from qalgebra import FockIndex, IdxSym, SpinIndex, SpinSpace, StrLabel, symbols
+from qalgebra import (
+    BasisKet,
+    FockIndex,
+    FockLabel,
+    IdxSym,
+    LocalSigma,
+    LocalSpace,
+    SpinIndex,
+    SpinSpace,
+    StrLabel,
+    ZeroKet,
+    ZeroOperator,
+    symbols,
+)
 
 
 def test_evaluate_symbolic_labels():
@@ -40,3 +54,84 @@ def test_evaluate_symbolic_labels():
     assert lbl.substitute({j: 2}) == SpinIndex((i + 2) / 2, hs)
     assert lbl.substitute({i: 1}).substitute({j: 2}) == '+3/2'
     assert lbl.substitute({}) == lbl
+
+
+@pytest.mark.parametrize(
+    'spin, basis',
+    [
+        ('1/2', None),
+        ('1/2', ('down', 'up')),
+        (1, None),
+        (1, ('a', 'b', 'c')),
+        ('3/2', ('a', 'b', 'c', 'd')),
+    ],
+)
+def test_spin_index_basis_labels(spin, basis):
+    """Test that a `SpinIndex` evaluates to the label of the basis state, also
+    for a custom basis"""
+    hs = SpinSpace('s', spin=spin, basis=basis)
+    i = symbols('i', cls=IdxSym)
+    lbl = SpinIndex(i / 2, hs)
+    for index, label in enumerate(hs.basis_labels):
+        vals = {i: 2 * (index - hs.spin)}
+        assert lbl.substitute(vals) == label
+        ket = BasisKet(lbl, hs=hs).substitute(vals)
+        assert ket == BasisKet(label, hs=hs)
+        assert ket.index == index
+        sig = LocalSigma(lbl, hs.basis_labels[0], hs=hs).substitute(vals)
+        assert sig == LocalSigma(label, hs.basis_labels[0], hs=hs)
+    with pytest.raises(ValueError, match="half-integer"):
+        SpinIndex(i / 3, hs).substitute({i: 1})
+
+
+def test_spin_index_substitute_hs():
+    """Test that substituting both the index and the Hilbert space gives the
+    label of the basis state in the new Hilbert space"""
+    hs = SpinSpace('s', spin='1/2')
+    hs_custom = SpinSpace('s', spin='1/2', basis=('down', 'up'))
+    i = symbols('i', cls=IdxSym)
+    ket = BasisKet(SpinIndex(i / 2, hs), hs=hs)
+    expected = BasisKet('up', hs=hs_custom)
+    assert ket.substitute({hs: hs_custom, i: 1}) == expected
+    assert ket.substitute({hs: hs_custom}).substitute({i: 1}) == expected
+
+
+def test_symbolic_label_outside_hs():
+    """Test that substituting a value outside of the Hilbert space gives zero,
+    for all types of symbolic labels"""
+    i = symbols('i', cls=IdxSym)
+    hs = LocalSpace('f', basis=('g', 'e', 'r'))
+    hs_inf = LocalSpace('inf')
+    spin1 = SpinSpace('s', spin=1)
+    spin1_custom = SpinSpace('s', spin=1, basis=('a', 'b', 'c'))
+    for lbl, hs, inside, outside in [
+        (FockIndex(i), hs, (0, 2), (-1, 3)),
+        (FockLabel(i, hs), hs, (0, 2), (-1, 3)),
+        (FockIndex(i), hs_inf, (0, 100), (-1,)),
+        (SpinIndex(i, spin1), spin1, (-1, 1), (-2, 2)),
+        (SpinIndex(i, spin1_custom), spin1_custom, (-1, 1), (-2, 2)),
+    ]:
+        ket = BasisKet(lbl, hs=hs)
+        sig = LocalSigma(lbl, lbl.substitute({i: 0}), hs=hs)
+        for val in inside:
+            assert isinstance(ket.substitute({i: val}), BasisKet)
+            assert isinstance(sig.substitute({i: val}), LocalSigma)
+        for val in outside:
+            assert ket.substitute({i: val}) == ZeroKet
+            assert sig.substitute({i: val}) == ZeroOperator
+            assert sig.dag().substitute({i: val}) == ZeroOperator
+    # a half-integer is not a valid quantum number for an integer spin
+    with pytest.raises(ValueError):
+        BasisKet(SpinIndex(i / 2, spin1), hs=spin1).substitute({i: 1})
+
+
+def test_symbolic_label_outside_substituted_hs():
+    """Test that the substituted Hilbert space determines whether a label is
+    outside of the Hilbert space"""
+    i = symbols('i', cls=IdxSym)
+    hs1 = SpinSpace('s', spin=1)
+    hs2 = SpinSpace('s', spin=2)
+    ket = BasisKet(SpinIndex(i, hs1), hs=hs1)
+    assert ket.substitute({hs1: hs2, i: -2}) == BasisKet('-2', hs=hs2)
+    assert ket.substitute({hs1: hs2, i: 2}) == BasisKet('+2', hs=hs2)
+    assert ket.substitute({hs1: hs2, i: 3}) == ZeroKet
