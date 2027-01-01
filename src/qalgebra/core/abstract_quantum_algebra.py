@@ -18,6 +18,7 @@ from sympy import Symbol, sympify
 from sympy.core.sympify import CantSympify
 
 from ..utils.indices import (
+    IdxSym,
     IndexOverFockSpace,
     IndexOverList,
     IndexOverRange,
@@ -508,11 +509,13 @@ class SingleQuantumOperation(QuantumOperation, metaclass=ABCMeta):
     def _diff(self, sym):
         # most single-quantum-operations are linear, i.e. they commute with the
         # derivative. Those that are not must override _diff
-        return self.__class__.create(self.operand.diff(sym))
+        return self.__class__.create(self.operand.diff(sym), **self.kwargs)
 
     def _series_expand(self, param, about, order):
         ope = self.operand.series_expand(param, about, order)
-        return tuple(self.__class__.create(opet) for opet in ope)
+        return tuple(
+            self.__class__.create(opet, **self.kwargs) for opet in ope
+        )
 
 
 class QuantumAdjoint(SingleQuantumOperation, metaclass=ABCMeta):
@@ -951,6 +954,12 @@ class QuantumDerivative(SingleQuantumOperation):
                     self.operand, derivs=derivs, vals=self._vals
                 )
 
+    def _series_expand(self, param, about, order):
+        # The derivative does not commute with the expansion if it is with
+        # respect to `param`, so we need the general Taylor series, not the
+        # term-by-term expansion of SingleQuantumOperation
+        return QuantumExpression._series_expand(self, param, about, order)
+
     def _adjoint(self):
         return self.__class__(
             self.operand.adjoint(), derivs=self._derivs, vals=self._vals
@@ -973,6 +982,16 @@ class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
 
     def _diff(self, sym):
         return self.__class__.create(self.term.diff(sym), ranges=self.ranges)
+
+    def _series_expand(self, param, about, order):
+        # The index symbols are bound, so they must not be confused with the
+        # same symbols in `param` or `about`
+        syms = {param} | getattr(about, 'free_symbols', set())
+        idx_syms = [s for s in syms if isinstance(s, IdxSym)]
+        sum = self.make_disjunct_indices(*idx_syms)
+        return super(QuantumIndexedSum, sum)._series_expand(
+            param, about, order
+        )
 
     def __mul__(self, other):
         from qalgebra.core.scalar_algebra import is_scalar
@@ -1242,25 +1261,23 @@ def _series_expand_combine_prod(c1, c2, order):
     for n in range(order + 1):
         summands = []
         for k in range(n + 1):
-            if c1[k].is_zero or c2[n - k].is_zero:
-                summands.append(Zero)
-            else:
+            if not (c1[k].is_zero or c2[n - k].is_zero):
                 summands.append(c1[k] * c2[n - k])
-        sum = summands[0]
-        for summand in summands[1:]:
-            if summand != 0:
-                sum += summand
-        res.append(sum)
+        if len(summands) == 0:
+            res.append(Zero)
+        else:
+            # We can't use `+`, which indexed sums do not implement
+            res.append(summands[0]._plus_cls.create(*summands))
     return tuple(res)
 
 
 def _evaluate_at(expr, sym, val):
-    try:
-        # for QuantumDerivative instance
-        return expr.evaluate_at({sym: val})
-    except AttributeError:
-        # for explicit Expression
-        return expr.substitute({sym: val})
+    if isinstance(expr, QuantumDerivative):
+        if sym in expr.vals:
+            return expr  # already evaluated, does not depend on `sym`
+        if sym in expr.derivs:
+            return expr.evaluate_at({sym: val})
+    return expr.substitute({sym: val})
 
 
 def _expand_product(factors):

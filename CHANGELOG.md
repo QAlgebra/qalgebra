@@ -38,6 +38,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: removing a `ProductSpace` or `FullSpace` from one of its local factors gives `TrivialSpace`
 * Fixed: `series_expand` of an operator applied to a state, and of a `KetBra`, returns exactly one coefficient per order
 * Fixed: a `KetBra` with a `ZeroKet` simplifies to `ZeroOperator`
+* Fixed: `series_expand` of indexed sums and of derivatives raised an exception, and lost the minus sign of an `OperatorPlusMinusCC`
 
 ## [v0.2.0] - 2020-12-30
 

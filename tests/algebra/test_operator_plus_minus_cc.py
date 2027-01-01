@@ -155,3 +155,13 @@ def test_diff_non_real_symbol(sign):
     y = Symbol('y', imaginary=True)
     expr = OperatorPlusMinusCC(y * A, sign=sign)
     assert expr.diff(y) == A - sign * A.dag()
+
+
+def test_series_expand():
+    """Test that the series expansion preserves the sign"""
+    x = Symbol('x', real=True)
+    a = Destroy(hs=0)
+    for sign in (+1, -1):
+        expr = OperatorPlusMinusCC((1 + x) * a, sign=sign)
+        term = OperatorPlusMinusCC(a, sign=sign)
+        assert expr.series_expand(x, 0, 1) == (term, term)
