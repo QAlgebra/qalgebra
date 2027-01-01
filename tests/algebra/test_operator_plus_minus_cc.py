@@ -1,9 +1,12 @@
+import pytest
 from sympy import I, Symbol
 
 from qalgebra.core.hilbert_space_algebra import LocalSpace
 from qalgebra.core.operator_algebra import (
     LocalSigma,
+    OperatorPlus,
     OperatorPlusMinusCC,
+    OperatorSymbol,
     rewrite_with_operator_pm_cc,
 )
 from qalgebra.library.fock_operators import Create, Destroy
@@ -55,3 +58,53 @@ def test_scalar_coeff_cc():
     )
     expanded = simplified.doit()
     assert expanded == I * kappa * (a1.dag() * a2 - a1 * a2.dag())
+
+
+def test_difference_cc():
+    """Test that the difference of an operator and its adjoint is rewritten,
+    independently of the order of the two terms in the sum"""
+    A = OperatorSymbol('A', hs=1)
+    a = Destroy(hs=1)
+    b = Destroy(hs=2)
+
+    # the subtracted term comes second, respectively first, in the sum
+    assert (A - A.dag()).operands == (A, -A.dag())
+    assert (A.dag() - A).operands == (-A, A.dag())
+
+    for op in (A, A.dag(), a, a.dag(), a * b.dag(), a.dag() * b):
+        expr = op - op.dag()
+        simplified = rewrite_with_operator_pm_cc(expr)
+        assert simplified == OperatorPlusMinusCC(op, sign=-1)
+        assert simplified.doit() == expr
+
+
+@pytest.mark.parametrize('coeff', [2, -2, I, 1j, Symbol('z')])
+def test_difference_cc_factor(coeff):
+    """Test the rewriting inside of a product with a scalar"""
+    A = OperatorSymbol('A', hs=1)
+    expr = coeff * (A - A.dag())
+    simplified = rewrite_with_operator_pm_cc(expr)
+    assert simplified == coeff * OperatorPlusMinusCC(A, sign=-1)
+    assert simplified.doit().expand() == expr.expand()
+
+
+def test_difference_cc_imaginary_coeff():
+    """Test that conjugate coefficients are included in the operand"""
+    A = OperatorSymbol('A', hs=1)
+    for coeff in (I, 1j):
+        expr = coeff * A - coeff * A.dag()
+        simplified = rewrite_with_operator_pm_cc(expr)
+        assert simplified == OperatorPlusMinusCC(coeff * A, sign=+1)
+        assert simplified.doit() == expr
+
+
+def test_difference_cc_in_sum():
+    """Test the rewriting of two neighboring terms in a longer sum"""
+    A = OperatorSymbol('A', hs=1)
+    B = OperatorSymbol('B', hs=2)
+    expr = A - A.dag() + B
+    simplified = rewrite_with_operator_pm_cc(expr)
+    assert simplified == OperatorPlus.create(
+        OperatorPlusMinusCC(A, sign=-1), B
+    )
+    assert simplified.doit() == expr
