@@ -887,6 +887,9 @@ def act_locally(op, ket):
 
 
 def act_locally_times_tensor(op, ket):
+    if not op.space <= ket.space:
+        # no factorization exists, and the loop below would not terminate
+        raise CannotSimplify()
     local_spaces = op.space.local_factors
     for spc in local_spaces:
         while spc < ket.space:
@@ -905,7 +908,10 @@ def act_locally_times_tensor(op, ket):
 
 
 def tensor_decompose_kets(a, b, operation):
-    full_space = a.space * b.space
+    if a.space != b.space:
+        # no factorization exists, and the loop below would not terminate
+        raise CannotSimplify()
+    full_space = a.space
     local_spaces = full_space.local_factors
     for spc in local_spaces:
         while spc < full_space:

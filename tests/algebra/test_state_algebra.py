@@ -4,7 +4,7 @@ import pytest
 from sympy import Function, I, IndexedBase, exp, factorial, pi, sqrt, symbols
 
 from qalgebra.core.abstract_algebra import _apply_rules
-from qalgebra.core.exceptions import UnequalSpaces
+from qalgebra.core.exceptions import SpaceTooLargeError, UnequalSpaces
 from qalgebra.core.hilbert_space_algebra import (
     FullSpace,
     LocalSpace,
@@ -783,3 +783,25 @@ def test_bra_neutral_elements():
     assert (x * bra).diff(x) == bra
     assert bra.series_expand(x, 0, 1) == (bra, zero)
     assert (x * bra).series_expand(x, 0, 2) == (zero, bra, zero)
+
+
+def test_products_in_different_spaces():
+    """Test that a product of operators and a `TensorKet`, or a product of two
+    instances of `TensorKet`, raises an exception if the Hilbert spaces don't
+    match, including Hilbert spaces that overlap only partly"""
+    A, B, C = (OperatorSymbol(s, hs=i) for (i, s) in enumerate('ABC'))
+    D = OperatorSymbol('D', hs=LocalSpace(1) * LocalSpace(2))
+    k, l, m = (KetSymbol(s, hs=i) for (i, s) in enumerate('klm'))
+
+    for op in (A * C, B * C, A * B * C, A * D, B * D):
+        with pytest.raises(SpaceTooLargeError):
+            op * (k * l)
+    assert (A * C) * (k * l * m) == (A * k) * (C * (l * m))
+    assert (A * D) * (k * l * m) == (A * k) * (D * (l * m))
+
+    for ket in (k * m, l * m, k * l * m):
+        for ket1, ket2 in [(k * l, ket), (ket, k * l)]:
+            with pytest.raises(UnequalSpaces):
+                ket1.dag() * ket2
+            with pytest.raises(UnequalSpaces):
+                ket1 * ket2.dag()
