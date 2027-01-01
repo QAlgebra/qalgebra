@@ -77,7 +77,7 @@ class HilbertSpace(metaclass=ABCMeta):
         {class}`.StrLabel`) is never considered to be disjoint from another
         space.
         """
-        if other == FullSpace:
+        if FullSpace in (self, other):
             return False
         else:
             for ls in self.local_factors:
@@ -512,12 +512,12 @@ class LocalSpace(HilbertSpace, Expression):
         return self._minimal_kwargs
 
     def remove(self, other):
-        if other == self:
+        if self <= other:
             return TrivialSpace
         return self
 
     def intersect(self, other):
-        if self in other.local_factors:
+        if other is FullSpace or self in other.local_factors:
             return self
         return TrivialSpace
 

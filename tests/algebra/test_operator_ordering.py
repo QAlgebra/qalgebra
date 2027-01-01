@@ -1,6 +1,8 @@
 from qalgebra import (
+    Commutator,
     Create,
     Destroy,
+    FullSpace,
     IdxSym,
     LocalSpace,
     OperatorSymbol,
@@ -33,3 +35,12 @@ def test_indexed_hs_not_disjoint():
     assert not hs_i.isdisjoint(hs_j)
     expr = Create(hs=hs_j) * Destroy(hs=hs_i)
     assert expr.args == (Create(hs=hs_j), Destroy(hs=hs_i))
+
+
+def test_full_space_not_disjoint():
+    """Test that operators on `FullSpace` do not commute with any others"""
+    A = OperatorSymbol("A", hs=FullSpace)
+    B = OperatorSymbol("B", hs=1)
+    assert (A * B).operands == (A, B)
+    assert (B * A).operands == (B, A)
+    assert Commutator.create(B, A) == -Commutator(A, B)
