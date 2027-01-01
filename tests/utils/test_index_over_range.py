@@ -1,4 +1,6 @@
-from qalgebra import IdxSym, IndexOverRange
+import pytest
+
+from qalgebra import IdxSym, IndexOverFockSpace, IndexOverRange, LocalSpace
 
 
 def test_index_over_range_with_step():
@@ -21,3 +23,15 @@ def test_index_over_range_bw():
         assert val in r
     assert 5 not in r
     assert 1 not in r
+
+
+@pytest.mark.parametrize('dimension', [1, 2, 3, None])
+def test_index_over_fock_space_piecewise_one(dimension):
+    """Test that `piecewise_one` is 1 exactly for the indices in the range."""
+    i, j = IdxSym('i'), IdxSym('j')
+    r = IndexOverFockSpace(i, LocalSpace(0, dimension=dimension))
+    one = r.piecewise_one(j)
+    for val in range(-2, 6):
+        expected = 1 if val in r else 0
+        assert one.subs({j: val}) == expected
+        assert r.piecewise_one(val) == expected
