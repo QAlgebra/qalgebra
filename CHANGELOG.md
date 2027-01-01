@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: Unicode output is the default again in terminals that support it
 * Fixed: the Unicode symbol for `Theta` was a capital tau
 * Fixed: `unicode` printed the names of Greek symbols if the encoding of the terminal does not support them, as is common on Windows
+* Fixed: `IndexOverFockSpace.piecewise_one` was 1 also for the index equal to the dimension of the Hilbert space, which is outside of the range
 
 ## [v0.2.0] - 2020-12-30
 
