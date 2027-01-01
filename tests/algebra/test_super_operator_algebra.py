@@ -2,10 +2,11 @@ import unittest
 
 import pytest
 from sympy import S as sympy_S
+from sympy import symbols
 
 from qalgebra.core.hilbert_space_algebra import LocalSpace
 from qalgebra.core.operator_algebra import OperatorSymbol, ZeroOperator
-from qalgebra.core.scalar_algebra import Zero
+from qalgebra.core.scalar_algebra import One, ScalarValue, Zero
 from qalgebra.core.super_operator_algebra import (
     IdentitySuperOperator,
     ScalarTimesSuperOperator,
@@ -19,6 +20,7 @@ from qalgebra.core.super_operator_algebra import (
     ZeroSuperOperator,
     anti_commutator,
     commutator,
+    liouvillian,
 )
 from qalgebra.pattern_matching import ProtoExpr, pattern_head, wc
 
@@ -255,3 +257,18 @@ def test_commutator_superoperator():
     assert anti_commutator(A, None) == SPre(A) + SPost(A)
     assert (commutator(A) * B).expand() == commutator(A, B)
     assert (anti_commutator(A) * B).expand() == anti_commutator(A, B)
+
+
+@pytest.mark.parametrize(
+    'scalar', [3, 2.5, 2j, symbols('x'), ScalarValue(3), One, 0, Zero]
+)
+def test_commutator_superoperator_of_scalar(scalar):
+    """Test the superoperators for a scalar without a second argument"""
+    B = OperatorSymbol('B', hs=1)
+    assert commutator(scalar) is ZeroSuperOperator
+    assert commutator(scalar) * B == commutator(scalar, B) == ZeroOperator
+    expr = anti_commutator(scalar)
+    assert isinstance(expr, SuperOperator)
+    assert expr == 2 * scalar * IdentitySuperOperator
+    assert expr * B == anti_commutator(scalar, B) == 2 * scalar * B
+    assert liouvillian(scalar) is ZeroSuperOperator

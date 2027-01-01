@@ -393,15 +393,18 @@ def commutator(A, B=None):
 
     If `B` is given, return the commutator $[A, B] = A B - B A$. Otherwise,
     return the super-operator $[A, \cdot]$ that maps any other operator $B$ to
-    the commutator $[A, B]$.
+    the commutator $[A, B]$. For a scalar `A`, this is
+    {obj}`.ZeroSuperOperator`.
 
     Arguments:
 
-    - `A`: The first operator to form the commutator of.
+    - `A`: The first operator to form the commutator of, or a scalar.
     - `B`: The second operator to form the commutator of, or None.
     """
     if B is not None:
         return A * B - B * A
+    if is_scalar(A):
+        return ZeroSuperOperator
     return SPre(A) - SPost(A)
 
 
@@ -410,15 +413,18 @@ def anti_commutator(A, B=None):
 
     If `B` is given, return the anti-commutator $\{A, B\} = A B + B A$.
     Otherwise, return the super-operator $\{A, \cdot\}$ that maps any other
-    operator $B$ to the anti-commutator $\{A, B\}$.
+    operator $B$ to the anti-commutator $\{A, B\}$. For a scalar `A`, this is
+    `2 * A * IdentitySuperOperator`.
 
     Arguments:
 
-    - `A`: The first operator to form the anti-commutator of.
+    - `A`: The first operator to form the anti-commutator of, or a scalar.
     - `B`: The second operator to form the anti-commutator of, or None.
     """
     if B is not None:
         return A * B + B * A
+    if is_scalar(A):
+        return 2 * A * IdentitySuperOperator
     return SPre(A) + SPost(A)
 
 
