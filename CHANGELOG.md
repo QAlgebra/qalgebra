@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `commutator(A, 0)` and `anti_commutator(A, 0)` return zero, instead of treating the zero as a missing argument and returning a superoperator
 * Fixed: two instances of `Pattern` that differ only in their `head` no longer compare equal
 * Fixed: a custom `basis` of a `SpinSpace` is no longer lost in `srepr` and `substitute`, and `srepr` no longer fails for a `SpinSpace` that is the result of `substitute`
+* Fixed: matching a pattern with positional arguments against an expression without arguments, e.g. `IdentityOperator`, no longer raises an `UnboundLocalError`. This also affected `Pattern.findall` and `Pattern.finditer`
 
 ## [v0.2.0] - 2020-12-30
 
