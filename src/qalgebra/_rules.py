@@ -74,6 +74,7 @@ from .library.spin_algebra import (
     Jplus,
     Jz,
     Jzjmcoeff,
+    SpinSpace,
 )
 from .pattern_matching import pattern, pattern_head, wc
 from .utils.check_rules import check_rules_dict
@@ -887,6 +888,9 @@ def act_locally(op, ket):
 
 
 def act_locally_times_tensor(op, ket):
+    if not op.space <= ket.space:
+        # no factorization exists, and the loop below would not terminate
+        raise CannotSimplify()
     local_spaces = op.space.local_factors
     for spc in local_spaces:
         while spc < ket.space:
@@ -905,7 +909,10 @@ def act_locally_times_tensor(op, ket):
 
 
 def tensor_decompose_kets(a, b, operation):
-    full_space = a.space * b.space
+    if a.space != b.space:
+        # no factorization exists, and the loop below would not terminate
+        raise CannotSimplify()
+    full_space = a.space
     local_spaces = full_space.local_factors
     for spc in local_spaces:
         while spc < full_space:
@@ -973,6 +980,12 @@ def _algebraic_rules_state():
         ),
     ]
     ScalarTimesKet._rules.update(check_rules_dict(_rules))
+
+    def displace_ground_state(ls, u, basisket):
+        # the spin states of a `SpinSpace` are not Fock states
+        if basisket.index == 0 and not isinstance(ls, SpinSpace):
+            return CoherentStateKet(u, hs=ls)
+        raise CannotSimplify()
 
     def local_rule(A, B, Psi):
         return OperatorTimes.create(*A) * (B * Psi)
@@ -1109,11 +1122,8 @@ def _algebraic_rules_state():
         (
             'R017',
             (
-                pattern_head(
-                    pattern(Displace, u, hs=ls),
-                    pattern(BasisKet, 0, hs=ls),
-                ),
-                lambda ls, u: CoherentStateKet(u, hs=ls),
+                pattern_head(pattern(Displace, u, hs=ls), basisket),
+                displace_ground_state,
             ),
         ),
         (
@@ -1132,11 +1142,8 @@ def _algebraic_rules_state():
         (
             'R019',
             (
-                pattern_head(
-                    pattern(Phase, u, hs=ls),
-                    pattern(BasisKet, m, hs=ls),
-                ),
-                lambda ls, u, m: exp(I * u * m) * BasisKet(m, hs=ls),
+                pattern_head(pattern(Phase, u, hs=ls), basisket),
+                lambda ls, u, basisket: exp(I * u * basisket.index) * basisket,
             ),
         ),
         (
@@ -1264,6 +1271,7 @@ def _algebraic_rules_state():
                 lambda sum, Psi: Bra.create(sum) * Psi,
             ),
         ),
+        ('R012', (pattern_head(TrivialKet, TrivialKet), lambda: One)),
     ]
     BraKet._rules.update(check_rules_dict(_rules))
 
@@ -1356,6 +1364,13 @@ def _algebraic_rules_state():
         ),
         ('R012', (pattern_head(Psi, ZeroKet), lambda Psi: ZeroOperator)),
         ('R013', (pattern_head(ZeroKet, Psi), lambda Psi: ZeroOperator)),
+        (
+            'R014',
+            (
+                pattern_head(TrivialKet, TrivialKet),
+                lambda: IdentityOperator,
+            ),
+        ),
     ]
     KetBra._rules.update(check_rules_dict(_rules))
 

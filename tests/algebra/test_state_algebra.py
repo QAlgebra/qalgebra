@@ -4,7 +4,7 @@ import pytest
 from sympy import Function, I, IndexedBase, exp, factorial, pi, sqrt, symbols
 
 from qalgebra.core.abstract_algebra import _apply_rules
-from qalgebra.core.exceptions import UnequalSpaces
+from qalgebra.core.exceptions import SpaceTooLargeError, UnequalSpaces
 from qalgebra.core.hilbert_space_algebra import (
     FullSpace,
     LocalSpace,
@@ -258,6 +258,26 @@ class TestLocalOperatorKetRelations(unittest.TestCase):
         assert lhs.space == rhs.space
         assert abs(lhs.ampl - rhs.ampl) < 1e-14
 
+    def testPhaseWithLabel(self):
+        """Test that the phase depends on the index of a basis state, for any
+        type of label"""
+        phi = symbols('phi', real=True)
+        n = symbols('n', cls=IdxSym)
+        hs1 = LocalSpace(1, dimension=3)
+        hs2 = LocalSpace(1, basis=('g', 'e', '0'))
+        for hs in (hs1, hs2, SpinSpace('s', spin=1)):
+            for i, psi in enumerate(hs.basis_states):
+                P = Phase(phi, hs=hs)
+                assert P * psi == exp(I * i * phi) * psi
+                assert (P * (psi * psi.dag())) * psi == P * psi
+        for label in (FockIndex(n), FockLabel(n, hs2)):
+            psi = BasisKet(label, hs=hs2)
+            expr = Phase(phi, hs=hs2) * psi
+            assert expr == exp(I * n * phi) * psi
+            assert expr.substitute({n: 1}) == exp(I * phi) * BasisKet(
+                'e', hs=hs2
+            )
+
     def testDisplace(self):
         hs1 = LocalSpace(1)
         assert Displace(5 + 6j, hs=hs1) * CoherentStateKet(3.0, hs=hs1) == exp(
@@ -266,6 +286,28 @@ class TestLocalOperatorKetRelations(unittest.TestCase):
         assert Displace(5 + 6j, hs=hs1) * BasisKet(
             0, hs=hs1
         ) == CoherentStateKet(5 + 6j, hs=hs1)
+
+    def testDisplaceWithBasis(self):
+        """Test displacing the basis states of a space with a basis"""
+        hs1 = LocalSpace(1, dimension=3)
+        hs2 = LocalSpace(1, basis=('g', 'e', '0'))
+        for hs in (hs1, hs2):
+            D = Displace(2, hs=hs)
+            psi0, psi1, psi2 = hs.basis_states
+            assert D * psi0 == CoherentStateKet(2, hs=hs)
+            assert D * psi1 == OperatorTimesKet(D, psi1)
+            assert D * psi2 == OperatorTimesKet(D, psi2)
+            assert D * CoherentStateKet(3, hs=hs) == CoherentStateKet(5, hs=hs)
+        n = symbols('n', cls=IdxSym)
+        for hs in (LocalSpace(1), hs1):
+            D = Displace(2, hs=hs)
+            psi_n = BasisKet(FockIndex(n), hs=hs)
+            assert D * psi_n == OperatorTimesKet(D, psi_n)
+            assert (D * psi_n).substitute({n: 0}) == CoherentStateKet(2, hs=hs)
+        hs = SpinSpace('s', spin=1)
+        D = Displace(2, hs=hs)
+        for psi in hs.basis_states:
+            assert D * psi == OperatorTimesKet(D, psi)
 
     def testLocalSigmaPi(self):
         assert LocalSigma(0, 1, hs=1) * BasisKet(1, hs=1) == BasisKet(0, hs=1)
@@ -783,3 +825,38 @@ def test_bra_neutral_elements():
     assert (x * bra).diff(x) == bra
     assert bra.series_expand(x, 0, 1) == (bra, zero)
     assert (x * bra).series_expand(x, 0, 2) == (zero, bra, zero)
+
+
+def test_trivial_ket_products():
+    """Test that `TrivialKet` is normalized, and spans the trivial space"""
+    k = KetSymbol('k', hs=0)
+    bra = Bra(TrivialKet)
+    assert bra * TrivialKet is One
+    assert (2 * bra) * (3 * TrivialKet) == 6
+    assert TrivialKet * bra is IdentityOperator
+    assert (TrivialKet * bra) * TrivialKet is TrivialKet
+    assert (TrivialKet * bra) * k == k
+    with pytest.raises(UnequalSpaces):
+        bra * k
+
+
+def test_products_in_different_spaces():
+    """Test that a product of operators and a `TensorKet`, or a product of two
+    instances of `TensorKet`, raises an exception if the Hilbert spaces don't
+    match, including Hilbert spaces that overlap only partly"""
+    A, B, C = (OperatorSymbol(s, hs=i) for (i, s) in enumerate('ABC'))
+    D = OperatorSymbol('D', hs=LocalSpace(1) * LocalSpace(2))
+    k, l, m = (KetSymbol(s, hs=i) for (i, s) in enumerate('klm'))
+
+    for op in (A * C, B * C, A * B * C, A * D, B * D):
+        with pytest.raises(SpaceTooLargeError):
+            op * (k * l)
+    assert (A * C) * (k * l * m) == (A * k) * (C * (l * m))
+    assert (A * D) * (k * l * m) == (A * k) * (D * (l * m))
+
+    for ket in (k * m, l * m, k * l * m):
+        for ket1, ket2 in [(k * l, ket), (ket, k * l)]:
+            with pytest.raises(UnequalSpaces):
+                ket1.dag() * ket2
+            with pytest.raises(UnequalSpaces):
+                ket1 * ket2.dag()
