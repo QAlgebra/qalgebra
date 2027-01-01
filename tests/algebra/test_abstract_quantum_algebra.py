@@ -18,18 +18,25 @@ from qalgebra import (
     IndexOverList,
     IndexOverRange,
     KetIndexedSum,
+    KetPlus,
     LocalSpace,
     One,
     OperatorDerivative,
     OperatorIndexedSum,
+    OperatorPlus,
     OperatorSymbol,
+    OperatorTimes,
     QuantumDerivative,
     Scalar,
     ScalarExpression,
+    ScalarPlus,
     ScalarTimes,
     ScalarValue,
     StrLabel,
     Sum,
+    SuperOperatorPlus,
+    SuperOperatorTimes,
+    TensorKet,
     TrivialKet,
     TrivialSpace,
     Zero,
@@ -79,6 +86,18 @@ def test_neutral_elements():
     assert hash(FullSpace) != hash(1)
     assert TrivialSpace != 0
     assert hash(TrivialSpace) != hash(0)
+
+
+def test_create_without_operands():
+    """Test that a sum or product without operands is the neutral element"""
+    assert ScalarPlus.create() is Zero
+    assert ScalarTimes.create() is One
+    assert OperatorPlus.create() is ZeroOperator
+    assert OperatorTimes.create() is IdentityOperator
+    assert SuperOperatorPlus.create() is ZeroSuperOperator
+    assert SuperOperatorTimes.create() is IdentitySuperOperator
+    assert KetPlus.create() is ZeroKet
+    assert TensorKet.create() is TrivialKet
 
 
 def test_sum_instantiator():

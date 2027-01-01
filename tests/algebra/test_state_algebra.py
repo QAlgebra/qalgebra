@@ -5,7 +5,11 @@ from sympy import Function, I, IndexedBase, exp, factorial, pi, sqrt, symbols
 
 from qalgebra.core.abstract_algebra import _apply_rules
 from qalgebra.core.exceptions import UnequalSpaces
-from qalgebra.core.hilbert_space_algebra import LocalSpace
+from qalgebra.core.hilbert_space_algebra import (
+    FullSpace,
+    LocalSpace,
+    TrivialSpace,
+)
 from qalgebra.core.operator_algebra import (
     IdentityOperator,
     LocalSigma,
@@ -99,6 +103,18 @@ class TestStateAddition(unittest.TestCase):
 
 
 class TestTensorKet(unittest.TestCase):
+    def testFactorForSpace(self):
+        """Test factoring a product, where one of the factors may be empty"""
+        hs0, hs1, hs2 = (LocalSpace(i) for i in range(3))
+        a = KetSymbol("a", hs=hs0)
+        b = KetSymbol("b", hs=hs1)
+        ket = a * b
+        assert ket.factor_for_space(hs0) == (a, b)
+        assert ket.factor_for_space(hs0 * hs1) == (ket, TrivialKet)
+        assert ket.factor_for_space(FullSpace) == (ket, TrivialKet)
+        assert ket.factor_for_space(hs2) == (TrivialKet, ket)
+        assert ket.factor_for_space(TrivialSpace) == (TrivialKet, ket)
+
     def testIdentity(self):
         h1 = LocalSpace("h1")
         a = KetSymbol("a", hs=h1)
