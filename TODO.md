@@ -17,10 +17,8 @@ All of these bugs were reproduced by running the code, unless marked otherwise. 
 
 In `convert_to_qutip`:
 
-- A `BraKet` raises an exception. The function could return a number, or the number times the identity in `full_space`.
-- A superoperator in a `full_space` with additional factors raises a `TypeError`.
-- The `mapping` ignores the `full_space`, so a sum of a mapped operator and an operator in another Hilbert space raises a `ValueError`.
-- A `CoherentStateKet` is not supported.
+- A `BraKet`, or any other scalar, cannot be converted, and a `BraKet` as the coefficient of an operator raises a `TypeError`. The function could return the number times the identity in `full_space`.
+- The `mapping` is ignored for a sum of operators in different Hilbert spaces if the sum is a factor in a product, because the product is expanded first.
 
 ## Limitations
 

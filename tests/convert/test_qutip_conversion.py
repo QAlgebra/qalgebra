@@ -3,7 +3,7 @@ import pytest
 import qutip
 from numpy import sqrt
 from scipy.linalg import expm
-from sympy import symbols
+from sympy import I, symbols
 
 from qalgebra.convert.to_qutip import (
     _time_dependent_to_qutip,
@@ -20,6 +20,7 @@ from qalgebra.core.operator_algebra import (
 )
 from qalgebra.core.state_algebra import (
     BasisKet,
+    CoherentStateKet,
     KetBra,
     KetSymbol,
     OperatorTimesKet,
@@ -28,6 +29,7 @@ from qalgebra.core.super_operator_algebra import (
     IdentitySuperOperator,
     SPost,
     SPre,
+    SuperOperatorSymbol,
     SuperOperatorTimesOperator,
 )
 from qalgebra.library.fock_operators import (
@@ -209,6 +211,42 @@ def test_operator_times_ket():
     assert convert_to_qutip(OperatorTimesKet(a, ket)) == expected
 
 
+@pytest.mark.parametrize("amplitude", [0.5, 0.5 + 0.2j, I / 2])
+def test_coherent_state(amplitude):
+    """Test the conversion of a coherent state.
+
+    The result must be the displaced vacuum state, in agreement with the
+    conversion of `Displace`, also in a small Hilbert space.
+    """
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    ket = CoherentStateKet(amplitude, hs=hs1)
+    displace = Displace(amplitude, hs=hs1)
+    expected = convert_to_qutip(displace) * qutip.basis(3, 0)
+    res = convert_to_qutip(ket)
+    assert res == expected
+    assert abs(res.norm() - 1) < 1e-12
+    assert res == convert_to_qutip(
+        OperatorTimesKet(displace, BasisKet(0, hs=hs1))
+    )
+    assert convert_to_qutip(ket.dag()) == expected.dag()
+    assert convert_to_qutip(KetBra.create(ket, ket)) == (
+        expected * expected.dag()
+    )
+    assert convert_to_qutip(ket * BasisKet(1, hs=hs2)) == (
+        qutip.tensor(expected, qutip.basis(2, 1))
+    )
+    assert convert_to_qutip(ket, full_space=hs1 * hs2) == (
+        qutip.tensor(expected, qutip.qeye(2))
+    )
+
+    # Without truncation, this matches the expansion in Fock states
+    hs = LocalSpace('1', dimension=30)
+    ket = CoherentStateKet(amplitude, hs=hs)
+    expected = convert_to_qutip(ket.to_fock_representation().doit())
+    assert np.allclose(convert_to_qutip(ket).full(), expected.full())
+
+
 def test_bra():
     """Test the conversion of bras"""
     hs1 = LocalSpace('1', dimension=3)
@@ -338,6 +376,185 @@ def test_symbol():
     )
 
 
+def test_mapping_full_space():
+    """Test that mapped objects are extended to the full space"""
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    hs3 = LocalSpace('3', dimension=4)
+    full_space = hs1 * hs2 * hs3
+    one1, one2, one3 = (qutip.qeye(n) for n in (3, 2, 4))
+
+    A = OperatorSymbol('A', hs=hs1)
+    C = OperatorSymbol('C', hs=hs3)
+    AC = OperatorSymbol('AC', hs=hs1 * hs3)
+    psi = KetSymbol('Psi', hs=hs1)
+    phi = KetSymbol('Phi', hs=hs1 * hs3)
+    S = SuperOperatorSymbol('S', hs=hs1)
+    T = SuperOperatorSymbol('T', hs=hs1 * hs3)
+    a, c = qutip.rand_dm(3, seed=1), qutip.rand_unitary(4, seed=2)
+    a1, a2, c1, c2 = a, a**2, c, c.dag()
+    psi_q, chi_q = qutip.rand_ket(3, seed=3), qutip.rand_ket(4, seed=4)
+    mapping = {
+        A: a,
+        C: lambda expr: c,
+        AC: qutip.tensor(a1, c1) + 2j * qutip.tensor(a2, c2),
+        psi: psi_q,
+        phi: (
+            qutip.tensor(psi_q, chi_q)
+            + 2j * qutip.tensor(qutip.basis(3, 0), qutip.basis(4, 1))
+        ),
+        S: qutip.to_super(a),
+        T: qutip.sprepost(qutip.tensor(a1, c1), qutip.tensor(a2, c2)),
+    }
+
+    b = qutip.destroy(2)
+    op1, op3 = qutip.tensor(a, one2, one3), qutip.tensor(one1, one2, c)
+    phi_ext = qutip.tensor(psi_q, one2, chi_q)
+    phi_ext += 2j * qutip.tensor(qutip.basis(3, 0), one2, qutip.basis(4, 1))
+    for expr, expected in [
+        (A, op1),
+        (A.dag() + C, op1.dag() + op3),
+        (A + Destroy(hs=hs2), op1 + qutip.tensor(one1, b, one3)),
+        (A * C, op1 * op3),
+        (
+            AC,
+            qutip.tensor(a1, one2, c1) + 2j * qutip.tensor(a2, one2, c2),
+        ),
+        (psi, qutip.tensor(psi_q, one2, one3)),
+        (psi.dag(), qutip.tensor(psi_q, one2, one3).dag()),
+        (phi, phi_ext),
+        (OperatorTimesKet(C, phi), op3 * phi_ext),
+        (KetBra(phi, phi), phi_ext * phi_ext.dag()),
+        (SPre(A), qutip.spre(op1)),
+        (S, qutip.sprepost(op1, op1.dag())),
+        (
+            T,
+            qutip.sprepost(
+                qutip.tensor(a1, one2, c1), qutip.tensor(a2, one2, c2)
+            ),
+        ),
+    ]:
+        res = convert_to_qutip(expr, full_space=full_space, mapping=mapping)
+        assert res.dims == expected.dims
+        assert np.allclose(res.full(), expected.full())
+
+    # the full space is implied by the sum
+    res = convert_to_qutip(A + Destroy(hs=hs2), mapping={A: a})
+    assert res == qutip.tensor(a, one2) + qutip.tensor(one1, b)
+
+    # an object that is already in the full space
+    mapping = {A: qutip.tensor(a, one2)}
+    assert convert_to_qutip(A + Destroy(hs=hs2), mapping=mapping) == res
+
+    with pytest.raises(ValueError) as exc_info:
+        convert_to_qutip(A, full_space=full_space, mapping=mapping)
+    assert "Cannot extend object" in str(exc_info.value)
+
+
+def test_mapping_nonlocal_products():
+    """Test products with mapped symbols on a product space.
+
+    The spaces of the factors may overlap, and the local factors of a space do
+    not have to be adjacent in the full space.
+    """
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    hs3 = LocalSpace('3', dimension=4)
+    hs4 = LocalSpace('4', dimension=2)
+    one1, one2, one3, one4 = (qutip.qeye(n) for n in (3, 2, 4, 2))
+    A = OperatorSymbol('A', hs=hs1 * hs3)
+    B = OperatorSymbol('B', hs=hs2 * hs3)
+    b2, b3 = Destroy(hs=hs2), Destroy(hs=hs3)
+    # operators of the form ∑ᵢ xᵢ ⊗ yᵢ that do not factorize
+    x = [qutip.rand_unitary(3, seed=n) for n in (1, 2)]
+    y = [qutip.rand_unitary(4, seed=n) for n in (3, 4)]
+    u = [qutip.rand_unitary(2, seed=n) for n in (5, 6)]
+    v = [qutip.rand_unitary(4, seed=n) for n in (7, 8)]
+    mapping = {
+        A: sum(qutip.tensor(x[i], y[i]) for i in range(2)),
+        B: sum(qutip.tensor(u[i], v[i]) for i in range(2)),
+    }
+    a = sum(qutip.tensor(x[i], one2, y[i]) for i in range(2))
+    b = sum(qutip.tensor(one1, u[i], v[i]) for i in range(2))
+    b2q = qutip.tensor(one1, qutip.destroy(2), one3)
+    b3q = qutip.tensor(one1, one2, qutip.destroy(4))
+    full_space = hs1 * hs2 * hs3
+    for expr, expected in [
+        (A * b2, a * b2q),
+        (A * b3, a * b3q),
+        (b3 * A, b3q * a),
+        (A * B, a * b),
+        (B * A, b * a),
+        (b3 * B * A.dag() * b2, b3q * b * a.dag() * b2q),
+        (A * (b2 + 2j * b3), a * (b2q + 2j * b3q)),
+        (2j * A * b2 + b3, 2j * a * b2q + b3q),
+    ]:
+        for space, ext in [(full_space, None), (full_space * hs4, one4)]:
+            res = convert_to_qutip(expr, full_space=space, mapping=mapping)
+            if ext is not None:
+                expected = qutip.tensor(expected, ext)
+            assert res.dims == expected.dims
+            assert np.allclose(res.full(), expected.full())
+    # the full space is implied by the product
+    res = convert_to_qutip(A * b2, mapping=mapping)
+    assert res.dims == b2q.dims
+    assert np.allclose(res.full(), (a * b2q).full())
+
+    with pytest.raises(ValueError) as exc_info:
+        convert_to_qutip(A * b2)
+    assert "Cannot convert" in str(exc_info.value)
+
+
+def test_mapping_nonlocal_tensor_ket():
+    """Test tensor products with mapped kets on a product space"""
+    spaces = [LocalSpace(str(n), dimension=n) for n in (2, 3, 4, 5)]
+    hs2, hs3, hs4, hs5 = spaces
+    phi = KetSymbol('Phi', hs=hs2 * hs4)
+    chi = KetSymbol('Chi', hs=hs3 * hs5)
+    ket = BasisKet(1, hs=hs3)
+    x = [qutip.rand_ket(2, seed=n) for n in (1, 2)]
+    y = [qutip.rand_ket(4, seed=n) for n in (3, 4)]
+    u = [qutip.rand_ket(3, seed=n) for n in (5, 6)]
+    v = [qutip.rand_ket(5, seed=n) for n in (7, 8)]
+    mapping = {
+        phi: sum(qutip.tensor(x[i], y[i]) for i in range(2)),
+        chi: sum(qutip.tensor(u[i], v[i]) for i in range(2)),
+    }
+
+    expected = sum(
+        qutip.tensor(x[i], qutip.basis(3, 1), y[i]) for i in range(2)
+    )
+    res = convert_to_qutip(phi * ket, mapping=mapping)
+    assert res.isket
+    assert res.dims == expected.dims
+    assert np.allclose(res.full(), expected.full())
+    res = convert_to_qutip((phi * ket).dag(), mapping=mapping)
+    assert np.allclose(res.full(), expected.dag().full())
+
+    expected = sum(
+        qutip.tensor(x[i], qutip.basis(3, 1), y[i], qutip.qeye(5))
+        for i in range(2)
+    )
+    res = convert_to_qutip(
+        phi * ket, full_space=hs2 * hs3 * hs4 * hs5, mapping=mapping
+    )
+    assert res.dims == expected.dims
+    assert np.allclose(res.full(), expected.full())
+
+    expected = sum(
+        qutip.tensor(x[i], u[j], y[i], v[j])
+        for i in range(2)
+        for j in range(2)
+    )
+    res = convert_to_qutip(phi * chi, mapping=mapping)
+    assert res.dims == expected.dims
+    assert np.allclose(res.full(), expected.full())
+
+    with pytest.raises(ValueError) as exc_info:
+        convert_to_qutip(phi * ket)
+    assert "Cannot convert" in str(exc_info.value)
+
+
 def test_time_dependent_to_qutip():
     """Test conversion of a time-dependent Hamiltonian"""
     Hil = LocalSpace(hs_name(), dimension=5)
@@ -422,3 +639,40 @@ def test_superoperator_times_operator():
     sop = SPre(A) + 2 * SPost(A)
     expr = SuperOperatorTimesOperator(sop, B)
     assert convert_to_qutip(expr) == a * b + 2 * b * a
+
+
+def test_superoperators_full_space():
+    """Test the conversion of superoperators in a larger Hilbert space.
+
+    The result must act on all of the full space, with the factors in the order
+    of its local factors, just like the identity superoperator.
+    """
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    hs3 = LocalSpace('3', dimension=4)
+    full_space = hs1 * hs2 * hs3
+    A, C = Destroy(hs=hs1), Create(hs=hs3)
+    a = qutip.tensor(qutip.destroy(3), qutip.qeye(2), qutip.qeye(4))
+    c = qutip.tensor(qutip.qeye(3), qutip.qeye(2), qutip.create(4))
+    for expr, expected in [
+        (SPre(A), qutip.spre(a)),
+        (SPost(C), qutip.spost(c)),
+        (SPre(A) + 2j * SPost(A), qutip.spre(a) + 2j * qutip.spost(a)),
+        (SPre(A) + SPost(C), qutip.spre(a) + qutip.spost(c)),
+        (SPre(A) * SPost(A), qutip.spre(a) * qutip.spost(a)),
+        (SPre(A) * SPost(C), qutip.spre(a) * qutip.spost(c)),
+        (SPre(A * C), qutip.spre(a * c)),
+    ]:
+        assert convert_to_qutip(expr, full_space=full_space) == expected
+
+    # the full space is implied if the factors act on different spaces
+    a = qutip.tensor(qutip.destroy(3), qutip.qeye(4))
+    c = qutip.tensor(qutip.qeye(3), qutip.create(4))
+    res = convert_to_qutip(SPre(A) + SPost(C))
+    assert res == qutip.spre(a) + qutip.spost(c)
+    B = LocalSigma(1, 2, hs=hs3)
+    b = qutip.tensor(
+        qutip.qeye(3), qutip.basis(4, 1) * qutip.basis(4, 2).dag()
+    )
+    expr = SuperOperatorTimesOperator(SPre(A) + SPost(C), B)
+    assert convert_to_qutip(expr) == a * b + b * c

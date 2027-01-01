@@ -83,6 +83,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: the printed form of an indexed sum shows a `step` of -1
 * Fixed: `IndexOverFockSpace` no longer treats non-integer numbers as part of the range, in `piecewise_one` and for the `in` operator
 * Fixed: `len` of an `IndexOverFockSpace` for a Hilbert space without a dimension raises a `TypeError` with a clear message
+* Added: `convert_to_qutip` supports `CoherentStateKet`
+* Fixed: `convert_to_qutip` for superoperators in a larger `full_space`, and for sums and products of superoperators that act on different Hilbert spaces
+* Fixed: `convert_to_qutip` extends the objects from `mapping` to the `full_space`. Before, the sum of a mapped operator and an operator in another Hilbert space raised a `ValueError`
+* Fixed: `convert_to_qutip` for the product of an operator or state on a product space that is in the `mapping` with another operator or state
 
 ## [v0.2.0] - 2020-12-30
 
