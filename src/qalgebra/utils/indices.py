@@ -552,6 +552,12 @@ class IndexRangeBase(metaclass=ABCMeta):
     def substitute(self, var_map):
         raise NotImplementedError()
 
+    def _substitute_index_symbol(self, var_map):
+        # The index symbol is bound: it can be renamed, but it can't have a
+        # value
+        new = var_map.get(self.index_symbol)
+        return new if isinstance(new, IdxSym) else self.index_symbol
+
     @abstractmethod
     def piecewise_one(self, expr):
         """Value of 1 for all index values in the range, 0 otherwise.
@@ -591,7 +597,7 @@ class IndexOverList(IndexRangeBase):
 
         Returns a new {class}`.IndexOverList`.
         """
-        new_index_symbol = var_map.get(self.index_symbol, self.index_symbol)
+        new_index_symbol = self._substitute_index_symbol(var_map)
         new_values = tuple(
             [var_map.get(element, element) for element in self.values]
         )
@@ -659,7 +665,7 @@ class IndexOverRange(IndexRangeBase):
 
         Returns a new {class}`.IndexOverRange` with the same limits.
         """
-        new_index_symbol = var_map.get(self.index_symbol, self.index_symbol)
+        new_index_symbol = self._substitute_index_symbol(var_map)
         return self.__class__(
             index_symbol=new_index_symbol,
             start_from=self.start_from,
@@ -723,7 +729,7 @@ class IndexOverFockSpace(IndexRangeBase):
 
         Returns a new {class}`.IndexOverFockSpace`.
         """
-        new_index_symbol = var_map.get(self.index_symbol, self.index_symbol)
+        new_index_symbol = self._substitute_index_symbol(var_map)
         new_hs = var_map.get(self.hs, self.hs)
         return self.__class__(index_symbol=new_index_symbol, hs=new_hs)
 
