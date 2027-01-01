@@ -21,7 +21,6 @@ These bugs predate the move to the current tooling. All of them were reproduced 
 
 ## Not verified
 
-- `hilbert_space_algebra.py`: an unknown string label gives a `TypeError` instead of the documented `KeyError`.
 - `matrix_algebra.py`: `_get_blocks` slices the wrong range for column vectors.
 - `algebraic_properties.py`: wrong arguments in calls of helper functions for the sum over Kronecker deltas.
 - `spin_algebra.py`: uses `ls.basis`, which does not exist. Some functions return None for invalid types.
