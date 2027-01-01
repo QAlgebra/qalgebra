@@ -113,6 +113,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Changed: `commutator`, `anti_commutator`, `lindblad`, and `liouvillian` return simplified superoperators, e.g. `2 * SPre(A) - 2 * SPost(A)` for `commutator(2 * A)`, and zero for `commutator(IdentityOperator)`
 * Fixed: `diff` and `series_expand` for `SPre` and `SPost`, and for expressions that contain them, such as `commutator(A)`, no longer raise a `TypeError`
 * Fixed: `series_expand` for a superoperator applied to an operator ignored that the superoperator can depend on the parameter
+* Fixed: `doit` with the `indices` argument no longer raises an `AttributeError` if the sum simplifies, e.g. to a number or by pulling out a factor
+* Fixed: `doit` with `max_terms` no longer runs forever for a sum over an infinite range and an empty range
+* Fixed: `series_expand` raises a `ValueError` for a power with a symbolic exponent, e.g. `x**n` about `x=0`, or a logarithmic singularity, instead of running forever or returning a wrong result
+* Fixed: the difference of two equal indexed sums of scalars is zero
 
 ## [v0.2.0] - 2020-12-30
 

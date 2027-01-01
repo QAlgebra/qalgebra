@@ -230,7 +230,6 @@ def test_add_scalar_indexed_sum():
         assert zero - sum_i == -sum_i == Sum(i, 0, 2)(-i)
 
     assert (sum_i + sum_i).doit() == 6
-    assert (sum_i - sum_i).doit() == 0
     assert (sum_i - sum_j).doit() == -2
     assert srepr(sum_i + 1) == (
         "ScalarPlus(One, ScalarIndexedSum(ScalarValue(IdxSym('i', "
@@ -255,3 +254,19 @@ def test_partial_expansion_scalar():
     expr = Sum(i, 0, 2)(Sum(j, 0, 2)(i * j))
     assert expr.doit(indices=[i]) == Sum(j, 0, 2)(3 * j)
     assert expr.doit(indices=[i, j]) == 9
+
+
+@pytest.mark.parametrize('infinite', [True, False])
+def test_cancel_scalar_indexed_sums(infinite):
+    """Test that the difference of equal indexed sums is zero"""
+    i = IdxSym('i')
+    Phi_i = KetSymbol(StrLabel(IndexedBase('Phi')[i]), hs=0)
+    Psi = KetSymbol('Psi', hs=0)
+    braket_i = Psi.dag() * Phi_i
+    braket = Psi.dag() * KetSymbol('Chi', hs=0)
+    for term in (i, i + 1, -i, braket_i, -2 * braket_i):
+        sum_i = Sum(i)(term) if infinite else Sum(i, 0, 2)(term)
+        assert sum_i - sum_i == Zero
+        assert -sum_i + sum_i == Zero
+        assert (sum_i + braket + 1) - sum_i == braket + 1
+        assert (sum_i + sum_i) + (-sum_i - sum_i) == Zero
