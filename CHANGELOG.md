@@ -117,6 +117,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `doit` with `max_terms` no longer runs forever for a sum over an infinite range and an empty range
 * Fixed: `series_expand` raises a `ValueError` for a power with a symbolic exponent, e.g. `x**n` about `x=0`, or a logarithmic singularity, instead of running forever or returning a wrong result
 * Fixed: the difference of two equal indexed sums of scalars is zero
+* Fixed: substituting a symbol that is also the index of an indexed sum no longer raises a `TypeError`, and no longer changes the sum. This also fixes `doit` for nested sums over the same symbol
+* Fixed: an indexed sum no longer captures its index symbol in the result of a substitution, e.g. in `Sum(i, 0, 2)(A(i, j)).substitute({j: i})`
+* Fixed: multiplying a sum of scalars with a superoperator, or with an operator or state that has a prefactor, no longer raises an exception
+* Fixed: the `free_symbols` of an indexed sum include the symbols in the values of an `IndexOverList`, and nested sums where these values depend on the outer index are evaluated correctly
+* Fixed: `CoherentStateKet.to_fock_representation` no longer captures an index symbol in the amplitude of the state
+* Fixed: multiplying an indexed sum with 0 or 1 from the right is simplified
 
 ## [v0.2.0] - 2020-12-30
 

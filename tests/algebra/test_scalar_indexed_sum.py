@@ -14,6 +14,7 @@ from qalgebra import (
     KetSymbol,
     KroneckerDelta,
     LocalSpace,
+    One,
     OperatorSymbol,
     Scalar,
     ScalarIndexedSum,
@@ -28,6 +29,7 @@ from qalgebra import (
     Sum,
     Zero,
     ZeroKet,
+    ZeroOperator,
     ZeroSuperOperator,
     srepr,
     symbols,
@@ -293,3 +295,23 @@ def test_scalar_sum_times_expr_with_coeff():
     assert s * (x * A) == x * Sum(i.prime, 0, 2)((i.prime + 1) * A)
     assert s * SPre(A) == SPre(A) * s
     assert s * ZeroSuperOperator == ZeroSuperOperator
+
+
+def test_indexed_sum_times_zero_one():
+    """Test that the product of an indexed sum with the neutral elements is
+    simplified, in any order"""
+    i = IdxSym('i')
+    ket = KetSymbol('Psi', i, hs=0)
+    for term, zero in (
+        (i, Zero),
+        (ket.dag() * KetSymbol('Psi', hs=0), Zero),
+        (OperatorSymbol('A', i, hs=0), ZeroOperator),
+        (ket, ZeroKet),
+    ):
+        expr = Sum(i, 0, 2)(term)
+        for factor in (Zero, 0):
+            assert expr * factor == zero
+            assert factor * expr == zero
+        for factor in (One, 1):
+            assert expr * factor == expr
+            assert factor * expr == expr
