@@ -53,7 +53,7 @@ _GREEK_DICTIONARY = {
     'ypsilon': r'υ',
     'phi': r'φ',
     'chi': 'χ',
-    'psi': r'Ψ',
+    'psi': r'ψ',
     'omega': r'ω',
     'khi': r'χ',
     'Khi': r'Χ',

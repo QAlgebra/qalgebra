@@ -1,9 +1,11 @@
+import unicodedata
 from functools import partial
 
 import pytest
 import sympy
 from symbolic_equation import Eq
 from sympy import I, IndexedBase, Rational, exp, sqrt, symbols
+from sympy.printing.latex import greek_letters_set
 
 from qalgebra import (
     Adjoint,
@@ -216,6 +218,16 @@ def test_unicode_operator_elements():
         == '|0,0,0⟩^(1⊗2⊗3)'
     )
     assert unicode(BasisKet(0, hs=hs1) * BasisKet(0, hs=hs2)) == '|00⟩^(q₁⊗q₂)'
+
+
+@pytest.mark.parametrize("letter", sorted(greek_letters_set))
+def test_unicode_greek_letters(letter):
+    """Test the symbols for all lowercase and capitalized Greek letters"""
+    name = letter.replace('lambda', 'lamda').upper()  # spelling in Unicode
+    small = unicodedata.lookup(f'GREEK SMALL LETTER {name}')
+    capital = unicodedata.lookup(f'GREEK CAPITAL LETTER {name}')
+    assert unicode(KetSymbol(letter, hs=0)) == f'|{small}⟩⁽⁰⁾'
+    assert unicode(KetSymbol(letter.capitalize(), hs=0)) == f'|{capital}⟩⁽⁰⁾'
 
 
 def test_unicode_capitalization():
