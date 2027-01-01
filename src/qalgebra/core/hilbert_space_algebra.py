@@ -877,7 +877,9 @@ class ProductSpace(HilbertSpace, Operation):
 
         - {exc}`.BasisNotSetError`: if the Hilbert space has no defined basis.
         - {exc}`IndexError`: if there is no basis state with the given index.
-        - {exc}`KeyError`: if there is no basis state with the given label.
+        - {exc}`KeyError`: if there is no basis state with the given label, or
+          if there is more than one, which is possible only if the labels of
+          the local factors contain commas.
         - {exc}`TypeError`: if `index_or_label` is neither an integer nor a
           string.
         """
@@ -907,23 +909,35 @@ class ProductSpace(HilbertSpace, Operation):
             except ValueError as exc_info:
                 raise IndexError(str(exc_info))
         else:  # label
-            local_labels = index_or_label.split(",")
-            if len(local_labels) != len(self.local_factors):
+            # The local labels may contain commas, so we can't split the label.
+            # Instead, match the local labels from left to right, keeping track
+            # of the remaining part of the label
+            matches = [((), index_or_label + ",")]
+            for basis in ls_bases:
+                matches = [
+                    (labels + (label,), rest[len(label) + 1 :])
+                    for (labels, rest) in matches
+                    for label in basis
+                    if rest.startswith(label + ",")
+                ]
+            label_tuples = [labels for (labels, rest) in matches if rest == ""]
+            if len(label_tuples) == 0:
                 raise KeyError(
                     "label %s for Hilbert space %s must be comma-separated "
                     "concatenation of local labels" % (index_or_label, self)
                 )
-            try:
-                return TensorKet(
-                    *[
-                        BasisKet(label, hs=ls)
-                        for (ls, label) in zip(
-                            self.local_factors, local_labels
-                        )
-                    ]
+            if len(label_tuples) > 1:
+                raise KeyError(
+                    "label %s is ambiguous in Hilbert space %s"
+                    % (index_or_label, self)
                 )
-            except ValueError as exc_info:
-                raise KeyError(str(exc_info))
+            (label_tuple,) = label_tuples
+            return TensorKet(
+                *[
+                    BasisKet(label, hs=ls)
+                    for (ls, label) in zip(self.local_factors, label_tuple)
+                ]
+            )
 
     @property
     def dimension(self):

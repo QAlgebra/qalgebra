@@ -303,6 +303,26 @@ def test_product_space_invalid_basis_state():
                 hs.basis_state(index_or_label)
 
 
+def test_product_space_label_with_comma():
+    """Test finding the basis states of a product space by label if the labels
+    of the local factors contain commas"""
+    hs1 = LocalSpace('1', basis=('0,0', '0,1', 'x', 'x,y'))
+    hs2 = LocalSpace('2', dimension=2)
+    hs = hs1 * hs2
+    for label, state in zip(hs.basis_labels, hs.basis_states):
+        assert hs.basis_state(label) == state
+    for label in ('0,0', '0', '', ',', '0,0,2', 'x,0,0'):
+        with pytest.raises(KeyError, match="must be comma-separated"):
+            hs.basis_state(label)
+
+    hs3 = LocalSpace('3', basis=('z', 'y,z'))
+    hs = hs1 * hs3
+    assert hs.basis_labels.count('x,y,z') == 2
+    with pytest.raises(KeyError, match="ambiguous"):
+        hs.basis_state('x,y,z')
+    assert hs.basis_state('x,z') == hs.basis_state(4)
+
+
 def test_next_basis_index():
     """Test incrementing the index of a basis state, where neither the given
     nor the resulting index may be outside of the Hilbert space"""
