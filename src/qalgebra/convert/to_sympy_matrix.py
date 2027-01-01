@@ -22,7 +22,14 @@ from ..core.operator_algebra import (
     ZeroOperator,
 )
 from ..library.fock_operators import Create, Destroy, Displace, Phase, Squeeze
-from ..library.spin_algebra import Jminus, Jplus, Jz
+from ..library.spin_algebra import (
+    Jminus,
+    Jmjmcoeff,
+    Jpjmcoeff,
+    Jplus,
+    Jz,
+    Jzjmcoeff,
+)
 
 __all__ = ['convert_to_sympy_matrix']
 __private__ = ['SympyCreate', 'basis_state']
@@ -56,6 +63,11 @@ def convert_to_sympy_matrix(expr, full_space=None):
     Returns an $n \times n$ instance of `sympy.Matrix`, where $n$ is the
     dimension of `full_space`. The entries of the matrix may contain symbols.
     As an exception, the {obj}`.ZeroOperator` is converted to the number 0.
+
+    The rows and columns follow the order of the basis states in the Hilbert
+    space. For a {class}`.SpinSpace` with spin $s$, this is the order from the
+    lowest to the highest level: the diagonal of {class}`.Jz` runs from $-s$ to
+    $+s$.
 
     Arguments:
 
@@ -96,10 +108,25 @@ def convert_to_sympy_matrix(expr, full_space=None):
                 ]
             )
             return tensor(*factors)
-        if isinstance(expr, (Create, Jz, Jplus)):
+        if isinstance(expr, Create):
             return SympyCreate(n)
-        elif isinstance(expr, (Destroy, Jminus)):
+        elif isinstance(expr, Destroy):
             return SympyCreate(n).H
+        elif isinstance(expr, Jz):
+            result = sympy.zeros(n)
+            for i in range(n):
+                result[i, i] = Jzjmcoeff(expr.space, i, shift=True)
+            return result
+        elif isinstance(expr, Jplus):
+            result = sympy.zeros(n)
+            for i in range(n - 1):
+                result[i + 1, i] = Jpjmcoeff(expr.space, i, shift=True)
+            return result
+        elif isinstance(expr, Jminus):
+            result = sympy.zeros(n)
+            for i in range(1, n):
+                result[i - 1, i] = Jmjmcoeff(expr.space, i, shift=True)
+            return result
         elif isinstance(expr, Phase):
             phi = expr.phase
             result = sympy.zeros(n)
