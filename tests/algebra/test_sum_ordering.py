@@ -72,3 +72,13 @@ def test_scalar_sum_with_symbolic_coefficients():
     term1 = (-x + I) * braket('A') * braket('B')
     term2 = -x * braket('A', x)
     assert term1 + term2 == term2 + term1
+
+
+@pytest.mark.parametrize('cls, symbol', SUMS)
+def test_sum_with_coefficients_adding_up_to_one(cls, symbol):
+    """Test that there is no nested sum if its coefficients add up to 1"""
+    x = symbols('x')
+    A, B, C = symbol('A'), symbol('B'), symbol('C')
+    expr = cls.create(x * (A + B), 2 * B, C, (1 - x) * (A + B))
+    assert expr == A + 3 * B + C
+    assert cls.create(*expr.operands) == expr

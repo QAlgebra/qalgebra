@@ -243,6 +243,9 @@ def collect_summands(cls, ops, kwargs):
         return cls._zero
     elif len(fops) == 1:
         return fops[0]
+    elif any(isinstance(op, cls._plus_cls) for op in fops):
+        # The coefficients of a sum may add up to 1
+        return cls._plus_cls.create(*fops, **kwargs)
     else:
         return tuple(fops), kwargs
 
@@ -328,6 +331,9 @@ def collect_scalar_summands(cls, ops, kwargs):
         return cls._zero
     elif len(fops) == 1:
         return fops[0]
+    elif any(isinstance(op, cls._plus_cls) for op in fops):
+        # The coefficients of a sum may add up to 1
+        return cls._plus_cls.create(*fops, **kwargs)
     else:
         return tuple(fops), kwargs
 
