@@ -1031,9 +1031,7 @@ def _algebraic_rules_state():
             'R009',
             (
                 pattern_head(pattern(Jplus, hs=ls), basisket),
-                lambda basisket, ls: Jpjmcoeff(
-                    basisket.space, basisket.index, shift=True
-                )
+                lambda basisket, ls: Jpjmcoeff(basisket.space, basisket.label)
                 * basisket.next(),
             ),
         ),
@@ -1041,9 +1039,7 @@ def _algebraic_rules_state():
             'R010',
             (
                 pattern_head(pattern(Jminus, hs=ls), basisket),
-                lambda basisket, ls: Jmjmcoeff(
-                    basisket.space, basisket.index, shift=True
-                )
+                lambda basisket, ls: Jmjmcoeff(basisket.space, basisket.label)
                 * basisket.prev(),
             ),
         ),
@@ -1051,9 +1047,7 @@ def _algebraic_rules_state():
             'R011',
             (
                 pattern_head(pattern(Jz, hs=ls), basisket),
-                lambda basisket, ls: Jzjmcoeff(
-                    basisket.space, basisket.index, shift=True
-                )
+                lambda basisket, ls: Jzjmcoeff(basisket.space, basisket.label)
                 * basisket,
             ),
         ),

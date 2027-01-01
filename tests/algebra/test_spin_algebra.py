@@ -6,9 +6,15 @@ from sympy import Integer, Rational, sqrt, symbols
 from qalgebra import (
     BasisKet,
     FockIndex,
+    FockLabel,
     IdxSym,
+    Jminus,
+    Jplus,
+    Jz,
+    LocalSigma,
     LocalSpace,
     SpinBasisKet,
+    SpinIndex,
     SpinSpace,
     srepr,
 )
@@ -170,3 +176,38 @@ def test_next_basis_label_invalid_type():
     for label in (None, 1.5, i, FockIndex(i)):
         with pytest.raises(TypeError, match="Invalid type"):
             hs.next_basis_label_or_index(label)
+
+
+@pytest.mark.parametrize(
+    'spin, step', [(1, 1), ('3/2', Rational(1, 2)), (2, 1)]
+)
+def test_spin_operators_symbolic_label(spin, step):
+    """Test applying spin operators to a state or transition operator with a
+    symbolic label, by comparing with the result for explicit labels"""
+    hs = SpinSpace('s', spin=spin)
+    i = symbols('i', cls=IdxSym)
+    m = step * i
+    lbl = SpinIndex(m, hs)
+    ket = BasisKet(lbl, hs=hs)
+    sig = LocalSigma(lbl, lbl, hs=hs)
+    assert ket.next(2) == BasisKet(SpinIndex(m + 2, hs), hs=hs)
+    assert ket.next().prev() == ket
+    assert Jz(hs=hs) * ket == m * ket
+    assert Jz(hs=hs) * sig == m * sig
+    assert sig * Jz(hs=hs) == m * sig
+    for index in range(1, hs.dimension - 1):  # exclude the boundaries
+        vals = {i: (index - hs.spin) / step}
+        for J in (Jz(hs=hs), Jplus(hs=hs), Jminus(hs=hs)):
+            for expr in (ket, sig):
+                expected = J * expr.substitute(vals)
+                assert (J * expr).substitute(vals) == expected
+            assert (sig * J).substitute(vals) == sig.substitute(vals) * J
+
+
+def test_next_fock_label():
+    """Test incrementing a symbolic label that refers to a Hilbert space"""
+    hs = LocalSpace('tls', basis=('g', 'e'))
+    i = symbols('i', cls=IdxSym)
+    ket = BasisKet(FockLabel(i, hs=hs), hs=hs)
+    assert ket.next() == BasisKet(FockLabel(i + 1, hs=hs), hs=hs)
+    assert ket.next().substitute({i: 0}) == BasisKet('e', hs=hs)

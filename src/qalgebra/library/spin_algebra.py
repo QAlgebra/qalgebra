@@ -5,6 +5,7 @@ for integer and half-integer spin.
 from abc import ABCMeta
 from collections import OrderedDict
 
+import attr
 import sympy
 from sympy import SympifyError, sqrt, sympify
 
@@ -220,7 +221,7 @@ class SpinSpace(LocalSpace):
                 )
             return self.basis_labels[new_index]
         elif isinstance(label_or_index, SpinIndex):
-            return label_or_index.__class__(expr=label_or_index.expr + n)
+            return attr.evolve(label_or_index, expr=label_or_index.expr + n)
         else:
             raise TypeError(
                 "Invalid type for label_or_index: %s"
@@ -532,6 +533,8 @@ def _spin_quantum_number(ls, m, shift) -> sympy.Expr:
     assert isinstance(ls, SpinSpace)
     if isinstance(m, str):
         return ls.basis_labels.index(m) - ls.spin
+    elif isinstance(m, SpinIndex):
+        return m.expr
     elif isinstance(m, int) and shift:
         assert 0 <= m < ls.dimension
         return m - ls.spin
@@ -561,9 +564,10 @@ def Jpjmcoeff(ls, m, shift=False) -> sympy.Expr:
 
     - `ls`: The {class}`.SpinSpace` in which the $\Op{J}_{+}$ operator acts.
     - `m`: If `str`, the label of the basis state of `ls` to which the operator
-      is applied. If `int` together with `shift=True`, the zero-based index of
-      the basis state. Otherwise, directly the quantum number $m$, as a number
-      or a SymPy expression.
+      is applied. If {class}`.SpinIndex`, the symbolic label of the basis
+      state. If `int` together with `shift=True`, the zero-based index of the
+      basis state. Otherwise, directly the quantum number $m$, as a number or a
+      SymPy expression.
     - `shift`: If True, for an integer value of `m`, treat `m` as the
       zero-based index of the basis state (i.e., shift `m` down by $s$ to
       obtain the quantum number $m$).
