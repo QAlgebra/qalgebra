@@ -301,6 +301,28 @@ def test_tex_operator_elements():
     assert latex(sig_e_e, sig_as_ketbra=False) == r'\hat{\Pi}_{e}^{(1)}'
 
 
+@pytest.mark.parametrize(
+    "label, op, sop",
+    [
+        ('A1', r'\hat{A}_{1}', r'\mathrm{A}_{1}'),
+        ('A_1', r'\hat{A}_{1}', r'\mathrm{A}_{1}'),
+        ('A12_x', r'\hat{A}_{12,x}', r'\mathrm{A}_{12,x}'),
+        ('alpha1', r'\hat{\alpha}_{1}', r'\mathrm{\alpha}_{1}'),
+        ('ab1', r'\text{ab}_{1}', r'\mathrm{ab}_{1}'),
+        ('CNOT1_2', r'\text{CNOT}_{1,2}', r'\mathrm{CNOT}_{1,2}'),
+    ],
+)
+def test_tex_symbol_with_digits(label, op, sop):
+    """Test that digits at the end of a name are printed as a subscript,
+    outside of the macro for the name"""
+    A = OperatorSymbol(label, hs=0)
+    S = SuperOperatorSymbol(label, hs=0)
+    assert latex(A) == op + '^{(0)}'
+    assert latex(A.dag()) == op + r'^{(0)\dagger}'
+    assert latex(A, show_hs_label='subscript') == op[:-1] + ',(0)}'
+    assert latex(S) == sop + '^{(0)}'
+
+
 def test_tex_operator_operations():
     """Test the tex representation of operator algebra operations"""
     hs1 = LocalSpace('q_1', dimension=2)
