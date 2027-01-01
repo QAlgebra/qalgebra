@@ -267,6 +267,28 @@ class TestLocalOperatorKetRelations(unittest.TestCase):
             0, hs=hs1
         ) == CoherentStateKet(5 + 6j, hs=hs1)
 
+    def testDisplaceWithBasis(self):
+        """Test displacing the basis states of a space with a basis"""
+        hs1 = LocalSpace(1, dimension=3)
+        hs2 = LocalSpace(1, basis=('g', 'e', '0'))
+        for hs in (hs1, hs2):
+            D = Displace(2, hs=hs)
+            psi0, psi1, psi2 = hs.basis_states
+            assert D * psi0 == CoherentStateKet(2, hs=hs)
+            assert D * psi1 == OperatorTimesKet(D, psi1)
+            assert D * psi2 == OperatorTimesKet(D, psi2)
+            assert D * CoherentStateKet(3, hs=hs) == CoherentStateKet(5, hs=hs)
+        n = symbols('n', cls=IdxSym)
+        for hs in (LocalSpace(1), hs1):
+            D = Displace(2, hs=hs)
+            psi_n = BasisKet(FockIndex(n), hs=hs)
+            assert D * psi_n == OperatorTimesKet(D, psi_n)
+            assert (D * psi_n).substitute({n: 0}) == CoherentStateKet(2, hs=hs)
+        hs = SpinSpace('s', spin=1)
+        D = Displace(2, hs=hs)
+        for psi in hs.basis_states:
+            assert D * psi == OperatorTimesKet(D, psi)
+
     def testLocalSigmaPi(self):
         assert LocalSigma(0, 1, hs=1) * BasisKet(1, hs=1) == BasisKet(0, hs=1)
         assert LocalSigma(0, 0, hs=1) * BasisKet(1, hs=1) == ZeroKet
