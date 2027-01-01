@@ -264,6 +264,9 @@ def test_hs_basis_states():
         TrivialSpace.basis_state(1)
     with pytest.raises(KeyError, match="No label 'g' in basis"):
         TrivialSpace.basis_state('g')
+    for invalid in (None, 0.0, 1.5, (0, 1)):
+        with pytest.raises(TypeError, match="must be an int or str"):
+            TrivialSpace.basis_state(invalid)
 
     basis = spin.basis_states
     ket = next(basis)

@@ -658,9 +658,16 @@ class TrivialSpace(HilbertSpace, Expression, metaclass=Singleton):
 
         - {exc}`IndexError`: if the index is different from 0.
         - {exc}`KeyError`: if the label is different from "0".
+        - {exc}`TypeError`: if `index_or_label` is neither an integer nor a
+          string.
         """
         from qalgebra.core.state_algebra import TrivialKet
 
+        if not isinstance(index_or_label, (int, str)):
+            raise TypeError(
+                "index_or_label must be an int or str, not %s"
+                % index_or_label.__class__.__name__
+            )
         if index_or_label in [0, "0"]:
             return TrivialKet
         else:
@@ -670,7 +677,7 @@ class TrivialSpace(HilbertSpace, Expression, metaclass=Singleton):
                 )
             else:
                 raise KeyError(
-                    "No label %r in basis for TrivialSpace" % (index_or_label,)
+                    "No label %r in basis for TrivialSpace" % index_or_label
                 )
 
     @property

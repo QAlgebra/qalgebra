@@ -98,6 +98,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `unicode` prints the names `lamda` and `Lamda` as Greek letters, like `latex`
 * Fixed: `latex` returned undefined commands such as `\alphaA` for a `TensorKet` of basis states with single-letter labels
 * Fixed: `unicode` draws the hat for operator symbols with a name that ends in digits, such as `A1`
+* Fixed: applying a product of operators to a `TensorKet`, and the inner or outer product of two instances of `TensorKet`, no longer run forever if the Hilbert spaces don't match, but raise a `SpaceTooLargeError` or `UnequalSpaces` exception
+* Fixed: `Displace` applied to the ground state or to a `CoherentStateKet` gives a `CoherentStateKet` also if the `LocalSpace` has a `basis` or `dimension`
+* Fixed: `Phase` applied to a `BasisKet` raised a `TypeError` if the Hilbert space has a `basis` or `dimension`, or for a symbolic label
+* Fixed: `ProductSpace.basis_state` finds states for which the label of a local factor contains a comma
+* Fixed: the inner product of `TrivialKet` with itself is `One`, and the outer product is `IdentityOperator`
+* Fixed: `TrivialSpace.basis_state` raises a `TypeError` for an argument that is neither an integer nor a string
 
 ## [v0.2.0] - 2020-12-30
 
