@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: two instances of `Pattern` that differ only in their `head` no longer compare equal
 * Fixed: a custom `basis` of a `SpinSpace` is no longer lost in `srepr` and `substitute`, and `srepr` no longer fails for a `SpinSpace` that is the result of `substitute`
 * Fixed: matching a pattern with positional arguments against an expression without arguments, e.g. `IdentityOperator`, no longer raises an `UnboundLocalError`. This also affected `Pattern.findall` and `Pattern.finditer`
+* Fixed: printing an indexed sum over a range with a step, e.g. `Sum(i, 1, 10, 2)`, no longer raises a `TypeError`
 
 ## [v0.2.0] - 2020-12-30
 

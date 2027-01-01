@@ -18,7 +18,6 @@ These bugs predate the move to the current tooling. All of them were reproduced 
 - `LocalSpace & FullSpace` and `FullSpace.isdisjoint(...)`: `AlgebraError`.
 - `convert_to_sympy_matrix` for `Displace` and `Squeeze`: `AttributeError`.
 - `convert_to_qutip` for `KetBra`: `ValueError`.
-- `ascii` of a `Sum` with a `step`: `TypeError`.
 
 ## Not verified
 

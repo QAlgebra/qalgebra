@@ -24,6 +24,7 @@ from qalgebra import (
     ScalarIndexedSum,
     ScalarTimesKet,
     StrLabel,
+    Sum,
     TensorKet,
     TrivialSpace,
     ascii,
@@ -274,6 +275,34 @@ def test_two_hs_symbol_sum():
         a[2, 1] * KetSymbol('Psi_21', hs=hs),
         a[2, 2] * KetSymbol('Psi_22', hs=hs),
     )
+
+
+def test_print_sum_over_range_with_step():
+    """Test that a range with a step is printed with its first two values"""
+    i, j = symbols('i, j', cls=IdxSym)
+
+    def ket(label):
+        return BasisKet(FockIndex(label), hs=0)
+
+    expr = Sum(i, 1, 10, 2)(ket(i))
+    assert ascii(expr) == 'Sum_{i=1, 3, ...}^{10} |i>^(0)'
+    assert unicode(expr) == '∑_{i=1, 3, …}^{10} |i⟩⁽⁰⁾'
+    assert (
+        latex(expr) == r'\sum_{i=1, 3, \dots}^{10} '
+        r'\left\lvert i \right\rangle^{(0)}'
+    )
+
+    expr = Sum(i, 10, 1, -2)(ket(i))
+    assert ascii(expr) == 'Sum_{i=10, 8, ...}^{1} |i>^(0)'
+
+    expr = Sum(i, 1, 10, 2)(Sum(j, 1, 10, 3)(ket(i + j)))
+    assert (
+        ascii(expr)
+        == 'Sum_{i=1, 3, ...}^{10} Sum_{j=1, 4, ...}^{10} |i + j>^(0)'
+    )
+
+    expr = Sum(i, 1, 10, 2)(Sum(j, 1, 10, 2)(ket(i + j)))
+    assert ascii(expr) == 'Sum_{i,j=1, 3, ...}^{10} |i + j>^(0)'
 
 
 def test_partial_expansion():
