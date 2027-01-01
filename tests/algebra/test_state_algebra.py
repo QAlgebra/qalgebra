@@ -258,6 +258,26 @@ class TestLocalOperatorKetRelations(unittest.TestCase):
         assert lhs.space == rhs.space
         assert abs(lhs.ampl - rhs.ampl) < 1e-14
 
+    def testPhaseWithLabel(self):
+        """Test that the phase depends on the index of a basis state, for any
+        type of label"""
+        phi = symbols('phi', real=True)
+        n = symbols('n', cls=IdxSym)
+        hs1 = LocalSpace(1, dimension=3)
+        hs2 = LocalSpace(1, basis=('g', 'e', '0'))
+        for hs in (hs1, hs2, SpinSpace('s', spin=1)):
+            for i, psi in enumerate(hs.basis_states):
+                P = Phase(phi, hs=hs)
+                assert P * psi == exp(I * i * phi) * psi
+                assert (P * (psi * psi.dag())) * psi == P * psi
+        for label in (FockIndex(n), FockLabel(n, hs2)):
+            psi = BasisKet(label, hs=hs2)
+            expr = Phase(phi, hs=hs2) * psi
+            assert expr == exp(I * n * phi) * psi
+            assert expr.substitute({n: 1}) == exp(I * phi) * BasisKet(
+                'e', hs=hs2
+            )
+
     def testDisplace(self):
         hs1 = LocalSpace(1)
         assert Displace(5 + 6j, hs=hs1) * CoherentStateKet(3.0, hs=hs1) == exp(

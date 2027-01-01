@@ -1142,11 +1142,8 @@ def _algebraic_rules_state():
         (
             'R019',
             (
-                pattern_head(
-                    pattern(Phase, u, hs=ls),
-                    pattern(BasisKet, m, hs=ls),
-                ),
-                lambda ls, u, m: exp(I * u * m) * BasisKet(m, hs=ls),
+                pattern_head(pattern(Phase, u, hs=ls), basisket),
+                lambda ls, u, basisket: exp(I * u * basisket.index) * basisket,
             ),
         ),
         (
