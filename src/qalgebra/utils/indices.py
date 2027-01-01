@@ -552,6 +552,11 @@ class IndexRangeBase(metaclass=ABCMeta):
     def substitute(self, var_map):
         raise NotImplementedError()
 
+    @property
+    def free_symbols(self):
+        """Set of all free symbols in the values for the index."""
+        return set()
+
     def _substitute_index_symbol(self, var_map):
         # The index symbol is bound: it can be renamed, but it can't have a
         # value
@@ -581,6 +586,13 @@ class IndexOverList(IndexRangeBase):
 
     values = attr.ib(converter=tuple)
 
+    @property
+    def free_symbols(self):
+        """Set of all free symbols in the values for the index."""
+        return set().union(
+            *[getattr(val, 'free_symbols', set()) for val in self.values]
+        )
+
     def iter(self):
         """Iterate over dicts that map the index symbol to each value."""
         for val in self.values:
@@ -593,14 +605,15 @@ class IndexOverList(IndexRangeBase):
         return val in self.values
 
     def substitute(self, var_map):
-        """Substitute the index symbol and any elements of the list of values.
+        """Substitute the index symbol, and in any elements of the list of
+        values.
 
         Returns a new {class}`.IndexOverList`.
         """
+        from qalgebra.core.abstract_algebra import substitute
+
         new_index_symbol = self._substitute_index_symbol(var_map)
-        new_values = tuple(
-            [var_map.get(element, element) for element in self.values]
-        )
+        new_values = substitute(self.values, var_map)
         return self.__class__(index_symbol=new_index_symbol, values=new_values)
 
     def piecewise_one(self, expr):

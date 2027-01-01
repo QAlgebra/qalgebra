@@ -114,13 +114,13 @@ class IndexedSum(Operation, metaclass=ABCMeta):
 
     @property
     def free_symbols(self):
-        """Set of all free symbols, excluding the index symbols of the sum."""
-        return set(
-            [
-                sym
-                for sym in self.term.free_symbols
-                if sym not in self.bound_symbols
-            ]
+        """Set of all free symbols, excluding the index symbols of the sum.
+
+        This includes any symbols in the values of an {class}`.IndexOverList`.
+        These are free even if they are the same as an index symbol.
+        """
+        return (self.term.free_symbols - self.bound_symbols).union(
+            *[r.free_symbols for r in self.ranges]
         )
 
     @property
@@ -395,11 +395,12 @@ class IndexedSum(Operation, metaclass=ABCMeta):
         for other in others:
             try:
                 if isinstance(other, IndexRangeBase):
-                    other_index_symbols.add(other.index_symbol)
+                    other_index_symbols.update(_range_index_symbols(other))
                 elif hasattr(other, 'free_symbols'):
                     other_index_symbols.update(_all_index_symbols(other))
                 else:
-                    other_index_symbols.update([r.index_symbol for r in other])
+                    for r in other:
+                        other_index_symbols.update(_range_index_symbols(r))
             except AttributeError:
                 raise ValueError(
                     "Each element of others must be an instance of "
@@ -442,6 +443,15 @@ class IndexedSum(Operation, metaclass=ABCMeta):
             return super().__rmul__(other)
         except AttributeError:
             return NotImplemented
+
+
+def _range_index_symbols(index_range):
+    """Set of the index symbol of `index_range`, and of all free index symbols
+    in its values.
+    """
+    res = {s for s in index_range.free_symbols if isinstance(s, IdxSym)}
+    res.add(index_range.index_symbol)
+    return res
 
 
 def _all_index_symbols(expr):
