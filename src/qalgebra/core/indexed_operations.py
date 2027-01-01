@@ -131,6 +131,9 @@ class IndexedSum(Operation, metaclass=ABCMeta):
         """
         from qalgebra.core.scalar_algebra import ScalarValue
 
+        if self._has_empty_range:
+            # Iterating over an infinite range would never yield a term
+            return
         for mapping in yield_from_ranges(self.ranges):
             term = self.term.substitute(mapping)
             if isinstance(term, ScalarValue._val_types):
@@ -138,7 +141,19 @@ class IndexedSum(Operation, metaclass=ABCMeta):
             assert isinstance(term, Expression)
             yield term
 
+    @property
+    def _has_empty_range(self):
+        for ind_range in self.ranges:
+            try:
+                if len(ind_range) == 0:
+                    return True
+            except TypeError:  # infinite range
+                pass
+        return False
+
     def __len__(self):
+        if self._has_empty_range:
+            return 0
         length = 1
         for ind_range in self.ranges:
             try:

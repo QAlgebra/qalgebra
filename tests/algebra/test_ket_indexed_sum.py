@@ -670,3 +670,16 @@ def test_partial_expansion_unrelated_index():
     expr = Sum(i, 0, 1)(BasisKet(FockIndex(i), hs=0))
     assert expr.doit(indices=[j]) == expr
     assert expr.doit(indices=[j, i]) == expr.doit()
+
+
+def test_empty_range_in_infinite_sum():
+    """Test a sum over an infinite range and an empty range"""
+    i, j = symbols('i, j', cls=IdxSym)
+    ket = BasisKet(FockIndex(i), hs=0) * BasisKet(FockIndex(j), hs=1)
+    for expr in (Sum(i)(Sum(j, 2, 1)(ket)), Sum(j, 2, 1)(Sum(i)(ket))):
+        # The length is checked first: iterating over the terms could run
+        # forever
+        assert len(expr) == 0
+        assert list(expr.terms) == []
+        assert expr.doit() == ZeroKet
+        assert expr.doit(max_terms=2) == ZeroKet
