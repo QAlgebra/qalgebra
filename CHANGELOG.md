@@ -73,6 +73,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `latex` returned invalid code for operator symbols with names such as `hbar`, `aleph`, or `varpi`, and for the name `OMICRON`
 * Fixed: `unicode` raised a `KeyError` for names that differ from a known symbol only in their capitalization, such as `ALPHA` or `Up`
 * Fixed: in IPython and Jupyter, `configure_printing` also undoes the display formatters that SymPy registers
+* Fixed: substituting both the index and the Hilbert space in a `FockLabel` gives the label in the new Hilbert space
+* Fixed: a `FockLabel` that evaluates to a negative index raises an `IndexError`, instead of counting from the end of the basis
+* Fixed: an `IntIndex`, `FockIndex`, or `FockLabel` that evaluates to a number that is not an integer raises a `ValueError`, instead of being truncated
+* Fixed: `SpinBasisKet` supports a `SpinSpace` with a custom `basis`
 
 ## [v0.2.0] - 2020-12-30
 
