@@ -159,7 +159,13 @@ class SuperOperatorPlus(QuantumPlus, SuperOperator):
 
     _neutral_element = ZeroSuperOperator
     _binary_rules = OrderedDict()
-    simplifications = [assoc, orderby, collect_summands, match_replace_binary]
+    simplifications = [
+        assoc,
+        orderby,
+        collect_summands,
+        orderby,  # combined terms have a new coefficient
+        match_replace_binary,
+    ]
 
 
 class SuperCommutativeHSOrder(DisjunctCommutativeHSOrder):
