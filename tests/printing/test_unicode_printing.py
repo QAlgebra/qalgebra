@@ -44,6 +44,7 @@ from qalgebra import (
     ZeroKet,
     ZeroOperator,
     ZeroSuperOperator,
+    latex,
     tr,
     unicode,
 )
@@ -215,6 +216,23 @@ def test_unicode_operator_elements():
         == '|0,0,0⟩^(1⊗2⊗3)'
     )
     assert unicode(BasisKet(0, hs=hs1) * BasisKet(0, hs=hs2)) == '|00⟩^(q₁⊗q₂)'
+
+
+def test_unicode_capitalization():
+    """Test names that differ from a known symbol in their capitalization.
+
+    As in `latex`, this is ignored for Greek letters, but not for other names.
+    """
+    hs = LocalSpace('XI', basis=('Down', 'Up'))
+    assert unicode(OperatorSymbol('ALPHA', hs=0)) == 'α\u0302⁽⁰⁾'
+    assert latex(OperatorSymbol('ALPHA', hs=0)) == r'\hat{\alpha}^{(0)}'
+    assert unicode(OperatorSymbol('A_PI', hs=0)) == 'A\u0302_π^(0)'
+    assert unicode(OperatorSymbol('UP', hs=0)) == 'UP⁽⁰⁾'
+    assert latex(OperatorSymbol('UP', hs=0)) == r'\text{UP}^{(0)}'
+    assert unicode(BasisKet('Up', hs=hs)) == '|Up⟩^(ξ)'
+    assert latex(BasisKet('Up', hs=hs)) == (
+        r'\left\lvert Up \right\rangle^{(\xi)}'
+    )
 
 
 def test_unicode_operator_operations():
