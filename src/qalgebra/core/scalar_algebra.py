@@ -1,5 +1,6 @@
 """Implementation of the scalar (quantum) algebra."""
 
+import cmath
 from abc import ABCMeta
 from collections import OrderedDict
 from itertools import product as cartesian_product
@@ -61,7 +62,8 @@ class Scalar(QuantumExpression, metaclass=ABCMeta):
     _val_types = (int, float, complex, sympy.Basic, int64, complex128, float64)
 
     #: values that cannot be wrapped by `ScalarValue`
-    _invalid = {sympy.oo, sympy.zoo, numpy.nan, numpy.inf}
+    #: (in addition to any non-finite float or complex number)
+    _invalid = {sympy.oo, -sympy.oo, sympy.zoo, sympy.nan}
 
     @property
     def space(self):
@@ -261,8 +263,13 @@ class ScalarValue(Scalar):
         - {exc}`ValueError`: if `val` is infinite or not a number.
         - {exc}`TypeError`: if `val` is not of a supported type.
         """
-        if val in cls._invalid:
-            raise ValueError("Invalid value %r" % val)
+        number = val.val if isinstance(val, ScalarValue) else val
+        if number in cls._invalid or (
+            # This includes the numpy types. Note that nan != nan
+            isinstance(number, (float, complex))
+            and not cmath.isfinite(number)
+        ):
+            raise ValueError("Invalid value %r" % number)
         if isinstance(val, sympy.Float):
             # SymPy floats do not compare equal to integers
             if val == 0.0:

@@ -942,6 +942,34 @@ def test_float_one():
     assert ScalarValue.create(sympify(0.0)) is Zero
 
 
+@pytest.mark.parametrize(
+    'val',
+    [
+        float('nan'),
+        np.nan,
+        np.float64('nan'),
+        complex('nan'),
+        float('inf'),
+        -float('inf'),
+        np.float64('-inf'),
+        complex(1, float('inf')),
+        np.complex128(complex(0, float('nan'))),
+        sympy.nan,
+        sympy.oo,
+        -sympy.oo,
+        sympy.zoo,
+    ],
+)
+def test_create_invalid_value(val):
+    """Test that infinite and undefined values are rejected"""
+    with pytest.raises(ValueError, match='Invalid value'):
+        ScalarValue.create(val)
+    with pytest.raises(ValueError, match='Invalid value'):
+        ScalarValue.create(ScalarValue(val))
+    with pytest.raises(ValueError, match='Invalid value'):
+        OperatorSymbol('A', hs=0) * val
+
+
 def test_zero():
     """Test use of the scalar Zero"""
     alpha = ScalarValue(symbols('alpha'))
