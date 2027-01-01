@@ -9,6 +9,7 @@ from qalgebra.convert.to_qutip import (
     _time_dependent_to_qutip,
     convert_to_qutip,
 )
+from qalgebra.convert.to_sympy_matrix import convert_to_sympy_matrix
 from qalgebra.core.exceptions import AlgebraError
 from qalgebra.core.hilbert_space_algebra import LocalSpace
 from qalgebra.core.operator_algebra import (
@@ -24,6 +25,7 @@ from qalgebra.core.state_algebra import (
     KetBra,
     KetSymbol,
     OperatorTimesKet,
+    ZeroKet,
 )
 from qalgebra.core.super_operator_algebra import (
     IdentitySuperOperator,
@@ -39,6 +41,7 @@ from qalgebra.library.fock_operators import (
     Phase,
     Squeeze,
 )
+from qalgebra.library.spin_algebra import Jminus, Jplus, Jz, SpinSpace
 
 _hs_counter = 0
 
@@ -103,6 +106,53 @@ def test_adjoint_symbol():
     A = OperatorSymbol("A", hs=H)
     mapping = {A: qutip.create(5)}
     assert convert_to_qutip(A.dag(), mapping=mapping) == qutip.destroy(5)
+
+
+@pytest.mark.parametrize(
+    'hs',
+    [
+        SpinSpace('s', spin='1/2'),
+        SpinSpace('s', spin='1/2', basis=('down', 'up')),
+        SpinSpace('s', spin=1),
+        SpinSpace('s', spin='3/2'),
+        SpinSpace('s', spin=2),
+    ],
+)
+def test_spin_operators(hs):
+    """Test that spin operators are consistent with states and `LocalSigma`.
+
+    The basis is in the order of the `basis_labels` of the `SpinSpace`, from
+    the lowest to the highest level. Products of the converted factors must
+    match the conversion of the product that the algebra calculates.
+    """
+
+    def assert_close(res, expected):
+        # ZeroOperator and ZeroKet have no Hilbert space of their own
+        if expected in (ZeroOperator, ZeroKet):
+            assert res.norm() < 1e-12
+        else:
+            expected = convert_to_qutip(expected)
+            assert res.dims == expected.dims
+            assert np.allclose(res.full(), expected.full())
+
+    spin_ops = [Jz(hs=hs), Jplus(hs=hs), Jminus(hs=hs)]
+    spin = float(hs.spin)
+    jz = convert_to_qutip(spin_ops[0]).full()
+    assert np.allclose(jz, np.diag(np.arange(-spin, spin + 1)))
+    for op in spin_ops:
+        opq = convert_to_qutip(op)
+        expected = np.array(convert_to_sympy_matrix(op)).astype(complex)
+        assert np.allclose(opq.full(), expected)
+        for label in hs.basis_labels:
+            ket = BasisKet(label, hs=hs)
+            assert_close(opq * convert_to_qutip(ket), op * ket)
+            for label2 in hs.basis_labels:
+                sigma = LocalSigma(label, label2, hs=hs)
+                sigma_q = convert_to_qutip(sigma)
+                assert_close(opq * sigma_q, op * sigma)
+                assert_close(sigma_q * opq, sigma * op)
+        for op2 in spin_ops:
+            assert_close(opq * convert_to_qutip(op2), op * op2)
 
 
 def test_sigma():

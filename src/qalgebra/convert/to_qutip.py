@@ -90,6 +90,12 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
 
     Returns a `qutip.Qobj`.
 
+    The rows and columns follow the order of the basis states in the Hilbert
+    space. For a {class}`.SpinSpace` with spin $s$, this is the order from the
+    lowest to the highest level: the diagonal of {class}`.Jz` runs from $-s$ to
+    $+s$. Note that this is the reverse of the order in QuTiP's own functions
+    for spin systems, such as `qutip.jmat` and `qutip.spin_state`.
+
     A {class}`.CoherentStateKet` is converted by applying the matrix of
     {class}`.Displace` in the truncated Hilbert space to the vacuum state. The
     result is normalized, but its coefficients differ from those of
@@ -232,11 +238,15 @@ def _convert_local_operator_to_qutip(expr, full_space, mapping):
     if isinstance(expr, Create):
         return qutip.create(n)
     elif isinstance(expr, Jz):
-        return qutip.jmat((expr.space.dimension - 1) / 2.0, "z")
+        # QuTiP orders the basis of a spin system from the highest to the
+        # lowest level, whereas the basis of a SpinSpace is from the lowest to
+        # the highest level. Reversing the order of both rows and columns
+        # changes the sign of J_z, and exchanges J_+ and J_-.
+        return -qutip.jmat((n - 1) / 2.0, "z")
     elif isinstance(expr, Jplus):
-        return qutip.jmat((expr.space.dimension - 1) / 2.0, "+")
+        return qutip.jmat((n - 1) / 2.0, "-")
     elif isinstance(expr, Jminus):
-        return qutip.jmat((expr.space.dimension - 1) / 2.0, "-")
+        return qutip.jmat((n - 1) / 2.0, "+")
     elif isinstance(expr, Destroy):
         return qutip.destroy(n)
     elif isinstance(expr, Phase):

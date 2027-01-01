@@ -90,6 +90,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: renaming the index of an indexed sum in a product no longer results in a symbol that is already in use, which gave wrong results or a `ValueError`, e.g. for `(s * s) * i` with `s = Sum(i, 0, 2)(i)`
 * Fixed: products with an indexed sum no longer capture a free index symbol in the other factor, e.g. in `Sum(i, 0, 2)(A(i)) * B(i)`
 * Fixed: multiplying an indexed sum with a derivative that is evaluated at a point no longer raises a `TypeError`
+* Changed: `convert_to_qutip` orders the basis states for `Jz`, `Jplus`, and `Jminus` from the lowest to the highest level, as for `BasisKet` and `LocalSigma`. Before, expressions that combine them were converted to wrong matrices. The matrices of the spin operators have reversed rows and columns, and no longer match `qutip.jmat`
 
 ## [v0.2.0] - 2020-12-30
 

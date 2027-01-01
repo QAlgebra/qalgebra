@@ -4,7 +4,6 @@ All of these bugs were reproduced by running the code, unless marked otherwise. 
 
 ## Wrong results
 
-- The conversion to QuTiP mixes two orders of the basis of a `SpinSpace`. `Jz`, `Jplus`, and `Jminus` have the state with the largest quantum number first, but `BasisKet` and `LocalSigma` have it last. For spin 1, the matrix of `Jz` multiplied with the vector for `|+1⟩` gives the eigenvalue -1. All other parts of the package, including `convert_to_sympy_matrix`, have the largest quantum number last.
 - Eliminating a `KroneckerDelta` with a plain SymPy symbol `n` turns `n` into a fixed part of the label of a symbol. A later `substitute({n: 1})` has no effect. For a `FockIndex`, `FockLabel`, or `SpinIndex`, creating the sum raises a `TypeError` or `ValueError`. A solution is not to eliminate the delta in these cases.
 - The method `substitute` treats the symbols of a derivative like any other argument. Substituting `y` by `x` in `A(x, y).diff(x)` gives the derivative of `A(x, x)`, so that `x` has two meanings, and substituting `x` by 3 gives a derivative with respect to 3. The expansion of `A(x, y).diff(x)` in `y` about a point that contains `x` is wrong for the same reason. A solution is to allow `evaluate_at` for every symbol that the operand depends on, and to use it in `substitute`.
 - The series expansion of a scalar treats a parameter as real if it has no assumptions: `ScalarValue(conjugate(z)).series_expand(z, 0, 1)` gives `(0, 1)`, because SymPy expands `conjugate(z)` as `z`. This also affects `OperatorPlusMinusCC`.
