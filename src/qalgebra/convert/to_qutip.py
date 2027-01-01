@@ -330,7 +330,7 @@ def _convert_ket_to_qutip(expr, full_space, mapping):
     n = full_space.dimension
     if isinstance(expr, Bra):
         return convert_to_qutip(expr.ket, full_space, mapping=mapping).dag()
-    if full_space != expr.space:
+    if full_space != expr.space and len(expr.space) == 1:
         all_spaces = full_space.local_factors
         own_space_index = all_spaces.index(expr.space)
         factors = (
@@ -358,11 +358,16 @@ def _convert_ket_to_qutip(expr, full_space, mapping):
                     "Cannot represent as QuTiP " "object: {!s}".format(expr)
                 )
             return convert_to_qutip(se, full_space, mapping=mapping)
-        factors = [
-            convert_to_qutip(o, o.space, mapping=mapping)
+        factors = {
+            o.space: convert_to_qutip(o, o.space, mapping=mapping)
             for o in expr.operands
-        ]
-        return qutip.tensor(*factors)
+        }
+        return qutip.tensor(
+            *[
+                factors[s] if s in factors else qutip.qeye(s.dimension)
+                for s in full_space.local_factors
+            ]
+        )
     elif isinstance(expr, ScalarTimesKet):
         return complex(expr.coeff) * convert_to_qutip(
             expr.term, full_space, mapping=mapping

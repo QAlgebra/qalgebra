@@ -166,6 +166,31 @@ def test_tensor_key():
     assert (qutip_ket00 - expected).norm() < 1e-15
 
 
+def test_product_state_full_space():
+    """Test the conversion of a state in a product space to a larger space.
+
+    As for a state in a local space, the result has an identity for each
+    additional factor, in the order of the local factors of the full space.
+    """
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    hs3 = LocalSpace('3', dimension=4)
+    full_space = hs1 * hs2 * hs3
+    one = qutip.qeye(2)
+    ket_a = BasisKet(0, hs=hs1) * BasisKet(3, hs=hs3)
+    ket_b = BasisKet(2, hs=hs1) * BasisKet(1, hs=hs3)
+    expected_a = qutip.tensor(qutip.basis(3, 0), one, qutip.basis(4, 3))
+    expected_b = qutip.tensor(qutip.basis(3, 2), one, qutip.basis(4, 1))
+    assert convert_to_qutip(ket_a, full_space=full_space) == expected_a
+    assert convert_to_qutip(ket_a + 2j * ket_b, full_space=full_space) == (
+        expected_a + 2j * expected_b
+    )
+    op_ket = OperatorTimesKet(Destroy(hs=hs3), ket_b)
+    assert convert_to_qutip(op_ket, full_space=full_space) == (
+        qutip.tensor(qutip.basis(3, 2), one, qutip.basis(4, 0))
+    )
+
+
 def test_operator_times_ket():
     """Test the conversion of an operator applied to a ket"""
     hs1 = LocalSpace('1', dimension=3)
