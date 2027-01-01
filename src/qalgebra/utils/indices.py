@@ -412,10 +412,11 @@ class SpinIndex(StrLabel):
       least one {class}`.IdxSym`.
     - `hs`: The {class}`.SpinSpace` in which the basis state is defined
 
-    This evaluates to a string representation of an integer or half-integer.
-    For values of, e.g., 1, -1, 1/2, -1/2, the resulting string is `"+1"`,
-    `"-1"`, `"+1/2"`, `"-1/2"`, respectively (in agreement with the convention
-    for the basis labels in a spin degree of freedom):
+    This evaluates to the label of the basis state with the given spin quantum
+    number. Unless `hs` has a custom `basis`, the label is a string
+    representation of an integer or half-integer. For values of, e.g., 1, -1,
+    1/2, -1/2, the resulting string is `"+1"`, `"-1"`, `"+1/2"`, `"-1/2"`,
+    respectively:
 
     ```python
     >>> i = symbols('i', cls=IdxSym)
@@ -423,11 +424,15 @@ class SpinIndex(StrLabel):
     >>> lbl = SpinIndex(i/2, hs)
     >>> lbl.substitute({i: 1})
     '+1/2'
+    >>> hs_custom = SpinSpace('s', spin='1/2', basis=('down', 'up'))
+    >>> SpinIndex(i/2, hs_custom).substitute({i: 1})
+    'up'
 
     ```
 
-    Rendering an expression that is not integer or half-integer valued results
-    in a {exc}`ValueError`.
+    A quantum number for which there is no state in `hs` always results in the
+    string representation of the number. Rendering an expression that is not
+    integer or half-integer valued results in a {exc}`ValueError`.
     """
 
     hs = attr.ib()
@@ -440,7 +445,11 @@ class SpinIndex(StrLabel):
             raise ValueError("hs must be a SpinSpace instance")
 
     def _render(self, expr):
-        return self._static_render(expr)
+        label = self._static_render(expr)  # also checks `expr`
+        index = expr + self.hs.spin
+        if index.is_integer and 0 <= index < self.hs.dimension:
+            label = self.hs.basis_labels[int(index)]
+        return label
 
     @staticmethod
     def _static_render(expr):
@@ -480,7 +489,7 @@ class SpinIndex(StrLabel):
         if self._has_idx_syms(new_expr):
             return self.__class__(expr=new_expr, hs=new_hs)
         else:
-            return self._render(new_expr)
+            return attr.evolve(self, hs=new_hs)._render(new_expr)
 
 
 # Index Ranges
