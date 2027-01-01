@@ -139,6 +139,7 @@ class SpinSpace(LocalSpace):
         if basis is None:
             basis = default_basis
         else:
+            basis = tuple([str(basis_label) for basis_label in basis])
             # sometimes people don't think and use some of the "canonical" TLS
             # labels in the wrong order. We can catch it, so why not?
             if basis == ('up', 'down') or basis == ('+', '-'):

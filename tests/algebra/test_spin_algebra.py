@@ -48,6 +48,11 @@ def test_tls_invalid_basis():
     with pytest.raises(ValueError) as exc_info:
         SpinSpace('tls', spin='1/2', basis=('+', '-'))
     assert "Invalid basis" in str(exc_info.value)
+    for basis in (['up', 'down'], ['+', '-'], iter(['up', 'down'])):
+        with pytest.raises(ValueError, match="you've switched"):
+            SpinSpace('tls', spin='1/2', basis=basis)
+    hs = SpinSpace('tls', spin='1/2', basis=['down', 'up'])
+    assert hs == SpinSpace('tls', spin='1/2', basis=('down', 'up'))
 
 
 def test_invalid_spin_basis_ket():
