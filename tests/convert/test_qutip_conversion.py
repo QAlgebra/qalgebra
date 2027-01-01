@@ -18,7 +18,12 @@ from qalgebra.core.operator_algebra import (
     ScalarTimesOperator,
     ZeroOperator,
 )
-from qalgebra.core.state_algebra import BasisKet, KetBra, KetSymbol
+from qalgebra.core.state_algebra import (
+    BasisKet,
+    KetBra,
+    KetSymbol,
+    OperatorTimesKet,
+)
 from qalgebra.core.super_operator_algebra import (
     IdentitySuperOperator,
     SPost,
@@ -159,6 +164,23 @@ def test_tensor_key():
     qutip_ket0o = convert_to_qutip(ket0o)
     expected = qutip.tensor(qutip_ket0m, qutip_ket0o)
     assert (qutip_ket00 - expected).norm() < 1e-15
+
+
+def test_operator_times_ket():
+    """Test the conversion of an operator applied to a ket"""
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    a = Destroy(hs=hs1)
+    ket = BasisKet(1, hs=hs1) + 2j * BasisKet(2, hs=hs1)
+    expected = qutip.destroy(3) * (qutip.basis(3, 1) + 2j * qutip.basis(3, 2))
+    assert convert_to_qutip(OperatorTimesKet(a, ket)) == expected
+
+    ket = BasisKet(1, hs=hs1) * BasisKet(0, hs=hs2)
+    ket += BasisKet(2, hs=hs1) * BasisKet(1, hs=hs2)
+    expected = qutip.tensor(qutip.basis(3, 0), qutip.basis(2, 0)) + sqrt(
+        2
+    ) * qutip.tensor(qutip.basis(3, 1), qutip.basis(2, 1))
+    assert convert_to_qutip(OperatorTimesKet(a, ket)) == expected
 
 
 def test_bra():

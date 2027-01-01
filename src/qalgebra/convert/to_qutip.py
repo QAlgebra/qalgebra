@@ -369,8 +369,8 @@ def _convert_ket_to_qutip(expr, full_space, mapping):
         )
     elif isinstance(expr, OperatorTimesKet):
         return convert_to_qutip(
-            expr.coeff, full_space, mapping=mapping
-        ) * convert_to_qutip(expr.term, full_space, mapping=mapping)
+            expr.operator, full_space, mapping=mapping
+        ) * convert_to_qutip(expr.ket, full_space, mapping=mapping)
     elif isinstance(expr, BasisKet):
         return qutip.basis(expr.space.dimension, expr.index)
     else:
