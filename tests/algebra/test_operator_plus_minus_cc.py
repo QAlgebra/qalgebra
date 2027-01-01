@@ -165,3 +165,41 @@ def test_series_expand():
         expr = OperatorPlusMinusCC((1 + x) * a, sign=sign)
         term = OperatorPlusMinusCC(a, sign=sign)
         assert expr.series_expand(x, 0, 1) == (term, term)
+
+
+@pytest.mark.parametrize('sign', [+1, -1])
+def test_series_expand_zero(sign):
+    """Test that vanishing coefficients are `ZeroOperator`"""
+    x = Symbol('x', real=True)
+    A = OperatorSymbol('A', hs=0)
+    expr = OperatorPlusMinusCC(x * A, sign=sign)
+    term = OperatorPlusMinusCC(A, sign=sign)
+    assert expr.series_expand(x, 0, 2) == (ZeroOperator, term, ZeroOperator)
+
+
+@pytest.mark.parametrize('sign', [+1, -1])
+def test_series_expand_non_real(sign):
+    """Test that the series expansion accounts for the conjugate of a parameter
+    or expansion point that is not real"""
+    A = OperatorSymbol('A', hs=0)
+
+    y = Symbol('y', imaginary=True)
+    expr = OperatorPlusMinusCC((1 + y) * A, sign=sign)
+    coeffs = (A + sign * A.dag(), A - sign * A.dag())
+    assert expr.series_expand(y, 0, 1) == coeffs
+    assert expr.doit().series_expand(y, 0, 1) == coeffs
+
+    # The expansion point is not conjugated: the expansion for a real `x` is
+    # I * (A ± A^†) + (A ± A^†) * (x - I)
+    x = Symbol('x', real=True)
+    expr = OperatorPlusMinusCC(x * A, sign=sign)
+    for x0 in (I, Symbol('z')):
+        assert expr.series_expand(x, x0, 1) == (
+            x0 * A + sign * x0 * A.dag(),
+            A + sign * A.dag(),
+        )
+    for x0 in (2, Symbol('x_0', real=True)):
+        assert expr.series_expand(x, x0, 1) == (
+            OperatorPlusMinusCC(x0 * A, sign=sign),
+            OperatorPlusMinusCC(A, sign=sign),
+        )

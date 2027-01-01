@@ -884,6 +884,18 @@ class OperatorPlusMinusCC(SingleQuantumOperation, Operator):
             return ZeroOperator
         return self.create(deriv, sign=self._sign)
 
+    def _series_expand(self, param, about, order):
+        about_scalar = ScalarValue.create(about)
+        about_is_real = about_scalar.conjugate() == about_scalar
+        if not (param.is_extended_real and about_is_real):
+            # As in `_diff`, the expansion commutes with the complex
+            # conjugation only for real values.
+            return self._doit().series_expand(param, about, order)
+        return tuple(
+            ZeroOperator if c.is_zero else self.create(c, sign=self._sign)
+            for c in self.operand.series_expand(param, about, order)
+        )
+
     def _adjoint(self):
         return OperatorPlusMinusCC(self.operand.adjoint(), sign=self._sign)
 
