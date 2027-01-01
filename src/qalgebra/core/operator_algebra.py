@@ -594,6 +594,7 @@ class OperatorPlus(QuantumPlus, Operator):
         scalars_to_op,
         orderby,
         collect_summands,
+        orderby,  # combined terms have a new coefficient
         match_replace_binary,
     ]
 

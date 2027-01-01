@@ -25,6 +25,9 @@ their replacements to all the desired algebraic classes.
 """
 
 from collections import OrderedDict
+from numbers import Real
+
+from sympy.core.basic import Basic as SympyBasic
 
 __all__ = []
 
@@ -39,16 +42,20 @@ __private__ = [  # anything not in __all__ must be in __private__
 class KeyTuple(tuple):
     """A tuple that facilitates the default ordering of operations.
 
-    It differs from a normal tuple in that it falls back to string comparison
-    if any elements are not directly comparable.
+    It differs from a normal tuple in that its elements can be arbitrary
+    objects, including symbolic expressions. Real numbers are compared
+    numerically, and any other objects by their string representation. Strings
+    with a leading minus sign go between the negative and the non-negative
+    numbers, and all other strings go after the numbers.
     """
 
     def __lt__(self, other):
         for a, b in zip(self, other):
+            a, b = _order_value(a), _order_value(b)
             try:
                 if a < b:
                     return True
-                elif a > b:
+                elif b < a:
                     return False
             except (TypeError, ValueError):
                 if str(a) < str(b):
@@ -63,6 +70,25 @@ class KeyTuple(tuple):
 
     def __repr__(self):
         return self.__class__.__name__ + tuple.__repr__(self)
+
+
+def _order_value(val):
+    """Convert an element of a {class}`.KeyTuple` for a comparison.
+
+    The comparison of the returned tuples is a total order, as required for
+    sorting. In contrast, an inequality with a SymPy expression may or may not
+    evaluate to a boolean.
+    """
+    if isinstance(val, tuple):
+        return (4, val)
+    if isinstance(val, SympyBasic):
+        is_real = val.is_number and val.is_extended_real
+    else:
+        is_real = isinstance(val, Real)
+    if is_real:
+        return (0, val) if val < 0 else (2, val)
+    val = str(val)
+    return (1, val) if val.startswith('-') else (3, val)
 
 
 def expr_order_key(expr):

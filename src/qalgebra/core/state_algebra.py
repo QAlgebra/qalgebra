@@ -556,6 +556,7 @@ class KetPlus(State, QuantumPlus):
         assoc,
         orderby,
         collect_summands,
+        orderby,  # combined terms have a new coefficient
         match_replace_binary,
     ]
 

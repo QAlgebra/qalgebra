@@ -983,6 +983,7 @@ class ScalarPlus(QuantumPlus, Scalar):
         convert_to_scalars,
         orderby,
         collect_scalar_summands,
+        orderby,  # combined terms have a new coefficient
         match_replace_binary,
     ]
 
