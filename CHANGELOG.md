@@ -30,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `TrivialSpace.basis_state` raised a `TypeError` instead of a `KeyError` for an unknown string label
 * Fixed: `latex` prints the Hilbert space label of a `Bra` as a subscript with `show_hs_label='subscript'`, and encloses the label of a `BraKet` in braces with `tex_use_braket=True`
 * Fixed: `convert_to_sympy_matrix` returned wrong matrices for `Jz`, `Jplus`, and `Jminus`
+* Fixed: multiplying a scalar indexed sum with a scalar that contains the index symbol of the sum, e.g. `(2 * i) * Sum(i, 1, 2)(i)`, no longer captures the free index
 
 ## [v0.2.0] - 2020-12-30
 

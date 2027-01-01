@@ -794,7 +794,7 @@ def test_scalar_indexed_sum(braket):
     assert braket * expr == ScalarTimes(braket, Sum(i, 1, 2)(i))
     assert expr * braket == ScalarTimes(braket, Sum(i, 1, 2)(i))
     assert (2 * i) * expr == 2 * expr * i
-    assert (2 * i) * expr == Sum(i, 1, 2)(2 * i * i.prime)
+    assert (2 * i) * expr == Sum(ip, 1, 2)(2 * i * ip)
 
     assert expr * expr == ScalarIndexedSum(
         ScalarValue(i * ip),
@@ -827,6 +827,21 @@ def test_scalar_indexed_sum(braket):
         i, ranges=(IndexOverRange(i, 1, 2),)
     )
     assert expr.conjugate() == -expr
+
+
+def test_scalar_indexed_sum_times_free_index():
+    """Test that a product does not capture a free index in the scalar factor"""
+    i = IdxSym('i')
+    j = IdxSym('j')
+    alpha = IndexedBase('alpha')
+    sum_i = Sum(i, 1, 2)(ScalarValue(alpha[i]))
+    for factor in (i, 2 * i, 1 / i, alpha[i], i * i.prime, j):
+        expected = factor * (alpha[1] + alpha[2])
+        for expr in (factor * sum_i, sum_i * factor):
+            assert isinstance(expr, ScalarIndexedSum)
+            assert expr.bound_symbols.isdisjoint(factor.free_symbols)
+            assert factor.free_symbols <= expr.free_symbols
+            assert sympy.expand(expr.doit().val - expected) == 0
 
 
 def test_sqrt(braket):

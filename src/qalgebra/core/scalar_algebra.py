@@ -1105,7 +1105,7 @@ class ScalarIndexedSum(QuantumIndexedSum, Scalar):
                     sum = self.make_disjunct_indices(*idx_syms)
             except AttributeError:
                 pass
-            return self.__class__.create(sum.term * other, ranges=self.ranges)
+            return self.__class__.create(sum.term * other, ranges=sum.ranges)
         else:
             return super().__mul__(other)
 
@@ -1120,7 +1120,7 @@ class ScalarIndexedSum(QuantumIndexedSum, Scalar):
                     sum = self.make_disjunct_indices(*idx_syms)
             except AttributeError:
                 pass
-            return self.__class__.create(other * sum.term, ranges=self.ranges)
+            return self.__class__.create(other * sum.term, ranges=sum.ranges)
         else:
             return super().__rmul__(other)
 
