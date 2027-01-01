@@ -17,6 +17,7 @@ from qalgebra.core.operator_algebra import (
     ScalarTimesOperator,
 )
 from qalgebra.core.scalar_algebra import Scalar, ScalarValue
+from qalgebra.core.state_algebra import KetSymbol
 from qalgebra.library.fock_operators import Create
 from qalgebra.pattern_matching import (
     MatchDict,
@@ -243,15 +244,20 @@ def test_pattern_head():
     patterns = [
         (
             pattern_head('O', FullSpace),
-            Pattern(args=['O', FullSpace], kwargs=None),
+            Pattern(head=ProtoExpr, args=['O', FullSpace], kwargs=None),
         ),
         (
             pattern_head('O', FullSpace, a=1, b=2),
-            Pattern(args=['O', FullSpace], kwargs={'a': 1, 'b': 2}),
+            Pattern(
+                head=ProtoExpr,
+                args=['O', FullSpace],
+                kwargs={'a': 1, 'b': 2},
+            ),
         ),
         (
             pattern_head('O', FullSpace, a=1, b=2, conditions=[true_cond]),
             Pattern(
+                head=ProtoExpr,
                 args=['O', FullSpace],
                 kwargs={'a': 1, 'b': 2},
                 conditions=[true_cond],
@@ -261,6 +267,25 @@ def test_pattern_head():
     for pat1, pat2 in patterns:
         print(repr(pat1))
         assert pat1 == pat2
+
+
+def test_pattern_eq_head():
+    """Test that patterns that differ only in their `head` are not equal"""
+    assert pattern(OperatorSymbol, 1) == pattern(OperatorSymbol, 1)
+    assert pattern(OperatorSymbol, 1) != pattern(KetSymbol, 1)
+    assert wc('a', head=int) != wc('a', head=float)
+    assert wc('a', head=int) != wc('a', head=(int, float))
+    assert wc('a', head=int) != wc('a')
+    # a headless pattern also matches an instantiated expression
+    assert pattern_head('O') != Pattern(args=['O'])
+    # nested patterns
+    pat = pattern(ScalarTimesOperator, wc('a'), wc('A', head=OperatorSymbol))
+    assert pat == pattern(
+        ScalarTimesOperator, wc('a'), wc('A', head=OperatorSymbol)
+    )
+    assert pat != pattern(
+        ScalarTimesOperator, wc('a'), wc('A', head=LocalOperator)
+    )
 
 
 # test expressions
