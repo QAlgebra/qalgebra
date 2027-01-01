@@ -78,10 +78,17 @@ from qalgebra import (
     ZeroKet,
     ZeroOperator,
     ZeroSuperOperator,
+    ascii,
+    latex,
     srepr,
     tr,
+    unicode,
 )
 from qalgebra.printing._render_head_repr import render_head_repr
+from qalgebra.printing.sreprprinter import (
+    IndentedSReprPrinter,
+    QalgebraSReprPrinter,
+)
 
 
 def test_render_head_repr_tuple_list():
@@ -323,6 +330,54 @@ def test_foreign_srepr(matrix_expr, bell1_expr):
                             'q_2',
                             basis=('g', 'e')))))))''').strip()
     assert res == expected
+
+
+def test_srepr_equal_scalars():
+    """Test that the printer does not mix up equal scalars of different type"""
+    a = Destroy(hs=LocalSpace('1', dimension=3))
+    assert srepr(3 * a) == (
+        "ScalarTimesOperator(ScalarValue(3), "
+        "Destroy(hs=LocalSpace('1', dimension=3)))"
+    )
+    assert srepr(3 * a, indented=True) == dedent(r'''
+    ScalarTimesOperator(
+        ScalarValue(
+            3),
+        Destroy(
+            hs=LocalSpace(
+                '1',
+                dimension=3)))''').strip()
+    t = symbols('t')
+    row = [1, One, Integer(1), ScalarValue(1), 1, t, ScalarValue(t), t]
+    row += [(1,), (One,)]
+    expected = [
+        '1',
+        'One',
+        'Integer(1)',
+        'ScalarValue(1)',
+        '1',
+        "Symbol('t')",
+        "ScalarValue(Symbol('t'))",
+        "Symbol('t')",
+        '(1,)',
+        '(One,)',
+    ]
+    for printer_cls in (QalgebraSReprPrinter, IndentedSReprPrinter):
+        for reverse in (False, True):
+            printer = printer_cls()
+            pairs = list(zip(row, expected))
+            for expr, res in reversed(pairs) if reverse else pairs:
+                assert ''.join(printer.doprint(expr).split()) == res
+
+
+@pytest.mark.parametrize('print_func', [ascii, unicode, latex])
+def test_print_equal_scalars(print_func):
+    """Test that the result of printing a number does not depend on what was
+    printed before"""
+    cache = {}
+    res = [print_func(v, cache=cache) for v in (2, 2 + 0j, ScalarValue(2), 2)]
+    assert res[0] == res[2] == res[3] == '2'
+    assert res[1] == print_func(2 + 0j, cache={}) != '2'
 
 
 def test_cached_srepr(bell1_expr):
