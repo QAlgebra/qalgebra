@@ -1132,6 +1132,8 @@ def rewrite_with_operator_pm_cc(expr):
     >>> sum2 = rewrite_with_operator_pm_cc(sum)
     >>> print(ascii(sum2))
     A^(1) + c.c.
+    >>> print(ascii(rewrite_with_operator_pm_cc(A - A.dag())))
+    A^(1) - c.c.
 
     ```
     """
@@ -1174,6 +1176,11 @@ def rewrite_with_operator_pm_cc(expr):
         )
         OperatorPlus.add_rule(
             'PM3',
+            pattern_head(A, pattern(ScalarTimesOperator, -1, B)),
+            _combine_operator_m_cc,
+        )
+        OperatorPlus.add_rule(
+            'PM4',
             pattern_head(
                 pattern(ScalarTimesOperator, c, A),
                 pattern(ScalarTimesOperator, d, B),

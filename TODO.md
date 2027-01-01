@@ -10,7 +10,6 @@ These bugs predate the move to the current tooling. All of them were reproduced 
 - `commutator(A, 0)` and `anti_commutator(A, 0)` treat the zero as a missing argument, and return a superoperator.
 - `Pattern.__eq__` ignores the `head`, so `pattern(OperatorSymbol, 1) == pattern(KetSymbol, 1)`.
 - `srepr` of a `SpinSpace` omits a custom `basis`.
-- `rewrite_with_operator_pm_cc(A - A.dag())` is not rewritten, unlike `A + A.dag()`.
 - The LaTeX printer is reported to mix up superscripts and subscripts (`printing/latexprinter.py`, not verified).
 
 ## Exceptions
