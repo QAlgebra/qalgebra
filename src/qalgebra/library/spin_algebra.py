@@ -6,7 +6,7 @@ from abc import ABCMeta
 from collections import OrderedDict
 
 import sympy
-from sympy import sqrt, sympify
+from sympy import SympifyError, sqrt, sympify
 
 from ..core.hilbert_space_algebra import LocalSpace
 from ..core.operator_algebra import LocalOperator, PseudoInverse
@@ -193,6 +193,8 @@ class SpinSpace(LocalSpace):
           This is not checked for a {class}`.SpinIndex`.
         - {exc}`ValueError`: if `label_or_index` is a `str` that is not the
           label of any basis state in the Hilbert space.
+        - {exc}`TypeError`: if `label_or_index` is not an `int`, a `str`, or a
+          {class}`.SpinIndex`.
 
         Unlike {meth}`.LocalSpace.next_basis_label_or_index`, this method never
         returns an integer index, which would not be accepted when
@@ -219,6 +221,11 @@ class SpinSpace(LocalSpace):
             return self.basis_labels[new_index]
         elif isinstance(label_or_index, SpinIndex):
             return label_or_index.__class__(expr=label_or_index.expr + n)
+        else:
+            raise TypeError(
+                "Invalid type for label_or_index: %s"
+                % label_or_index.__class__.__name__
+            )
 
     @property
     def spin(self) -> sympy.Rational:
@@ -517,6 +524,26 @@ class Jminus(SpinOperator):
         return PseudoInverse(self)
 
 
+def _spin_quantum_number(ls, m, shift) -> sympy.Expr:
+    """The quantum number $m$ for a label, an index, or a number `m`.
+
+    See `Jpjmcoeff` for the arguments and exceptions.
+    """
+    assert isinstance(ls, SpinSpace)
+    if isinstance(m, str):
+        return ls.basis_labels.index(m) - ls.spin
+    elif isinstance(m, int) and shift:
+        assert 0 <= m < ls.dimension
+        return m - ls.spin
+    try:
+        quantum_number = sympify(m, strict=True)
+    except SympifyError:
+        quantum_number = None
+    if not isinstance(quantum_number, sympy.Expr):
+        raise TypeError("Invalid type for m: %s" % m.__class__.__name__)
+    return quantum_number
+
+
 def Jpjmcoeff(ls, m, shift=False) -> sympy.Expr:
     r"""Coefficient for the application of $\Op{J}_{+}$ ({class}`.Jplus`) to a
     basis state.
@@ -535,25 +562,25 @@ def Jpjmcoeff(ls, m, shift=False) -> sympy.Expr:
     - `ls`: The {class}`.SpinSpace` in which the $\Op{J}_{+}$ operator acts.
     - `m`: If `str`, the label of the basis state of `ls` to which the operator
       is applied. If `int` together with `shift=True`, the zero-based index of
-      the basis state. Otherwise, directly the quantum number $m$.
+      the basis state. Otherwise, directly the quantum number $m$, as a number
+      or a SymPy expression.
     - `shift`: If True, for an integer value of `m`, treat `m` as the
       zero-based index of the basis state (i.e., shift `m` down by $s$ to
       obtain the quantum number $m$).
+
+    Raises:
+
+    - {exc}`ValueError`: if `m` is a `str` that is not the label of any basis
+      state of `ls`.
+    - {exc}`TypeError`: if `m` cannot be interpreted as a label, an index, or a
+      quantum number.
     """
-    assert isinstance(ls, SpinSpace)
-    n = ls.dimension
-    s = sympify(n - 1) / 2
-    assert n == int(2 * s + 1)
-    if isinstance(m, str):
-        m = ls.basis_labels.index(m) - s  # m is now Sympy expression
-    elif isinstance(m, int):
-        if shift:
-            assert 0 <= m < n
-            m = m - s
+    m = _spin_quantum_number(ls, m, shift)
+    s = ls.spin
     return sqrt(s * (s + 1) - m * (m + 1))
 
 
-def Jzjmcoeff(ls, m, shift) -> sympy.Expr:
+def Jzjmcoeff(ls, m, shift=False) -> sympy.Expr:
     r"""Eigenvalue of the $\Op{J}_z$ ({class}`.Jz`) operator for a basis state.
 
     Returns the prefactor in
@@ -564,21 +591,10 @@ def Jzjmcoeff(ls, m, shift) -> sympy.Expr:
 
     See `Jpjmcoeff` for the arguments.
     """
-    assert isinstance(ls, SpinSpace)
-    n = ls.dimension
-    s = sympify(n - 1) / 2
-    assert n == int(2 * s + 1)
-    if isinstance(m, str):
-        return ls.basis.index(m) - s
-    elif isinstance(m, int):
-        if shift:
-            assert 0 <= m < n
-            return m - s
-    else:
-        return sympify(m)
+    return _spin_quantum_number(ls, m, shift)
 
 
-def Jmjmcoeff(ls, m, shift) -> sympy.Expr:
+def Jmjmcoeff(ls, m, shift=False) -> sympy.Expr:
     r"""Coefficient for the application of $\Op{J}_{-}$ ({class}`.Jminus`) to a
     basis state.
 
@@ -590,14 +606,6 @@ def Jmjmcoeff(ls, m, shift) -> sympy.Expr:
 
     See `Jpjmcoeff` for the arguments.
     """
-    assert isinstance(ls, SpinSpace)
-    n = ls.dimension
-    s = sympify(n - 1) / 2
-    assert n == int(2 * s + 1)
-    if isinstance(m, str):
-        m = ls.basis.index(m) - s  # m is now Sympy expression
-    elif isinstance(m, int):
-        if shift:
-            assert 0 <= m < n
-            m = m - s
+    m = _spin_quantum_number(ls, m, shift)
+    s = ls.spin
     return sqrt(s * (s + 1) - m * (m - 1))
