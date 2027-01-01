@@ -82,6 +82,8 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
     - `mapping`: A dictionary that maps any (sub-)expression to either a
       `qutip.Qobj` directly, or to a callable that will convert the expression
       into a `qutip.Qobj`. Useful for, e.g., supplying objects for symbols.
+      A composite (sub-)expression must appear as a whole in `expr`, e.g.,
+      `A + B` in `(A + B) * C`, but not in `A + B + C`.
       The `qutip.Qobj` must have one tensor factor for each local factor of the
       Hilbert space of the (sub-)expression. It is extended to `full_space`
       with an identity for each additional factor. An object that is only
@@ -172,6 +174,20 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
         raise ValueError(
             "Cannot convert '%s' of type %s" % (str(expr), type(expr))
         )
+
+
+def _contains_mapped_operation(expr, mapping):
+    """Whether the `mapping` applies to `expr`, or to any of its operands.
+
+    This is only for an {class}`.Operation`, which might not survive when
+    `expr` is expanded. The operands are checked recursively.
+    """
+    if not mapping or not isinstance(expr, Operation):
+        return False
+    return expr in mapping or any(
+        _contains_mapped_operation(operand, mapping)
+        for operand in expr.operands
+    )
 
 
 def _extend_to_full_space(obj, space, full_space):
@@ -286,11 +302,12 @@ def _convert_operator_operation_to_qutip(expr, full_space, mapping):
     elif isinstance(expr, OperatorTimes):
         # if any factor acts non-locally, we need to expand distributively.
         if any(len(op.space) > 1 for op in expr.operands):
-            se = expr.expand()
-            if se != expr:
-                return convert_to_qutip(se, full_space, mapping=mapping)
+            if not _contains_mapped_operation(expr, mapping):
+                se = expr.expand()
+                if se != expr:
+                    return convert_to_qutip(se, full_space, mapping=mapping)
             # a factor that cannot be split into local operators, such as a
-            # symbol in the `mapping`
+            # symbol or a sum in the `mapping`
             factors = [
                 convert_to_qutip(o, full_space, mapping=mapping)
                 for o in expr.operands
@@ -418,11 +435,12 @@ def _convert_ket_to_qutip(expr, full_space, mapping):
         )
     elif isinstance(expr, TensorKet):
         if any(len(op.space) > 1 for op in expr.operands):
-            se = expr.expand()
-            if se != expr:
-                return convert_to_qutip(se, full_space, mapping=mapping)
+            if not _contains_mapped_operation(expr, mapping):
+                se = expr.expand()
+                if se != expr:
+                    return convert_to_qutip(se, full_space, mapping=mapping)
             # a factor that cannot be split into local states, such as a symbol
-            # in the `mapping`
+            # or a sum in the `mapping`
             ket = qutip.tensor(
                 *[
                     convert_to_qutip(o, o.space, mapping=mapping)
