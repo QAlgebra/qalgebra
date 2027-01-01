@@ -261,7 +261,9 @@ def _algebraic_rules_operator():
             'R009',
             (
                 pattern_head(pattern(Create, hs=ls), localsigma),
-                lambda ls, localsigma: sqrt(localsigma.index_j + 1)
+                lambda ls, localsigma: sqrt(
+                    BasisKet(localsigma.j, hs=ls).index + 1
+                )
                 * localsigma.raise_jk(j_incr=1),
             ),
         ),
@@ -269,7 +271,9 @@ def _algebraic_rules_operator():
             'R010',
             (
                 pattern_head(pattern(Destroy, hs=ls), localsigma),
-                lambda ls, localsigma: sqrt(localsigma.index_j)
+                lambda ls, localsigma: sqrt(
+                    BasisKet(localsigma.j, hs=ls).index
+                )
                 * localsigma.raise_jk(j_incr=-1),
             ),
         ),
@@ -277,7 +281,9 @@ def _algebraic_rules_operator():
             'R011',
             (
                 pattern_head(localsigma, pattern(Destroy, hs=ls)),
-                lambda ls, localsigma: sqrt(localsigma.index_k + 1)
+                lambda ls, localsigma: sqrt(
+                    BasisKet(localsigma.k, hs=ls).index + 1
+                )
                 * localsigma.raise_jk(k_incr=1),
             ),
         ),
@@ -285,7 +291,9 @@ def _algebraic_rules_operator():
             'R012',
             (
                 pattern_head(localsigma, pattern(Create, hs=ls)),
-                lambda ls, localsigma: sqrt(localsigma.index_k)
+                lambda ls, localsigma: sqrt(
+                    BasisKet(localsigma.k, hs=ls).index
+                )
                 * localsigma.raise_jk(k_incr=-1),
             ),
         ),
@@ -369,7 +377,9 @@ def _algebraic_rules_operator():
             'R020',
             (
                 pattern_head(pattern(Phase, u, hs=ls), localsigma),
-                lambda ls, u, localsigma: exp(I * u * localsigma.index_j)
+                lambda ls, u, localsigma: exp(
+                    I * u * BasisKet(localsigma.j, hs=ls).index
+                )
                 * localsigma,
             ),
         ),
@@ -377,7 +387,9 @@ def _algebraic_rules_operator():
             'R021',
             (
                 pattern_head(localsigma, pattern(Phase, u, hs=ls)),
-                lambda ls, u, localsigma: exp(I * u * localsigma.index_k)
+                lambda ls, u, localsigma: exp(
+                    I * u * BasisKet(localsigma.k, hs=ls).index
+                )
                 * localsigma,
             ),
         ),

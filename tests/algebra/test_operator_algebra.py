@@ -15,6 +15,7 @@ from qalgebra import (
     Destroy,
     Displace,
     FockIndex,
+    FockLabel,
     IdentityOperator,
     IdxSym,
     Jminus,
@@ -258,6 +259,34 @@ def test_local_sigma_equivalences():
     assert LocalSigma('g', 'e', hs=hs) == LocalSigma(0, 1, hs=hs)
     assert LocalSigma(0, 'e', hs=hs) == LocalSigma(0, 1, hs=hs)
     assert LocalSigma('g', 1, hs=hs) == LocalSigma(0, 1, hs=hs)
+
+
+@pytest.mark.parametrize(
+    'hs, use_fock_label',
+    [
+        (LocalSpace('inf'), False),
+        (LocalSpace('tls', basis=('g', 'e')), False),
+        (LocalSpace('tls', basis=('g', 'e')), True),
+        (LocalSpace('three', dimension=3), True),
+    ],
+)
+def test_fock_operators_symbolic_local_sigma(hs, use_fock_label):
+    """Test products of Fock space operators and a `LocalSigma` with symbolic
+    labels, by comparing with the result for explicit labels"""
+    i, j = symbols('i, j', cls=IdxSym)
+    phi = symbols('phi', real=True)
+    if use_fock_label:
+        sig = LocalSigma(FockLabel(i, hs), FockLabel(j, hs), hs=hs)
+    else:
+        sig = LocalSigma(FockIndex(i), FockIndex(j), hs=hs)
+    n_states = hs.dimension if hs.has_basis else 3
+    for m in range(n_states):
+        for n in range(n_states):
+            vals = {i: m, j: n}
+            sig_mn = LocalSigma(m, n, hs=hs)
+            for A in (Create(hs=hs), Destroy(hs=hs), Phase(phi, hs=hs)):
+                assert (A * sig).substitute(vals) == A * sig_mn
+                assert (sig * A).substitute(vals) == sig_mn * A
 
 
 def test_proj_create_destroy_product():
