@@ -1,5 +1,6 @@
 from collections import OrderedDict
 
+import numpy as np
 import pytest
 import sympy
 from sympy import IndexedBase, symbols
@@ -205,6 +206,47 @@ def test_quantum_derivative_evaluated(MyScalarFunc):
         fdot.diff(2)
     with pytest.raises(TypeError):
         fdot._diff(2)
+
+
+@pytest.mark.parametrize(
+    'val',
+    [
+        1,
+        1.5,
+        1j,
+        np.int64(1),
+        np.float64(1.5),
+        np.complex128(1j),
+        sympy.Integer(1),
+        sympy.pi,
+        One,
+    ],
+)
+def test_quantum_derivative_evaluated_at_number(val):
+    """Test the symbols of a QuantumDerivative, evaluated at a number"""
+    x, y, x0 = symbols('x, y, x_0')
+    A = OperatorSymbol("A", x, hs=0)
+    dA = OperatorDerivative(A, derivs={x: 1}, vals={x: val})
+    assert dA.free_symbols == set()
+    assert dA.bound_symbols == {x}
+    assert dA.all_symbols == {x}
+    assert dA.diff(x) == ZeroOperator
+
+    A = OperatorSymbol("A", x, y, hs=0)
+    dA = OperatorDerivative(A, derivs={x: 1}, vals={x: val})
+    dAdy = OperatorDerivative(A, derivs={x: 1, y: 1}, vals={x: val})
+    assert dA.free_symbols == {y}
+    assert dA.bound_symbols == {x}
+    assert dA.all_symbols == {x, y}
+    assert dA.diff(y) == dAdy
+    B = OperatorSymbol("B", hs=0)
+    assert (dA + B).free_symbols == {y}
+    assert (dA + B).diff(y) == dAdy
+
+    # mix of a number and a symbolic value
+    dA = dAdy.evaluate_at({y: x0 + 1})
+    assert dA.free_symbols == {x0}
+    assert dA.bound_symbols == {x, y}
 
 
 def test_quantum_derivative_nonatomic_free_symbols(MyScalarFunc):

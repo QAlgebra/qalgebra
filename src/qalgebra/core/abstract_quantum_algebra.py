@@ -28,7 +28,7 @@ from ..utils.ordering import (
     FullCommutativeHSOrder,
     KeyTuple,
 )
-from .abstract_algebra import Expression, Operation, substitute
+from .abstract_algebra import Expression, Operation, _free_symbols, substitute
 from .algebraic_properties import derivative_via_diff
 from .hilbert_space_algebra import LocalSpace, ProductSpace, TrivialSpace
 from .indexed_operations import IndexedSum
@@ -913,7 +913,8 @@ class QuantumDerivative(SingleQuantumOperation):
                     if not isinstance(sym, sympy.Dummy)
                 }
                 for val in self._vals.values():
-                    self._free_symbols.update(val.free_symbols)
+                    # val may be a plain number, without free_symbols
+                    self._free_symbols.update(_free_symbols(val))
         return self._free_symbols
 
     @property
