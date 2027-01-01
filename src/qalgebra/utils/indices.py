@@ -617,12 +617,22 @@ class IndexOverRange(IndexRangeBase):
     - `index_symbol`: The {class}`.IdxSym` iterating over the range
     - `start_from`: Starting value (`int`) for the index
     - `to`: End value (`int`) of the index
-    - `step`: Step width (`int`) by which the index increases
+    - `step`: Non-zero step width (`int`) by which the index increases, or
+      decreases if negative
+
+    Raises:
+
+    - {exc}`ValueError`: if `step` is zero
     """
 
     start_from = attr.ib(validator=attr.validators.instance_of(int))
     to = attr.ib(validator=attr.validators.instance_of(int))
     step = attr.ib(validator=attr.validators.instance_of(int), default=1)
+
+    @step.validator
+    def _validate_step(self, attribute, value):
+        if value == 0:
+            raise ValueError("step must not be zero")
 
     def iter(self):
         """Iterate over dicts that map the index symbol to each value."""

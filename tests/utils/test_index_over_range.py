@@ -35,3 +35,9 @@ def test_index_over_fock_space_piecewise_one(dimension):
         expected = 1 if val in r else 0
         assert one.subs({j: val}) == expected
         assert r.piecewise_one(val) == expected
+
+
+def test_index_over_range_zero_step():
+    """Test that a step of zero is not allowed."""
+    with pytest.raises(ValueError, match="step must not be zero"):
+        IndexOverRange(IdxSym('i'), 1, 10, step=0)
