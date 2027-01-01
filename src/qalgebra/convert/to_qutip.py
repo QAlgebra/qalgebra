@@ -32,6 +32,7 @@ from ..core.operator_algebra import (
 from ..core.scalar_algebra import ScalarValue, is_scalar
 from ..core.state_algebra import (
     BasisKet,
+    Bra,
     BraKet,
     CoherentStateKet,
     KetBra,
@@ -259,6 +260,17 @@ def _convert_operator_operation_to_qutip(expr, full_space, mapping):
         return coeff * convert_to_qutip(
             expr.term, full_space=full_space, mapping=mapping
         )
+    elif isinstance(expr, KetBra):
+        kq = convert_to_qutip(expr.ket, expr.space, mapping=mapping)
+        bq = convert_to_qutip(expr.bra, expr.space, mapping=mapping)
+        # The states may span several local factors that are not adjacent in
+        # `full_space`, so we append the identities, and then reorder
+        own_spaces = expr.space.local_factors
+        all_spaces = full_space.local_factors
+        other_spaces = tuple(s for s in all_spaces if s not in own_spaces)
+        identities = [qutip.qeye(s.dimension) for s in other_spaces]
+        order = [(own_spaces + other_spaces).index(s) for s in all_spaces]
+        return qutip.tensor(kq * bq, *identities).permute(order)
     elif isinstance(expr, PseudoInverse):
         mo = convert_to_qutip(
             expr.operand, full_space=full_space, mapping=mapping
@@ -308,10 +320,6 @@ def _convert_state_operation_to_qutip(expr, full_space, mapping):
         bq = convert_to_qutip(expr.bra, full_space, mapping=mapping)
         kq = convert_to_qutip(expr.ket, full_space, mapping=mapping)
         return bq * kq
-    elif isinstance(expr, KetBra):
-        bq = convert_to_qutip(expr.bra, full_space, mapping=mapping)
-        kq = convert_to_qutip(expr.ket, full_space, mapping=mapping)
-        return kq * bq
     else:
         raise ValueError(
             "Cannot convert '%s' of type %s" % (str(expr), type(expr))
@@ -320,6 +328,8 @@ def _convert_state_operation_to_qutip(expr, full_space, mapping):
 
 def _convert_ket_to_qutip(expr, full_space, mapping):
     n = full_space.dimension
+    if isinstance(expr, Bra):
+        return convert_to_qutip(expr.ket, full_space, mapping=mapping).dag()
     if full_space != expr.space:
         all_spaces = full_space.local_factors
         own_space_index = all_spaces.index(expr.space)
