@@ -1017,9 +1017,7 @@ class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
         elif is_scalar(other):
             return self.__class__._scalar_times_expr_cls(other, self)
         elif isinstance(other, ScalarTimesQuantumExpression):
-            return self.__class__._scalar_times_expr_cls(
-                other.coeff, self * other.term
-            )
+            return other.coeff * (self * other.term)
         else:
             sum = self.make_disjunct_indices(other)
             new_term = sum.term * other
@@ -1042,9 +1040,7 @@ class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
         elif is_scalar(other):
             return self.__class__._scalar_times_expr_cls.create(other, self)
         elif isinstance(other, ScalarTimesQuantumExpression):
-            return self.__class__._scalar_times_expr_cls(
-                other.coeff, other.term * self
-            )
+            return other.coeff * (other.term * self)
         else:
             sum = self.make_disjunct_indices(other)
             new_term = other * sum.term
