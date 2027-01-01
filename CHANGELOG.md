@@ -33,6 +33,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: multiplying a scalar indexed sum with a scalar that contains the index symbol of the sum, e.g. `(2 * i) * Sum(i, 1, 2)(i)`, no longer captures the free index
 * Fixed: the free symbols of a derivative evaluated at a plain number raised an `AttributeError`, or were missing in a sum or product, so that differentiating the sum could wrongly give zero
 * Fixed: the function `substitute` works for lists and dictionaries (substituting only the values of a dictionary), instead of raising a `TypeError`
+* Fixed: differentiating an `OperatorPlusMinusCC` raised an `AttributeError`
 
 ## [v0.2.0] - 2020-12-30
 

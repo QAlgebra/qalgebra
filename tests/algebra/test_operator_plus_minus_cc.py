@@ -1,5 +1,5 @@
 import pytest
-from sympy import I, Symbol
+from sympy import I, Symbol, conjugate
 
 from qalgebra.core.hilbert_space_algebra import LocalSpace
 from qalgebra.core.operator_algebra import (
@@ -7,6 +7,7 @@ from qalgebra.core.operator_algebra import (
     OperatorPlus,
     OperatorPlusMinusCC,
     OperatorSymbol,
+    ZeroOperator,
     rewrite_with_operator_pm_cc,
 )
 from qalgebra.library.fock_operators import Create, Destroy
@@ -108,3 +109,49 @@ def test_difference_cc_in_sum():
         OperatorPlusMinusCC(A, sign=-1), B
     )
     assert simplified.doit() == expr
+
+
+@pytest.mark.parametrize('sign', [+1, -1])
+def test_diff_real_symbol(sign):
+    """Test that the derivative for a real symbol keeps the form of an
+    operator plus/minus its complex conjugate"""
+    x = Symbol('x', real=True)
+    A = OperatorSymbol('A', hs=0)
+    B = OperatorSymbol('B', x, hs=0)
+
+    expr = OperatorPlusMinusCC(I * x**2 * A + B, sign=sign)
+    deriv = expr.diff(x)
+    assert deriv == OperatorPlusMinusCC(2 * I * x * A + B.diff(x), sign=sign)
+    assert deriv.doit() == expr.doit().diff(x)
+
+    expr = OperatorPlusMinusCC(x * A, sign=sign)
+    assert expr.diff(x) == OperatorPlusMinusCC(A, sign=sign)
+    assert expr.diff(x, n=2) == ZeroOperator
+
+
+@pytest.mark.parametrize('sign', [+1, -1])
+def test_diff_zero(sign):
+    """Test a derivative that is zero even though the expression contains the
+    symbol"""
+    x = Symbol('x', real=True)
+    A = OperatorSymbol('A', hs=0)
+    coeff = (x + 1) ** 2 - x**2 - 2 * x  # = 1
+    expr = OperatorPlusMinusCC(coeff * A, sign=sign)
+    assert x in expr.free_symbols
+    assert expr.diff(x) == ZeroOperator
+
+
+@pytest.mark.parametrize('sign', [+1, -1])
+def test_diff_non_real_symbol(sign):
+    """Test that the derivative for a symbol that is not real accounts for the
+    conjugate of the symbol in the complex conjugate summand"""
+    A = OperatorSymbol('A', hs=0)
+
+    z = Symbol('z')
+    expr = OperatorPlusMinusCC(z * A, sign=sign)
+    assert expr.diff(z) == A + sign * conjugate(z).diff(z) * A.dag()
+    assert expr.diff(z) == expr.doit().diff(z)
+
+    y = Symbol('y', imaginary=True)
+    expr = OperatorPlusMinusCC(y * A, sign=sign)
+    assert expr.diff(y) == A - sign * A.dag()
