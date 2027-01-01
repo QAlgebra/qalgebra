@@ -132,13 +132,11 @@ class SpinSpace(LocalSpace):
         if dimension <= 1:
             raise ValueError("spin %s must be greater than zero" % spin)
         bottom = -spin
+        default_basis = tuple(
+            [SpinIndex._static_render(bottom + n) for n in range(dimension)]
+        )
         if basis is None:
-            basis = tuple(
-                [
-                    SpinIndex._static_render(bottom + n)
-                    for n in range(dimension)
-                ]
-            )
+            basis = default_basis
         else:
             # sometimes people don't think and use some of the "canonical" TLS
             # labels in the wrong order. We can catch it, so why not?
@@ -158,14 +156,19 @@ class SpinSpace(LocalSpace):
         self._kwargs = OrderedDict(
             [
                 ('spin', self._spin),
+                ('basis', self._basis),
                 ('local_identifiers', self._sorted_local_identifiers),
                 ('order_index', self._order_index),
             ]
         )
         self._minimal_kwargs = self._kwargs.copy()
-        if local_identifiers is None:
+        # The defaults are recognized by value, so that they are also dropped
+        # when re-instantiating from the full `kwargs`
+        if self._basis == default_basis:
+            del self._minimal_kwargs['basis']
+        if len(self._sorted_local_identifiers) == 0:
             del self._minimal_kwargs['local_identifiers']
-        if order_index is None:
+        if self._order_index == float('inf'):
             del self._minimal_kwargs['order_index']
 
     def next_basis_label_or_index(self, label_or_index, n=1):

@@ -1,8 +1,9 @@
 """Test the spin algebra"""
 
 import pytest
+from sympy import Integer, Rational, symbols
 
-from qalgebra import LocalSpace, SpinBasisKet, SpinSpace
+from qalgebra import BasisKet, LocalSpace, SpinBasisKet, SpinSpace, srepr
 
 
 def test_spin_basis_ket():
@@ -58,3 +59,55 @@ def test_invalid_spin_basis_ket():
     with pytest.raises(ValueError) as exc_info:
         SpinBasisKet(5, hs=hs2)
     assert "must be in range" in str(exc_info.value)
+
+
+@pytest.mark.parametrize(
+    'kwargs, expected',
+    [
+        (
+            dict(spin='1/2', basis=('dn', 'up')),
+            "SpinSpace('q', spin=Rational(1, 2), basis=('dn', 'up'))",
+        ),
+        (dict(spin='1/2'), "SpinSpace('q', spin=Rational(1, 2))"),
+        (
+            dict(spin='1/2', basis=('-1/2', '+1/2')),
+            "SpinSpace('q', spin=Rational(1, 2))",
+        ),
+        (
+            dict(
+                spin=1,
+                basis=('-', '0', '+'),
+                local_identifiers={'Jz': 'Z'},
+                order_index=2,
+            ),
+            "SpinSpace('q', spin=Integer(1), basis=('-', '0', '+'), "
+            "local_identifiers=(('Jz', 'Z'),), order_index=2)",
+        ),
+    ],
+)
+def test_spin_space_rebuild(kwargs, expected):
+    """Test that a SpinSpace can be rebuilt from its srepr, and from its args
+    and kwargs, without losing any of its properties"""
+    hs = SpinSpace('q', **kwargs)
+    assert srepr(hs) == expected
+    namespace = dict(SpinSpace=SpinSpace, Integer=Integer, Rational=Rational)
+    for rebuilt in [
+        eval(srepr(hs), namespace),
+        eval(srepr(hs, indented=True), namespace),
+        SpinSpace(*hs.args, **hs.kwargs),
+        SpinSpace(*hs.args, **hs.minimal_kwargs),
+        hs.substitute({symbols('a'): 1}),
+    ]:
+        assert rebuilt == hs
+        assert hash(rebuilt) == hash(hs)
+        assert rebuilt.basis_labels == hs.basis_labels
+        assert srepr(rebuilt) == expected
+
+
+def test_substitute_keeps_spin_basis():
+    """Test that a substitution inside of an expression preserves the custom
+    basis of a SpinSpace"""
+    a, b = symbols('a, b')
+    hs = SpinSpace('q', spin='1/2', basis=('down', 'up'))
+    ket = BasisKet('up', hs=hs)
+    assert (a * ket).substitute({a: b}) == b * ket
