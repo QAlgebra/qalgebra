@@ -265,7 +265,11 @@ class SPre(SuperOperator, Operation):
         return self.create(self.operands[0].simplify_scalar(func=func))
 
     def _diff(self, sym):
-        return SuperOperatorDerivative(self, {sym: 1})
+        return SPre.create(self.operands[0].diff(sym))
+
+    def _series_expand(self, param, about, order):
+        ope = self.operands[0].series_expand(param, about, order)
+        return tuple(SPre.create(opet) for opet in ope)
 
     def _adjoint(self):
         return SPost(self.operands[0])
@@ -300,7 +304,11 @@ class SPost(SuperOperator, Operation):
         return self.create(self.operands[0].simplify_scalar(func=func))
 
     def _diff(self, sym):
-        return SuperOperatorDerivative(self, {sym: 1})
+        return SPost.create(self.operands[0].diff(sym))
+
+    def _series_expand(self, param, about, order):
+        ope = self.operands[0].series_expand(param, about, order)
+        return tuple(SPost.create(opet) for opet in ope)
 
     def _adjoint(self):
         return SPre(self.operands[0])

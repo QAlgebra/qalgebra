@@ -310,3 +310,55 @@ def test_commutator_superoperator_simplified():
     assert liouvillian(2 * IdentityOperator) is ZeroSuperOperator
     assert lindblad(x * A).operands[1] == x**2 * pre * SPost(A.dag())
     assert commutator(x * A).diff(x) == commutator(A)
+
+
+@pytest.mark.parametrize('cls', [SPre, SPost])
+def test_diff_spre_spost(cls):
+    """Test that the derivative of `SPre` and `SPost` is the derivative of the
+    operator that they multiply with"""
+    t, s = symbols('t, s', real=True)
+    A_t = OperatorSymbol("A", t, hs=0)
+    A_ts = OperatorSymbol("A", t, s, hs=0)
+    B = OperatorSymbol("B", hs=0)
+
+    assert cls(A_t).diff(t) == cls(A_t.diff(t))
+    assert cls(A_t).diff(t, n=2) == cls(A_t.diff(t, n=2))
+    assert cls(A_t).diff(t).diff(t) == cls(A_t).diff(t, n=2)
+    assert cls(A_ts).diff(t).diff(s) == cls(A_ts).diff(s).diff(t)
+    assert cls(A_t).diff(s) == ZeroSuperOperator
+    assert cls(t * B).diff(t) == cls(B)
+    assert cls(t**2 * A_t + B).diff(t) == (
+        2 * t * cls(A_t) + t**2 * cls(A_t.diff(t))
+    )
+    assert cls(A_t).diff(t) * B == (cls(A_t) * B).diff(t)
+    assert (cls(A_t) * cls(A_t)).diff(t) == (
+        cls(A_t) * cls(A_t.diff(t)) + cls(A_t.diff(t)) * cls(A_t)
+    )
+    assert commutator(A_t).diff(t) == commutator(A_t.diff(t))
+
+    deriv_at_0 = A_t.diff(t).evaluate_at({t: 0})
+    assert cls(A_t).diff(t).substitute({A_t.diff(t): deriv_at_0}) == (
+        cls(deriv_at_0)
+    )
+
+
+@pytest.mark.parametrize('cls', [SPre, SPost])
+@pytest.mark.parametrize('about', [0, 1, symbols('t_0', real=True)])
+def test_series_expand_spre_spost(cls, about):
+    """Test that the series of `SPre` and `SPost` is the series of the operator
+    that they multiply with"""
+    t = symbols('t', real=True)
+    A_t = OperatorSymbol("A", t, hs=0)
+    B = OperatorSymbol("B", hs=0)
+
+    terms = A_t.series_expand(t, about, 2)
+    series = cls(A_t).series_expand(t, about, 2)
+    assert series == tuple(cls.create(term) for term in terms)
+    assert tuple(term * B for term in series) == (
+        (cls(A_t) * B).series_expand(t, about, 2)
+    )
+    assert cls(t * B).series_expand(t, 0, 2) == (
+        ZeroSuperOperator,
+        cls(B),
+        ZeroSuperOperator,
+    )
