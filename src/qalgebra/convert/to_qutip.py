@@ -190,6 +190,36 @@ def _contains_mapped_operation(expr, mapping):
     )
 
 
+def _count_tensor_factors(obj):
+    """The number of tensor factors of a `qutip.Qobj`."""
+    # The dimensions of a superoperator are nested one level deeper. For a
+    # state, one of the two dimensions may be collapsed to [1].
+    dims = obj.dims[0] if obj.issuper else obj.dims
+    return max(len(d) for d in dims)
+
+
+def _convert_tensor_factor(expr, full_space, mapping):
+    """Convert a factor of a tensor product in `full_space` to QuTiP.
+
+    Returns the converted `expr` in its own space. Raises a {exc}`ValueError`
+    if the `mapping` gives an object with the wrong number of tensor factors,
+    e.g., because it is already in the `full_space`. An object for a local
+    space may have an internal tensor structure, if its size matches the
+    dimension of the space.
+    """
+    obj = convert_to_qutip(expr, expr.space, mapping=mapping)
+    if expr.space == full_space:
+        return obj
+    if _count_tensor_factors(obj) != len(expr.space):
+        if len(expr.space) == 1 and max(obj.shape) == expr.space._dimension:
+            return obj
+        raise ValueError(
+            "Cannot use object with dimensions %s for '%s' in a product: it "
+            "must be in space %s" % (obj.dims, expr, expr.space)
+        )
+    return obj
+
+
 def _extend_to_full_space(obj, space, full_space):
     """Extend a `qutip.Qobj` in `space` with identities to `full_space`.
 
@@ -201,10 +231,7 @@ def _extend_to_full_space(obj, space, full_space):
         return obj
     own_spaces = space.local_factors
     all_spaces = full_space.local_factors
-    # The dimensions of a superoperator are nested one level deeper. For a
-    # state, one of the two dimensions may be collapsed to [1].
-    dims = obj.dims[0] if obj.issuper else obj.dims
-    n_factors = max(len(d) for d in dims)
+    n_factors = _count_tensor_factors(obj)
     if n_factors == len(all_spaces):
         return obj
     if n_factors != len(own_spaces):
@@ -319,7 +346,7 @@ def _convert_operator_operation_to_qutip(expr, full_space, mapping):
         for ls in all_spaces:
             # group factors by associated local space
             ls_ops = [
-                convert_to_qutip(o, o.space, mapping=mapping)
+                _convert_tensor_factor(o, full_space, mapping)
                 for o in expr.operands
                 if o.space == ls
             ]
@@ -443,7 +470,7 @@ def _convert_ket_to_qutip(expr, full_space, mapping):
             # or a sum in the `mapping`
             ket = qutip.tensor(
                 *[
-                    convert_to_qutip(o, o.space, mapping=mapping)
+                    _convert_tensor_factor(o, full_space, mapping)
                     for o in expr.operands
                 ]
             )
@@ -453,7 +480,7 @@ def _convert_ket_to_qutip(expr, full_space, mapping):
                 ket.permute(order), expr.space, full_space
             )
         factors = {
-            o.space: convert_to_qutip(o, o.space, mapping=mapping)
+            o.space: _convert_tensor_factor(o, full_space, mapping)
             for o in expr.operands
         }
         return qutip.tensor(

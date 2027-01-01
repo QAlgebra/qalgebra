@@ -674,6 +674,57 @@ def test_mapping_composite_factors():
         assert np.allclose(res.full(), expected.full())
 
 
+def test_mapping_full_space_object_in_product():
+    """Test that a factor in a product cannot be mapped to an object that
+    already has all the factors of the full space.
+    """
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    hs3 = LocalSpace('3', dimension=4)
+    A = OperatorSymbol('A', hs=hs1)
+    psi = KetSymbol('Psi', hs=hs1)
+    phi = KetSymbol('Phi', hs=hs2 * hs3)
+    b = Destroy(hs=hs2)
+    mapping = {
+        A: qutip.tensor(qutip.create(3), qutip.qeye(2)),
+        psi: qutip.tensor(qutip.basis(3, 1), qutip.qeye(2)),
+        phi: qutip.tensor(qutip.basis(2, 1), qutip.basis(4, 1)),
+    }
+    for expr in [
+        A * b,
+        A * b + A,
+        A * (Destroy(hs=hs1) + b),
+        psi * BasisKet(0, hs=hs2),
+        psi * phi,
+    ]:
+        with pytest.raises(ValueError) as exc_info:
+            convert_to_qutip(expr, mapping=mapping)
+        assert "must be in space" in str(exc_info.value)
+
+    # without any other space, the object does not have to be combined
+    expected = mapping[A] * mapping[A].dag()
+    assert convert_to_qutip(A * A.dag(), mapping=mapping) == expected
+
+
+def test_mapping_internal_tensor_structure():
+    """Test that an object for a local space may be a tensor product, if its
+    size matches the dimension of the space"""
+    hs1 = LocalSpace('1', dimension=4)
+    hs2 = LocalSpace('2', dimension=3)
+    A = OperatorSymbol('A', hs=hs1)
+    psi = KetSymbol('Psi', hs=hs1)
+    mapping = {
+        A: qutip.tensor(qutip.sigmax(), qutip.sigmay()),
+        psi: qutip.tensor(qutip.basis(2, 1), qutip.basis(2, 0)),
+    }
+    assert convert_to_qutip(A * Destroy(hs=hs2), mapping=mapping) == (
+        qutip.tensor(mapping[A], qutip.destroy(3))
+    )
+    assert convert_to_qutip(psi * BasisKet(1, hs=hs2), mapping=mapping) == (
+        qutip.tensor(mapping[psi], qutip.basis(3, 1))
+    )
+
+
 def test_time_dependent_to_qutip():
     """Test conversion of a time-dependent Hamiltonian"""
     Hil = LocalSpace(hs_name(), dimension=5)
