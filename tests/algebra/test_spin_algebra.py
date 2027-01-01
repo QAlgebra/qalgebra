@@ -39,6 +39,33 @@ def test_spin_basis_ket():
     assert SpinBasisKet(3, 2, hs=hs).index == 3
 
 
+@pytest.mark.parametrize(
+    'spin, basis',
+    [
+        ('1/2', None),
+        ('1/2', ('down', 'up')),
+        (1, None),
+        (1, ('a', 'b', 'c')),
+        ('3/2', None),
+        ('3/2', ('a', 'b', 'c', 'd')),
+    ],
+)
+def test_spin_basis_ket_all_states(spin, basis):
+    """Test that `SpinBasisKet` gives the state with the given quantum number,
+    also for a custom basis"""
+    hs = SpinSpace('s', spin=spin, basis=basis)
+    for index, label in enumerate(hs.basis_labels):
+        m = index - hs.spin
+        args = (m,) if hs.spin.is_integer else (2 * m, 2)
+        ket = SpinBasisKet(*args, hs=hs)
+        assert ket == BasisKet(label, hs=hs)
+        assert Jz(hs=hs) * ket == m * ket
+    # numbers in the range of the spin that are not a valid quantum number
+    args = (Rational(1, 2),) if hs.spin.is_integer else (0, 2)
+    with pytest.raises(ValueError, match="not the quantum number"):
+        SpinBasisKet(*args, hs=hs)
+
+
 def test_tls_invalid_basis():
     """Test that trying to instantiate a TLS with canonical basis labes in the
     wrong order raises a ValueError"""

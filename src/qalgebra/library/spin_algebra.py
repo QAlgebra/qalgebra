@@ -274,6 +274,15 @@ def SpinBasisKet(*numer_denom, hs):
 
     ```
 
+    The arguments are the spin quantum number also for a Hilbert space with a
+    custom `basis`:
+
+    ```python
+    >>> hs_custom = SpinSpace('s', spin=(1, 2), basis=('down', 'up'))
+    >>> assert SpinBasisKet(1, 2, hs=hs_custom) == BasisKet("up", hs=hs_custom)
+
+    ```
+
     Note that `BasisKet(1, hs=hs)` with an integer index (which would
     hypothetically refer to `BasisKet("0", hs=hs)`) is not allowed for spin
     systems:
@@ -299,7 +308,7 @@ def SpinBasisKet(*numer_denom, hs):
     - {exc}`TypeError`: if `hs` is not a {class}`.SpinSpace`, or if the wrong
       number of positional arguments is given.
     - {exc}`ValueError`: if any of the positional arguments are out of range
-      for the given `hs`.
+      for the given `hs`, or if they are not the quantum number of any state.
     """
     try:
         spin_numer, spin_denom = hs.spin.as_numer_denom()
@@ -320,10 +329,7 @@ def SpinBasisKet(*numer_denom, hs):
                 "spin quantum number %s must be in range (%s, %s)"
                 % (numer, -spin_numer, spin_numer)
             )
-        label = str(numer)
-        if numer > 0:
-            label = "+" + label
-        return BasisKet(label, hs=hs)
+        quantum_number = sympify(numer)
     else:  # half-integer spin
         if len(numer_denom) != 2:
             raise TypeError(
@@ -343,11 +349,14 @@ def SpinBasisKet(*numer_denom, hs):
                 "spin quantum number %s/%s must be in range (%s/2, %s/2)"
                 % (numer, denom, -spin_numer, spin_numer)
             )
-        label = str(numer)
-        if numer > 0:
-            label = "+" + label
-        label = label + "/2"
-        return BasisKet(label, hs=hs)
+        quantum_number = sympy.Rational(numer, denom)
+    index = quantum_number + hs.spin
+    if not index.is_Integer:
+        raise ValueError(
+            "%s is not the quantum number of any state in a Hilbert space "
+            "with spin %s" % (quantum_number, hs.spin)
+        )
+    return BasisKet(hs.basis_labels[int(index)], hs=hs)
 
 
 class SpinOperator(LocalOperator, metaclass=ABCMeta):
