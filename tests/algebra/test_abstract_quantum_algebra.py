@@ -19,6 +19,7 @@ from qalgebra import (
     IndexOverRange,
     KetIndexedSum,
     KetPlus,
+    LocalSigma,
     LocalSpace,
     One,
     OperatorDerivative,
@@ -540,3 +541,28 @@ def test_quantum_symbols_with_indexedhs():
     assert expr.free_symbols == {
         i,
     }
+
+
+@pytest.mark.parametrize(
+    'term, zero',
+    [
+        (lambda i: ScalarValue(i), Zero),
+        (lambda i: LocalSigma(FockIndex(i), 0, hs=0), ZeroOperator),
+        (lambda i: BasisKet(FockIndex(i), hs=0), ZeroKet),
+    ],
+)
+def test_doit_empty_sum(term, zero):
+    """Test that writing out a sum without terms gives zero"""
+    i, j = symbols('i, j', cls=IdxSym)
+    for args in [(2, 1), (1, 2, -1), ([],)]:
+        expr = Sum(i, *args)(term(i))
+        assert expr.doit() is zero
+        assert expr.doit(indices=[i]) is zero
+        # with an additional non-empty range
+        expr = Sum(j, 0, 2)(Sum(i, *args)(j * term(i)))
+        assert expr.doit() is zero
+        assert expr.doit(indices=[i]) is zero
+        assert expr.doit(indices=[i, j]) is zero
+    assert Sum(i, 0, 2)(term(i)).doit(max_terms=0) is zero
+    term_3 = Sum(i, 3, 3)(term(i)).doit()
+    assert (term_3 + Sum(i, 2, 1)(term(i))).doit() == term_3
