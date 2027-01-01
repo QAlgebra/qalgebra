@@ -1,13 +1,14 @@
 """Test properties of SymbolicLabelBase and its subclasses"""
 
 import pytest
-from sympy import IndexedBase
+from sympy import IndexedBase, Rational, cos, sin
 
 from qalgebra import (
     BasisKet,
     FockIndex,
     FockLabel,
     IdxSym,
+    IntIndex,
     LocalSigma,
     LocalSpace,
     SpinIndex,
@@ -94,6 +95,47 @@ def test_spin_index_substitute_hs():
     expected = BasisKet('up', hs=hs_custom)
     assert ket.substitute({hs: hs_custom, i: 1}) == expected
     assert ket.substitute({hs: hs_custom}).substitute({i: 1}) == expected
+
+
+def test_index_not_an_integer():
+    """Test that an integer label raises an exception if the expression
+    evaluates to a number that is not an integer"""
+    hs = LocalSpace('ten', dimension=10)
+    i = symbols('i', cls=IdxSym)
+    for make_label, result_type in [
+        (IntIndex, int),
+        (FockIndex, int),
+        (lambda expr: FockLabel(expr, hs=hs), str),
+    ]:
+        for expr, val, expected in [
+            (i / 2, 6, 3),
+            (i, 3.0, 3),
+            (0.1 * i, 30, 3),
+            (i, 3 - 1e-15, 3),
+            (i, sin(1) ** 2 + cos(1) ** 2, 1),
+        ]:
+            res = make_label(expr).substitute({i: val})
+            assert isinstance(res, result_type)
+            assert res == result_type(expected)
+        for expr, val in [
+            (i / 2, 1),
+            (i / 2, -1),
+            (i, Rational(5, 3)),
+            (i, 0.5),
+            (i, cos(1)),
+        ]:
+            with pytest.raises(
+                ValueError, match="must evaluate to an integer"
+            ):
+                make_label(expr).substitute({i: val})
+    ket = BasisKet(FockIndex(i / 2), hs=hs)
+    sig = LocalSigma(FockIndex(i / 2), 0, hs=hs)
+    assert ket.substitute({i: 4}) == BasisKet(2, hs=hs)
+    assert ket.substitute({i: -2}) == ZeroKet
+    for val in (-1, 1, 21):
+        for expr in (ket, sig):
+            with pytest.raises(ValueError):
+                expr.substitute({i: val})
 
 
 def test_fock_label_index_out_of_range():

@@ -79,6 +79,20 @@ def yield_from_ranges(ranges):
         yield _merge_dicts(*dicts)
 
 
+def _int_value(expr):
+    """Convert the SymPy number `expr` to an `int`.
+
+    Raises a `ValueError` if `expr` is not an integer. A floating point number
+    may deviate from an integer by a rounding error.
+    """
+    if expr.is_integer:
+        return int(expr)
+    int_val = int(round(expr))
+    if abs(expr - int_val) > 1e-10:
+        raise ValueError("index must evaluate to an integer, not %s" % expr)
+    return int_val
+
+
 class IdxSym(sympy.Symbol):
     """Index symbol in an indexed sum or product.
 
@@ -299,6 +313,9 @@ class IntIndex(SymbolicLabelBase):
     IntIndex(Add(IdxSym('j', integer=True), Integer(1)))
 
     ```
+
+    Rendering an expression that is not integer-valued results in a
+    {exc}`ValueError`.
     """
 
     def __mul__(self, other):
@@ -308,7 +325,7 @@ class IntIndex(SymbolicLabelBase):
         return self.expr + other
 
     def _render(self, expr):
-        return int(expr)
+        return _int_value(expr)
 
 
 class FockIndex(IntIndex):
@@ -318,6 +335,9 @@ class FockIndex(IntIndex):
 
     - `expr`: SymPy expression for the index. It must contain at least one
       {class}`.IdxSym`.
+
+    Rendering an expression that is not integer-valued results in a
+    {exc}`ValueError`.
     """
 
     @property
@@ -375,13 +395,14 @@ class FockLabel(StrLabel):
     ```
 
     An index for which there is no state in `hs` results in an
-    {exc}`IndexError`.
+    {exc}`IndexError`. Rendering an expression that is not integer-valued
+    results in a {exc}`ValueError`.
     """
 
     hs = attr.ib()
 
     def _render(self, expr):
-        i = int(expr)
+        i = _int_value(expr)
         labels = self.hs.basis_labels
         if not 0 <= i < len(labels):
             raise IndexError(
