@@ -28,6 +28,7 @@ from qalgebra.core.super_operator_algebra import (
     IdentitySuperOperator,
     SPost,
     SPre,
+    SuperOperatorTimesOperator,
 )
 from qalgebra.library.fock_operators import (
     Create,
@@ -409,3 +410,15 @@ def test_superoperators():
     )
     identity = convert_to_qutip(IdentitySuperOperator, full_space=H)
     assert identity == qutip.spre(qutip.qeye(5))
+
+
+def test_superoperator_times_operator():
+    """Test the conversion of a superoperator applied to an operator"""
+    H = LocalSpace(hs_name(), dimension=5)
+    a = qutip.destroy(5)
+    A = Destroy(hs=H)
+    B = LocalSigma(1, 3, hs=H)
+    b = qutip.basis(5, 1) * qutip.basis(5, 3).dag()
+    sop = SPre(A) + 2 * SPost(A)
+    expr = SuperOperatorTimesOperator(sop, B)
+    assert convert_to_qutip(expr) == a * b + 2 * b * a

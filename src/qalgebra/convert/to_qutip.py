@@ -271,6 +271,9 @@ def _convert_operator_operation_to_qutip(expr, full_space, mapping):
         identities = [qutip.qeye(s.dimension) for s in other_spaces]
         order = [(own_spaces + other_spaces).index(s) for s in all_spaces]
         return qutip.tensor(kq * bq, *identities).permute(order)
+    elif isinstance(expr, SuperOperatorTimesOperator):
+        sop = convert_to_qutip(expr.sop, full_space, mapping=mapping)
+        return sop(convert_to_qutip(expr.op, full_space, mapping=mapping))
     elif isinstance(expr, PseudoInverse):
         mo = convert_to_qutip(
             expr.operand, full_space=full_space, mapping=mapping
@@ -434,11 +437,6 @@ def _convert_superoperator_to_qutip(expr, full_space, mapping):
         return qutip.spost(
             convert_to_qutip(expr.operands[0], full_space, mapping)
         )
-    elif isinstance(expr, SuperOperatorTimesOperator):
-        sop, op = expr.operands
-        return convert_to_qutip(
-            sop, full_space, mapping=mapping
-        ) * convert_to_qutip(op, full_space, mapping=mapping)
     else:
         raise ValueError(
             "Cannot convert '%s' of type %s" % (str(expr), type(expr))

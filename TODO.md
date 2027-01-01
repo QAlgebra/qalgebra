@@ -8,7 +8,6 @@ These bugs predate the move to the current tooling. All of them were reproduced 
 ## Exceptions
 
 - `convert_to_sympy_matrix` for `Displace` and `Squeeze`: `AttributeError`.
-- `convert_to_qutip` for `KetBra`: `ValueError`.
 
 ## Not verified
 
