@@ -1458,3 +1458,31 @@ def test_divide_state_by_sqrt_2():
     expr1 = ket0 / sqrt(2)
     expr2 = ket0 / sympy_sqrt(2)
     assert expr1 == expr2
+
+
+@pytest.mark.parametrize('assumptions', [{}, {'nonnegative': True}])
+def test_series_expand_symbolic_exponent(assumptions):
+    """Test the series expansion of a power with a symbolic exponent"""
+    x = symbols('x')
+    n = IdxSym('n', **assumptions)
+    for expr in (x**n, (-x) ** n, x**n + 1, (x**2 + x) ** n, (1 / x) ** n):
+        with pytest.raises(ValueError, match='symbolic exponent'):
+            ScalarValue(expr).series_expand(x, 0, 2)
+    with pytest.raises(ValueError, match='symbolic exponent'):
+        ScalarValue((x - 1) ** n).series_expand(x, 1, 2)
+    with pytest.raises(ValueError, match='symbolic exponent'):
+        Sum(n, 0, 2)(x**n).series_expand(x, 0, 2)
+    assert Sum(n, 0, 2)(x**n).doit().series_expand(x, 0, 2) == (1, 1, 1)
+
+    # The power is regular at the expansion point
+    expected = (1, n, n * (n - 1) / 2)
+    assert ScalarValue((1 + x) ** n).series_expand(x, 0, 2) == expected
+    assert ScalarValue(x**n).series_expand(x, 1, 2) == expected
+
+
+def test_series_expand_logarithm():
+    """Test that a logarithmic singularity raises an exception"""
+    x = symbols('x')
+    for expr in (sympy.log(x), x * sympy.log(x)):
+        with pytest.raises(ValueError, match='singular'):
+            ScalarValue(expr).series_expand(x, 0, 2)
