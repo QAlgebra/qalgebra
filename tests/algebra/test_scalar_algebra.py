@@ -1,3 +1,4 @@
+import operator
 from fractions import Fraction
 
 import numpy as np
@@ -1371,6 +1372,46 @@ def test_multiply_matrix():
     assert Zero * M == M * Zero == Matrix([[ZeroOperator, 0], [0, 0]])
     assert ((One * M.matrix) == M.matrix).all()
     assert (One * M).shape == (Zero * M).shape == (2, 2)
+
+
+@pytest.mark.parametrize('array_cls', [Matrix, np.array])
+def test_scalar_with_matrix_on_the_right(braket, array_cls):
+    """Test that arithmetic with a matrix or array on the right is elementwise,
+    for any type of scalar on the left"""
+    A, B = (OperatorSymbol(s, hs=0) for s in ('A', 'B'))
+    i = IdxSym('i')
+    scalar_sum = Sum(i, 1, 2)(ScalarValue(i) * braket)
+    scalars = [Zero, One, ScalarValue(2), ScalarValue(symbols('x'))]
+    scalars += [braket, 1 + braket, 2 * braket, sqrt(braket)]
+    # a matrix of only zeros or ones is itself equal to a number
+    all_rows = [[[A, B]], [[A]], [[1, 2], [3, 4]], [[1, 1]], [[0, 0]]]
+
+    def elementwise(func, rows):
+        res = np.empty((len(rows), len(rows[0])), dtype=object)
+        for idx in np.ndindex(res.shape):
+            res[idx] = func(rows[idx[0]][idx[1]])
+        return Matrix(res)
+
+    for rows in all_rows:
+        M = array_cls(rows)
+        for c in scalars + [scalar_sum]:
+            res = c * M
+            assert isinstance(res, type(M))
+            assert Matrix(res) == elementwise(lambda v: c * v, rows)
+        for c in scalars:
+            for res, func in (
+                (c + M, lambda v: c + v),
+                (c - M, lambda v: c - v),
+            ):
+                assert isinstance(res, type(M))
+                assert Matrix(res) == elementwise(func, rows)
+            if isinstance(M, Matrix):
+                for name in ('truediv', 'floordiv', 'mod', 'pow'):
+                    with pytest.raises(TypeError):
+                        getattr(operator, name)(c, M)
+    num = np.array([[1, 2], [3, 4]])
+    assert (ScalarValue(2) / num).tolist() == [[2, 1], [2 / 3, 0.5]]
+    assert (ScalarValue(2) ** num).tolist() == [[2, 4], [8, 16]]
 
 
 def test_arithmetic_with_fraction(braket):

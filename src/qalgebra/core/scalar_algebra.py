@@ -85,16 +85,22 @@ class Scalar(QuantumExpression, metaclass=ABCMeta):
         return (self.conjugate() - self) * (sympy.I / 2)
 
     def __add__(self, other):
+        if _is_array(other):
+            return NotImplemented
         if other == 0:
             return self
         return super().__add__(other)
 
     def __sub__(self, other):
+        if _is_array(other):
+            return NotImplemented
         if other == 0:
             return self
         return super().__sub__(other)
 
     def __mul__(self, other):
+        if _is_array(other):
+            return NotImplemented
         if other == 1:
             return self
         elif other == 0:
@@ -112,6 +118,8 @@ class Scalar(QuantumExpression, metaclass=ABCMeta):
             return NotImplemented
 
     def __truediv__(self, other):
+        if _is_array(other):
+            return NotImplemented
         _check_divisor(other)
         if other == 1:
             return self
@@ -135,7 +143,10 @@ class Scalar(QuantumExpression, metaclass=ABCMeta):
         except AttributeError:
             return NotImplemented
 
-    #  __pow__(self, other) is fully implemented in QuantumExpression
+    def __pow__(self, other):
+        if _is_array(other):
+            return NotImplemented
+        return super().__pow__(other)
 
     def __radd__(self, other):
         if other == 0:
@@ -418,7 +429,7 @@ class ScalarValue(Scalar):
             return self.create(self.val + other.val)
         elif isinstance(other, self._val_types):
             return self.create(self.val + other)
-        elif other == 1:
+        elif not _is_array(other) and other == 1:
             return self.create(self.val + 1)
         else:
             return super().__add__(other)  # other == 0
@@ -428,7 +439,7 @@ class ScalarValue(Scalar):
             return self.create(self.val - other.val)
         elif isinstance(other, self._val_types):
             return self.create(self.val - other)
-        elif other == 1:
+        elif not _is_array(other) and other == 1:
             return self.create(self.val - 1)
         else:
             return super().__sub__(other)  # other == 0
@@ -824,7 +835,7 @@ class One(Scalar, metaclass=Singleton):
             return ScalarValue.create(1 + other.val)
         elif isinstance(other, self._val_types):
             return ScalarValue.create(1 + other)
-        elif other == 1:
+        elif not _is_array(other) and other == 1:
             return ScalarValue(2)
         else:
             return super().__add__(other)
@@ -834,7 +845,7 @@ class One(Scalar, metaclass=Singleton):
             return ScalarValue.create(1 - other.val)
         elif isinstance(other, self._val_types):
             return ScalarValue.create(1 - other)
-        elif other == 1:
+        elif not _is_array(other) and other == 1:
             return Zero
         else:
             return super().__sub__(other)
@@ -1112,6 +1123,8 @@ class ScalarIndexedSum(QuantumIndexedSum, Scalar):
         )
 
     def __mul__(self, other):
+        if _is_array(other):
+            return NotImplemented
         # For "normal" indexed sums, we prefer to keep scalar factors in front
         # of the sum. For a ScalarIndexedSum, this doesn't make sense, though
         if self._check_val_type(other):
@@ -1387,6 +1400,18 @@ def is_scalar(scalar):
     For internal use only.
     """
     return isinstance(scalar, Scalar) or isinstance(scalar, Scalar._val_types)
+
+
+def _is_array(obj):
+    """Check if `obj` is a {class}`.Matrix` or a numpy array.
+
+    In an operation with a scalar on the left, these must be handled by their
+    own reflected methods, which act elementwise. In particular, they must not
+    be compared to a number, as the comparison is elementwise, too.
+    """
+    from .matrix_algebra import Matrix
+
+    return isinstance(obj, (Matrix, numpy.ndarray))
 
 
 def _check_divisor(divisor):
