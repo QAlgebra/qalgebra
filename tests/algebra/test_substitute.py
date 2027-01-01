@@ -1,8 +1,15 @@
 import numpy as np
 import pytest
-from sympy import ImmutableMatrix
+from sympy import (
+    Derivative,
+    Function,
+    I,
+    ImmutableMatrix,
+    IndexedBase,
+    Integer,
+)
 from sympy import Matrix as SympyMatrix
-from sympy import SparseMatrix, symbols
+from sympy import MatrixSymbol, SparseMatrix, Subs, conjugate, sqrt, symbols
 
 from qalgebra.core.abstract_algebra import substitute
 from qalgebra.core.abstract_quantum_algebra import Sum
@@ -16,9 +23,17 @@ from qalgebra.core.operator_algebra import (
     IdentityOperator,
     OperatorSymbol,
 )
+from qalgebra.core.scalar_algebra import KroneckerDelta, ScalarValue
 from qalgebra.core.state_algebra import BasisKet
 from qalgebra.library.fock_operators import Destroy
-from qalgebra.utils.indices import FockIndex, IdxSym
+from qalgebra.library.spin_algebra import SpinSpace
+from qalgebra.utils.indices import (
+    FockIndex,
+    FockLabel,
+    IdxSym,
+    SpinIndex,
+    StrLabel,
+)
 
 
 @pytest.fixture
@@ -327,3 +342,90 @@ def test_substitute_indexed_sum_capture():
         A(i_prime, i) * D_i_prime
     )
     assert expr.substitute({C_i_prime: D_i}) == expr
+
+
+def test_substitute_simultaneous():
+    """Test that an entry does not apply to the replacement in another entry"""
+    i, j, k = symbols('i, j, k', cls=IdxSym)
+    x, y, z = symbols('x, y, z')
+    swap = {i: j, j: i}
+    swap_xy = {x: y, y: x}
+
+    def A(*args):
+        return OperatorSymbol('A', *args, hs=0)
+
+    assert A(i, j).substitute(swap) == A(j, i)
+    assert A(i + 2 * j).substitute(swap) == A(j + 2 * i)
+    assert ScalarValue(x + 2 * y).substitute(swap_xy) == y + 2 * x
+    assert ((x + 2 * y) * A()).substitute(swap_xy) == (y + 2 * x) * A()
+    expr = Matrix([[x + 2 * y, x * A(y)]])
+    assert expr.substitute(swap_xy) == Matrix([[y + 2 * x, y * A(x)]])
+    expr = KroneckerDelta(i, k) * A(j)
+    assert expr.substitute(swap) == KroneckerDelta(j, k) * A(i)
+    expr = Sum(k, [i + 2 * j, j])(A(k))
+    assert expr.substitute(swap) == Sum(k, [j + 2 * i, i])(A(k))
+    deriv = A(x).diff(x)
+    expr = deriv.evaluate_at({x: y + 2 * z})
+    assert expr.substitute({y: z, z: y}) == deriv.evaluate_at({x: z + 2 * y})
+
+    # The order of the symbols does not matter for a chain of substitutions
+    assert ScalarValue(x + 2 * y).substitute({x: y, y: 3}) == y + 6
+    assert ScalarValue(x + 2 * y).substitute({y: x, x: 3}) == 3 + 2 * x
+    # The replacements may be scalars
+    swap_scalars = {x: ScalarValue(y), y: ScalarValue(x)}
+    assert ScalarValue(x + 2 * y).substitute(swap_scalars) == y + 2 * x
+
+
+def test_substitute_simultaneous_labels():
+    """Test simultaneous substitutions in symbolic labels"""
+    i, j = symbols('i, j', cls=IdxSym)
+    swap = {i: j, j: i}
+    a = IndexedBase('a')
+    label = StrLabel(a[i, j])
+    assert label.substitute(swap) == StrLabel(a[j, i])
+    assert label.substitute({i: j, j: 1}) == StrLabel(a[j, 1])
+    hs = LocalSpace(0, basis=('a', 'b', 'c'))
+    spin_space = SpinSpace('s', spin=3)
+    for cls, kwargs in [
+        (FockIndex, {}),
+        (FockLabel, {'hs': hs}),
+        (SpinIndex, {'hs': spin_space}),
+    ]:
+        label = cls(i + 2 * j, **kwargs)
+        assert label.substitute(swap) == cls(j + 2 * i, **kwargs)
+    assert FockIndex(i + 2 * j).substitute({i: 1, j: 2}) == 5
+
+
+def test_substitute_simultaneous_sympy():
+    """Test simultaneous substitutions in SymPy objects"""
+    x, y, z = symbols('x, y, z')
+    swap = {x: y, y: x}
+    p, q = symbols('p, q', positive=True)
+    f = Function('f')
+    a, b = IndexedBase('a'), IndexedBase('b')
+    M, N = MatrixSymbol('M', 2, 2), MatrixSymbol('N', 2, 2)
+    for expr, var_map, expected in [
+        # keys that are not symbols
+        (x + y + x * z, {x + y: z, x: 1}, 2 * z),
+        (x + y + x * z, {x + y: x, x: 1}, x + z),
+        (x**4 + x, {x**2: x, x: y}, x**2 + y),
+        (f(x) + x, {f(x): x, x: 2}, x + 2),
+        (x + 1, {Integer(1): x, x: y}, x + y),
+        # assumptions
+        (conjugate(x) * y, {x: I * y, y: x}, -I * conjugate(y) * x),
+        (sqrt(p**2 * q), {p: q, q: p}, q * sqrt(p)),
+        # derivatives
+        (Derivative(f(x), x), swap, Derivative(f(y), y)),
+        (Derivative(f(x, y), x), swap, Derivative(f(y, x), y)),
+        (
+            Derivative(f(x, y), x),
+            {x: 3, y: x},
+            Subs(Derivative(f(z, x), z), z, 3),
+        ),
+        # other types
+        (a[x] + 2 * b[y], {a: b, b: a}, b[x] + 2 * a[y]),
+        (a[x], {a: b, x: y}, b[y]),
+        (M * N, {M: N, N: M}, N * M),
+        (SympyMatrix([[x, y]]), swap, SympyMatrix([[y, x]])),
+    ]:
+        assert substitute(expr, var_map) == expected

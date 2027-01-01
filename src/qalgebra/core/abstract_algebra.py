@@ -22,6 +22,7 @@ from sympy import MatrixBase as SympyMatrixBase
 
 from ..pattern_matching import ProtoExpr
 from ..utils.containers import nested_tuple
+from ..utils.indices import _subs
 from ..utils.singleton import Singleton
 from .exceptions import CannotSimplify
 
@@ -756,14 +757,21 @@ def substitute(expr, var_map):
 
     Returns an object of the same structure as `expr`, with all substitutions
     applied. Any object without a matching substitution is returned unchanged.
+
+    All substitutions are simultaneous, so an entry does not apply to the
+    replacement in another entry:
+
+    ```python
+    >>> x, y = symbols('x, y')
+    >>> substitute(x + 2 * y, {x: y, y: x})
+    2*x + y
+
+    ```
     """
     try:
         # A mutable SymPy matrix is not an instance of `SympyBasic`
         if isinstance(expr, (SympyBasic, SympyMatrixBase)):
-            sympy_var_map = {
-                k: v for (k, v) in var_map.items() if isinstance(k, SympyBasic)
-            }
-            return expr.subs(sympy_var_map)
+            return _subs(expr, var_map)
         else:
             return expr.substitute(var_map)
     except AttributeError:

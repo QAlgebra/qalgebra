@@ -93,6 +93,55 @@ def _int_value(expr):
     return int_val
 
 
+def _subs(expr, var_map):
+    """Apply the substitutions in `var_map` to the SymPy object `expr`.
+
+    Unlike in `expr.subs(var_map)`, the substitutions are simultaneous: no
+    entry applies to the replacement in another entry. Any key in `var_map`
+    that is not a SymPy object is ignored.
+    """
+    var_map = {
+        k: v for (k, v) in var_map.items() if isinstance(k, sympy.Basic)
+    }
+    if not _has_chained_entries(var_map):
+        return expr.subs(var_map)
+    # The option `simultaneous=True` of `subs` gives wrong results for
+    # derivatives, and fails for some types. We get the semantics of a normal
+    # `subs` by going through a unique symbol for each key
+    placeholders = {key: _placeholder(key) for key in var_map}
+    return expr.subs(placeholders).subs(
+        {placeholders[key]: val for (key, val) in var_map.items()}
+    )
+
+
+def _placeholder(key):
+    """A unique symbol that can take the place of `key` in an expression"""
+    if isinstance(key, sympy.Symbol):
+        return sympy.Dummy(key.name, **key.assumptions0)
+    dummy = sympy.Dummy(commutative=(key.is_commutative is not False))
+    if isinstance(key, sympy.IndexedBase):
+        return sympy.IndexedBase(dummy)
+    elif key.is_Matrix:
+        return sympy.MatrixSymbol(dummy, *key.shape)
+    return dummy
+
+
+def _has_chained_entries(var_map):
+    """Whether any key in `var_map` might occur in the value for another key"""
+    if len(var_map) < 2:
+        return False
+    for key in var_map:
+        if len(key.free_symbols) == 0:  # e.g., a number
+            return True
+        for other_key, val in var_map.items():
+            val_symbols = getattr(val, 'free_symbols', set())
+            if key != other_key and not key.free_symbols.isdisjoint(
+                val_symbols
+            ):
+                return True
+    return False
+
+
 class IdxSym(sympy.Symbol):
     """Index symbol in an indexed sum or product.
 
@@ -272,9 +321,7 @@ class SymbolicLabelBase(metaclass=ABCMeta):
         If the result of the substitution no longer contains any
         {class}`.IdxSym`, this returns a "rendered" label.
         """
-        new_expr = self.expr.subs(
-            {k: v for (k, v) in var_map.items() if isinstance(k, sympy.Basic)}
-        )
+        new_expr = _subs(self.expr, var_map)
         if self._has_idx_syms(new_expr):
             return self.__class__(expr=new_expr)
         else:
@@ -421,9 +468,7 @@ class FockLabel(StrLabel):
         If the result of the substitution no longer contains any
         {class}`.IdxSym`, this returns a "rendered" label.
         """
-        new_expr = self.expr.subs(
-            {k: v for (k, v) in var_map.items() if isinstance(k, sympy.Basic)}
-        )
+        new_expr = _subs(self.expr, var_map)
         new_hs = self.hs.substitute(var_map)
         if self._has_idx_syms(new_expr):
             return self.__class__(expr=new_expr, hs=new_hs)
@@ -511,9 +556,7 @@ class SpinIndex(StrLabel):
         If the result of the substitution no longer contains any
         {class}`.IdxSym`, this returns a "rendered" label.
         """
-        new_expr = self.expr.subs(
-            {k: v for (k, v) in var_map.items() if isinstance(k, sympy.Basic)}
-        )
+        new_expr = _subs(self.expr, var_map)
         new_hs = self.hs.substitute(var_map)
         if self._has_idx_syms(new_expr):
             return self.__class__(expr=new_expr, hs=new_hs)
