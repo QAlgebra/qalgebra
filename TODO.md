@@ -8,8 +8,7 @@ All of these bugs were reproduced by running the code, unless marked otherwise. 
 - `PseudoInverse` and `NullSpaceProjector` are differentiated and expanded in a series as if they were linear. The expansion of `PseudoInverse(IdentityOperator + x * B)` in `x` gives the first-order coefficient `PseudoInverse(B)` instead of `-B`.
 - Multiplying an indexed sum from the right with an operator or state that contains the index symbol captures the free index: `Sum(i, 0, 2)(A(i)) * B(i)` gives `Sum(i, 0, 2)(A(i) * B(i))`.
 - In a product of scalars, `(i.prime * Sum(i, 0, 2)(i)) * i` renames the index to `i.prime`, which is already in use as a free symbol. For the same reason, `(s * s) * i` with `s = Sum(i, 0, 2)(i)` raises a `ValueError`.
-- A sum over a `KroneckerDelta` ignores the range of the index: `Sum(i, 0, 2)(KroneckerDelta(i, 5))` gives 1 instead of 0. This is a documented trade-off, see `_RESOLVE_KRONECKER_WITH_PIECEWISE` in `algebraic_properties.py`. The range could be checked if both indices are numbers.
-- Eliminating a `KroneckerDelta` with a plain SymPy symbol `n` turns `n` into a fixed part of the label of a symbol. A later `substitute({n: 1})` has no effect.
+- Eliminating a `KroneckerDelta` with a plain SymPy symbol `n` turns `n` into a fixed part of the label of a symbol. A later `substitute({n: 1})` has no effect. For a `FockIndex`, `FockLabel`, or `SpinIndex`, creating the sum raises a `TypeError` or `ValueError`. A solution is not to eliminate the delta in these cases.
 - The method `substitute` treats the symbols of a derivative like any other argument. Substituting `y` by `x` in `A(x, y).diff(x)` gives the derivative of `A(x, x)`, so that `x` has two meanings, and substituting `x` by 3 gives a derivative with respect to 3. The expansion of `A(x, y).diff(x)` in `y` about a point that contains `x` is wrong for the same reason. A solution is to allow `evaluate_at` for every symbol that the operand depends on, and to use it in `substitute`.
 - Comparing two `Matrix` instances of different shapes broadcasts the elements: `Matrix([[1, 1]]) == Matrix([[1]])` is true.
 - The printers omit the arguments of a symbol in its adjoint: `C(x).dag()` prints as the adjoint of `C`.
@@ -43,6 +42,7 @@ In `convert_to_qutip`:
 
 ## Limitations
 
+- A sum over a `KroneckerDelta` ignores the range of the index if the index is replaced by a symbol: `Sum(i, 0, 2)(KroneckerDelta(i, j))` is 1 for any `j`. This is a documented trade-off, see `_RESOLVE_KRONECKER_WITH_PIECEWISE` in `algebraic_properties.py`.
 - `rewrite_with_operator_pm_cc` only finds pairs of neighboring terms in a sum, and does not rewrite `c * A - conjugate(c) * A.dag()`.
 - The printed form of a sum does not show a `step` of -1, and a `step` of zero is accepted.
 - The LaTeX printer renders `OperatorSymbol('A1', hs=0)` as `\text{A_{1}}`, which is invalid because LaTeX does not allow `_` inside of `\text`.

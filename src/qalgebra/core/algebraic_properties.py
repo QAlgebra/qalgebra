@@ -18,7 +18,7 @@ from sympy.concrete.delta import _extract_delta as _sympy_extract_delta
 from sympy.concrete.delta import _has_simple_delta
 
 from ..pattern_matching import Pattern, ProtoExpr, match_pattern
-from ..utils.indices import IdxSym
+from ..utils.indices import IdxSym, IndexOverList
 from .abstract_algebra import LEVEL, LOG, LOG_NO_MATCH
 from .exceptions import CannotSimplify
 
@@ -58,6 +58,9 @@ _RESOLVE_KRONECKER_WITH_PIECEWISE = False
 # while ignoring the range of the summation, with less effort. In that case,
 # you may speed up calculations by setting this flag to False, at your own
 # risk.
+#
+# The flag does not affect a summation index that is replaced by a number: this
+# always takes into account the range of the summation.
 #
 # An example where one gets the wrong result by ignoring the summation range is
 # this:
@@ -1010,6 +1013,26 @@ def _extract_delta(expr, idx):
     return delta, new_expr
 
 
+def _count_in_range(number, index_range):
+    """Count how many times the index takes the value `number`.
+
+    Auxiliary routine for `_deltasummation`. The `number` is a SymPy number,
+    and `index_range` is an `IndexRangeBase` instance. The result can only be
+    larger than 1 for an {class}`.IndexOverList` with repeated values.
+
+    Returns None if the count cannot be determined, e.g., because the list of
+    values for the index contains symbols.
+    """
+    if isinstance(index_range, IndexOverList):
+        candidates = index_range.values
+    else:  # the values are distinct integers
+        candidates = [int(sympy.re(number))]
+        if candidates[0] not in index_range:
+            return 0
+    count = sympy.Add(*[sympy.KroneckerDelta(v, number) for v in candidates])
+    return int(count) if count.is_Integer else None
+
+
 def _deltasummation(term, ranges, i_range):
     """Partially execute a summation for `term` with a Kronecker delta for one
     of the summation indices.
@@ -1055,6 +1078,18 @@ def _deltasummation(term, ranges, i_range):
 
     ```
 
+    If the eliminated index is replaced by a number, `new_term` is multiplied
+    with the number of times that the number occurs in the range of the index.
+    Thus, it is zero for a number outside of the range:
+
+    ```python
+    >>> term = KroneckerDelta(j, 5) * A(i, j)
+    >>> result, flag = _deltasummation(term, [i_range, j_range], 1)
+    >>> assert result == [(ZeroOperator, [i_range])]
+    >>> assert flag == 1
+
+    ```
+
     If executing the sum for the index symbol specified via `i_range` does not
     reduce the sum, `flag` is 2, and `result` is the list `[(term, ranges)]`
     with unchanged `term` and `ranges`:
@@ -1094,6 +1129,7 @@ def _deltasummation(term, ranges, i_range):
     ```
     """
     from qalgebra.core.abstract_quantum_algebra import QuantumExpression
+    from qalgebra.core.scalar_algebra import ScalarValue
 
     idx = ranges[i_range].index_symbol
     summands = _expand_delta(term, idx)
@@ -1110,11 +1146,23 @@ def _deltasummation(term, ranges, i_range):
     if len(solns) != 1:
         return [(term, ranges)], 2
     value = solns[0]
+    new_ranges = ranges[:i_range] + ranges[i_range + 1 :]
+    count = None
+    if value.is_number:
+        count = _count_in_range(value, ranges[i_range])
+    if count == 0:
+        # `expr` may not be defined for a `value` outside of the range
+        return [(expr._zero, new_ranges)], 1
     new_term = expr.substitute({idx: value})
-    if _RESOLVE_KRONECKER_WITH_PIECEWISE:
+    if isinstance(new_term, ScalarValue._val_types):
+        # substituting the entire `expr` returns the plain `value`
+        new_term = ScalarValue.create(new_term)
+    if count is not None:
+        new_term *= count
+    elif _RESOLVE_KRONECKER_WITH_PIECEWISE:
         new_term *= ranges[i_range].piecewise_one(value)
     assert isinstance(new_term, QuantumExpression)
-    return [(new_term, ranges[:i_range] + ranges[i_range + 1 :])], 1
+    return [(new_term, new_ranges)], 1
 
 
 def derivative_via_diff(cls, ops, kwargs):
