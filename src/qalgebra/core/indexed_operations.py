@@ -277,8 +277,9 @@ class IndexedSum(Operation, metaclass=ABCMeta):
         range objects, or an indexed operation (something with a `ranges`
         attribute).
 
-        Each index symbol is primed until it does not match any index symbol in
-        `others`.
+        Each index symbol that matches an index symbol in `others` is primed
+        until it matches neither an index symbol in `others` nor any other
+        index symbol in the sum itself, whether free or bound.
         """
         new = self
         other_index_symbols = set()
@@ -301,13 +302,13 @@ class IndexedSum(Operation, metaclass=ABCMeta):
                     "with a list of IndexRangeBase instances, or a list of"
                     "IndexRangeBase objects."
                 )
+        used_index_symbols = other_index_symbols | _all_index_symbols(self)
         for r in self.ranges:
-            index_symbol = r.index_symbol
-            modified = False
-            while index_symbol in other_index_symbols:
-                modified = True
-                index_symbol = index_symbol.incr_primed()
-            if modified:
+            if r.index_symbol in other_index_symbols:
+                index_symbol = r.index_symbol
+                while index_symbol in used_index_symbols:
+                    index_symbol = index_symbol.incr_primed()
+                used_index_symbols.add(index_symbol)
                 new = new._substitute(
                     {r.index_symbol: index_symbol}, safe=True
                 )
@@ -336,3 +337,14 @@ class IndexedSum(Operation, metaclass=ABCMeta):
             return super().__rmul__(other)
         except AttributeError:
             return NotImplemented
+
+
+def _all_index_symbols(expr):
+    """Set of all free and bound index symbols at any level of `expr`."""
+    # For an IndexedSum, `all_symbols` does not include the index symbols of
+    # any sums inside of its term, hence the recursion
+    res = {s for s in expr.all_symbols if isinstance(s, IdxSym)}
+    for arg in (*expr.args, *expr.kwargs.values()):
+        if isinstance(arg, Expression):
+            res |= _all_index_symbols(arg)
+    return res
