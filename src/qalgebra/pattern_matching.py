@@ -138,8 +138,9 @@ class Pattern:
     Raises:
 
     - {exc}`TypeError`: if `head` is not a class or a tuple of classes
-    - {exc}`ValueError`: if `mode` is invalid, or if an element of `args` other
-      than the first or last has a `mode` other than `Pattern.single`
+    - {exc}`ValueError`: if `mode` is invalid, if an element of `args` other
+      than the first or last has a `mode` other than `Pattern.single`, or if
+      more than one element of `args` has such a `mode`
     """
 
     # Note: if we ever need to allow Patterns that have backtracking (i.e.
@@ -183,6 +184,11 @@ class Pattern:
             for i, arg in enumerate(args):
                 if isinstance(arg, Pattern):
                     if arg.mode > self.single:
+                        if self._has_non_single_arg:
+                            raise ValueError(
+                                "Only one argument may have a mode indicating "
+                                "an occurrence of more than 1"
+                            )
                         self._has_non_single_arg = True
                         if i == 0:
                             self._non_single_arg_on_left = True
@@ -331,7 +337,7 @@ class Pattern:
             res.reason = "%s: %s" % (repr(expr), str(exc_info))
             res.success = False
         except StopIteration:
-            res.reason = "%s has an too many positional arguments" % repr(expr)
+            res.reason = "%s has too many positional arguments" % repr(expr)
             res.success = False
         except KeyError as exc_info:
             if "has already been set" in str(exc_info):
