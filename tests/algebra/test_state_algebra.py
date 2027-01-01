@@ -11,6 +11,7 @@ from qalgebra.core.operator_algebra import (
     LocalSigma,
     OperatorPlus,
     OperatorSymbol,
+    ZeroOperator,
 )
 from qalgebra.core.scalar_algebra import KroneckerDelta, One, ScalarValue, Zero
 from qalgebra.core.state_algebra import (
@@ -591,3 +592,20 @@ def test_disallow_inner_bra():
         expr,
         Bra,
     )
+
+
+def test_ketbra_zero_ket():
+    """Test that an outer product with a zero ket is the zero operator"""
+    x = symbols('x', real=True)
+    i = IdxSym('i')
+    hs = LocalSpace(0)
+    a = KetSymbol('a', hs=hs)
+    b = KetSymbol('b', hs=hs)
+    ket_sum = KetIndexedSum(
+        BasisKet(FockIndex(i), hs=hs), ranges=(IndexOverFockSpace(i, hs=hs),)
+    )
+    kets = [a, a + b, 2 * a, CoherentStateKet(x, hs=hs), ket_sum, ZeroKet]
+    for ket in kets:
+        assert KetBra.create(ket, ZeroKet) is ZeroOperator
+        assert KetBra.create(ZeroKet, ket) is ZeroOperator
+    assert KetBra.create(a + x * b, a).diff(x) == KetBra(b, a)
