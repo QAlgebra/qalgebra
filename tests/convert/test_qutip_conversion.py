@@ -18,10 +18,17 @@ from qalgebra.core.operator_algebra import (
     ScalarTimesOperator,
     ZeroOperator,
 )
+from qalgebra.core.state_algebra import (
+    BasisKet,
+    KetBra,
+    KetSymbol,
+    OperatorTimesKet,
+)
 from qalgebra.core.super_operator_algebra import (
     IdentitySuperOperator,
     SPost,
     SPre,
+    SuperOperatorTimesOperator,
 )
 from qalgebra.library.fock_operators import (
     Create,
@@ -160,6 +167,124 @@ def test_tensor_key():
     assert (qutip_ket00 - expected).norm() < 1e-15
 
 
+def test_product_state_full_space():
+    """Test the conversion of a state in a product space to a larger space.
+
+    As for a state in a local space, the result has an identity for each
+    additional factor, in the order of the local factors of the full space.
+    """
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    hs3 = LocalSpace('3', dimension=4)
+    full_space = hs1 * hs2 * hs3
+    one = qutip.qeye(2)
+    ket_a = BasisKet(0, hs=hs1) * BasisKet(3, hs=hs3)
+    ket_b = BasisKet(2, hs=hs1) * BasisKet(1, hs=hs3)
+    expected_a = qutip.tensor(qutip.basis(3, 0), one, qutip.basis(4, 3))
+    expected_b = qutip.tensor(qutip.basis(3, 2), one, qutip.basis(4, 1))
+    assert convert_to_qutip(ket_a, full_space=full_space) == expected_a
+    assert convert_to_qutip(ket_a + 2j * ket_b, full_space=full_space) == (
+        expected_a + 2j * expected_b
+    )
+    op_ket = OperatorTimesKet(Destroy(hs=hs3), ket_b)
+    assert convert_to_qutip(op_ket, full_space=full_space) == (
+        qutip.tensor(qutip.basis(3, 2), one, qutip.basis(4, 0))
+    )
+
+
+def test_operator_times_ket():
+    """Test the conversion of an operator applied to a ket"""
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    a = Destroy(hs=hs1)
+    ket = BasisKet(1, hs=hs1) + 2j * BasisKet(2, hs=hs1)
+    expected = qutip.destroy(3) * (qutip.basis(3, 1) + 2j * qutip.basis(3, 2))
+    assert convert_to_qutip(OperatorTimesKet(a, ket)) == expected
+
+    ket = BasisKet(1, hs=hs1) * BasisKet(0, hs=hs2)
+    ket += BasisKet(2, hs=hs1) * BasisKet(1, hs=hs2)
+    expected = qutip.tensor(qutip.basis(3, 0), qutip.basis(2, 0)) + sqrt(
+        2
+    ) * qutip.tensor(qutip.basis(3, 1), qutip.basis(2, 1))
+    assert convert_to_qutip(OperatorTimesKet(a, ket)) == expected
+
+
+def test_bra():
+    """Test the conversion of bras"""
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    ket = BasisKet(0, hs=hs1) + 2j * BasisKet(1, hs=hs1)
+    expected = qutip.basis(3, 0).dag() - 2j * qutip.basis(3, 1).dag()
+    assert convert_to_qutip(ket.dag()) == expected
+    ket = BasisKet(0, hs=hs1) * BasisKet(1, hs=hs2)
+    expected = qutip.tensor(qutip.basis(3, 0), qutip.basis(2, 1)).dag()
+    assert convert_to_qutip(ket.dag()) == expected
+
+
+def test_ketbra():
+    """Test the conversion of a `KetBra` in a local space"""
+    hs = LocalSpace('1', dimension=3)
+    ket0, ket1 = (BasisKet(n, hs=hs) for n in range(2))
+    op = KetBra(ket0, ket1)
+    expected = qutip.basis(3, 0) * qutip.basis(3, 1).dag()
+    assert convert_to_qutip(op) == expected
+    assert convert_to_qutip(2j * op) == 2j * expected
+    assert convert_to_qutip(op + KetBra(ket1, ket1)) == (
+        expected + qutip.fock_dm(3, 1)
+    )
+    assert convert_to_qutip(Destroy(hs=hs) * KetBra(ket1, ket0)) == (
+        qutip.fock_dm(3, 0)
+    )
+    assert convert_to_qutip(KetBra(ket0, ket0 + 2j * ket1)) == (
+        qutip.fock_dm(3, 0) - 2j * expected
+    )
+    psi = KetSymbol('Psi', hs=hs)
+    mapping = {psi: qutip.coherent(3, 0.5)}
+    assert convert_to_qutip(KetBra(ket0, psi), mapping=mapping) == (
+        qutip.basis(3, 0) * qutip.coherent(3, 0.5).dag()
+    )
+
+
+def test_ketbra_full_space():
+    """Test the conversion of a `KetBra` in a product space.
+
+    The factors must be in the order of the local factors of the full space,
+    even if the states are in a space whose factors are not adjacent.
+    """
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    hs3 = LocalSpace('3', dimension=4)
+    one1, one3 = qutip.qeye(3), qutip.qeye(4)
+
+    op = KetBra(BasisKet(0, hs=hs2), BasisKet(1, hs=hs2))
+    opq = qutip.basis(2, 0) * qutip.basis(2, 1).dag()
+    for full_space in (hs1 * hs2, hs2 * hs1):
+        res = convert_to_qutip(op, full_space=full_space)
+        assert res == qutip.tensor(one1, opq)
+    assert convert_to_qutip(op, full_space=hs1 * hs2 * hs3) == (
+        qutip.tensor(one1, opq, one3)
+    )
+
+    op1 = KetBra(BasisKet(2, hs=hs1), BasisKet(0, hs=hs1))
+    op1q = qutip.basis(3, 2) * qutip.basis(3, 0).dag()
+    for product in (op * op1, op1 * op):
+        assert convert_to_qutip(product) == qutip.tensor(op1q, opq)
+
+    # an entangled state of the first and the last factor
+    ket = BasisKet(0, hs=hs1) * BasisKet(3, hs=hs3)
+    ket += 1j * BasisKet(2, hs=hs1) * BasisKet(1, hs=hs3)
+    dm = convert_to_qutip(KetBra(ket, ket), full_space=hs1 * hs2 * hs3)
+    expected = 0
+    for n in range(2):
+        ketq = qutip.tensor(
+            qutip.basis(3, 0), qutip.basis(2, n), qutip.basis(4, 3)
+        ) + 1j * qutip.tensor(
+            qutip.basis(3, 2), qutip.basis(2, n), qutip.basis(4, 1)
+        )
+        expected += ketq * ketq.dag()
+    assert dm == expected
+
+
 def test_symbol():
     expN = OperatorSymbol("expN", hs=1)
     hs1 = LocalSpace("sym1", dimension=10)
@@ -285,3 +410,15 @@ def test_superoperators():
     )
     identity = convert_to_qutip(IdentitySuperOperator, full_space=H)
     assert identity == qutip.spre(qutip.qeye(5))
+
+
+def test_superoperator_times_operator():
+    """Test the conversion of a superoperator applied to an operator"""
+    H = LocalSpace(hs_name(), dimension=5)
+    a = qutip.destroy(5)
+    A = Destroy(hs=H)
+    B = LocalSigma(1, 3, hs=H)
+    b = qutip.basis(5, 1) * qutip.basis(5, 3).dag()
+    sop = SPre(A) + 2 * SPost(A)
+    expr = SuperOperatorTimesOperator(sop, B)
+    assert convert_to_qutip(expr) == a * b + 2 * b * a

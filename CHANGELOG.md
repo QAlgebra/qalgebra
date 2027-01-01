@@ -42,6 +42,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `Jz`, `Jplus`, and `Jminus` acting on a state or a `LocalSigma` with a symbolic `SpinIndex` label. `Jz` gave a wrong eigenvalue, and the other products raised an exception
 * Fixed: `BasisKet.next` and `BasisKet.prev` for states with a `SpinIndex` or `FockLabel` label
 * Fixed: `SpinSpace.next_basis_label_or_index` raises a `TypeError` for an invalid type, instead of returning `None`
+* Fixed: `convert_to_qutip` for `KetBra`, `Bra`, `OperatorTimesKet`, and `SuperOperatorTimesOperator`, and for product states in a larger `full_space`
 
 ## [v0.2.0] - 2020-12-30
 
