@@ -11,6 +11,8 @@ from qalgebra import (
     OperatorPlus,
     OperatorSymbol,
     ScalarPlus,
+    SPost,
+    SPre,
     SuperOperatorPlus,
     SuperOperatorSymbol,
 )
@@ -82,3 +84,12 @@ def test_sum_with_coefficients_adding_up_to_one(cls, symbol):
     expr = cls.create(x * (A + B), 2 * B, C, (1 - x) * (A + B))
     assert expr == A + 3 * B + C
     assert cls.create(*expr.operands) == expr
+
+
+def test_adjoint_of_sum():
+    """Test that the terms in the adjoint of a sum are in the correct order"""
+    A, B, C = (OperatorSymbol(name, hs=0) for name in ('A', 'B', 'C'))
+    expr = (SPost(A) + 2 * SPre(A)).adjoint()
+    assert expr == SPre(A) + 2 * SPost(A)
+    expr = (A * C + B * A).adjoint()
+    assert expr == C.dag() * A.dag() + A.dag() * B.dag()

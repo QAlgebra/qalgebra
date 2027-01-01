@@ -568,7 +568,9 @@ class QuantumPlus(QuantumOperation, metaclass=ABCMeta):
         return sum([o.diff(sym) for o in self.operands], self.__class__._zero)
 
     def _adjoint(self):
-        return self.__class__._plus_cls(*[o.adjoint() for o in self.operands])
+        return self.__class__._plus_cls.create(
+            *[o.adjoint() for o in self.operands]
+        )
 
 
 class QuantumTimes(QuantumOperation, metaclass=ABCMeta):

@@ -124,6 +124,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `CoherentStateKet.to_fock_representation` no longer captures an index symbol in the amplitude of the state
 * Fixed: multiplying an indexed sum with 0 or 1 from the right is simplified
 * Fixed: `substitute` applies all entries simultaneously also inside of SymPy expressions, so that e.g. `{x: y, y: x}` exchanges two symbols
+* Fixed: equal sums could compare as unequal if they contained repeated terms, e.g. `B + 2*C + 2*B` and `3*B + 2*C`, or if one of them was the adjoint of a sum
+* Fixed: the order of the terms in a sum could depend on the order in which they were added if they contained both numbers and symbolic expressions
+* Fixed: a sum could contain a nested sum if the coefficients of that sum added up to 1, e.g. in `OperatorPlus.create(x * (A + B), (1 - x) * (A + B), C)`
 
 ## [v0.2.0] - 2020-12-30
 
