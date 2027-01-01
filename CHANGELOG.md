@@ -43,6 +43,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `BasisKet.next` and `BasisKet.prev` for states with a `SpinIndex` or `FockLabel` label
 * Fixed: `SpinSpace.next_basis_label_or_index` raises a `TypeError` for an invalid type, instead of returning `None`
 * Fixed: `convert_to_qutip` for `KetBra`, `Bra`, `OperatorTimesKet`, and `SuperOperatorTimesOperator`, and for product states in a larger `full_space`
+* Fixed: `convert_to_sympy_matrix` raised an `AttributeError` for `Displace` and `Squeeze`
 
 ## [v0.2.0] - 2020-12-30
 

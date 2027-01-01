@@ -1,5 +1,7 @@
+import numpy as np
 import pytest
 import sympy
+from scipy.linalg import expm
 
 import qalgebra.core.operator_algebra
 import qalgebra.library.fock_operators
@@ -7,6 +9,7 @@ from qalgebra.convert.to_sympy_matrix import convert_to_sympy_matrix
 from qalgebra.core.hilbert_space_algebra import LocalSpace
 from qalgebra.core.operator_algebra import LocalSigma
 from qalgebra.core.state_algebra import BasisKet
+from qalgebra.library.fock_operators import Displace, Phase, Squeeze
 from qalgebra.library.spin_algebra import Jminus, Jplus, Jz, SpinSpace
 
 
@@ -163,3 +166,33 @@ def test_convert_spin_operator_in_product_space_to_sympy_matrix():
     assert convert_to_sympy_matrix(
         Jz(hs=hs1), full_space=hs1 * hs2
     ) == sympy.diag(-half, -half, half, half)
+
+
+@pytest.mark.parametrize("symbolic", [False, True])
+@pytest.mark.parametrize("amplitude", [1, 0.3, 0.2 + 0.1j])
+def test_displace_squeeze_phase(amplitude, symbolic):
+    """Test the conversion of exponentials of Fock operators.
+
+    The result must match the definition of the respective operator, for
+    numerical and for symbolic amplitudes.
+    """
+    N = 3
+    H = LocalSpace('f', dimension=N)
+    a = np.diag(np.sqrt(np.arange(1, N)), k=1)
+    ad = a.T
+    c = np.conj(amplitude)
+    alpha = sympy.symbols('alpha')
+    arg = alpha if symbolic else amplitude
+
+    def convert(expr):
+        matrix = convert_to_sympy_matrix(expr).subs({alpha: amplitude})
+        return np.array(matrix.evalf(), dtype=complex)
+
+    expected = expm(amplitude * ad - c * a)
+    assert np.allclose(convert(Displace(arg, hs=H)), expected)
+
+    expected = expm(amplitude / 2 * ad @ ad - c / 2 * a @ a)
+    assert np.allclose(convert(Squeeze(arg, hs=H)), expected)
+
+    expected = expm(1j * amplitude * ad @ a)
+    assert np.allclose(convert(Phase(arg, hs=H)), expected)

@@ -7,7 +7,6 @@ These bugs predate the move to the current tooling. All of them were reproduced 
 
 ## Exceptions
 
-- `convert_to_sympy_matrix` for `Displace` and `Squeeze`: `AttributeError`.
 
 ## Not verified
 

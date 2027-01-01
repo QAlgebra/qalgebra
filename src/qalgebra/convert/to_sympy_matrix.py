@@ -82,7 +82,9 @@ def convert_to_sympy_matrix(expr, full_space=None):
     - {exc}`ValueError`: if `expr` is not in `full_space`, or if `expr` cannot
       be converted
     - {exc}`NotImplementedError`: if `expr` contains a {class}`.PseudoInverse`
-      or {class}`.NullSpaceProjector`
+      or {class}`.NullSpaceProjector`, or if SymPy cannot calculate the matrix
+      exponential for {class}`.Displace` or {class}`.Squeeze`, e.g., for a
+      symbolic amplitude in a Hilbert space with a large dimension
     """
     if full_space is None:
         full_space = expr.space
@@ -134,11 +136,11 @@ def convert_to_sympy_matrix(expr, full_space=None):
                 result[i, i] = sympy.exp(sympy.I * i * phi)
             return result
         elif isinstance(expr, Displace):
-            alpha = expr.operands[1]
+            alpha = sympy.sympify(expr.displacement)
             a = SympyCreate(n)
             return (alpha * a - alpha.conjugate() * a.H).exp()
         elif isinstance(expr, Squeeze):
-            eta = expr.operands[1]
+            eta = sympy.sympify(expr.squeezing_factor)
             a = SympyCreate(n)
             return (
                 (eta / 2) * a**2 - (eta.conjugate() / 2) * (a.H) ** 2
