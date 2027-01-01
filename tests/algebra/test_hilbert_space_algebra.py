@@ -161,6 +161,17 @@ def test_operations():
     assert h1 & h12 == h1
 
 
+def test_full_space_intersection():
+    """Test the overlap of `FullSpace` with any space, in both orders"""
+    h1 = LocalSpace("h1")
+    h2 = LocalSpace("h2")
+    for hs in (TrivialSpace, h1, h1 * h2, FullSpace):
+        assert hs & FullSpace == hs
+        assert FullSpace & hs == hs
+        assert not hs.isdisjoint(FullSpace)
+        assert not FullSpace.isdisjoint(hs)
+
+
 def test_hs_basis_states():
     """Test that we can obtain the basis states of a Hilbert space"""
     hs0 = LocalSpace('0')
