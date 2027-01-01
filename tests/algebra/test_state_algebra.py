@@ -10,6 +10,7 @@ from qalgebra.core.hilbert_space_algebra import (
     LocalSpace,
     TrivialSpace,
 )
+from qalgebra.core.indexed_operations import IndexedSum
 from qalgebra.core.operator_algebra import (
     IdentityOperator,
     LocalSigma,
@@ -563,6 +564,29 @@ def test_coherent_state_to_fock_representation():
         assert sum.term.term == BasisKet(
             FockIndex(IdxSym('n')), hs=LocalSpace('1')
         )
+
+
+def test_coherent_state_to_fock_representation_index():
+    """Test that the summation index is distinct from any index symbol in the
+    amplitude of the coherent state"""
+    n, m = IdxSym('n'), IdxSym('m')
+    alpha = IndexedBase('alpha')
+    ket = CoherentStateKet(alpha[n], hs=1)
+
+    expr = ket.to_fock_representation()
+    assert expr.term.variables == [n.prime]
+    assert expr.free_symbols == ket.free_symbols
+    assert expr == CoherentStateKet(alpha[m], hs=1).to_fock_representation(
+        index_symbol=n.prime
+    ).substitute({m: n})
+    assert ket.to_fock_representation(index_symbol=n) == expr
+    assert ket.to_fock_representation(index_symbol=m).term.variables == [m]
+
+    expr = ket.to_fock_representation(max_terms=2)
+    assert expr.doit([IndexedSum]) == (
+        exp(-alpha[n] * alpha[n].conjugate() / 2)
+        * (BasisKet(0, hs=1) + alpha[n] * BasisKet(1, hs=1))
+    )
 
 
 def test_coherent_state_deriv():
