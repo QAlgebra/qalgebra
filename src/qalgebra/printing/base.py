@@ -3,7 +3,7 @@
 from sympy.core.basic import Basic as SympyBasic
 from sympy.printing.printer import Printer as SympyPrinter
 
-from ..core.scalar_algebra import Scalar
+from ..core.scalar_algebra import One, Scalar, ScalarValue, Zero
 from ..utils.indices import StrLabel
 from ._render_head_repr import render_head_repr
 from .sympy import SympyStrPrinter
@@ -38,7 +38,10 @@ class QalgebraBasePrinter(SympyPrinter):
 
     - `cache`: Dictionary where the result of any call to `doprint` is stored.
       When `doprint` is called for an expression that is already in `cache`,
-      the result from the cache is returned.
+      the result from the cache is returned. Numbers and other scalar values
+      are stored with a key that includes their type, as they may be printed
+      differently even if they are equal (e.g., `1` and {obj}`.One` in
+      {func}`.srepr`).
     - `_sympy_printer`: The {class}`sympy.printing.printer.Printer` instance
       that will be used to print any SymPy expression
     - `_print_level`: The recursion depth of `doprint` (>= 1 inside any of the
@@ -117,6 +120,17 @@ class QalgebraBasePrinter(SympyPrinter):
                 return True
         return False
 
+    def _cache_key(self, expr):
+        """The key under which to store the result for `expr` in the cache."""
+        if isinstance(expr, ScalarValue) or expr is One or expr is Zero:
+            return (type(expr), type(expr.val), expr)
+        elif isinstance(expr, Scalar._val_types):
+            return (type(expr), expr)
+        elif isinstance(expr, tuple):
+            return (type(expr), *[self._cache_key(v) for v in expr])
+        else:
+            return expr
+
     def _get_from_cache(self, expr):
         """Get the result of `doprint` from the internal cache.
 
@@ -128,21 +142,21 @@ class QalgebraBasePrinter(SympyPrinter):
         # override how caching is handled, applying variable indentation even
         # for cached results
         try:
-            is_cached = expr in self.cache
+            # A cache given by the user has the expressions themselves as keys
+            for key in (expr, self._cache_key(expr)):
+                if key in self.cache:
+                    return True, self.cache[key]
         except TypeError:
             # expr is unhashable
-            is_cached = False
-        if is_cached:
-            return True, self.cache[expr]
-        else:
-            return False, None
+            pass
+        return False, None
 
     def _write_to_cache(self, expr, res):
         """Store the result of `doprint` in the internal cache."""
         # Will be overwritten by printers that use indentation, see
         # _get_from_cache
         try:
-            self.cache[expr] = res
+            self.cache[self._cache_key(expr)] = res
         except TypeError:
             # expr is unhashable
             pass

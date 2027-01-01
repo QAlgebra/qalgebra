@@ -4,8 +4,12 @@ import pytest
 from sympy import S as sympy_S
 from sympy import symbols
 
-from qalgebra.core.hilbert_space_algebra import LocalSpace
-from qalgebra.core.operator_algebra import OperatorSymbol, ZeroOperator
+from qalgebra.core.hilbert_space_algebra import LocalSpace, TrivialSpace
+from qalgebra.core.operator_algebra import (
+    IdentityOperator,
+    OperatorSymbol,
+    ZeroOperator,
+)
 from qalgebra.core.scalar_algebra import One, ScalarValue, Zero
 from qalgebra.core.super_operator_algebra import (
     IdentitySuperOperator,
@@ -20,6 +24,7 @@ from qalgebra.core.super_operator_algebra import (
     ZeroSuperOperator,
     anti_commutator,
     commutator,
+    lindblad,
     liouvillian,
 )
 from qalgebra.pattern_matching import ProtoExpr, pattern_head, wc
@@ -272,3 +277,115 @@ def test_commutator_superoperator_of_scalar(scalar):
     assert expr == 2 * scalar * IdentitySuperOperator
     assert expr * B == anti_commutator(scalar, B) == 2 * scalar * B
     assert liouvillian(scalar) is ZeroSuperOperator
+
+
+@pytest.mark.parametrize('cls', [SPre, SPost])
+def test_spre_spost_of_scalar(cls):
+    """Test that a scalar stands for a multiple of the identity"""
+    B = OperatorSymbol('B', hs=1)
+    for scalar in (3, 2.5, symbols('x'), ScalarValue(3)):
+        expr = cls.create(scalar)
+        assert expr == scalar * IdentitySuperOperator
+        assert expr == cls.create(scalar * IdentityOperator)
+        assert expr.space == TrivialSpace
+        assert expr * B == scalar * B
+    assert cls.create(1) is cls.create(One) is IdentitySuperOperator
+    assert cls.create(0) is cls.create(Zero) is ZeroSuperOperator
+
+
+def test_commutator_superoperator_simplified():
+    """Test that superoperators are simplified when they are created"""
+    A = OperatorSymbol('A', hs=1)
+    x = symbols('x', real=True)
+    pre, post = SPre(A), SPost(A)
+    for coeff in (2, x):
+        assert commutator(coeff * A) == coeff * pre - coeff * post
+        assert anti_commutator(coeff * A) == coeff * pre + coeff * post
+        assert (
+            lindblad(coeff * A).expand() == (coeff**2 * lindblad(A)).expand()
+        )
+    assert commutator(IdentityOperator) is ZeroSuperOperator
+    assert anti_commutator(IdentityOperator) == 2 * IdentitySuperOperator
+    assert lindblad(IdentityOperator) is ZeroSuperOperator
+    assert liouvillian(2 * IdentityOperator) is ZeroSuperOperator
+    assert lindblad(x * A).operands[1] == x**2 * pre * SPost(A.dag())
+    assert commutator(x * A).diff(x) == commutator(A)
+
+
+@pytest.mark.parametrize('cls', [SPre, SPost])
+def test_diff_spre_spost(cls):
+    """Test that the derivative of `SPre` and `SPost` is the derivative of the
+    operator that they multiply with"""
+    t, s = symbols('t, s', real=True)
+    A_t = OperatorSymbol("A", t, hs=0)
+    A_ts = OperatorSymbol("A", t, s, hs=0)
+    B = OperatorSymbol("B", hs=0)
+
+    assert cls(A_t).diff(t) == cls(A_t.diff(t))
+    assert cls(A_t).diff(t, n=2) == cls(A_t.diff(t, n=2))
+    assert cls(A_t).diff(t).diff(t) == cls(A_t).diff(t, n=2)
+    assert cls(A_ts).diff(t).diff(s) == cls(A_ts).diff(s).diff(t)
+    assert cls(A_t).diff(s) == ZeroSuperOperator
+    assert cls(t * B).diff(t) == cls(B)
+    assert cls(t**2 * A_t + B).diff(t) == (
+        2 * t * cls(A_t) + t**2 * cls(A_t.diff(t))
+    )
+    assert cls(A_t).diff(t) * B == (cls(A_t) * B).diff(t)
+    assert (cls(A_t) * cls(A_t)).diff(t) == (
+        cls(A_t) * cls(A_t.diff(t)) + cls(A_t.diff(t)) * cls(A_t)
+    )
+    assert commutator(A_t).diff(t) == commutator(A_t.diff(t))
+
+    deriv_at_0 = A_t.diff(t).evaluate_at({t: 0})
+    assert cls(A_t).diff(t).substitute({A_t.diff(t): deriv_at_0}) == (
+        cls(deriv_at_0)
+    )
+
+
+@pytest.mark.parametrize('cls', [SPre, SPost])
+@pytest.mark.parametrize('about', [0, 1, symbols('t_0', real=True)])
+def test_series_expand_spre_spost(cls, about):
+    """Test that the series of `SPre` and `SPost` is the series of the operator
+    that they multiply with"""
+    t = symbols('t', real=True)
+    A_t = OperatorSymbol("A", t, hs=0)
+    B = OperatorSymbol("B", hs=0)
+
+    terms = A_t.series_expand(t, about, 2)
+    series = cls(A_t).series_expand(t, about, 2)
+    assert series == tuple(cls.create(term) for term in terms)
+    assert tuple(term * B for term in series) == (
+        (cls(A_t) * B).series_expand(t, about, 2)
+    )
+    assert cls(t * B).series_expand(t, 0, 2) == (
+        ZeroSuperOperator,
+        cls(B),
+        ZeroSuperOperator,
+    )
+
+
+def test_series_expand_superoperator_times_operator():
+    """Test that the series of a superoperator applied to an operator takes
+    into account that both can depend on the parameter"""
+    t = symbols('t', real=True)
+    S, T = (SuperOperatorSymbol(name, hs=0) for name in ('S', 'T'))
+    S_t = SuperOperatorSymbol("S", t, hs=0)
+    A, B = (OperatorSymbol(name, hs=0) for name in ('A', 'B'))
+    B_t = OperatorSymbol("B", t, hs=0)
+
+    # only one of the two depends on the parameter
+    s0, s1 = S_t.series_expand(t, 0, 1)
+    assert (S_t * B).series_expand(t, 0, 1) == (s0 * B, s1 * B)
+    b0, b1 = B_t.series_expand(t, 0, 1)
+    assert (S * B_t).series_expand(t, 0, 1) == (S * b0, S * b1)
+    assert (S * B).series_expand(t, 0, 1) == (S * B, ZeroOperator)
+
+    # both depend on the parameter
+    expr = SuperOperatorTimesOperator(S + t * T, A + t * B)
+    terms = expr.series_expand(t, 0, 3)
+    assert [term.expand() for term in terms[:3]] == [
+        S * A,
+        S * B + T * A,
+        T * B,
+    ]
+    assert terms[3] == ZeroOperator

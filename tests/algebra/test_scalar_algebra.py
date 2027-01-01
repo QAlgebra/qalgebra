@@ -1,3 +1,4 @@
+import operator
 from fractions import Fraction
 
 import numpy as np
@@ -22,6 +23,7 @@ from qalgebra import (
     KetSymbol,
     KroneckerDelta,
     LocalSpace,
+    Matrix,
     OperatorSymbol,
     ScalarTimesOperator,
     Sum,
@@ -611,7 +613,8 @@ def test_scalar_numeric_methods(braket):
         assert 0 / Zero
     with pytest.raises(ZeroDivisionError):
         assert 0 / ScalarValue.create(0)
-    assert 0 / ScalarValue(0) == sympy.nan
+    with pytest.raises(ZeroDivisionError):
+        assert 0 / ScalarValue(0)
     A = OperatorSymbol('A', hs=0)
     v = A / braket
     assert isinstance(v, ScalarTimesOperator)
@@ -939,6 +942,34 @@ def test_float_one():
     """Test that a SymPy float with unit value is recognized as One"""
     assert ScalarValue.create(sympify(1.0)) is One
     assert ScalarValue.create(sympify(0.0)) is Zero
+
+
+@pytest.mark.parametrize(
+    'val',
+    [
+        float('nan'),
+        np.nan,
+        np.float64('nan'),
+        complex('nan'),
+        float('inf'),
+        -float('inf'),
+        np.float64('-inf'),
+        complex(1, float('inf')),
+        np.complex128(complex(0, float('nan'))),
+        sympy.nan,
+        sympy.oo,
+        -sympy.oo,
+        sympy.zoo,
+    ],
+)
+def test_create_invalid_value(val):
+    """Test that infinite and undefined values are rejected"""
+    with pytest.raises(ValueError, match='Invalid value'):
+        ScalarValue.create(val)
+    with pytest.raises(ValueError, match='Invalid value'):
+        ScalarValue.create(ScalarValue(val))
+    with pytest.raises(ValueError, match='Invalid value'):
+        OperatorSymbol('A', hs=0) * val
 
 
 def test_zero():
@@ -1274,6 +1305,113 @@ def test_expression_modulo_one(braket):
                 expr // one
             with pytest.raises(TypeError):
                 expr % one
+
+
+@pytest.mark.parametrize(
+    'zero',
+    [
+        0,
+        0.0,
+        0j,
+        np.int64(0),
+        np.float64(0),
+        np.complex128(0),
+        sympify(0),
+        sympify(0.0),
+        Zero,
+        ScalarValue(0),
+        ScalarValue(0.0),
+    ],
+)
+def test_zero_division(braket, zero):
+    """Test that the exception does not depend on the type of the zero"""
+    numbers = [3, 2.5, 2j, np.int64(3), np.float64(2.5)]
+    numbers += [Rational(3, 2), symbols('x')]
+    scalars = [Zero, One] + [ScalarValue(v) for v in numbers]
+    for expr in scalars + [braket, 1 + braket, 2 * braket]:
+        with pytest.raises(ZeroDivisionError):
+            expr / zero
+        with pytest.raises(ZeroDivisionError):
+            expr // zero
+        with pytest.raises(ZeroDivisionError):
+            expr % zero
+    for expr in (OperatorSymbol('A', hs=0), KetSymbol('Psi', hs=0)):
+        with pytest.raises(ZeroDivisionError):
+            expr / zero
+    if isinstance(zero, Scalar):
+        # with a SymPy object on the left, SymPy determines the result
+        for val in numbers[:5] + [0, 1]:
+            with pytest.raises(ZeroDivisionError):
+                val / zero
+            with pytest.raises(ZeroDivisionError):
+                val // zero
+            with pytest.raises(ZeroDivisionError):
+                val % zero
+
+
+@pytest.mark.parametrize('other', [None, 'a', [1]])
+@pytest.mark.parametrize('scalar', [Zero, One, ScalarValue(2)])
+def test_multiply_invalid_type(scalar, other):
+    """Test that Zero and One only act on objects of a suitable type"""
+    with pytest.raises(TypeError):
+        scalar * other
+    with pytest.raises(TypeError):
+        other * scalar
+    if scalar is One:
+        with pytest.raises(TypeError):
+            other / scalar
+        with pytest.raises(TypeError):
+            other**scalar
+
+
+def test_multiply_matrix():
+    """Test multiplying Zero and One with a matrix or array"""
+    A = OperatorSymbol('A', hs=0)
+    M = Matrix([[A, 1], [0, 2.5]])
+    assert One * M == M * One == M
+    assert Zero * M == M * Zero == Matrix([[ZeroOperator, 0], [0, 0]])
+    assert ((One * M.matrix) == M.matrix).all()
+    assert (One * M).shape == (Zero * M).shape == (2, 2)
+
+
+@pytest.mark.parametrize('array_cls', [Matrix, np.array])
+def test_scalar_with_matrix_on_the_right(braket, array_cls):
+    """Test that arithmetic with a matrix or array on the right is elementwise,
+    for any type of scalar on the left"""
+    A, B = (OperatorSymbol(s, hs=0) for s in ('A', 'B'))
+    i = IdxSym('i')
+    scalar_sum = Sum(i, 1, 2)(ScalarValue(i) * braket)
+    scalars = [Zero, One, ScalarValue(2), ScalarValue(symbols('x'))]
+    scalars += [braket, 1 + braket, 2 * braket, sqrt(braket)]
+    # a matrix of only zeros or ones is itself equal to a number
+    all_rows = [[[A, B]], [[A]], [[1, 2], [3, 4]], [[1, 1]], [[0, 0]]]
+
+    def elementwise(func, rows):
+        res = np.empty((len(rows), len(rows[0])), dtype=object)
+        for idx in np.ndindex(res.shape):
+            res[idx] = func(rows[idx[0]][idx[1]])
+        return Matrix(res)
+
+    for rows in all_rows:
+        M = array_cls(rows)
+        for c in scalars + [scalar_sum]:
+            res = c * M
+            assert isinstance(res, type(M))
+            assert Matrix(res) == elementwise(lambda v: c * v, rows)
+        for c in scalars:
+            for res, func in (
+                (c + M, lambda v: c + v),
+                (c - M, lambda v: c - v),
+            ):
+                assert isinstance(res, type(M))
+                assert Matrix(res) == elementwise(func, rows)
+            if isinstance(M, Matrix):
+                for name in ('truediv', 'floordiv', 'mod', 'pow'):
+                    with pytest.raises(TypeError):
+                        getattr(operator, name)(c, M)
+    num = np.array([[1, 2], [3, 4]])
+    assert (ScalarValue(2) / num).tolist() == [[2, 1], [2 / 3, 0.5]]
+    assert (ScalarValue(2) ** num).tolist() == [[2, 4], [8, 16]]
 
 
 def test_arithmetic_with_fraction(braket):

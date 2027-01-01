@@ -1,5 +1,6 @@
 """Implementation of the scalar (quantum) algebra."""
 
+import cmath
 from abc import ABCMeta
 from collections import OrderedDict
 from itertools import product as cartesian_product
@@ -61,7 +62,8 @@ class Scalar(QuantumExpression, metaclass=ABCMeta):
     _val_types = (int, float, complex, sympy.Basic, int64, complex128, float64)
 
     #: values that cannot be wrapped by `ScalarValue`
-    _invalid = {sympy.oo, sympy.zoo, numpy.nan, numpy.inf}
+    #: (in addition to any non-finite float or complex number)
+    _invalid = {sympy.oo, -sympy.oo, sympy.zoo, sympy.nan}
 
     @property
     def space(self):
@@ -83,16 +85,22 @@ class Scalar(QuantumExpression, metaclass=ABCMeta):
         return (self.conjugate() - self) * (sympy.I / 2)
 
     def __add__(self, other):
+        if _is_array(other):
+            return NotImplemented
         if other == 0:
             return self
         return super().__add__(other)
 
     def __sub__(self, other):
+        if _is_array(other):
+            return NotImplemented
         if other == 0:
             return self
         return super().__sub__(other)
 
     def __mul__(self, other):
+        if _is_array(other):
+            return NotImplemented
         if other == 1:
             return self
         elif other == 0:
@@ -100,10 +108,9 @@ class Scalar(QuantumExpression, metaclass=ABCMeta):
         return super().__mul__(other)
 
     def __floordiv__(self, other):
+        _check_divisor(other)
         if other is One:
             return self // 1  # Note: 3.5 // 1 == 3.0 != 3.5; -> NOT self
-        elif other == 0:
-            raise ZeroDivisionError("integer division or modulo by zero")
         try:
             # noinspection PyUnresolvedReferences
             return super().__floordiv__(other)
@@ -111,10 +118,11 @@ class Scalar(QuantumExpression, metaclass=ABCMeta):
             return NotImplemented
 
     def __truediv__(self, other):
+        if _is_array(other):
+            return NotImplemented
+        _check_divisor(other)
         if other == 1:
             return self
-        elif other == 0:
-            raise ZeroDivisionError("integer division or modulo by zero")
         elif other == self:
             return One
         if isinstance(other, ScalarValue):
@@ -126,17 +134,19 @@ class Scalar(QuantumExpression, metaclass=ABCMeta):
         return super().__truediv__(other)
 
     def __mod__(self, other):
+        _check_divisor(other)
         if other is One:
             return self % 1  # Note: 3.5 % 1 == 0.5; -> NOT Zero
-        elif other == 0:
-            raise ZeroDivisionError("integer division or modulo by zero")
         try:
             # noinspection PyUnresolvedReferences
             return super().__mod__(other)
         except AttributeError:
             return NotImplemented
 
-    #  __pow__(self, other) is fully implemented in QuantumExpression
+    def __pow__(self, other):
+        if _is_array(other):
+            return NotImplemented
+        return super().__pow__(other)
 
     def __radd__(self, other):
         if other == 0:
@@ -264,8 +274,13 @@ class ScalarValue(Scalar):
         - {exc}`ValueError`: if `val` is infinite or not a number.
         - {exc}`TypeError`: if `val` is not of a supported type.
         """
-        if val in cls._invalid:
-            raise ValueError("Invalid value %r" % val)
+        number = val.val if isinstance(val, ScalarValue) else val
+        if number in cls._invalid or (
+            # This includes the numpy types. Note that nan != nan
+            isinstance(number, (float, complex))
+            and not cmath.isfinite(number)
+        ):
+            raise ValueError("Invalid value %r" % number)
         if isinstance(val, sympy.Float):
             # SymPy floats do not compare equal to integers
             if val == 0.0:
@@ -414,7 +429,7 @@ class ScalarValue(Scalar):
             return self.create(self.val + other.val)
         elif isinstance(other, self._val_types):
             return self.create(self.val + other)
-        elif other == 1:
+        elif not _is_array(other) and other == 1:
             return self.create(self.val + 1)
         else:
             return super().__add__(other)  # other == 0
@@ -424,7 +439,7 @@ class ScalarValue(Scalar):
             return self.create(self.val - other.val)
         elif isinstance(other, self._val_types):
             return self.create(self.val - other)
-        elif other == 1:
+        elif not _is_array(other) and other == 1:
             return self.create(self.val - 1)
         else:
             return super().__sub__(other)  # other == 0
@@ -438,6 +453,7 @@ class ScalarValue(Scalar):
             return super().__mul__(other)  # other == 0, 1
 
     def __floordiv__(self, other):
+        _check_divisor(other)
         if isinstance(other, ScalarValue):
             return self.create(self.val // other.val)
         elif isinstance(other, self._val_types):
@@ -446,19 +462,16 @@ class ScalarValue(Scalar):
             return super().__floordiv__(other)  # other == 0, 1
 
     def __truediv__(self, other):
+        _check_divisor(other)
         if isinstance(other, ScalarValue):
             return self.create(self.val / other.val)
         elif isinstance(other, self._val_types):
-            try:
-                return self.create(self.val / other)
-            except ValueError:
-                # sympy may produce 'infinity', which `create` catches as a
-                # ValueError
-                raise ZeroDivisionError("integer division or modulo by zero")
+            return self.create(self.val / other)
         else:
             return super().__truediv__(other)  # other == 0, 1
 
     def __mod__(self, other):
+        _check_divisor(other)
         if isinstance(other, ScalarValue):
             return self.create(self.val % other.val)
         elif isinstance(other, self._val_types):
@@ -497,6 +510,7 @@ class ScalarValue(Scalar):
             return super().__rmul__(other)  # other == 0, 1
 
     def __rfloordiv__(self, other):
+        _check_divisor(self)
         if other == 1:
             return self.create(1 // self.val)
         elif isinstance(other, self._val_types):
@@ -505,6 +519,7 @@ class ScalarValue(Scalar):
             return super().__rfloordiv__(other)  # other == 0
 
     def __rtruediv__(self, other):
+        _check_divisor(self)
         if other == 1:
             return self.create(_sympyOne / sympy.sympify(self.val))
         elif isinstance(other, self._val_types):
@@ -513,6 +528,7 @@ class ScalarValue(Scalar):
             return super().__rtruediv__(other)  # other == 0, 1/x -> x^(-1)
 
     def __rmod__(self, other):
+        _check_divisor(self)
         if isinstance(other, self._val_types):
             return self.create(other % self.val)
         else:
@@ -653,9 +669,10 @@ class Zero(Scalar, metaclass=Singleton):
             # if possible, keep the type of `other`
             return other._zero
         except AttributeError:
-            return self
+            return self if is_scalar(other) else NotImplemented
 
     def __floordiv__(self, other):
+        _check_divisor(other)
         if isinstance(other, ScalarValue):
             return ScalarValue.create(0 // other.val)
         elif isinstance(other, self._val_types):
@@ -664,6 +681,7 @@ class Zero(Scalar, metaclass=Singleton):
             return super().__floordiv__(other)
 
     def __truediv__(self, other):
+        _check_divisor(other)
         if isinstance(other, ScalarValue):
             return ScalarValue.create(0 / other.val)
         elif isinstance(other, self._val_types):
@@ -672,6 +690,7 @@ class Zero(Scalar, metaclass=Singleton):
             return super().__truediv__(other)
 
     def __mod__(self, other):
+        _check_divisor(other)
         if isinstance(other, ScalarValue):
             return ScalarValue.create(0 % other.val)
         elif isinstance(other, self._val_types):
@@ -703,7 +722,7 @@ class Zero(Scalar, metaclass=Singleton):
 
     def __rfloordiv__(self, other):
         if isinstance(other, self._val_types):
-            return ScalarValue.create(other // 0)
+            raise ZeroDivisionError("division or modulo by zero")
         else:
             return super().__rfloordiv__(other)
 
@@ -816,7 +835,7 @@ class One(Scalar, metaclass=Singleton):
             return ScalarValue.create(1 + other.val)
         elif isinstance(other, self._val_types):
             return ScalarValue.create(1 + other)
-        elif other == 1:
+        elif not _is_array(other) and other == 1:
             return ScalarValue(2)
         else:
             return super().__add__(other)
@@ -826,7 +845,7 @@ class One(Scalar, metaclass=Singleton):
             return ScalarValue.create(1 - other.val)
         elif isinstance(other, self._val_types):
             return ScalarValue.create(1 - other)
-        elif other == 1:
+        elif not _is_array(other) and other == 1:
             return Zero
         else:
             return super().__sub__(other)
@@ -834,10 +853,13 @@ class One(Scalar, metaclass=Singleton):
     def __mul__(self, other):
         if isinstance(other, self._val_types):
             return ScalarValue.create(other)
-        else:
+        elif isinstance(other, QuantumExpression):
             return other
+        else:
+            return NotImplemented
 
     def __floordiv__(self, other):
+        _check_divisor(other)
         if isinstance(other, ScalarValue):
             return ScalarValue.create(1 // other.val)
         elif isinstance(other, self._val_types):
@@ -846,6 +868,7 @@ class One(Scalar, metaclass=Singleton):
             return super().__floordiv__(other)
 
     def __truediv__(self, other):
+        _check_divisor(other)
         if isinstance(other, ScalarValue):
             return ScalarValue.create(1 / other.val)
         elif isinstance(other, self._val_types):
@@ -854,6 +877,7 @@ class One(Scalar, metaclass=Singleton):
             return super().__truediv__(other)
 
     def __mod__(self, other):
+        _check_divisor(other)
         if isinstance(other, ScalarValue):
             return ScalarValue.create(1 % other.val)
         elif isinstance(other, self._val_types):
@@ -1099,6 +1123,8 @@ class ScalarIndexedSum(QuantumIndexedSum, Scalar):
         )
 
     def __mul__(self, other):
+        if _is_array(other):
+            return NotImplemented
         # For "normal" indexed sums, we prefer to keep scalar factors in front
         # of the sum. For a ScalarIndexedSum, this doesn't make sense, though
         if self._check_val_type(other):
@@ -1374,6 +1400,29 @@ def is_scalar(scalar):
     For internal use only.
     """
     return isinstance(scalar, Scalar) or isinstance(scalar, Scalar._val_types)
+
+
+def _is_array(obj):
+    """Check if `obj` is a {class}`.Matrix` or a numpy array.
+
+    In an operation with a scalar on the left, these must be handled by their
+    own reflected methods, which act elementwise. In particular, they must not
+    be compared to a number, as the comparison is elementwise, too.
+    """
+    from .matrix_algebra import Matrix
+
+    return isinstance(obj, (Matrix, numpy.ndarray))
+
+
+def _check_divisor(divisor):
+    """Raise a {exc}`ZeroDivisionError` if the scalar `divisor` is zero.
+
+    Without this check, the result would depend on the type of the zero: SymPy
+    and NumPy return an infinite or undefined value, or even zero.
+    """
+    # SymPy floats do not compare equal to integers
+    if is_scalar(divisor) and (divisor == 0 or divisor == 0.0):
+        raise ZeroDivisionError("division or modulo by zero")
 
 
 Scalar._zero = Zero

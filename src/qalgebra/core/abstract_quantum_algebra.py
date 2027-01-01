@@ -312,6 +312,9 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         return (-1) * self
 
     def __truediv__(self, other):
+        from qalgebra.core.scalar_algebra import _check_divisor
+
+        _check_divisor(other)
         try:
             factor = _sympyOne / other
             return self * factor

@@ -784,6 +784,10 @@ def _algebraic_rules_superop():
             'R003',
             (pattern_head(ZeroOperator), lambda: ZeroSuperOperator),
         ),
+        (
+            'R004',
+            (pattern_head(u), lambda u: u * IdentitySuperOperator),
+        ),
     ]
     SPre._rules.update(check_rules_dict(_rules))
 
@@ -805,6 +809,10 @@ def _algebraic_rules_superop():
         (
             'R003',
             (pattern_head(ZeroOperator), lambda: ZeroSuperOperator),
+        ),
+        (
+            'R004',
+            (pattern_head(u), lambda u: u * IdentitySuperOperator),
         ),
     ]
     SPost._rules.update(check_rules_dict(_rules))

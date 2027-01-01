@@ -104,6 +104,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `ProductSpace.basis_state` finds states for which the label of a local factor contains a comma
 * Fixed: the inner product of `TrivialKet` with itself is `One`, and the outer product is `IdentityOperator`
 * Fixed: `TrivialSpace.basis_state` raises a `TypeError` for an argument that is neither an integer nor a string
+* Fixed: `srepr` mixed up equal scalars of different types, e.g. `dimension=ScalarValue(3)` instead of `dimension=3`, and the printed form of a number such as `2 + 0j` depended on what was printed before
+* Fixed: dividing a scalar, operator, or state by zero always raises a `ZeroDivisionError`, independently of the type of the zero. Previously, this could raise a `ValueError`, or return an infinite value or zero
+* Fixed: `ScalarValue.create` raises a `ValueError` for all infinite or undefined values, including `float('nan')`, `sympy.nan`, and `-sympy.oo`
+* Fixed: multiplying `One` or `Zero` with an unsupported object such as `None` or a string raises a `TypeError`, and `Zero` times a `Matrix` is a `Matrix`
+* Fixed: arithmetic of a scalar with a `Matrix` or a NumPy array on the right, e.g. `ScalarValue(2) * M` for a `Matrix` `M`, is elementwise, instead of raising a `ValueError` or returning a scalar for a matrix of only ones or zeros
+* Fixed: `SPre.create` and `SPost.create` of a scalar return a multiple of `IdentitySuperOperator`
+* Changed: `commutator`, `anti_commutator`, `lindblad`, and `liouvillian` return simplified superoperators, e.g. `2 * SPre(A) - 2 * SPost(A)` for `commutator(2 * A)`, and zero for `commutator(IdentityOperator)`
+* Fixed: `diff` and `series_expand` for `SPre` and `SPost`, and for expressions that contain them, such as `commutator(A)`, no longer raise a `TypeError`
+* Fixed: `series_expand` for a superoperator applied to an operator ignored that the superoperator can depend on the parameter
 
 ## [v0.2.0] - 2020-12-30
 

@@ -25,6 +25,7 @@ from .abstract_quantum_algebra import (
     QuantumSymbol,
     QuantumTimes,
     ScalarTimesQuantumExpression,
+    _series_expand_combine_prod,
 )
 from .algebraic_properties import (
     assoc,
@@ -265,7 +266,11 @@ class SPre(SuperOperator, Operation):
         return self.create(self.operands[0].simplify_scalar(func=func))
 
     def _diff(self, sym):
-        return SuperOperatorDerivative(self, {sym: 1})
+        return SPre.create(self.operands[0].diff(sym))
+
+    def _series_expand(self, param, about, order):
+        ope = self.operands[0].series_expand(param, about, order)
+        return tuple(SPre.create(opet) for opet in ope)
 
     def _adjoint(self):
         return SPost(self.operands[0])
@@ -300,7 +305,11 @@ class SPost(SuperOperator, Operation):
         return self.create(self.operands[0].simplify_scalar(func=func))
 
     def _diff(self, sym):
-        return SuperOperatorDerivative(self, {sym: 1})
+        return SPost.create(self.operands[0].diff(sym))
+
+    def _series_expand(self, param, about, order):
+        ope = self.operands[0].series_expand(param, about, order)
+        return tuple(SPost.create(opet) for opet in ope)
 
     def _adjoint(self):
         return SPre(self.operands[0])
@@ -357,8 +366,9 @@ class SuperOperatorTimesOperator(Operator, Operation):
 
     def _series_expand(self, param, about, order):
         sop, op = self.sop, self.op
+        sope = sop.series_expand(param, about, order)
         ope = op.series_expand(param, about, order)
-        return tuple(sop * opet for opet in ope)
+        return _series_expand_combine_prod(sope, ope, order)
 
     def _simplify_scalar(self, func):
         sop, op = self.sop, self.op
@@ -403,9 +413,7 @@ def commutator(A, B=None):
     """
     if B is not None:
         return A * B - B * A
-    if is_scalar(A):
-        return ZeroSuperOperator
-    return SPre(A) - SPost(A)
+    return SPre.create(A) - SPost.create(A)
 
 
 def anti_commutator(A, B=None):
@@ -423,9 +431,7 @@ def anti_commutator(A, B=None):
     """
     if B is not None:
         return A * B + B * A
-    if is_scalar(A):
-        return 2 * A * IdentitySuperOperator
-    return SPre(A) + SPost(A)
+    return SPre.create(A) + SPost.create(A)
 
 
 def lindblad(C):
@@ -448,9 +454,10 @@ def lindblad(C):
     """
     if is_scalar(C):
         return ZeroSuperOperator
-    return SPre(C) * SPost(C.adjoint()) - (sympyOne / 2) * anti_commutator(
-        C.adjoint() * C
-    )
+    C_dag = C.adjoint()
+    return SPre.create(C) * SPost.create(C_dag) - (
+        sympyOne / 2
+    ) * anti_commutator(C_dag * C)
 
 
 def liouvillian(H, Ls=None):
