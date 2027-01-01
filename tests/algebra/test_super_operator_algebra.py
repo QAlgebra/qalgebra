@@ -1,7 +1,11 @@
 import unittest
 
+import pytest
+from sympy import S as sympy_S
+
 from qalgebra.core.hilbert_space_algebra import LocalSpace
 from qalgebra.core.operator_algebra import OperatorSymbol, ZeroOperator
+from qalgebra.core.scalar_algebra import Zero
 from qalgebra.core.super_operator_algebra import (
     IdentitySuperOperator,
     ScalarTimesSuperOperator,
@@ -13,6 +17,8 @@ from qalgebra.core.super_operator_algebra import (
     SuperOperatorTimes,
     SuperOperatorTimesOperator,
     ZeroSuperOperator,
+    anti_commutator,
+    commutator,
 )
 from qalgebra.pattern_matching import ProtoExpr, pattern_head, wc
 
@@ -220,3 +226,32 @@ def test_scalar_times_superoperator_adjoint():
     """Test the adjoint of a scaled superoperator"""
     S = SuperOperatorSymbol('S', hs=0)
     assert (2j * S).adjoint() == -2j * S.adjoint()
+
+
+@pytest.mark.parametrize('zero', [0, 0.0, sympy_S.Zero, Zero, ZeroOperator])
+def test_commutator_with_zero(zero):
+    """Test that a zero is not treated as a missing second argument"""
+    A = OperatorSymbol('A', hs=1)
+    assert commutator(A, zero) is ZeroOperator
+    assert commutator(zero, A) is ZeroOperator
+    assert anti_commutator(A, zero) is ZeroOperator
+    assert anti_commutator(zero, A) is ZeroOperator
+
+
+def test_commutator_with_scalars():
+    """Test that (anti-)commutators of two numbers are numbers"""
+    assert commutator(2, 0) == 0
+    assert commutator(0, 0) == 0
+    assert anti_commutator(2, 0) == 0
+    assert anti_commutator(2, 3) == 12
+
+
+def test_commutator_superoperator():
+    """Test the superoperators returned without a second argument"""
+    A = OperatorSymbol('A', hs=1)
+    B = OperatorSymbol('B', hs=1)
+    assert commutator(A) == commutator(A, None) == SPre(A) - SPost(A)
+    assert anti_commutator(A) == SPre(A) + SPost(A)
+    assert anti_commutator(A, None) == SPre(A) + SPost(A)
+    assert (commutator(A) * B).expand() == commutator(A, B)
+    assert (anti_commutator(A) * B).expand() == anti_commutator(A, B)

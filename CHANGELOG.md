@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `unicode` printed the names of Greek symbols if the encoding of the terminal does not support them, as is common on Windows
 * Fixed: `IndexOverFockSpace.piecewise_one` was 1 also for the index equal to the dimension of the Hilbert space, which is outside of the range
 * Fixed: `rewrite_with_operator_pm_cc` rewrites `A - A.dag()` independently of the order of the terms in the sum
+* Fixed: `commutator(A, 0)` and `anti_commutator(A, 0)` return zero, instead of treating the zero as a missing argument and returning a superoperator
 
 ## [v0.2.0] - 2020-12-30
 
