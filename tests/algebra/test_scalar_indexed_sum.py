@@ -244,3 +244,14 @@ def test_nested_scalar_kronecker_sum():
     i, j = symbols('i, j', cls=IdxSym)
     expr = Sum(i, 0, 2)((KroneckerDelta(i, 1) + 1) * Sum(j, 0, 2)(i * j))
     assert expr == Sum(j, 0, 2)(j) + Sum(i, 0, 2)(Sum(j, 0, 2)(i * j))
+
+
+def test_partial_expansion_scalar():
+    """Test expanding a sum of plain numbers over its indices"""
+    i, j = symbols('i, j', cls=IdxSym)
+    res = Sum(i, 0, 2)(i).doit(indices=[i])
+    assert isinstance(res, ScalarValue)
+    assert res == 3
+    expr = Sum(i, 0, 2)(Sum(j, 0, 2)(i * j))
+    assert expr.doit(indices=[i]) == Sum(j, 0, 2)(3 * j)
+    assert expr.doit(indices=[i, j]) == 9

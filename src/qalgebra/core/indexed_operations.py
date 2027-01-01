@@ -233,40 +233,18 @@ class IndexedSum(Operation, metaclass=ABCMeta):
         return res
 
     def _doit_over_indices(self, indices):
-        if len(indices) == 0:
-            return self
-        ind_sym, *indices = indices
-        if not isinstance(ind_sym, IdxSym):
-            ind_sym = IdxSym(ind_sym)
-        selected_range = None
-        other_ranges = []
-        for index_range in self.ranges:
-            if index_range.index_symbol == ind_sym:
-                selected_range = index_range
-            else:
-                other_ranges.append(index_range)
-        if selected_range is None:
-            return self
-        res_term = None
-        for i, mapping in enumerate(selected_range.iter()):
-            res_summand = self.term.substitute(mapping)
-            if res_term is None:
-                res_term = res_summand
-            else:
-                res_term += res_summand
-            if i > self._expand_limit:
-                raise InfiniteSumError(
-                    "Cannot expand %s: more than %s terms"
-                    % (self, self._expand_limit)
-                )
-        if res_term is None:  # empty sum
-            return self._zero
-        if len(other_ranges) == 0:
-            res = res_term
-        else:
-            res = self.__class__.create(res_term, ranges=other_ranges)
-            res = res._doit_over_indices(indices=indices)
-        return res
+        term = self.term
+        ranges = self.ranges
+        for ind_sym in indices:
+            if not isinstance(ind_sym, IdxSym):
+                ind_sym = IdxSym(ind_sym)
+            selected = tuple(r for r in ranges if r.index_symbol == ind_sym)
+            if len(selected) > 0:
+                ranges = tuple(r for r in ranges if r.index_symbol != ind_sym)
+                term = self.__class__(term, ranges=selected)._doit_full()
+        if term.is_zero or len(ranges) == 0:
+            return term
+        return self.__class__.create(term, ranges=ranges)
 
     def make_disjunct_indices(self, *others):
         """Return a copy with modified indices to ensure disjunct indices with

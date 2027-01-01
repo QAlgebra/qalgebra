@@ -638,3 +638,35 @@ def test_add_ket_indexed_sum():
     )
     with pytest.raises(TypeError):
         sum_i + sum_i.dag()
+
+
+def test_partial_expansion_with_factor():
+    """Test expanding over multiple indices if that produces a factor"""
+    i, j = symbols('i, j', cls=IdxSym)
+    ket = BasisKet(FockIndex(i), hs=0)
+    expanded = 3 * BasisKet(0, hs=0) + 3 * BasisKet(1, hs=0)
+    expr = Sum(j, 1, 2)(Sum(i, 0, 1)(j * ket))
+    for recursive in (True, False):
+
+        def doit(expr, *indices):
+            return expr.doit(indices=indices, recursive=recursive).expand()
+
+        assert doit(expr, j) == 3 * Sum(i, 0, 1)(ket)
+        for indices in [(j, i), (i, j), ('j', 'i')]:
+            assert doit(expr, *indices) == expanded
+            assert doit(expr.dag(), *indices) == expanded.dag()
+
+    # The partial sum is zero
+    expr = Sum(j, -1, 1)(Sum(i, 0, 1)(j * ket))
+    assert expr.doit(indices=[j, i]) == ZeroKet
+    assert expr.doit(indices=[j]) == ZeroKet
+    expr = Sum(j, -1, 1)(Sum(i)(j * ket))  # infinite sum over i
+    assert expr.doit(indices=[j]) == ZeroKet
+
+
+def test_partial_expansion_unrelated_index():
+    """Test that indices that do not occur in the sum are ignored"""
+    i, j = symbols('i, j', cls=IdxSym)
+    expr = Sum(i, 0, 1)(BasisKet(FockIndex(i), hs=0))
+    assert expr.doit(indices=[j]) == expr
+    assert expr.doit(indices=[j, i]) == expr.doit()
