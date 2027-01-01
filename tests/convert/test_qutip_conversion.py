@@ -28,6 +28,7 @@ from qalgebra.core.super_operator_algebra import (
     IdentitySuperOperator,
     SPost,
     SPre,
+    SuperOperatorSymbol,
     SuperOperatorTimesOperator,
 )
 from qalgebra.library.fock_operators import (
@@ -336,6 +337,81 @@ def test_symbol():
         )
         < 1e-8
     )
+
+
+def test_mapping_full_space():
+    """Test that mapped objects are extended to the full space"""
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    hs3 = LocalSpace('3', dimension=4)
+    full_space = hs1 * hs2 * hs3
+    one1, one2, one3 = (qutip.qeye(n) for n in (3, 2, 4))
+
+    A = OperatorSymbol('A', hs=hs1)
+    C = OperatorSymbol('C', hs=hs3)
+    AC = OperatorSymbol('AC', hs=hs1 * hs3)
+    psi = KetSymbol('Psi', hs=hs1)
+    phi = KetSymbol('Phi', hs=hs1 * hs3)
+    S = SuperOperatorSymbol('S', hs=hs1)
+    T = SuperOperatorSymbol('T', hs=hs1 * hs3)
+    a, c = qutip.rand_dm(3, seed=1), qutip.rand_unitary(4, seed=2)
+    a1, a2, c1, c2 = a, a**2, c, c.dag()
+    psi_q, chi_q = qutip.rand_ket(3, seed=3), qutip.rand_ket(4, seed=4)
+    mapping = {
+        A: a,
+        C: lambda expr: c,
+        AC: qutip.tensor(a1, c1) + 2j * qutip.tensor(a2, c2),
+        psi: psi_q,
+        phi: (
+            qutip.tensor(psi_q, chi_q)
+            + 2j * qutip.tensor(qutip.basis(3, 0), qutip.basis(4, 1))
+        ),
+        S: qutip.to_super(a),
+        T: qutip.sprepost(qutip.tensor(a1, c1), qutip.tensor(a2, c2)),
+    }
+
+    b = qutip.destroy(2)
+    op1, op3 = qutip.tensor(a, one2, one3), qutip.tensor(one1, one2, c)
+    phi_ext = qutip.tensor(psi_q, one2, chi_q)
+    phi_ext += 2j * qutip.tensor(qutip.basis(3, 0), one2, qutip.basis(4, 1))
+    for expr, expected in [
+        (A, op1),
+        (A.dag() + C, op1.dag() + op3),
+        (A + Destroy(hs=hs2), op1 + qutip.tensor(one1, b, one3)),
+        (A * C, op1 * op3),
+        (
+            AC,
+            qutip.tensor(a1, one2, c1) + 2j * qutip.tensor(a2, one2, c2),
+        ),
+        (psi, qutip.tensor(psi_q, one2, one3)),
+        (psi.dag(), qutip.tensor(psi_q, one2, one3).dag()),
+        (phi, phi_ext),
+        (OperatorTimesKet(C, phi), op3 * phi_ext),
+        (KetBra(phi, phi), phi_ext * phi_ext.dag()),
+        (SPre(A), qutip.spre(op1)),
+        (S, qutip.sprepost(op1, op1.dag())),
+        (
+            T,
+            qutip.sprepost(
+                qutip.tensor(a1, one2, c1), qutip.tensor(a2, one2, c2)
+            ),
+        ),
+    ]:
+        res = convert_to_qutip(expr, full_space=full_space, mapping=mapping)
+        assert res.dims == expected.dims
+        assert np.allclose(res.full(), expected.full())
+
+    # the full space is implied by the sum
+    res = convert_to_qutip(A + Destroy(hs=hs2), mapping={A: a})
+    assert res == qutip.tensor(a, one2) + qutip.tensor(one1, b)
+
+    # an object that is already in the full space
+    mapping = {A: qutip.tensor(a, one2)}
+    assert convert_to_qutip(A + Destroy(hs=hs2), mapping=mapping) == res
+
+    with pytest.raises(ValueError) as exc_info:
+        convert_to_qutip(A, full_space=full_space, mapping=mapping)
+    assert "Cannot extend object" in str(exc_info.value)
 
 
 def test_time_dependent_to_qutip():

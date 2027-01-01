@@ -82,13 +82,18 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
     - `mapping`: A dictionary that maps any (sub-)expression to either a
       `qutip.Qobj` directly, or to a callable that will convert the expression
       into a `qutip.Qobj`. Useful for, e.g., supplying objects for symbols.
+      The `qutip.Qobj` must have one tensor factor for each local factor of the
+      Hilbert space of the (sub-)expression. It is extended to `full_space`
+      with an identity for each additional factor. Alternatively, it may
+      already have all the tensor factors of `full_space`.
 
     Returns a `qutip.Qobj`.
 
     Raises:
 
-    - {exc}`ValueError`: if `expr` is not in `full_space`, or if `expr` cannot
-      be converted
+    - {exc}`ValueError`: if `expr` is not in `full_space`, if `expr` cannot be
+      converted, or if an object from `mapping` has the wrong number of tensor
+      factors
     - {exc}`TypeError`: if `expr` contains an operator with a scalar
       coefficient that is not numerical
     - {exc}`.AlgebraError`: if `full_space` is the {obj}`.TrivialSpace`
@@ -111,11 +116,10 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
     if mapping is not None:
         if expr in mapping:
             ret = mapping[expr]
-            if isinstance(ret, qutip.Qobj):
-                return ret
-            else:
+            if not isinstance(ret, qutip.Qobj):
                 assert callable(ret)
-                return ret(expr)
+                ret = ret(expr)
+            return _extend_to_full_space(ret, expr.space, full_space)
     if expr is IdentityOperator:
         local_spaces = full_space.local_factors
         if len(local_spaces) == 0:
@@ -155,6 +159,51 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
         raise ValueError(
             "Cannot convert '%s' of type %s" % (str(expr), type(expr))
         )
+
+
+def _extend_to_full_space(obj, space, full_space):
+    """Extend a `qutip.Qobj` in `space` with identities to `full_space`.
+
+    The local factors of `space` do not have to be adjacent in `full_space`. An
+    `obj` that already has all the factors of `full_space` is returned
+    unchanged.
+    """
+    if space == full_space:
+        return obj
+    own_spaces = space.local_factors
+    all_spaces = full_space.local_factors
+    # The dimensions of a superoperator are nested one level deeper. For a
+    # state, one of the two dimensions may be collapsed to [1].
+    dims = obj.dims[0] if obj.issuper else obj.dims
+    n_factors = max(len(d) for d in dims)
+    if n_factors == len(all_spaces):
+        return obj
+    if n_factors != len(own_spaces):
+        raise ValueError(
+            "Cannot extend object with dimensions %s from space %s to "
+            "full_space %s" % (obj.dims, space, full_space)
+        )
+    if obj.isbra:
+        return _extend_to_full_space(obj.dag(), space, full_space).dag()
+    other_spaces = tuple(s for s in all_spaces if s not in own_spaces)
+    identities = [qutip.qeye(s.dimension) for s in other_spaces]
+    # We append the identities, and then reorder
+    order = [(own_spaces + other_spaces).index(s) for s in all_spaces]
+    if obj.issuper:
+        n = len(all_spaces)
+        return qutip.super_tensor(
+            obj, *[qutip.to_super(identity) for identity in identities]
+        ).permute([order, [n + i for i in order]])
+    if obj.isket:
+        # QuTiP can only reorder square operators, so we extend |obj⟩⟨0|, and
+        # then apply it to |0⟩
+        zeros = [qutip.basis(d, 0) for d in obj.dims[0]]
+        op = obj * qutip.tensor(*zeros).dag()
+        factors = zeros + identities
+        return _extend_to_full_space(op, space, full_space) * qutip.tensor(
+            *[factors[i] for i in order]
+        )
+    return qutip.tensor(obj, *identities).permute(order)
 
 
 def _convert_local_operator_to_qutip(expr, full_space, mapping):
@@ -263,14 +312,7 @@ def _convert_operator_operation_to_qutip(expr, full_space, mapping):
     elif isinstance(expr, KetBra):
         kq = convert_to_qutip(expr.ket, expr.space, mapping=mapping)
         bq = convert_to_qutip(expr.bra, expr.space, mapping=mapping)
-        # The states may span several local factors that are not adjacent in
-        # `full_space`, so we append the identities, and then reorder
-        own_spaces = expr.space.local_factors
-        all_spaces = full_space.local_factors
-        other_spaces = tuple(s for s in all_spaces if s not in own_spaces)
-        identities = [qutip.qeye(s.dimension) for s in other_spaces]
-        order = [(own_spaces + other_spaces).index(s) for s in all_spaces]
-        return qutip.tensor(kq * bq, *identities).permute(order)
+        return _extend_to_full_space(kq * bq, expr.space, full_space)
     elif isinstance(expr, SuperOperatorTimesOperator):
         sop = convert_to_qutip(expr.sop, full_space, mapping=mapping)
         return sop(convert_to_qutip(expr.op, full_space, mapping=mapping))
