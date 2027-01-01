@@ -453,6 +453,7 @@ class Pattern:
             [
                 (getattr(self, attr) == getattr(other, attr))
                 for attr in (
+                    'head',
                     'args',
                     'kwargs',
                     'mode',
