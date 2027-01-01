@@ -12,10 +12,7 @@ All of these bugs were reproduced by running the code, unless marked otherwise. 
 - The method `substitute` treats the symbols of a derivative like any other argument. Substituting `y` by `x` in `A(x, y).diff(x)` gives the derivative of `A(x, x)`, so that `x` has two meanings, and substituting `x` by 3 gives a derivative with respect to 3. The expansion of `A(x, y).diff(x)` in `y` about a point that contains `x` is wrong for the same reason. A solution is to allow `evaluate_at` for every symbol that the operand depends on, and to use it in `substitute`.
 - The printers omit the arguments of a symbol in its adjoint: `C(x).dag()` prints as the adjoint of `C`.
 - `OperatorPlusMinusCC(x * B).series_expand(x, 0, 1)` treats `x` as real, even if it is not declared as such. The coefficients that are zero are returned as `0 + c.c.` instead of `ZeroOperator`.
-- `SpinSpace` does not check the order of a `basis` that is given as a list. With `basis=['up', 'down']`, the labels are switched.
-- `ProductSpace.basis_state` accepts negative indices and counts from the end, whereas `LocalSpace.basis_state` raises an `IndexError`.
 - `IndexOverFockSpace.piecewise_one` is 1 for numbers that are not integers.
-- `Bra(ZeroKet).is_zero` is false.
 - A `Pattern` accepts two wildcards that match multiple arguments, and then ignores the first one.
 
 ## Exceptions
@@ -23,8 +20,6 @@ All of these bugs were reproduced by running the code, unless marked otherwise. 
 - Adding anything to an indexed sum from the right raises a `NotImplementedError`, as does the difference of two sums. `A + Sum(...)` works. This also affects the creation of some nested sums over a `KroneckerDelta`.
 - Multiplying an indexed sum with a derivative that is evaluated at a point raises a `TypeError`.
 - Calling `doit` for a sum over an empty range, e.g. `Sum(i, 2, 1)(i)`, raises an `AttributeError`.
-- `TensorKet.create()` without operands raises a `RecursionError`.
-- `ProductSpace.basis_state` raises a `KeyError` instead of a `BasisNotSetError` for a label if a local factor has no basis, and an `AttributeError` for an argument of the wrong type.
 - Taking `len` of an `IndexOverFockSpace` for a Hilbert space without a dimension raises a misleading `TypeError`.
 - `unicode(OperatorSymbol('ALPHA', hs=0))` raises a `KeyError`.
 
@@ -41,6 +36,6 @@ In `convert_to_qutip`:
 - `rewrite_with_operator_pm_cc` only finds pairs of neighboring terms in a sum, and does not rewrite `c * A - conjugate(c) * A.dag()`.
 - The printed form of a sum does not show a `step` of -1, and a `step` of zero is accepted.
 - The LaTeX printer renders `OperatorSymbol('A1', hs=0)` as `\text{A_{1}}`, which is invalid because LaTeX does not allow `_` inside of `\text`.
-- `FullSpace.isdisjoint(TrivialSpace)` is false, whereas `TrivialSpace` is disjoint from every `LocalSpace`.
+- `FullSpace.isdisjoint(TrivialSpace)` is false, as documented, although the two have no common local factor. Therefore, operators in these two spaces are not recognized as commuting.
 - `convert_to_sympy_matrix` is very slow for `Displace` and `Squeeze` with a numerical amplitude in larger Hilbert spaces (reported for dimension 6, not verified).
 - In IPython and Jupyter, `configure_printing` does not remove the display formatters that SymPy registers (reported, not verified).

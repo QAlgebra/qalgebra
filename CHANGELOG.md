@@ -59,6 +59,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: the remainder of a scalar modulo `One` was always zero, e.g. for `ScalarValue(2.5) % One`. For a `ScalarExpression` such as a `BraKet`, `expr % 1` and `expr // 1` raise a `TypeError`, as for any other number
 * Fixed: numbers in a sum of scalars are always combined, so that `(1 + braket) + 3` is equal to `braket + 4`, and `(1 + braket) - 1` simplifies to `braket`
 * Fixed: `commutator` and `anti_commutator` with a scalar as the only argument, and `liouvillian` with a scalar Hamiltonian, raised an `AttributeError`
+* Fixed: `SpinSpace` also rejects the wrong order of the labels "up" and "down", or "+" and "-", if the `basis` is a list
+* Fixed: `ProductSpace.basis_state` raises an `IndexError` for a negative index, a `BasisNotSetError` for a label if a local factor has no basis, and a `TypeError` for an argument of the wrong type
+* Fixed: `next_basis_label_or_index` raises an `IndexError` if the given index is outside of the Hilbert space
+* Fixed: `TensorKet.create()` and `KetPlus.create()` without operands return the neutral element, and `TensorKet.factor_for_space` works if none or all of the factors overlap with the given space, instead of raising a `RecursionError`
+* Fixed: `Bra(ZeroKet).is_zero` is true, and the derivative of a constant bra, its product with `Zero`, and its zeroth power are bras instead of kets
 
 ## [v0.2.0] - 2020-12-30
 
