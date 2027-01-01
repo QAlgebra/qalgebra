@@ -10,14 +10,12 @@ All of these bugs were reproduced by running the code, unless marked otherwise. 
 - In a product of scalars, `(i.prime * Sum(i, 0, 2)(i)) * i` renames the index to `i.prime`, which is already in use as a free symbol. For the same reason, `(s * s) * i` with `s = Sum(i, 0, 2)(i)` raises a `ValueError`.
 - Eliminating a `KroneckerDelta` with a plain SymPy symbol `n` turns `n` into a fixed part of the label of a symbol. A later `substitute({n: 1})` has no effect. For a `FockIndex`, `FockLabel`, or `SpinIndex`, creating the sum raises a `TypeError` or `ValueError`. A solution is not to eliminate the delta in these cases.
 - The method `substitute` treats the symbols of a derivative like any other argument. Substituting `y` by `x` in `A(x, y).diff(x)` gives the derivative of `A(x, x)`, so that `x` has two meanings, and substituting `x` by 3 gives a derivative with respect to 3. The expansion of `A(x, y).diff(x)` in `y` about a point that contains `x` is wrong for the same reason. A solution is to allow `evaluate_at` for every symbol that the operand depends on, and to use it in `substitute`.
-- Comparing two `Matrix` instances of different shapes broadcasts the elements: `Matrix([[1, 1]]) == Matrix([[1]])` is true.
 - The printers omit the arguments of a symbol in its adjoint: `C(x).dag()` prints as the adjoint of `C`.
 - `OperatorPlusMinusCC(x * B).series_expand(x, 0, 1)` treats `x` as real, even if it is not declared as such. The coefficients that are zero are returned as `0 + c.c.` instead of `ZeroOperator`.
 - `SpinSpace` does not check the order of a `basis` that is given as a list. With `basis=['up', 'down']`, the labels are switched.
 - `ProductSpace.basis_state` accepts negative indices and counts from the end, whereas `LocalSpace.basis_state` raises an `IndexError`.
 - `IndexOverFockSpace.piecewise_one` is 1 for numbers that are not integers.
 - `Bra(ZeroKet).is_zero` is false.
-- Numbers in a sum of scalars are not combined: `(1 + braket) + 3` is not equal to `braket + 4`.
 - A `Pattern` accepts two wildcards that match multiple arguments, and then ignores the first one.
 
 ## Exceptions
@@ -26,11 +24,8 @@ All of these bugs were reproduced by running the code, unless marked otherwise. 
 - Multiplying an indexed sum with a derivative that is evaluated at a point raises a `TypeError`.
 - Calling `doit` for a sum over an empty range, e.g. `Sum(i, 2, 1)(i)`, raises an `AttributeError`.
 - `TensorKet.create()` without operands raises a `RecursionError`.
-- `commutator` and `anti_commutator` with a plain number as the only argument raise an `AttributeError`.
 - `ProductSpace.basis_state` raises a `KeyError` instead of a `BasisNotSetError` for a label if a local factor has no basis, and an `AttributeError` for an argument of the wrong type.
 - Taking `len` of an `IndexOverFockSpace` for a Hilbert space without a dimension raises a misleading `TypeError`.
-- The function `substitute` raises a `TypeError` for a mutable `sympy.Matrix` or a NumPy array.
-- `7 // One` raises a `TypeError`, although `7 // ScalarValue(2)` works.
 - `unicode(OperatorSymbol('ALPHA', hs=0))` raises a `KeyError`.
 
 In `convert_to_qutip`:

@@ -1,5 +1,8 @@
+import numpy as np
 import pytest
-from sympy import symbols
+from sympy import ImmutableMatrix
+from sympy import Matrix as SympyMatrix
+from sympy import SparseMatrix, symbols
 
 from qalgebra.core.abstract_algebra import substitute
 from qalgebra.core.exceptions import BasisNotSetError
@@ -195,6 +198,41 @@ def test_substitute_containers():
     orig = [A, {'a': A}]
     assert substitute(orig, var_map) == [B, {'a': B}]
     assert orig == [A, {'a': A}]
+
+
+@pytest.mark.parametrize('cls', [SympyMatrix, SparseMatrix, ImmutableMatrix])
+def test_substitute_sympy_matrix(cls):
+    """Test that the substitute function works for all SymPy matrices"""
+    A, B = (OperatorSymbol(name, hs=0) for name in ('A', 'B'))
+    x, y = symbols('x, y')
+    M = cls([[x, 1], [0, x * y]])
+    res = substitute(M, {x: 2, A: B})
+    assert isinstance(res, cls)
+    assert res == cls([[2, 1], [0, 2 * y]])
+    assert M == cls([[x, 1], [0, x * y]])
+    assert substitute(M, {A: B}) == M
+    assert substitute([M, x], {x: y}) == [cls([[y, 1], [0, y**2]]), y]
+
+
+def test_substitute_numpy_array():
+    """Test that the substitute function recurses into numpy arrays"""
+    A, B = (OperatorSymbol(name, hs=0) for name in ('A', 'B'))
+    x, y = symbols('x, y')
+    arr = np.array([[x, 1], [A, x * A]])
+    res = substitute(arr, {x: y, A: B})
+    assert isinstance(res, np.ndarray)
+    assert res.dtype == object
+    assert res.tolist() == [[y, 1], [B, y * B]]
+    assert arr.tolist() == [[x, 1], [A, x * A]]
+    res = substitute(np.array([x, 1]), {x: 2})
+    assert res.dtype == object
+    assert res.tolist() == [2, 1]
+    for arr in (np.array([1.5, 2.0]), np.array([1, 2]), np.zeros((0, 2))):
+        res = substitute(arr, {x: y})
+        assert res.dtype == arr.dtype
+        assert res.shape == arr.shape
+        assert (res == arr).all()
+    assert substitute(np.array([1, 2]), {1: x}).tolist() == [x, 2]
 
 
 def test_singleton_substitute():

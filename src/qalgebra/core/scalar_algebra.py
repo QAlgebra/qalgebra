@@ -100,7 +100,7 @@ class Scalar(QuantumExpression, metaclass=ABCMeta):
         return super().__mul__(other)
 
     def __floordiv__(self, other):
-        if other == 1:
+        if other is One:
             return self // 1  # Note: 3.5 // 1 == 3.0 != 3.5; -> NOT self
         elif other == 0:
             raise ZeroDivisionError("integer division or modulo by zero")
@@ -126,8 +126,8 @@ class Scalar(QuantumExpression, metaclass=ABCMeta):
         return super().__truediv__(other)
 
     def __mod__(self, other):
-        if other == 1:
-            return Zero
+        if other is One:
+            return self % 1  # Note: 3.5 % 1 == 0.5; -> NOT Zero
         elif other == 0:
             raise ZeroDivisionError("integer division or modulo by zero")
         try:
@@ -488,7 +488,7 @@ class ScalarValue(Scalar):
         elif isinstance(other, self._val_types):
             return self.create(other - self.val)
         else:
-            return super().__radd__(other)  # other == 0
+            return super().__rsub__(other)  # other == 0
 
     def __rmul__(self, other):
         if isinstance(other, self._val_types):
@@ -851,7 +851,7 @@ class One(Scalar, metaclass=Singleton):
         elif isinstance(other, self._val_types):
             return ScalarValue.create(1 / other)
         else:
-            return super().__floordiv__(other)
+            return super().__truediv__(other)
 
     def __mod__(self, other):
         if isinstance(other, ScalarValue):
@@ -879,9 +879,15 @@ class One(Scalar, metaclass=Singleton):
         if isinstance(other, self._val_types):
             return ScalarValue.create(other - 1)
         else:
-            return super().__radd__(other)
+            return super().__rsub__(other)
 
-    __rfloordiv = __rtruediv__ = __rmul__ = __rpow__ = __mul__
+    __rtruediv__ = __rmul__ = __rpow__ = __mul__
+
+    def __rfloordiv__(self, other):
+        if isinstance(other, self._val_types):
+            return ScalarValue.create(other // 1)
+        else:
+            return super().__rfloordiv__(other)
 
     def __rmod__(self, other):
         if isinstance(other, self._val_types):

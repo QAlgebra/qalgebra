@@ -1,3 +1,5 @@
+from fractions import Fraction
+
 import numpy as np
 import pytest
 import sympy
@@ -718,6 +720,22 @@ def test_scalar_plus(braket):
     assert expr == (1 + alpha) + braket
 
 
+def test_scalar_plus_combine_numbers(braket):
+    """Test that all numbers in a sum are combined, including One"""
+    alpha = symbols('alpha')
+    expr = (1 + braket) + 3
+    assert expr == braket + 4
+    assert expr.operands == (4, braket)
+    assert (3 + braket) + 1 == braket + 4
+    assert (1 + braket) - 1 is braket
+    assert (1 + braket) - 2 == braket - 1
+    assert (1 + braket) + 0.5 == braket + 1.5
+    assert (1 + braket) + alpha == braket + (1 + alpha)
+    assert (1 + braket) + (2 + braket) == 2 * braket + 3
+    assert ScalarPlus.create(One, braket, Zero, ScalarValue(3)) == braket + 4
+    assert ScalarPlus.create(One, One, ScalarValue(-2)) is Zero
+
+
 def test_scalar_times(braket):
     """Test instantiation of a ScalarTimes expression"""
     expr = 2 * braket
@@ -1207,6 +1225,48 @@ def test_one_arithmetic(braket):
     assert complex(One) == 1
     assert One - braket == 1 - braket
     assert One - braket == One + (-1) * braket
+
+
+@pytest.mark.parametrize('cls', [int, float, np.int64, np.float64])
+def test_floor_divide_by_one(cls):
+    """Test that a number can be divided by One with the `//` operator"""
+    v = cls(7) // One
+    assert v == 7
+    assert isinstance(v, ScalarValue)
+    assert cls(1) // One is One
+    assert cls(0) // One is Zero
+    assert 2.5 // One == 2
+    with pytest.raises(TypeError):
+        None // One
+
+
+@pytest.mark.parametrize(
+    'val', [3, 2.5, -2.5, Rational(3, 2), symbols('x'), IdxSym('i')]
+)
+def test_modulo_one(val):
+    """Test that `//` and `%` with One are the same as with the number 1"""
+    scalar = ScalarValue(val)
+    assert scalar % One == scalar % 1 == val % 1
+    assert scalar // One == scalar // 1 == val // 1
+
+
+def test_expression_modulo_one(braket):
+    """Test that `//` and `%` are not defined for a ScalarExpression"""
+    for expr in (braket, 1 + braket, 2 * braket):
+        for one in (1, 1.0, One):
+            with pytest.raises(TypeError):
+                expr // one
+            with pytest.raises(TypeError):
+                expr % one
+
+
+def test_arithmetic_with_fraction(braket):
+    """Test operators for numbers that cannot be wrapped in a ScalarValue"""
+    assert Fraction(0) - One == -1
+    assert Fraction(0) - ScalarValue(3) == -3
+    assert One / Fraction(1, 2) == 2
+    assert One / braket == ScalarPower(braket, ScalarValue(-1))
+    assert One / One is One
 
 
 def test_kronecker_delta():

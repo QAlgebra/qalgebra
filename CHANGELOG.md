@@ -53,6 +53,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: products of `Create`, `Destroy`, or `Phase` with a `LocalSigma` that has a symbolic `FockIndex` or `FockLabel` no longer raise an exception
 * Fixed: an indexed sum over a `KroneckerDelta` of the index and a number takes into account the range of the index, e.g. `Sum(i, 0, 2)(KroneckerDelta(i, 5))` is zero
 * Fixed: an indexed sum over the product of a `KroneckerDelta` and the index itself, e.g. `Sum(i, 0, 2)(KroneckerDelta(i, 1) * i)`, raised an `AssertionError`
+* Fixed: comparing two instances of `Matrix`, or a `Matrix` and a NumPy array, of different shapes is false, instead of broadcasting the elements or raising a `ValueError`
+* Fixed: the function `substitute` works for mutable SymPy matrices and for NumPy arrays, instead of raising a `TypeError`
+* Fixed: `7 // One` raised a `TypeError`, and subtracting a scalar from a `fractions.Fraction` with value zero had the wrong sign
+* Fixed: the remainder of a scalar modulo `One` was always zero, e.g. for `ScalarValue(2.5) % One`. For a `ScalarExpression` such as a `BraKet`, `expr % 1` and `expr // 1` raise a `TypeError`, as for any other number
+* Fixed: numbers in a sum of scalars are always combined, so that `(1 + braket) + 3` is equal to `braket + 4`, and `(1 + braket) - 1` simplifies to `braket`
+* Fixed: `commutator` and `anti_commutator` with a scalar as the only argument, and `liouvillian` with a scalar Hamiltonian, raised an `AttributeError`
 
 ## [v0.2.0] - 2020-12-30
 
