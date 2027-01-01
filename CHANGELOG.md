@@ -51,6 +51,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: substituting a number for the index in a `SpinIndex` gives the label of the basis state if the `SpinSpace` has a custom `basis`, instead of raising a `ValueError`
 * Fixed: substituting a number in a `BasisKet` or `LocalSigma` with a symbolic label gives zero for a state outside of the Hilbert space, for all types of labels. This makes it possible to call `doit` after applying `Jplus` or `Jminus` to an indexed sum over all states
 * Fixed: products of `Create`, `Destroy`, or `Phase` with a `LocalSigma` that has a symbolic `FockIndex` or `FockLabel` no longer raise an exception
+* Fixed: an indexed sum over a `KroneckerDelta` of the index and a number takes into account the range of the index, e.g. `Sum(i, 0, 2)(KroneckerDelta(i, 5))` is zero
+* Fixed: an indexed sum over the product of a `KroneckerDelta` and the index itself, e.g. `Sum(i, 0, 2)(KroneckerDelta(i, 1) * i)`, raised an `AssertionError`
 
 ## [v0.2.0] - 2020-12-30
 

@@ -14,6 +14,7 @@ from qalgebra import (
     KroneckerDelta,
     LocalSpace,
     OperatorSymbol,
+    Scalar,
     ScalarIndexedSum,
     ScalarTimes,
     ScalarValue,
@@ -174,3 +175,37 @@ def test_indexed_sum_over_kronecker_undetermined():
     n = symbols('n', integer=True)
     assert Sum(i, 0, 2)(KroneckerDelta(i, n)) == 1
     assert Sum(i, (n, 1))(KroneckerDelta(i, 5)) == 1
+
+
+def test_indexed_sum_over_kronecker_bare_index():
+    """Test sums over the product of a delta and the index itself."""
+    i, j = symbols('i, j', cls=IdxSym)
+    n = symbols('n', integer=True)
+
+    # symbolic replacement of the index
+    assert Sum(i, 0, 2)(KroneckerDelta(i, j) * i) == ScalarValue(j)
+    assert Sum(i, 0, 2)(KroneckerDelta(i, n) * i) == ScalarValue(n)
+
+    # numeric replacement of the index
+    for index_range in (
+        IndexOverRange(i, 0, 2),
+        IndexOverRange(i, 4, -1, -1),
+        IndexOverList(i, (0, 1, 1)),
+        IndexOverFockSpace(i, LocalSpace(1, dimension=3)),
+    ):
+        for number in (-1, 0, 1, 2, 5):
+            for factor in (i, 2 * i, 0.5 * i, i**2, i + 1):
+                term = ScalarValue(factor) * KroneckerDelta(i, number)
+                expr = ScalarIndexedSum.create(term, ranges=(index_range,))
+                expected = sum(
+                    term.substitute(mapping) for mapping in index_range.iter()
+                )
+                assert isinstance(expr, Scalar)
+                assert expr == expected
+
+    # nested sums
+    assert Sum(i, 0, 2)(Sum(j, 0, 2)(KroneckerDelta(i, j) * i)).doit() == 3
+    assert Sum(i, 0, 2)(Sum(j, 0, 2)(KroneckerDelta(i, j) * j)).doit() == 3
+    term = KroneckerDelta(i, 1) * KroneckerDelta(j, 2)
+    assert Sum(i, 0, 2)(Sum(j, 0, 2)(term * j)) == 2
+    assert Sum(i, 0, 2)(Sum(j, 0, 1)(term * j)) == Zero

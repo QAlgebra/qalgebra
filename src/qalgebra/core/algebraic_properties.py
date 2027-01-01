@@ -1129,6 +1129,7 @@ def _deltasummation(term, ranges, i_range):
     ```
     """
     from qalgebra.core.abstract_quantum_algebra import QuantumExpression
+    from qalgebra.core.scalar_algebra import ScalarValue
 
     idx = ranges[i_range].index_symbol
     summands = _expand_delta(term, idx)
@@ -1153,6 +1154,9 @@ def _deltasummation(term, ranges, i_range):
         # `expr` may not be defined for a `value` outside of the range
         return [(expr._zero, new_ranges)], 1
     new_term = expr.substitute({idx: value})
+    if isinstance(new_term, ScalarValue._val_types):
+        # substituting the entire `expr` returns the plain `value`
+        new_term = ScalarValue.create(new_term)
     if count is not None:
         new_term *= count
     elif _RESOLVE_KRONECKER_WITH_PIECEWISE:
