@@ -44,6 +44,7 @@ from qalgebra import (
     ZeroKet,
     ZeroOperator,
     ZeroSuperOperator,
+    latex,
     tr,
     unicode,
 )
@@ -215,6 +216,23 @@ def test_unicode_operator_elements():
         == '|0,0,0⟩^(1⊗2⊗3)'
     )
     assert unicode(BasisKet(0, hs=hs1) * BasisKet(0, hs=hs2)) == '|00⟩^(q₁⊗q₂)'
+
+
+def test_unicode_capitalization():
+    """Test names that differ from a known symbol in their capitalization.
+
+    As in `latex`, this is ignored for Greek letters, but not for other names.
+    """
+    hs = LocalSpace('XI', basis=('Down', 'Up'))
+    assert unicode(OperatorSymbol('ALPHA', hs=0)) == 'α\u0302⁽⁰⁾'
+    assert latex(OperatorSymbol('ALPHA', hs=0)) == r'\hat{\alpha}^{(0)}'
+    assert unicode(OperatorSymbol('A_PI', hs=0)) == 'A\u0302_π^(0)'
+    assert unicode(OperatorSymbol('UP', hs=0)) == 'UP⁽⁰⁾'
+    assert latex(OperatorSymbol('UP', hs=0)) == r'\text{UP}^{(0)}'
+    assert unicode(BasisKet('Up', hs=hs)) == '|Up⟩^(ξ)'
+    assert latex(BasisKet('Up', hs=hs)) == (
+        r'\left\lvert Up \right\rangle^{(\xi)}'
+    )
 
 
 def test_unicode_operator_operations():
@@ -435,6 +453,18 @@ def test_unicode_sop_elements():
     )
     assert unicode(IdentitySuperOperator) == "𝟙"
     assert unicode(ZeroSuperOperator) == "0"
+
+
+def test_unicode_adjoint_with_args():
+    """Test that the adjoint of a symbol includes the arguments"""
+    x, y = symbols('x, y', real=True)
+    A = OperatorSymbol('A', x, y, hs=1)
+    S = SuperOperatorSymbol('S', x, y, hs=1)
+    ket = KetSymbol('Psi', x, hs=1)
+    assert unicode(A.dag()) == 'A\u0302^(1)†(x, y)'
+    assert unicode(A.diff(x).dag()) == '∂ₓ A\u0302^(1)†(x, y)'
+    assert unicode(S.dag()) == 'S^(1)†(x, y)'
+    assert unicode(ket.dag()) == '⟨Ψ(x)|⁽¹⁾'
 
 
 def test_unicode_sop_operations():

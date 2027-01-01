@@ -372,27 +372,20 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
 
     def _print_Adjoint(self, expr, adjoint=False):
         o = expr.operand
-        if self._isinstance(o, 'LocalOperator'):
-            if adjoint:
-                dagger = o._dagger
-            else:
-                dagger = not o._dagger
-            return self._render_op(
-                o.identifier, hs=o.space, dagger=dagger, args=o.args[1:]
-            )
-        elif self._isinstance(o, 'OperatorSymbol'):
-            return self._render_op(o.label, hs=o.space, dagger=(not adjoint))
+        if adjoint:
+            return self.doprint(o)
+        elif self._isinstance(o, 'LocalOperator') or self._isinstance(
+            o, 'OperatorSymbol'
+        ):
+            return self.doprint(o, adjoint=True)
         else:
-            if adjoint:
-                return self.doprint(o)
-            else:
-                return (
-                    self._parenth_left
-                    + self.doprint(o)
-                    + self._parenth_right
-                    + "^"
-                    + self._dagger_sym
-                )
+            return (
+                self._parenth_left
+                + self.doprint(o)
+                + self._parenth_right
+                + "^"
+                + self._dagger_sym
+            )
 
     def _print_OperatorPlusMinusCC(self, expr):
         prec = precedence(expr)
@@ -724,21 +717,18 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
 
     def _print_SuperAdjoint(self, expr, adjoint=False, superop=True):
         o = expr.operand
-        if self._isinstance(o, 'SuperOperatorSymbol'):
-            return self._render_op(
-                o.label, hs=o.space, dagger=(not adjoint), superop=True
-            )
+        if adjoint:
+            return self.doprint(o)
+        elif self._isinstance(o, 'SuperOperatorSymbol'):
+            return self.doprint(o, adjoint=True)
         else:
-            if adjoint:
-                return self.doprint(o)
-            else:
-                return (
-                    self._parenth_left
-                    + self.doprint(o)
-                    + self._parenth_right
-                    + "^"
-                    + self._dagger_sym
-                )
+            return (
+                self._parenth_left
+                + self.doprint(o)
+                + self._parenth_right
+                + "^"
+                + self._dagger_sym
+            )
 
     def _print_SPre(self, expr, superop=True):
         return (

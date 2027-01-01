@@ -2,6 +2,8 @@
 
 import re
 
+from sympy.printing.latex import greek_letters_set
+
 _GREEK_DICTIONARY = {
     'Alpha': 'Α',
     'Beta': 'Β',
@@ -298,8 +300,9 @@ def _translate_symbols(string):
         tex_str = _GREEK_DICTIONARY.get(s)
         if tex_str:
             res.append(tex_str)
-        elif s.lower() in _GREEK_DICTIONARY:
-            res.append(_GREEK_DICTIONARY[s])
+        elif s.lower() in greek_letters_set:
+            # Any other capitalization is the lowercase letter, as in LaTeX
+            res.append(_GREEK_DICTIONARY[s.lower()])
         else:
             res.append(s)
     return "".join(res)

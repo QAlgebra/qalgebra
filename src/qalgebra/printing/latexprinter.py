@@ -72,6 +72,23 @@ class QalgebraLatexPrinter(QalgebraAsciiPrinter):
     def _is_single_letter(cls, label):
         return len(label) == 1 or label in _TEX_SINGLE_LETTER_SYMBOLS
 
+    def _split_identifier(self, identifier):
+        """Split the given identifier at the first underscore.
+
+        Returns the name and the subscript, both rendered as strings. Digits at
+        the end of the name are part of the subscript.
+        """
+        name, _, subscript = identifier.partition("_")
+        subscripts = [subscript] if subscript else []
+        match = re.match(r'^([^\W\d_]+)(\d+)$', name)
+        if match:
+            name, digits = match.groups()
+            subscripts.insert(0, digits)
+        return (
+            self._render_str(name),
+            ",".join([self._render_str(sub) for sub in subscripts]),
+        )
+
     def _render_str(self, string):
         """Return a texified version of the string."""
         if isinstance(string, StrLabel):
@@ -180,7 +197,9 @@ class QalgebraLatexPrinter(QalgebraAsciiPrinter):
         )
         if name.startswith(r'\text{'):
             name = name[6:-1]
-        if self._is_single_letter(name):
+        # A macro such as `\hbar` is not valid inside of `\text`
+        is_macro = re.match(r'^\\[a-zA-Z]+$', name)
+        if self._is_single_letter(name) or is_macro:
             if superop:
                 name_fmt = self._settings['tex_sop_macro']
             else:
@@ -498,7 +517,9 @@ def _translate_symbols(string):
         if tex_str:
             res.append(tex_str)
         elif s.lower() in greek_letters_set:
-            res.append("\\" + s.lower())
+            s = s.lower()
+            # there is no LaTeX macro for omicron
+            res.append(_TEX_GREEK_DICTIONARY.get(s, "\\" + s))
         elif s in other_symbols:
             res.append("\\" + s)
         else:

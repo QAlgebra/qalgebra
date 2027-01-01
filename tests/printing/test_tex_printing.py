@@ -301,6 +301,46 @@ def test_tex_operator_elements():
     assert latex(sig_e_e, sig_as_ketbra=False) == r'\hat{\Pi}_{e}^{(1)}'
 
 
+@pytest.mark.parametrize(
+    "label, op, sop",
+    [
+        ('A1', r'\hat{A}_{1}', r'\mathrm{A}_{1}'),
+        ('A_1', r'\hat{A}_{1}', r'\mathrm{A}_{1}'),
+        ('A12_x', r'\hat{A}_{12,x}', r'\mathrm{A}_{12,x}'),
+        ('alpha1', r'\hat{\alpha}_{1}', r'\mathrm{\alpha}_{1}'),
+        ('ab1', r'\text{ab}_{1}', r'\mathrm{ab}_{1}'),
+        ('CNOT1_2', r'\text{CNOT}_{1,2}', r'\mathrm{CNOT}_{1,2}'),
+    ],
+)
+def test_tex_symbol_with_digits(label, op, sop):
+    """Test that digits at the end of a name are printed as a subscript,
+    outside of the macro for the name"""
+    A = OperatorSymbol(label, hs=0)
+    S = SuperOperatorSymbol(label, hs=0)
+    assert latex(A) == op + '^{(0)}'
+    assert latex(A.dag()) == op + r'^{(0)\dagger}'
+    assert latex(A, show_hs_label='subscript') == op[:-1] + ',(0)}'
+    assert latex(S) == sop + '^{(0)}'
+
+
+@pytest.mark.parametrize(
+    "label, tex",
+    [
+        ('hbar', r'\hbar'),
+        ('aleph', r'\aleph'),
+        ('varpi', r'\varpi'),
+        ('varsigma', r'\varsigma'),
+        ('OMICRON', 'o'),
+    ],
+)
+def test_tex_symbol_math_macro(label, tex):
+    """Test that a name that is rendered as a math symbol is not enclosed in
+    `\\text`"""
+    assert latex(OperatorSymbol(label, hs=0)) == r'\hat{%s}^{(0)}' % tex
+    A = OperatorSymbol(label + '_1', hs=0)
+    assert latex(A) == r'\hat{%s}_{1}^{(0)}' % tex
+
+
 def test_tex_operator_operations():
     """Test the tex representation of operator algebra operations"""
     hs1 = LocalSpace('q_1', dimension=2)
@@ -769,6 +809,24 @@ def test_tex_sop_elements():
     )
     assert latex(IdentitySuperOperator) == r'\mathbb{1}'
     assert latex(ZeroSuperOperator) == r'\mathbb{0}'
+
+
+def test_tex_adjoint_with_args():
+    """Test that the adjoint of a symbol includes the arguments"""
+    x, y = symbols('x, y', real=True)
+    A = OperatorSymbol('A', x, y, hs=1)
+    S = SuperOperatorSymbol('S', x, y, hs=1)
+    ket = KetSymbol('Psi', x, hs=1)
+    assert latex(A.dag()) == r'\hat{A}^{(1)\dagger}\left(x, y\right)'
+    assert (
+        latex(A.diff(x).dag())
+        == r'\frac{\partial}{\partial x} \hat{A}^{(1)\dagger}\left(x, y\right)'
+    )
+    assert latex(S.dag()) == r'\mathrm{S}^{(1)\dagger}\left(x, y\right)'
+    assert (
+        latex(ket.dag())
+        == r'\left\langle \Psi\left(x\right) \right\rvert^{(1)}'
+    )
 
 
 def test_tex_sop_operations():

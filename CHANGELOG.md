@@ -68,6 +68,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `series_expand` of an `OperatorPlusMinusCC` for a parameter or expansion point that is not known to be real, and `ZeroOperator` instead of `0 + c.c.` for coefficients that are zero
 * Fixed: `rewrite_with_operator_pm_cc` finds all pairs of terms in a sum, not only neighboring ones, and rewrites `c * A - conjugate(c) * A.dag()`
 * Fixed: a `Pattern` with more than one wildcard that matches multiple arguments raises a `ValueError`, instead of ignoring the first wildcard
+* Fixed: the adjoint of an `OperatorSymbol` or `SuperOperatorSymbol` with arguments is printed with the arguments, e.g. `C^(0)H(x)`
+* Fixed: `latex` returned invalid code for operator symbols with a name that ends in digits, such as `A1`, which is now printed as `\hat{A}_{1}`
+* Fixed: `latex` returned invalid code for operator symbols with names such as `hbar`, `aleph`, or `varpi`, and for the name `OMICRON`
+* Fixed: `unicode` raised a `KeyError` for names that differ from a known symbol only in their capitalization, such as `ALPHA` or `Up`
+* Fixed: in IPython and Jupyter, `configure_printing` also undoes the display formatters that SymPy registers
 
 ## [v0.2.0] - 2020-12-30
 
