@@ -1271,6 +1271,7 @@ def _algebraic_rules_state():
                 lambda sum, Psi: Bra.create(sum) * Psi,
             ),
         ),
+        ('R012', (pattern_head(TrivialKet, TrivialKet), lambda: One)),
     ]
     BraKet._rules.update(check_rules_dict(_rules))
 
@@ -1363,6 +1364,13 @@ def _algebraic_rules_state():
         ),
         ('R012', (pattern_head(Psi, ZeroKet), lambda Psi: ZeroOperator)),
         ('R013', (pattern_head(ZeroKet, Psi), lambda Psi: ZeroOperator)),
+        (
+            'R014',
+            (
+                pattern_head(TrivialKet, TrivialKet),
+                lambda: IdentityOperator,
+            ),
+        ),
     ]
     KetBra._rules.update(check_rules_dict(_rules))
 

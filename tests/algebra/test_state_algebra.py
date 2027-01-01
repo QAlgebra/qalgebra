@@ -827,6 +827,19 @@ def test_bra_neutral_elements():
     assert (x * bra).series_expand(x, 0, 2) == (zero, bra, zero)
 
 
+def test_trivial_ket_products():
+    """Test that `TrivialKet` is normalized, and spans the trivial space"""
+    k = KetSymbol('k', hs=0)
+    bra = Bra(TrivialKet)
+    assert bra * TrivialKet is One
+    assert (2 * bra) * (3 * TrivialKet) == 6
+    assert TrivialKet * bra is IdentityOperator
+    assert (TrivialKet * bra) * TrivialKet is TrivialKet
+    assert (TrivialKet * bra) * k == k
+    with pytest.raises(UnequalSpaces):
+        bra * k
+
+
 def test_products_in_different_spaces():
     """Test that a product of operators and a `TensorKet`, or a product of two
     instances of `TensorKet`, raises an exception if the Hilbert spaces don't
