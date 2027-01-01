@@ -22,6 +22,7 @@ from qalgebra import (
     KetSymbol,
     KroneckerDelta,
     LocalSpace,
+    Matrix,
     OperatorSymbol,
     ScalarTimesOperator,
     Sum,
@@ -1345,6 +1346,31 @@ def test_zero_division(braket, zero):
                 val // zero
             with pytest.raises(ZeroDivisionError):
                 val % zero
+
+
+@pytest.mark.parametrize('other', [None, 'a', [1]])
+@pytest.mark.parametrize('scalar', [Zero, One, ScalarValue(2)])
+def test_multiply_invalid_type(scalar, other):
+    """Test that Zero and One only act on objects of a suitable type"""
+    with pytest.raises(TypeError):
+        scalar * other
+    with pytest.raises(TypeError):
+        other * scalar
+    if scalar is One:
+        with pytest.raises(TypeError):
+            other / scalar
+        with pytest.raises(TypeError):
+            other**scalar
+
+
+def test_multiply_matrix():
+    """Test multiplying Zero and One with a matrix or array"""
+    A = OperatorSymbol('A', hs=0)
+    M = Matrix([[A, 1], [0, 2.5]])
+    assert One * M == M * One == M
+    assert Zero * M == M * Zero == Matrix([[ZeroOperator, 0], [0, 0]])
+    assert ((One * M.matrix) == M.matrix).all()
+    assert (One * M).shape == (Zero * M).shape == (2, 2)
 
 
 def test_arithmetic_with_fraction(braket):

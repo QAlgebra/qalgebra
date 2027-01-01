@@ -658,7 +658,7 @@ class Zero(Scalar, metaclass=Singleton):
             # if possible, keep the type of `other`
             return other._zero
         except AttributeError:
-            return self
+            return self if is_scalar(other) else NotImplemented
 
     def __floordiv__(self, other):
         _check_divisor(other)
@@ -842,8 +842,10 @@ class One(Scalar, metaclass=Singleton):
     def __mul__(self, other):
         if isinstance(other, self._val_types):
             return ScalarValue.create(other)
-        else:
+        elif isinstance(other, QuantumExpression):
             return other
+        else:
+            return NotImplemented
 
     def __floordiv__(self, other):
         _check_divisor(other)
