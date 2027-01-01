@@ -1,9 +1,24 @@
 """Test the spin algebra"""
 
 import pytest
-from sympy import Integer, Rational, symbols
+from sympy import Integer, Rational, sqrt, symbols
 
-from qalgebra import BasisKet, LocalSpace, SpinBasisKet, SpinSpace, srepr
+from qalgebra import (
+    BasisKet,
+    FockIndex,
+    FockLabel,
+    IdxSym,
+    Jminus,
+    Jplus,
+    Jz,
+    LocalSigma,
+    LocalSpace,
+    SpinBasisKet,
+    SpinIndex,
+    SpinSpace,
+    srepr,
+)
+from qalgebra.library.spin_algebra import Jmjmcoeff, Jpjmcoeff, Jzjmcoeff
 
 
 def test_spin_basis_ket():
@@ -111,3 +126,88 @@ def test_substitute_keeps_spin_basis():
     hs = SpinSpace('q', spin='1/2', basis=('down', 'up'))
     ket = BasisKet('up', hs=hs)
     assert (a * ket).substitute({a: b}) == b * ket
+
+
+@pytest.mark.parametrize('spin', ['1/2', 1, '3/2', 2, '5/2'])
+def test_spin_coefficients(spin):
+    """Test the coefficients of Jz, Jplus, Jminus for every basis state, given
+    by label, by index, or by quantum number"""
+    hs = SpinSpace('s', spin=spin)
+    s = hs.spin
+    for index, label in enumerate(hs.basis_labels):
+        m = index - s
+        args = [(label, False), (label, True), (index, True), (m, False)]
+        if m.is_integer:
+            args.append((int(m), False))
+        for arg, shift in args:
+            assert Jzjmcoeff(hs, arg, shift=shift) == m
+            assert Jpjmcoeff(hs, arg, shift=shift) == sqrt(
+                s * (s + 1) - m * (m + 1)
+            )
+            assert Jmjmcoeff(hs, arg, shift=shift) == sqrt(
+                s * (s + 1) - m * (m - 1)
+            )
+
+
+def test_spin_coefficients_custom_basis():
+    """Test that the coefficients can be obtained for custom labels"""
+    hs = SpinSpace('s', spin='1/2', basis=('down', 'up'))
+    assert Jzjmcoeff(hs, 'down') == -Rational(1, 2)
+    assert Jzjmcoeff(hs, 'up') == Rational(1, 2)
+    assert Jpjmcoeff(hs, 'down') == Jmjmcoeff(hs, 'up') == 1
+    assert Jpjmcoeff(hs, 'up') == Jmjmcoeff(hs, 'down') == 0
+
+
+@pytest.mark.parametrize('coeff', [Jzjmcoeff, Jpjmcoeff, Jmjmcoeff])
+def test_spin_coefficients_invalid(coeff):
+    """Test the exceptions for an invalid basis state"""
+    hs = SpinSpace('s', spin=1)
+    with pytest.raises(ValueError):
+        coeff(hs, 'up')
+    for m in (None, ['0'], object()):
+        with pytest.raises(TypeError, match="Invalid type for m"):
+            coeff(hs, m)
+
+
+def test_next_basis_label_invalid_type():
+    """Test that only an index or label of a basis state can be incremented"""
+    hs = SpinSpace('s', spin=1)
+    i = symbols('i', cls=IdxSym)
+    for label in (None, 1.5, i, FockIndex(i)):
+        with pytest.raises(TypeError, match="Invalid type"):
+            hs.next_basis_label_or_index(label)
+
+
+@pytest.mark.parametrize(
+    'spin, step', [(1, 1), ('3/2', Rational(1, 2)), (2, 1)]
+)
+def test_spin_operators_symbolic_label(spin, step):
+    """Test applying spin operators to a state or transition operator with a
+    symbolic label, by comparing with the result for explicit labels"""
+    hs = SpinSpace('s', spin=spin)
+    i = symbols('i', cls=IdxSym)
+    m = step * i
+    lbl = SpinIndex(m, hs)
+    ket = BasisKet(lbl, hs=hs)
+    sig = LocalSigma(lbl, lbl, hs=hs)
+    assert ket.next(2) == BasisKet(SpinIndex(m + 2, hs), hs=hs)
+    assert ket.next().prev() == ket
+    assert Jz(hs=hs) * ket == m * ket
+    assert Jz(hs=hs) * sig == m * sig
+    assert sig * Jz(hs=hs) == m * sig
+    for index in range(1, hs.dimension - 1):  # exclude the boundaries
+        vals = {i: (index - hs.spin) / step}
+        for J in (Jz(hs=hs), Jplus(hs=hs), Jminus(hs=hs)):
+            for expr in (ket, sig):
+                expected = J * expr.substitute(vals)
+                assert (J * expr).substitute(vals) == expected
+            assert (sig * J).substitute(vals) == sig.substitute(vals) * J
+
+
+def test_next_fock_label():
+    """Test incrementing a symbolic label that refers to a Hilbert space"""
+    hs = LocalSpace('tls', basis=('g', 'e'))
+    i = symbols('i', cls=IdxSym)
+    ket = BasisKet(FockLabel(i, hs=hs), hs=hs)
+    assert ket.next() == BasisKet(FockLabel(i + 1, hs=hs), hs=hs)
+    assert ket.next().substitute({i: 0}) == BasisKet('e', hs=hs)

@@ -13,6 +13,8 @@ from abc import ABCMeta, abstractmethod
 from collections import OrderedDict
 from itertools import product as cartesian_product
 
+import attr
+
 from ..utils.indices import FockIndex, FockLabel, StrLabel, SymbolicLabelBase
 from ..utils.ordering import KeyTuple
 from ..utils.singleton import Singleton, singleton_object
@@ -582,7 +584,7 @@ class LocalSpace(HilbertSpace, Expression):
                 )
             return self._basis[new_index]
         elif isinstance(label_or_index, SymbolicLabelBase):
-            return label_or_index.__class__(expr=label_or_index.expr + n)
+            return attr.evolve(label_or_index, expr=label_or_index.expr + n)
         else:
             raise TypeError(
                 "Invalid type for label_or_index: %s"
