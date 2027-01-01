@@ -771,6 +771,24 @@ def test_tex_sop_elements():
     assert latex(ZeroSuperOperator) == r'\mathbb{0}'
 
 
+def test_tex_adjoint_with_args():
+    """Test that the adjoint of a symbol includes the arguments"""
+    x, y = symbols('x, y', real=True)
+    A = OperatorSymbol('A', x, y, hs=1)
+    S = SuperOperatorSymbol('S', x, y, hs=1)
+    ket = KetSymbol('Psi', x, hs=1)
+    assert latex(A.dag()) == r'\hat{A}^{(1)\dagger}\left(x, y\right)'
+    assert (
+        latex(A.diff(x).dag())
+        == r'\frac{\partial}{\partial x} \hat{A}^{(1)\dagger}\left(x, y\right)'
+    )
+    assert latex(S.dag()) == r'\mathrm{S}^{(1)\dagger}\left(x, y\right)'
+    assert (
+        latex(ket.dag())
+        == r'\left\langle \Psi\left(x\right) \right\rvert^{(1)}'
+    )
+
+
 def test_tex_sop_operations():
     """Test the tex representation of super operator algebra operations"""
     hs1 = LocalSpace('q_1', dimension=2)

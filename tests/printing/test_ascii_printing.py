@@ -472,6 +472,22 @@ def test_ascii_sop_elements():
     assert ascii(ZeroSuperOperator) == "0"
 
 
+def test_ascii_adjoint_with_args():
+    """Test that the adjoint of a symbol includes the arguments"""
+    x, y = symbols('x, y', real=True)
+    A = OperatorSymbol('A', x, y, hs=1)
+    S = SuperOperatorSymbol('S', x, y, hs=1)
+    ket = KetSymbol('Psi', x, hs=1)
+    assert ascii(A.dag()) == 'A^(1)H(x, y)'
+    assert ascii(A.diff(x).dag()) == 'D_x A^(1)H(x, y)'
+    assert ascii((A * ket).dag()) == '<Psi(x)|^(1) A^(1)H(x, y)'
+    assert ascii(S.dag()) == 'S^(1)H(x, y)'
+    assert ascii(ket.dag()) == '<Psi(x)|^(1)'
+    assert ascii(Adjoint(Displace(x, hs=1))) == 'D^(1)H(x)'
+    assert ascii(Adjoint(LocalSigma(0, 1, hs=1))) == '|1><0|^(1)'
+    assert ascii(A.dag(), show_hs_label=False) == 'A^H(x, y)'
+
+
 def test_ascii_sop_operations():
     """Test the ascii representation of super operator algebra operations"""
     hs1 = LocalSpace('q_1', dimension=2)

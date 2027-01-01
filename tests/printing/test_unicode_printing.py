@@ -437,6 +437,18 @@ def test_unicode_sop_elements():
     assert unicode(ZeroSuperOperator) == "0"
 
 
+def test_unicode_adjoint_with_args():
+    """Test that the adjoint of a symbol includes the arguments"""
+    x, y = symbols('x, y', real=True)
+    A = OperatorSymbol('A', x, y, hs=1)
+    S = SuperOperatorSymbol('S', x, y, hs=1)
+    ket = KetSymbol('Psi', x, hs=1)
+    assert unicode(A.dag()) == 'A\u0302^(1)†(x, y)'
+    assert unicode(A.diff(x).dag()) == '∂ₓ A\u0302^(1)†(x, y)'
+    assert unicode(S.dag()) == 'S^(1)†(x, y)'
+    assert unicode(ket.dag()) == '⟨Ψ(x)|⁽¹⁾'
+
+
 def test_unicode_sop_operations():
     """Test the unicode representation of super operator algebra operations"""
     hs1 = LocalSpace('q_1', dimension=2)
