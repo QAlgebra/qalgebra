@@ -3,9 +3,11 @@ import sys
 
 import pytest
 from sympy import atan, symbols
+from sympy.printing.pretty.pretty_symbology import pretty_use_unicode
 
 import qalgebra
 from qalgebra.core.operator_algebra import LocalSigma, OperatorSymbol
+from qalgebra.core.scalar_algebra import ScalarValue
 from qalgebra.core.state_algebra import CoherentStateKet
 from qalgebra.printing import (
     ascii,
@@ -170,3 +172,14 @@ def test_detect_unicode(monkeypatch, encoding, expected):
         monkeypatch.setattr(sys, 'stdout', stdout)
         init_printing(init_sympy=False)
         assert str(expr) == expected
+
+
+def test_unicode_symbols_without_sympy_unicode():
+    """Test that `unicode` prints Greek symbols even if SymPy does not use
+    unicode, as when stdout has an encoding that does not support it"""
+    use_unicode = pretty_use_unicode(False)
+    try:
+        assert unicode(ScalarValue(symbols('sigma_1'))) == 'σ₁'
+        assert pretty_use_unicode() is False  # SymPy's setting is unchanged
+    finally:
+        pretty_use_unicode(use_unicode)

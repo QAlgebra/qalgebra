@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `tex` always raised a `TypeError`, as did `ascii` and `unicode` if called before `init_printing`
 * Fixed: Unicode output is the default again in terminals that support it
 * Fixed: the Unicode symbol for `Theta` was a capital tau
+* Fixed: `unicode` printed the names of Greek symbols if the encoding of the terminal does not support them, as is common on Windows
 
 ## [v0.2.0] - 2020-12-30
 

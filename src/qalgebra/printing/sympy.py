@@ -34,7 +34,10 @@ from sympy.core import Mul, Pow, Rational, S
 from sympy.core.mul import _keep_coeff
 from sympy.printing.latex import LatexPrinter
 from sympy.printing.precedence import PRECEDENCE, precedence
-from sympy.printing.pretty.pretty_symbology import pretty_symbol
+from sympy.printing.pretty.pretty_symbology import (
+    pretty_symbol,
+    pretty_use_unicode,
+)
 from sympy.printing.repr import ReprPrinter
 from sympy.printing.str import StrPrinter
 
@@ -450,7 +453,12 @@ class SympyUnicodePrinter(SympyStrPrinter):
             return '%s**%s' % (b, e)
 
     def _print_Symbol(self, e):
-        return pretty_symbol(e.name)
+        # SymPy falls back to ASCII names if stdout does not support unicode
+        use_unicode = pretty_use_unicode(True)
+        try:
+            return pretty_symbol(e.name)
+        finally:
+            pretty_use_unicode(use_unicode)
 
     _print_RandomSymbol = _print_Symbol
 
