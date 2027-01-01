@@ -422,3 +422,40 @@ def test_superoperator_times_operator():
     sop = SPre(A) + 2 * SPost(A)
     expr = SuperOperatorTimesOperator(sop, B)
     assert convert_to_qutip(expr) == a * b + 2 * b * a
+
+
+def test_superoperators_full_space():
+    """Test the conversion of superoperators in a larger Hilbert space.
+
+    The result must act on all of the full space, with the factors in the order
+    of its local factors, just like the identity superoperator.
+    """
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    hs3 = LocalSpace('3', dimension=4)
+    full_space = hs1 * hs2 * hs3
+    A, C = Destroy(hs=hs1), Create(hs=hs3)
+    a = qutip.tensor(qutip.destroy(3), qutip.qeye(2), qutip.qeye(4))
+    c = qutip.tensor(qutip.qeye(3), qutip.qeye(2), qutip.create(4))
+    for expr, expected in [
+        (SPre(A), qutip.spre(a)),
+        (SPost(C), qutip.spost(c)),
+        (SPre(A) + 2j * SPost(A), qutip.spre(a) + 2j * qutip.spost(a)),
+        (SPre(A) + SPost(C), qutip.spre(a) + qutip.spost(c)),
+        (SPre(A) * SPost(A), qutip.spre(a) * qutip.spost(a)),
+        (SPre(A) * SPost(C), qutip.spre(a) * qutip.spost(c)),
+        (SPre(A * C), qutip.spre(a * c)),
+    ]:
+        assert convert_to_qutip(expr, full_space=full_space) == expected
+
+    # the full space is implied if the factors act on different spaces
+    a = qutip.tensor(qutip.destroy(3), qutip.qeye(4))
+    c = qutip.tensor(qutip.qeye(3), qutip.create(4))
+    res = convert_to_qutip(SPre(A) + SPost(C))
+    assert res == qutip.spre(a) + qutip.spost(c)
+    B = LocalSigma(1, 2, hs=hs3)
+    b = qutip.tensor(
+        qutip.qeye(3), qutip.basis(4, 1) * qutip.basis(4, 2).dag()
+    )
+    expr = SuperOperatorTimesOperator(SPre(A) + SPost(C), B)
+    assert convert_to_qutip(expr) == a * b + b * c

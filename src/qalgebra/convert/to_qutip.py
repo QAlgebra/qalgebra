@@ -398,19 +398,6 @@ def _convert_superoperator_to_qutip(expr, full_space, mapping):
         return qutip.spre(
             convert_to_qutip(ZeroOperator, full_space, mapping=mapping)
         )
-    if full_space != expr.space:
-        all_spaces = full_space.local_factors
-        own_space_index = all_spaces.index(expr.space)
-        return qutip.tensor(
-            *(
-                [qutip.qeye(s.dimension) for s in all_spaces[:own_space_index]]
-                + convert_to_qutip(expr, expr.space, mapping=mapping)
-                + [
-                    qutip.qeye(s.dimension)
-                    for s in all_spaces[own_space_index + 1 :]
-                ]
-            )
-        )
     if isinstance(expr, SuperOperatorPlus):
         return sum(
             (
