@@ -855,7 +855,14 @@ class OperatorPlusMinusCC(SingleQuantumOperation, Operator):
         return self
 
     def _diff(self, sym):
-        return OperatorPlusMinusCC(self.operands._diff(sym), sign=self._sign)
+        if not sym.is_extended_real:
+            # The derivative commutes with the complex conjugation only for a
+            # real symbol. Otherwise, both summands must be differentiated.
+            return self._doit().diff(sym)
+        deriv = self.operand.diff(sym)
+        if deriv.is_zero:
+            return ZeroOperator
+        return self.create(deriv, sign=self._sign)
 
     def _adjoint(self):
         return OperatorPlusMinusCC(self.operand.adjoint(), sign=self._sign)
