@@ -1,5 +1,7 @@
 """ASCII printer."""
 
+import re
+
 from ..core.exceptions import BasisNotSetError
 from ..utils.singleton import Singleton
 from ._precedence import PRECEDENCE, precedence
@@ -20,6 +22,8 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
     - `_parenth_right`: String to use for a right parenthesis
     - `_dagger_sym`: Symbol that indicates the complex conjugate of an operator
     - `_tensor_sym`: Symbol to use for tensor products
+    - `_digits_as_subscript`: Whether to print digits at the end of the name of
+      an operator as a subscript
     """
 
     sympy_printer_cls = SympyStrPrinter
@@ -43,6 +47,7 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
     _ellipsis = '...'
     _set_delim_left = '{'
     _set_delim_right = '}'
+    _digits_as_subscript = False
 
     @property
     def _spaced_product_sym(self):
@@ -54,14 +59,21 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
     def _split_identifier(self, identifier):
         """Split the given identifier at the first underscore.
 
-        Returns the name and the subscript, both rendered as strings.
+        Returns the name and the subscript, both rendered as strings. Digits at
+        the end of the name are part of the subscript if the class attribute
+        `_digits_as_subscript` is True.
         """
-        try:
-            name, subscript = identifier.split("_", 1)
-        except (TypeError, ValueError, AttributeError):
-            name = identifier
-            subscript = ''
-        return self._render_str(name), self._render_str(subscript)
+        name, _, subscript = identifier.partition("_")
+        subscripts = [subscript] if subscript else []
+        if self._digits_as_subscript:
+            match = re.match(r'^([^\W\d_]+)(\d+)$', name)
+            if match:
+                name, digits = match.groups()
+                subscripts.insert(0, digits)
+        return (
+            self._render_str(name),
+            ",".join([self._render_str(sub) for sub in subscripts]),
+        )
 
     def _split_op(self, identifier, hs_label=None, dagger=False, args=None):
         """Split an operator into its rendered components.

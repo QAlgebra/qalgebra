@@ -88,6 +88,7 @@ class QalgebraUnicodePrinter(QalgebraAsciiPrinter):
     _sum_sym = '∑'
     _element_sym = '∈'
     _ellipsis = '…'
+    _digits_as_subscript = True
 
     def _render_str(self, string):
         """Return a unicodified version of the string."""

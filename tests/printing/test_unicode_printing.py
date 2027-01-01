@@ -230,6 +230,26 @@ def test_unicode_greek_letters(letter):
     assert unicode(KetSymbol(letter.capitalize(), hs=0)) == f'|{capital}⟩⁽⁰⁾'
 
 
+@pytest.mark.parametrize(
+    "label, op, sop",
+    [
+        ('A1', 'A\u0302₁⁽⁰⁾', 'A₁⁽⁰⁾'),
+        ('A_1', 'A\u0302₁⁽⁰⁾', 'A₁⁽⁰⁾'),
+        ('A12', 'A\u0302_12^(0)', 'A_12^(0)'),
+        ('A_12', 'A\u0302_12^(0)', 'A_12^(0)'),
+        ('A1_2', 'A\u0302_1,2^(0)', 'A_1,2^(0)'),
+        ('alpha1', 'α\u0302₁⁽⁰⁾', 'α₁⁽⁰⁾'),
+        ('ab1', 'ab₁⁽⁰⁾', 'ab₁⁽⁰⁾'),
+    ],
+)
+def test_unicode_symbol_with_digits(label, op, sop):
+    """Test that digits at the end of a name are treated as a subscript"""
+    A = OperatorSymbol(label, hs=0)
+    assert unicode(A) == op
+    assert unicode(A, unicode_op_hats=False) == op.replace('\u0302', '')
+    assert unicode(SuperOperatorSymbol(label, hs=0)) == sop
+
+
 def test_unicode_lamda():
     """Test that `lamda`, the spelling in SymPy and Unicode, is a symbol"""
     assert unicode(OperatorSymbol('lamda', hs=0)) == 'λ\u0302⁽⁰⁾'
