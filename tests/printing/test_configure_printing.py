@@ -1,4 +1,5 @@
 import io
+import os
 import subprocess
 import sys
 
@@ -198,6 +199,47 @@ assert repr(A) in [ascii(A), unicode(A)]
 assert A._repr_latex_() == r'$\hat{A}^{(1)}$'
 """
     subprocess.run([sys.executable, "-c", script % init], check=True)
+
+
+@pytest.mark.parametrize("init", ["", "init_printing()"])
+def test_teardown_ipython(init, tmp_path):
+    """Test that the display formatters that SymPy registers in IPython are
+    restored. This requires a new process, in order to have a shell."""
+    pytest.importorskip("IPython")
+    script = r"""
+from IPython.core.interactiveshell import InteractiveShell
+
+# SymPy only finds the shell while it is running a cell
+InteractiveShell.instance().run_cell('''
+from sympy.core._print_helpers import Printable
+from qalgebra import configure_printing, init_printing
+
+formatters = get_ipython().display_formatter.formatters
+
+def get_state():
+    type_printers = {k: dict(f.type_printers) for k, f in formatters.items()}
+    return type_printers, dict(vars(Printable))
+
+%s
+state = get_state()
+with configure_printing(show_hs_label=False):
+    inside = get_state()
+    assert inside != state
+    assert float in formatters['text/latex'].type_printers
+    with configure_printing(show_hs_label='subscript'):
+        pass
+    assert get_state() == inside
+assert get_state() == state
+try:
+    with configure_printing(str_format='bogus'):
+        pass
+except ValueError:
+    pass
+assert get_state() == state
+''').raise_error()
+"""
+    env = {**os.environ, 'IPYTHONDIR': str(tmp_path)}
+    subprocess.run([sys.executable, "-c", script % init], check=True, env=env)
 
 
 def test_teardown_reset():

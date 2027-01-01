@@ -8,6 +8,7 @@ from collections import defaultdict
 from contextlib import contextmanager
 from functools import partial
 
+from sympy.core._print_helpers import Printable as SympyPrintable
 from sympy.interactive.printing import init_printing as sympy_init_printing
 from sympy.printing.printer import Printer as SympyPrinter
 
@@ -57,6 +58,28 @@ def _restore_attrs(freeze):
                 setattr(obj, attr, val)
             elif attr in vars(obj):
                 delattr(obj, attr)
+
+
+def _freeze_ipython_formatters(freeze):
+    """Record the display formatters that SymPy changes in IPython.
+
+    Like `_freeze_attr`, this must be called before SymPy's `init_printing`.
+    Without a running IPython shell, it only records the attributes of SymPy's
+    base class for printable objects.
+    """
+    if freeze is None:
+        return
+    for attr in ['_repr_latex_', '_repr_png_', '_repr_svg_']:
+        _freeze_attr(freeze, SympyPrintable, attr)
+    ipython = sys.modules.get('IPython')
+    shell = None if ipython is None else ipython.get_ipython()
+    if shell is not None:
+        for formatter in shell.display_formatter.formatters.values():
+            # SymPy modifies the dict in place, so the frozen dict must be
+            # replaced. Traits are not in the `vars` used by `_freeze_attr`.
+            type_printers = formatter.type_printers
+            freeze[formatter].setdefault('type_printers', type_printers)
+            formatter.type_printers = type_printers.copy()
 
 
 def _printer_cls(label, class_address, require_base=QalgebraBasePrinter):
@@ -154,6 +177,7 @@ def init_printing(*, reset=False, init_sympy=True, **kwargs):
     )
     if init_sympy:
         _freeze_attr(_freeze, sys, 'displayhook')
+        _freeze_ipython_formatters(_freeze)
         if kwargs.get('repr_format', '') == 'unicode':
             sympy_init_printing(use_unicode=True)
         elif kwargs.get('repr_format', '') == 'ascii':
