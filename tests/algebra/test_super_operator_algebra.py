@@ -4,8 +4,12 @@ import pytest
 from sympy import S as sympy_S
 from sympy import symbols
 
-from qalgebra.core.hilbert_space_algebra import LocalSpace
-from qalgebra.core.operator_algebra import OperatorSymbol, ZeroOperator
+from qalgebra.core.hilbert_space_algebra import LocalSpace, TrivialSpace
+from qalgebra.core.operator_algebra import (
+    IdentityOperator,
+    OperatorSymbol,
+    ZeroOperator,
+)
 from qalgebra.core.scalar_algebra import One, ScalarValue, Zero
 from qalgebra.core.super_operator_algebra import (
     IdentitySuperOperator,
@@ -272,3 +276,17 @@ def test_commutator_superoperator_of_scalar(scalar):
     assert expr == 2 * scalar * IdentitySuperOperator
     assert expr * B == anti_commutator(scalar, B) == 2 * scalar * B
     assert liouvillian(scalar) is ZeroSuperOperator
+
+
+@pytest.mark.parametrize('cls', [SPre, SPost])
+def test_spre_spost_of_scalar(cls):
+    """Test that a scalar stands for a multiple of the identity"""
+    B = OperatorSymbol('B', hs=1)
+    for scalar in (3, 2.5, symbols('x'), ScalarValue(3)):
+        expr = cls.create(scalar)
+        assert expr == scalar * IdentitySuperOperator
+        assert expr == cls.create(scalar * IdentityOperator)
+        assert expr.space == TrivialSpace
+        assert expr * B == scalar * B
+    assert cls.create(1) is cls.create(One) is IdentitySuperOperator
+    assert cls.create(0) is cls.create(Zero) is ZeroSuperOperator
