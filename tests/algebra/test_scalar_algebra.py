@@ -611,7 +611,8 @@ def test_scalar_numeric_methods(braket):
         assert 0 / Zero
     with pytest.raises(ZeroDivisionError):
         assert 0 / ScalarValue.create(0)
-    assert 0 / ScalarValue(0) == sympy.nan
+    with pytest.raises(ZeroDivisionError):
+        assert 0 / ScalarValue(0)
     A = OperatorSymbol('A', hs=0)
     v = A / braket
     assert isinstance(v, ScalarTimesOperator)
@@ -1274,6 +1275,48 @@ def test_expression_modulo_one(braket):
                 expr // one
             with pytest.raises(TypeError):
                 expr % one
+
+
+@pytest.mark.parametrize(
+    'zero',
+    [
+        0,
+        0.0,
+        0j,
+        np.int64(0),
+        np.float64(0),
+        np.complex128(0),
+        sympify(0),
+        sympify(0.0),
+        Zero,
+        ScalarValue(0),
+        ScalarValue(0.0),
+    ],
+)
+def test_zero_division(braket, zero):
+    """Test that the exception does not depend on the type of the zero"""
+    numbers = [3, 2.5, 2j, np.int64(3), np.float64(2.5)]
+    numbers += [Rational(3, 2), symbols('x')]
+    scalars = [Zero, One] + [ScalarValue(v) for v in numbers]
+    for expr in scalars + [braket, 1 + braket, 2 * braket]:
+        with pytest.raises(ZeroDivisionError):
+            expr / zero
+        with pytest.raises(ZeroDivisionError):
+            expr // zero
+        with pytest.raises(ZeroDivisionError):
+            expr % zero
+    for expr in (OperatorSymbol('A', hs=0), KetSymbol('Psi', hs=0)):
+        with pytest.raises(ZeroDivisionError):
+            expr / zero
+    if isinstance(zero, Scalar):
+        # with a SymPy object on the left, SymPy determines the result
+        for val in numbers[:5] + [0, 1]:
+            with pytest.raises(ZeroDivisionError):
+                val / zero
+            with pytest.raises(ZeroDivisionError):
+                val // zero
+            with pytest.raises(ZeroDivisionError):
+                val % zero
 
 
 def test_arithmetic_with_fraction(braket):
