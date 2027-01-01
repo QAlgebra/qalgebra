@@ -24,6 +24,7 @@ from qalgebra.core.super_operator_algebra import (
     ZeroSuperOperator,
     anti_commutator,
     commutator,
+    lindblad,
     liouvillian,
 )
 from qalgebra.pattern_matching import ProtoExpr, pattern_head, wc
@@ -290,3 +291,22 @@ def test_spre_spost_of_scalar(cls):
         assert expr * B == scalar * B
     assert cls.create(1) is cls.create(One) is IdentitySuperOperator
     assert cls.create(0) is cls.create(Zero) is ZeroSuperOperator
+
+
+def test_commutator_superoperator_simplified():
+    """Test that superoperators are simplified when they are created"""
+    A = OperatorSymbol('A', hs=1)
+    x = symbols('x', real=True)
+    pre, post = SPre(A), SPost(A)
+    for coeff in (2, x):
+        assert commutator(coeff * A) == coeff * pre - coeff * post
+        assert anti_commutator(coeff * A) == coeff * pre + coeff * post
+        assert (
+            lindblad(coeff * A).expand() == (coeff**2 * lindblad(A)).expand()
+        )
+    assert commutator(IdentityOperator) is ZeroSuperOperator
+    assert anti_commutator(IdentityOperator) == 2 * IdentitySuperOperator
+    assert lindblad(IdentityOperator) is ZeroSuperOperator
+    assert liouvillian(2 * IdentityOperator) is ZeroSuperOperator
+    assert lindblad(x * A).operands[1] == x**2 * pre * SPost(A.dag())
+    assert commutator(x * A).diff(x) == commutator(A)

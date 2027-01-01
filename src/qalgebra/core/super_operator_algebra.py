@@ -403,9 +403,7 @@ def commutator(A, B=None):
     """
     if B is not None:
         return A * B - B * A
-    if is_scalar(A):
-        return ZeroSuperOperator
-    return SPre(A) - SPost(A)
+    return SPre.create(A) - SPost.create(A)
 
 
 def anti_commutator(A, B=None):
@@ -423,9 +421,7 @@ def anti_commutator(A, B=None):
     """
     if B is not None:
         return A * B + B * A
-    if is_scalar(A):
-        return 2 * A * IdentitySuperOperator
-    return SPre(A) + SPost(A)
+    return SPre.create(A) + SPost.create(A)
 
 
 def lindblad(C):
@@ -448,9 +444,10 @@ def lindblad(C):
     """
     if is_scalar(C):
         return ZeroSuperOperator
-    return SPre(C) * SPost(C.adjoint()) - (sympyOne / 2) * anti_commutator(
-        C.adjoint() * C
-    )
+    C_dag = C.adjoint()
+    return SPre.create(C) * SPost.create(C_dag) - (
+        sympyOne / 2
+    ) * anti_commutator(C_dag * C)
 
 
 def liouvillian(H, Ls=None):
