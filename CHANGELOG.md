@@ -91,6 +91,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: products with an indexed sum no longer capture a free index symbol in the other factor, e.g. in `Sum(i, 0, 2)(A(i)) * B(i)`
 * Fixed: multiplying an indexed sum with a derivative that is evaluated at a point no longer raises a `TypeError`
 * Changed: `convert_to_qutip` orders the basis states for `Jz`, `Jplus`, and `Jminus` from the lowest to the highest level, as for `BasisKet` and `LocalSigma`. Before, expressions that combine them were converted to wrong matrices. The matrices of the spin operators have reversed rows and columns, and no longer match `qutip.jmat`
+* Fixed: `convert_to_qutip` ignored the `mapping` for a sum of operators or states that is a factor in a product
+* Fixed: `convert_to_qutip` raises a `ValueError` if the `mapping` gives an object with the wrong number of tensor factors for a factor in a product, instead of returning a result with the wrong dimensions
 
 ## [v0.2.0] - 2020-12-30
 

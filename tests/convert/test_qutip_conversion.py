@@ -13,6 +13,7 @@ from qalgebra.convert.to_sympy_matrix import convert_to_sympy_matrix
 from qalgebra.core.exceptions import AlgebraError
 from qalgebra.core.hilbert_space_algebra import LocalSpace
 from qalgebra.core.operator_algebra import (
+    Adjoint,
     LocalProjector,
     LocalSigma,
     OperatorSymbol,
@@ -25,6 +26,7 @@ from qalgebra.core.state_algebra import (
     KetBra,
     KetSymbol,
     OperatorTimesKet,
+    TensorKet,
     ZeroKet,
 )
 from qalgebra.core.super_operator_algebra import (
@@ -603,6 +605,124 @@ def test_mapping_nonlocal_tensor_ket():
     with pytest.raises(ValueError) as exc_info:
         convert_to_qutip(phi * ket)
     assert "Cannot convert" in str(exc_info.value)
+
+
+def test_mapping_composite_factors():
+    """Test mapped sums that are part of a factor in a product.
+
+    The mapped objects are random, so they don't match the conversion of the
+    terms in the sum.
+    """
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    hs3 = LocalSpace('3', dimension=4)
+    a, b, c = (Destroy(hs=hs) for hs in (hs1, hs2, hs3))
+    one1, one2, one3 = (qutip.qeye(n) for n in (3, 2, 4))
+    a_q = qutip.tensor(qutip.destroy(3), one2, one3)
+    b_q = qutip.tensor(one1, qutip.destroy(2), one3)
+    c_q = qutip.tensor(one1, one2, qutip.destroy(4))
+    ab_q = qutip.rand_dm([3, 2], seed=1) + 1j * qutip.rand_dm([3, 2], seed=2)
+    x_q = qutip.rand_dm(3, seed=3)
+    mapping = {a + b: ab_q, a + a.dag(): lambda expr: x_q}
+    ab_q, x_q = qutip.tensor(ab_q, one3), qutip.tensor(x_q, one2, one3)
+    for expr, expected in [
+        ((a + b) * c, ab_q * c_q),
+        ((a + b) * (b + c), ab_q * (b_q + c_q)),
+        ((a + b) * (a + b) * c, ab_q * ab_q * c_q),
+        ((a + a.dag()) * (b + c), x_q * (b_q + c_q)),
+        # nested more deeply
+        ((2j * (a + b) + c) * b, (2j * ab_q + c_q) * b_q),
+        (
+            ((a + b) * c + b) * (a + c),
+            (ab_q * c_q + b_q) * (a_q + c_q),
+        ),
+        (Adjoint(a + b) * c, ab_q.dag() * c_q),
+        (
+            SuperOperatorTimesOperator(SPre(a) + SPost(c), a + b) * b,
+            (a_q * ab_q + ab_q * c_q) * b_q,
+        ),
+        (SPre((a + b) * c), qutip.spre(ab_q * c_q)),
+    ]:
+        res = convert_to_qutip(expr, mapping=mapping)
+        assert res.dims == expected.dims
+        assert np.allclose(res.full(), expected.full())
+
+    ket = BasisKet(0, hs=hs1) * BasisKet(1, hs=hs2)
+    ket += BasisKet(1, hs=hs1) * BasisKet(0, hs=hs2)
+    ket_q = qutip.rand_ket([3, 2], seed=4)
+    mapping[ket] = ket_q
+    zero, one = (BasisKet(n, hs=hs3) for n in range(2))
+    zero_q, one_q = (qutip.basis(4, n) for n in range(2))
+    psi, psi_q = ket * one, qutip.tensor(ket_q, one_q)
+    for expr, expected in [
+        (psi, psi_q),
+        (psi.dag(), psi_q.dag()),
+        (
+            TensorKet(ket, zero + 2j * one),
+            qutip.tensor(ket_q, zero_q + 2j * one_q),
+        ),
+        (OperatorTimesKet(a + b, psi), ab_q * psi_q),
+        (TensorKet(OperatorTimesKet(a + b, ket), one), ab_q * psi_q),
+        (KetBra(psi, psi), psi_q * psi_q.dag()),
+        (
+            KetBra(ket, ket) * c,
+            qutip.tensor(ket_q * ket_q.dag(), one3) * c_q,
+        ),
+    ]:
+        res = convert_to_qutip(expr, mapping=mapping)
+        assert res.shape == expected.shape
+        assert np.allclose(res.full(), expected.full())
+
+
+def test_mapping_full_space_object_in_product():
+    """Test that a factor in a product cannot be mapped to an object that
+    already has all the factors of the full space.
+    """
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    hs3 = LocalSpace('3', dimension=4)
+    A = OperatorSymbol('A', hs=hs1)
+    psi = KetSymbol('Psi', hs=hs1)
+    phi = KetSymbol('Phi', hs=hs2 * hs3)
+    b = Destroy(hs=hs2)
+    mapping = {
+        A: qutip.tensor(qutip.create(3), qutip.qeye(2)),
+        psi: qutip.tensor(qutip.basis(3, 1), qutip.qeye(2)),
+        phi: qutip.tensor(qutip.basis(2, 1), qutip.basis(4, 1)),
+    }
+    for expr in [
+        A * b,
+        A * b + A,
+        A * (Destroy(hs=hs1) + b),
+        psi * BasisKet(0, hs=hs2),
+        psi * phi,
+    ]:
+        with pytest.raises(ValueError) as exc_info:
+            convert_to_qutip(expr, mapping=mapping)
+        assert "must be in space" in str(exc_info.value)
+
+    # without any other space, the object does not have to be combined
+    expected = mapping[A] * mapping[A].dag()
+    assert convert_to_qutip(A * A.dag(), mapping=mapping) == expected
+
+
+def test_mapping_internal_tensor_structure():
+    """Test that an object for a local space may be a tensor product, if its
+    size matches the dimension of the space"""
+    hs1 = LocalSpace('1', dimension=4)
+    hs2 = LocalSpace('2', dimension=3)
+    A = OperatorSymbol('A', hs=hs1)
+    psi = KetSymbol('Psi', hs=hs1)
+    mapping = {
+        A: qutip.tensor(qutip.sigmax(), qutip.sigmay()),
+        psi: qutip.tensor(qutip.basis(2, 1), qutip.basis(2, 0)),
+    }
+    assert convert_to_qutip(A * Destroy(hs=hs2), mapping=mapping) == (
+        qutip.tensor(mapping[A], qutip.destroy(3))
+    )
+    assert convert_to_qutip(psi * BasisKet(1, hs=hs2), mapping=mapping) == (
+        qutip.tensor(mapping[psi], qutip.basis(3, 1))
+    )
 
 
 def test_time_dependent_to_qutip():
