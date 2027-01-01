@@ -230,6 +230,13 @@ def test_unicode_greek_letters(letter):
     assert unicode(KetSymbol(letter.capitalize(), hs=0)) == f'|{capital}⟩⁽⁰⁾'
 
 
+def test_unicode_lamda():
+    """Test that `lamda`, the spelling in SymPy and Unicode, is a symbol"""
+    assert unicode(OperatorSymbol('lamda', hs=0)) == 'λ\u0302⁽⁰⁾'
+    assert unicode(OperatorSymbol('lamda_1', hs=0)) == 'λ\u0302₁⁽⁰⁾'
+    assert unicode(KetSymbol('Lamda', hs=0)) == '|Λ⟩⁽⁰⁾'
+
+
 def test_unicode_capitalization():
     """Test names that differ from a known symbol in their capitalization.
 
