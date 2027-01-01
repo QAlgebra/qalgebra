@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: matching a pattern with positional arguments against an expression without arguments, e.g. `IdentityOperator`, no longer raises an `UnboundLocalError`. This also affected `Pattern.findall` and `Pattern.finditer`
 * Fixed: printing an indexed sum over a range with a step, e.g. `Sum(i, 1, 10, 2)`, no longer raises a `TypeError`
 * Fixed: `TrivialSpace.basis_state` raised a `TypeError` instead of a `KeyError` for an unknown string label
+* Fixed: `latex` prints the Hilbert space label of a `Bra` as a subscript with `show_hs_label='subscript'`, and encloses the label of a `BraKet` in braces with `tex_use_braket=True`
 
 ## [v0.2.0] - 2020-12-30
 
