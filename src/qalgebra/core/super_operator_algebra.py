@@ -400,7 +400,7 @@ def commutator(A, B=None):
     - `A`: The first operator to form the commutator of.
     - `B`: The second operator to form the commutator of, or None.
     """
-    if B:
+    if B is not None:
         return A * B - B * A
     return SPre(A) - SPost(A)
 
@@ -417,7 +417,7 @@ def anti_commutator(A, B=None):
     - `A`: The first operator to form the anti-commutator of.
     - `B`: The second operator to form the anti-commutator of, or None.
     """
-    if B:
+    if B is not None:
         return A * B + B * A
     return SPre(A) + SPost(A)
 

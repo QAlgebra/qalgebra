@@ -7,7 +7,6 @@ These bugs predate the move to the current tooling. All of them were reproduced 
 - `convert_to_sympy_matrix` returns wrong matrices for `Jz`, `Jplus`, and `Jminus`. For spin 1, `Jz` is not diagonal. `convert_to_qutip` is correct for the same operators.
 - `ScalarIndexedSum.__mul__` and `__rmul__` rename the index in the term, but not in the range: `(2 * i) * Sum(i, 1, 2)(i)` gives `Sum(i, 1, 2)(2 * i * i.prime)`, where `i` should be free and `i.prime` bound. The test `test_scalar_indexed_sum` asserts the current behavior.
 - `OperatorTimesKet.series_expand` returns one element per product of terms instead of one per order. `KetBra.series_expand` is reported to have the same problem, but raises `UnequalSpaces` in a simple example.
-- `commutator(A, 0)` and `anti_commutator(A, 0)` treat the zero as a missing argument, and return a superoperator.
 - `Pattern.__eq__` ignores the `head`, so `pattern(OperatorSymbol, 1) == pattern(KetSymbol, 1)`.
 - `srepr` of a `SpinSpace` omits a custom `basis`.
 - The LaTeX printer is reported to mix up superscripts and subscripts (`printing/latexprinter.py`, not verified).
