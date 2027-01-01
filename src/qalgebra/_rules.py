@@ -1346,6 +1346,8 @@ def _algebraic_rules_state():
                 lambda sum, Psi: sum * Bra.create(Psi),
             ),
         ),
+        ('R012', (pattern_head(Psi, ZeroKet), lambda Psi: ZeroOperator)),
+        ('R013', (pattern_head(ZeroKet, Psi), lambda Psi: ZeroOperator)),
     ]
     KetBra._rules.update(check_rules_dict(_rules))
 

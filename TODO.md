@@ -4,7 +4,6 @@ These bugs predate the move to the current tooling. All of them were reproduced 
 
 ## Wrong results
 
-- `OperatorTimesKet.series_expand` returns one element per product of terms instead of one per order. `KetBra.series_expand` is reported to have the same problem, but raises `UnequalSpaces` in a simple example.
 
 ## Exceptions
 

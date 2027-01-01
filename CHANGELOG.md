@@ -36,6 +36,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: differentiating an `OperatorPlusMinusCC` raised an `AttributeError`
 * Fixed: intersecting a `LocalSpace` with `FullSpace`, calling `FullSpace.isdisjoint`, and multiplying or commuting an operator with an operator on `FullSpace` raised an `AlgebraError`
 * Fixed: removing a `ProductSpace` or `FullSpace` from one of its local factors gives `TrivialSpace`
+* Fixed: `series_expand` of an operator applied to a state, and of a `KetBra`, returns exactly one coefficient per order
+* Fixed: a `KetBra` with a `ZeroKet` simplifies to `ZeroOperator`
 
 ## [v0.2.0] - 2020-12-30
 
