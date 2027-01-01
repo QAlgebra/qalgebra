@@ -677,15 +677,7 @@ class ScalarTimesQuantumExpression(
 
     def _substitute(self, var_map, safe=False):
         st = self.term.substitute(var_map)
-        if isinstance(self.coeff, sympy.Basic):
-            svar_map = {
-                k: v
-                for k, v in var_map.items()
-                if not isinstance(k, Expression)
-            }
-            sc = self.coeff.subs(svar_map)
-        else:
-            sc = substitute(self.coeff, var_map)
+        sc = substitute(self.coeff, var_map)
         if safe:
             return self.__class__(sc, st)
         else:

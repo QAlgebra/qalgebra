@@ -123,6 +123,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: the `free_symbols` of an indexed sum include the symbols in the values of an `IndexOverList`, and nested sums where these values depend on the outer index are evaluated correctly
 * Fixed: `CoherentStateKet.to_fock_representation` no longer captures an index symbol in the amplitude of the state
 * Fixed: multiplying an indexed sum with 0 or 1 from the right is simplified
+* Fixed: `substitute` applies all entries simultaneously also inside of SymPy expressions, so that e.g. `{x: y, y: x}` exchanges two symbols
 
 ## [v0.2.0] - 2020-12-30
 
