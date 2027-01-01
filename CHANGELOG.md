@@ -64,6 +64,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `next_basis_label_or_index` raises an `IndexError` if the given index is outside of the Hilbert space
 * Fixed: `TensorKet.create()` and `KetPlus.create()` without operands return the neutral element, and `TensorKet.factor_for_space` works if none or all of the factors overlap with the given space, instead of raising a `RecursionError`
 * Fixed: `Bra(ZeroKet).is_zero` is true, and the derivative of a constant bra, its product with `Zero`, and its zeroth power are bras instead of kets
+* Fixed: the derivative and the series expansion of a `PseudoInverse` or `NullSpaceProjector` treated these operations as linear. The result now contains an unevaluated `OperatorDerivative`
+* Fixed: `series_expand` of an `OperatorPlusMinusCC` for a parameter or expansion point that is not known to be real, and `ZeroOperator` instead of `0 + c.c.` for coefficients that are zero
+* Fixed: `rewrite_with_operator_pm_cc` finds all pairs of terms in a sum, not only neighboring ones, and rewrites `c * A - conjugate(c) * A.dag()`
+* Fixed: a `Pattern` with more than one wildcard that matches multiple arguments raises a `ValueError`, instead of ignoring the first wildcard
 
 ## [v0.2.0] - 2020-12-30
 

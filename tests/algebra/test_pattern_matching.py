@@ -227,6 +227,17 @@ def test_invalid_pattern():
         'Only the first or last argument may have a mode indicating an '
         'occurrence of more than 1' in str(exc_info)
     )
+    for args in (
+        [wc('a__'), wc('b__')],
+        [wc('a___'), wc('b__')],
+        [wc('a___'), wc('b'), wc('c___')],
+    ):
+        with pytest.raises(ValueError) as exc_info:
+            pattern_head(*args)
+        assert (
+            'Only one argument may have a mode indicating an occurrence of '
+            'more than 1' in str(exc_info)
+        )
     with pytest.raises(ValueError) as exc_info:
         wc('a_____')
     assert "Invalid name_mode" in str(exc_info)

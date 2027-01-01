@@ -99,6 +99,23 @@ def test_difference_cc_imaginary_coeff():
         assert simplified.doit() == expr
 
 
+def test_difference_cc_complex_coeff():
+    """Test the difference of two terms with conjugate coefficients,
+    independently of the order of the two terms in the sum"""
+    A = OperatorSymbol('A', hs=1)
+    a = Destroy(hs=1)
+    b = Destroy(hs=2)
+    for coeff in (Symbol('c'), 1 + I, I * Symbol('c')):
+        for op in (A, A.dag(), a, a.dag(), a * b.dag(), a.dag() * b):
+            expr = coeff * op - conjugate(coeff) * op.dag()
+            simplified = rewrite_with_operator_pm_cc(expr)
+            assert isinstance(simplified, OperatorPlusMinusCC)
+            assert simplified.kwargs == {'sign': -1}
+            assert simplified.doit() == expr
+            if coeff != I * Symbol('c'):  # both terms may have a minus sign
+                assert simplified.operand == coeff * op
+
+
 def test_difference_cc_in_sum():
     """Test the rewriting of two neighboring terms in a longer sum"""
     A = OperatorSymbol('A', hs=1)
@@ -109,6 +126,41 @@ def test_difference_cc_in_sum():
         OperatorPlusMinusCC(A, sign=-1), B
     )
     assert simplified.doit() == expr
+
+
+def test_cc_not_neighbors():
+    """Test the rewriting of pairs of terms that are not next to each other in
+    a sum"""
+    A, B, C = (OperatorSymbol(s, hs=1) for s in ('A', 'B', 'C'))
+    c = Symbol('c')
+    simplifications = OperatorPlus.simplifications.copy()
+
+    expr = A + B + A.dag()
+    assert expr.operands == (A, B, A.dag())
+    simplified = rewrite_with_operator_pm_cc(expr)
+    assert simplified == OperatorPlusMinusCC(A) + B
+    assert simplified.doit() == expr
+
+    expr = A + c * B + C - A.dag() - conjugate(c) * B.dag() + 2 * C.dag()
+    simplified = rewrite_with_operator_pm_cc(expr)
+    assert simplified == (
+        OperatorPlusMinusCC(A, sign=-1)
+        + OperatorPlusMinusCC(c * B, sign=-1)
+        + C
+        + 2 * C.dag()
+    )
+    assert simplified.doit() == expr
+
+    # inside of a product
+    expr = C * (A + B + A.dag())
+    simplified = rewrite_with_operator_pm_cc(expr)
+    assert simplified == C * (OperatorPlusMinusCC(A) + B)
+
+    # no pairs
+    expr = A + B + 2 * A.dag()
+    assert rewrite_with_operator_pm_cc(expr) == expr
+
+    assert OperatorPlus.simplifications == simplifications
 
 
 @pytest.mark.parametrize('sign', [+1, -1])
@@ -165,3 +217,41 @@ def test_series_expand():
         expr = OperatorPlusMinusCC((1 + x) * a, sign=sign)
         term = OperatorPlusMinusCC(a, sign=sign)
         assert expr.series_expand(x, 0, 1) == (term, term)
+
+
+@pytest.mark.parametrize('sign', [+1, -1])
+def test_series_expand_zero(sign):
+    """Test that vanishing coefficients are `ZeroOperator`"""
+    x = Symbol('x', real=True)
+    A = OperatorSymbol('A', hs=0)
+    expr = OperatorPlusMinusCC(x * A, sign=sign)
+    term = OperatorPlusMinusCC(A, sign=sign)
+    assert expr.series_expand(x, 0, 2) == (ZeroOperator, term, ZeroOperator)
+
+
+@pytest.mark.parametrize('sign', [+1, -1])
+def test_series_expand_non_real(sign):
+    """Test that the series expansion accounts for the conjugate of a parameter
+    or expansion point that is not real"""
+    A = OperatorSymbol('A', hs=0)
+
+    y = Symbol('y', imaginary=True)
+    expr = OperatorPlusMinusCC((1 + y) * A, sign=sign)
+    coeffs = (A + sign * A.dag(), A - sign * A.dag())
+    assert expr.series_expand(y, 0, 1) == coeffs
+    assert expr.doit().series_expand(y, 0, 1) == coeffs
+
+    # The expansion point is not conjugated: the expansion for a real `x` is
+    # I * (A ± A^†) + (A ± A^†) * (x - I)
+    x = Symbol('x', real=True)
+    expr = OperatorPlusMinusCC(x * A, sign=sign)
+    for x0 in (I, Symbol('z')):
+        assert expr.series_expand(x, x0, 1) == (
+            x0 * A + sign * x0 * A.dag(),
+            A + sign * A.dag(),
+        )
+    for x0 in (2, Symbol('x_0', real=True)):
+        assert expr.series_expand(x, x0, 1) == (
+            OperatorPlusMinusCC(x0 * A, sign=sign),
+            OperatorPlusMinusCC(A, sign=sign),
+        )

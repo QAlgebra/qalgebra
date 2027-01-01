@@ -33,6 +33,7 @@ from .abstract_quantum_algebra import (
     ensure_local_space,
 )
 from .algebraic_properties import (
+    _get_binary_replacement,
     assoc,
     assoc_indexed,
     collect_summands,
@@ -884,6 +885,18 @@ class OperatorPlusMinusCC(SingleQuantumOperation, Operator):
             return ZeroOperator
         return self.create(deriv, sign=self._sign)
 
+    def _series_expand(self, param, about, order):
+        about_scalar = ScalarValue.create(about)
+        about_is_real = about_scalar.conjugate() == about_scalar
+        if not (param.is_extended_real and about_is_real):
+            # As in `_diff`, the expansion commutes with the complex
+            # conjugation only for real values.
+            return self._doit().series_expand(param, about, order)
+        return tuple(
+            ZeroOperator if c.is_zero else self.create(c, sign=self._sign)
+            for c in self.operand.series_expand(param, about, order)
+        )
+
     def _adjoint(self):
         return OperatorPlusMinusCC(self.operand.adjoint(), sign=self._sign)
 
@@ -917,6 +930,9 @@ class PseudoInverse(SingleQuantumOperation, Operator):
     (\Op{X} \Op{X}^+)^\dagger &= \Op{X} \Op{X}^+
     \end{aligned}
     $$
+
+    Derivatives with respect to a parameter of $\Op{X}$, and the coefficients
+    of a series expansion, contain an unevaluated {class}`.OperatorDerivative`.
     """
 
     simplifications = [scalars_to_op, delegate_to_method('_pseudo_inverse')]
@@ -925,6 +941,16 @@ class PseudoInverse(SingleQuantumOperation, Operator):
 
     def _expand(self):
         return self
+
+    def _diff(self, sym):
+        if self.operand.diff(sym).is_zero:
+            return ZeroOperator
+        return OperatorDerivative(self, derivs={sym: 1})
+
+    def _series_expand(self, param, about, order):
+        # not linear, so we need the general Taylor series, not the
+        # term-by-term expansion of SingleQuantumOperation
+        return QuantumExpression._series_expand(self, param, about, order)
 
     def _pseudo_inverse(self):
         return self.operand
@@ -948,6 +974,9 @@ class NullSpaceProjector(SingleQuantumOperation, Operator):
     = \mathcal{P}_{{\rm Ker} X}^2
     \end{gathered}
     $$
+
+    Derivatives with respect to a parameter of $X$, and the coefficients of a
+    series expansion, contain an unevaluated {class}`.OperatorDerivative`.
     """
 
     _rules = OrderedDict()
@@ -958,6 +987,16 @@ class NullSpaceProjector(SingleQuantumOperation, Operator):
 
     def _expand(self):
         return self
+
+    def _diff(self, sym):
+        if self.operand.diff(sym).is_zero:
+            return ZeroOperator
+        return OperatorDerivative(self, derivs={sym: 1})
+
+    def _series_expand(self, param, about, order):
+        # not linear, so we need the general Taylor series, not the
+        # term-by-term expansion of SingleQuantumOperation
+        return QuantumExpression._series_expand(self, param, about, order)
 
     def _adjoint(self):
         return Adjoint(self)
@@ -1163,6 +1202,18 @@ def rewrite_with_operator_pm_cc(expr):
     A^(1) - c.c.
 
     ```
+
+    The two terms may occur at any position in a sum, and may have complex
+    coefficients:
+
+    ```python
+    >>> c = symbols('c')
+    >>> B = OperatorSymbol('B', hs=1)
+    >>> expr = c * A + B - c.conjugate() * A.dag()
+    >>> print(ascii(rewrite_with_operator_pm_cc(expr)))
+    B^(1) + (c * A^(1) - c.c.)
+
+    ```
     """
     # TODO: move this to the toolbox
     from qalgebra.toolbox.core import temporary_rules
@@ -1185,7 +1236,30 @@ def rewrite_with_operator_pm_cc(expr):
                 return c * OperatorPlusMinusCC(A, sign=+1)
             elif c == -d:
                 return c * OperatorPlusMinusCC(A, sign=-1)
+            elif c == -d.conjugate():
+                if ScalarTimesOperator.has_minus_prefactor(c):
+                    return OperatorPlusMinusCC(d * B, sign=-1)
+                else:
+                    return OperatorPlusMinusCC(c * A, sign=-1)
         raise CannotSimplify
+
+    def _combine_all_pairs(cls, ops, kwargs):
+        """Variant of `match_replace_binary` that applies the rules to all
+        pairs of operands, not only to subsequent ones"""
+        remaining = list(ops)
+        combined = []
+        while remaining:
+            op = remaining.pop(0)
+            for i, other in enumerate(remaining):
+                replacement = _get_binary_replacement(op, other, cls)
+                if replacement is not None:
+                    op = replacement
+                    del remaining[i]
+                    break
+            combined.append(op)
+        if len(combined) == 1:
+            return combined[0]
+        return combined, kwargs
 
     A = wc("A", head=Operator)
     B = wc("B", head=Operator)
@@ -1214,6 +1288,10 @@ def rewrite_with_operator_pm_cc(expr):
             ),
             _scal_combine_operator_pm_cc,
         )
+        # The sum is commutative, and the terms of a pair are not necessarily
+        # neighbors in the canonical order. The result has to be re-ordered.
+        i = OperatorPlus.simplifications.index(match_replace_binary)
+        OperatorPlus.simplifications[i : i + 1] = [_combine_all_pairs, orderby]
         return expr.rebuild()
 
 

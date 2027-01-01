@@ -26,6 +26,7 @@ from qalgebra import (
     LocalSpace,
     Matrix,
     NoConjugateMatrix,
+    NullSpaceProjector,
     OperatorDerivative,
     OperatorPlus,
     OperatorSymbol,
@@ -36,6 +37,7 @@ from qalgebra import (
     PauliZ,
     Phase,
     ProductSpace,
+    PseudoInverse,
     ScalarTimesOperator,
     SpinSpace,
     TrivialSpace,
@@ -952,3 +954,53 @@ def test_adjoint_expand():
         A * (B + C)
     )  # create would apply the adjoint to the factors
     assert expr.expand() == (A * B).adjoint() + (A * C).adjoint()
+
+
+@pytest.mark.parametrize('cls', [PseudoInverse, NullSpaceProjector])
+def test_diff_nonlinear_operation(cls):
+    """Test that non-linear operations do not commute with the derivative"""
+    x, y = symbols('x y')
+    B = OperatorSymbol('B', hs=1)
+    C = OperatorSymbol('C', x, y, hs=1)
+
+    for op in (IdentityOperator + x * B, C):
+        expr = cls.create(op)
+        assert expr.diff(x) == OperatorDerivative(expr, derivs={x: 1})
+        assert expr.diff(x, n=2) == OperatorDerivative(expr, derivs={x: 2})
+        assert (B * expr).diff(x) == B * expr.diff(x)
+    assert cls.create(C).diff(x).diff(y) == OperatorDerivative(
+        cls.create(C), derivs={x: 1, y: 1}
+    )
+
+    # the operand contains `x`, but its derivative is zero
+    coeff = (x + 1) ** 2 - x**2 - 2 * x  # = 1
+    expr = cls.create(IdentityOperator + coeff * B)
+    assert x in expr.free_symbols
+    assert expr.diff(x) == ZeroOperator
+
+
+@pytest.mark.parametrize('cls', [PseudoInverse, NullSpaceProjector])
+def test_series_expand_nonlinear_operation(cls):
+    """Test that the series expansion of non-linear operations is the general
+    Taylor series"""
+    x, y = symbols('x y')
+    B = OperatorSymbol('B', hs=1)
+    expr = cls.create(IdentityOperator + x * B)
+    for x0 in (0, 2):
+        assert expr.series_expand(x, x0, 2) == (
+            cls.create(IdentityOperator + x0 * B),
+            expr.diff(x).evaluate_at({x: x0}),
+            expr.diff(x, n=2).evaluate_at({x: x0}) / 2,
+        )
+    assert expr.series_expand(y, 0, 2) == (expr, ZeroOperator, ZeroOperator)
+
+
+def test_diff_pseudo_inverse_scalar_factor():
+    """Test the explicit derivative and series expansion of a pseudo-inverse
+    that depends on the parameter only through a scalar factor"""
+    x = symbols('x')
+    B = OperatorSymbol('B', hs=1)
+    expr = PseudoInverse.create(x * B)
+    assert expr == PseudoInverse(B) / x
+    assert expr.diff(x) == -PseudoInverse(B) / x**2
+    assert expr.series_expand(x, 1, 1) == (PseudoInverse(B), -PseudoInverse(B))
