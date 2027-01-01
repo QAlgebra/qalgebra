@@ -704,6 +704,11 @@ class IndexOverFockSpace(IndexRangeBase):
                 yield {self.index_symbol: ind}
 
     def __len__(self):
+        if self.hs._dimension is None:
+            raise TypeError(
+                "The range of %s over the basis of %s is infinite: the "
+                "Hilbert space has no dimension" % (self.index_symbol, self.hs)
+            )
         return self.hs._dimension
 
     def __contains__(self, val):

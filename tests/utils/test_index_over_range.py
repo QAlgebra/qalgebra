@@ -67,3 +67,11 @@ def test_index_over_fock_space_piecewise_one_integer():
     r = IndexOverFockSpace(i, LocalSpace(0, dimension=3))
     expected = Piecewise((1, (j >= 0) & (j <= 2)), (0, True))
     assert r.piecewise_one(j) == expected
+
+
+def test_index_over_fock_space_len():
+    """Test the length, and the error for an infinite range."""
+    i = IdxSym('i')
+    assert len(IndexOverFockSpace(i, LocalSpace(0, dimension=3))) == 3
+    with pytest.raises(TypeError, match="infinite"):
+        len(IndexOverFockSpace(i, LocalSpace(0)))
