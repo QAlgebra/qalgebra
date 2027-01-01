@@ -1,9 +1,11 @@
 import io
+import subprocess
 import sys
 
 import pytest
 from sympy import atan, symbols
 from sympy.printing.pretty.pretty_symbology import pretty_use_unicode
+from sympy.printing.printer import Printer
 
 import qalgebra
 from qalgebra.core.operator_algebra import LocalSigma, OperatorSymbol
@@ -16,6 +18,7 @@ from qalgebra.printing import (
     latex,
     unicode,
 )
+from qalgebra.printing.unicodeprinter import QalgebraUnicodePrinter
 
 
 def test_sympy_tex_cached():
@@ -152,6 +155,87 @@ def test_exception_teardown():
     finally:
         # Even if this failed we don't want to make a mess for other tests
         init_printing(reset=True)
+
+
+@pytest.mark.parametrize(
+    "init", ["", "ascii(A)", "init_printing(repr_format='ascii')"]
+)
+def test_teardown_in_new_process(init):
+    """Test that the printing system is restored completely, whether or not it
+    was initialized before. This requires a new process, since other tests may
+    already have initialized it."""
+    script = r"""
+import sys
+from sympy import symbols
+from sympy.printing.printer import Printer
+from qalgebra import *
+
+A = OperatorSymbol('A', hs=1)
+%s
+global_settings = Printer._global_settings.copy()
+displayhook = sys.displayhook
+try:
+    with configure_printing(
+        show_hs_label=False, str_format='latex', repr_format='ascii',
+        caching=False, ascii_sympy_printer='sympy.printing.repr.ReprPrinter',
+    ):
+        with configure_printing(show_hs_label='subscript'):
+            assert ascii(A) == 'A_(1)'
+        assert ascii(A) == repr(A) == 'A'
+        assert ascii(symbols('x')) == "Symbol('x')"
+        assert str(A) == r'\hat{A}'
+        raise KeyError
+except KeyError:
+    pass
+assert Printer._global_settings == global_settings
+assert sys.displayhook is displayhook
+assert ascii(A) == 'A^(1)'
+assert ascii(symbols('x')) == 'x'
+assert unicode(A) == 'A\u0302⁽¹⁾'
+assert latex(A) == r'\hat{A}^{(1)}'
+assert str(A) in [ascii(A), unicode(A)]
+assert repr(A) in [ascii(A), unicode(A)]
+assert A._repr_latex_() == r'$\hat{A}^{(1)}$'
+"""
+    subprocess.run([sys.executable, "-c", script % init], check=True)
+
+
+def test_teardown_reset():
+    """Test that `reset=True` in `configure_printing` is undone"""
+    A = OperatorSymbol('A', hs=1)
+    init_printing(show_hs_label=False, repr_format='ascii', reset=True)
+    try:
+        global_settings = Printer._global_settings.copy()
+        with configure_printing(reset=True):
+            assert ascii(A) == 'A^(1)'
+        assert Printer._global_settings == global_settings
+        assert ascii(A) == 'A'
+        assert ascii(A, sig_as_ketbra=True) == 'A'  # new printer instance
+    finally:
+        init_printing(reset=True)
+
+
+def test_teardown_invalid_settings():
+    """Test that invalid settings for `configure_printing` have no effect"""
+    A = OperatorSymbol('A', hs=1)
+    with pytest.raises(ValueError):
+        with configure_printing(show_hs_label=False, str_format='bogus'):
+            pass
+    assert ascii(A) == 'A^(1)'
+    assert 'show_hs_label' not in Printer._global_settings
+
+
+def test_teardown_printer_class():
+    """Test that the SymPy printer of a temporary printer is restored"""
+    init_printing(reset=True)
+    sympy_printer_cls = QalgebraUnicodePrinter.sympy_printer_cls
+    module = 'qalgebra.printing.unicodeprinter'
+    with configure_printing(
+        ascii_printer=f'{module}.QalgebraUnicodePrinter',
+        ascii_sympy_printer='sympy.printing.repr.ReprPrinter',
+    ):
+        assert isinstance(ascii.printer, QalgebraUnicodePrinter)
+    assert QalgebraUnicodePrinter.sympy_printer_cls is sympy_printer_cls
 
 
 def test_tex():
