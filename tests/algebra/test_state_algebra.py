@@ -609,3 +609,67 @@ def test_ketbra_zero_ket():
         assert KetBra.create(ket, ZeroKet) is ZeroOperator
         assert KetBra.create(ZeroKet, ket) is ZeroOperator
     assert KetBra.create(a + x * b, a).diff(x) == KetBra(b, a)
+
+
+def test_series_expand_state_products():
+    """Test that the series expansion of a product that involves states has one
+    coefficient per order"""
+    x = symbols('x', real=True)
+    hs = LocalSpace(0)
+    A = OperatorSymbol('A', hs=hs)
+    B = OperatorSymbol('B', hs=hs)
+    a = KetSymbol('a', hs=hs)
+    b = KetSymbol('b', hs=hs)
+    c = KetSymbol('c', hs=1)
+
+    expr = OperatorTimesKet(A + x * B, a + x * b)
+    assert expr.series_expand(x, 0, 0) == (A * a,)
+    assert expr.series_expand(x, 0, 1) == (A * a, A * b + B * a)
+    assert expr.series_expand(x, 0, 3) == (
+        A * a,
+        A * b + B * a,
+        B * b,
+        ZeroKet,
+    )
+    expr = OperatorTimesKet(A, a)
+    assert expr.series_expand(x, 0, 2) == (A * a, ZeroKet, ZeroKet)
+
+    A_x = OperatorSymbol('A', x, hs=hs)
+    b_x = KetSymbol('b', x, hs=hs)
+    A_0 = OperatorSymbol('A', 0, hs=hs)
+    b_0 = KetSymbol('b', 0, hs=hs)
+    assert OperatorTimesKet(A_x, b_x).series_expand(x, 0, 1) == (
+        A_0 * b_0,
+        A_0 * b_x.diff(x).evaluate_at({x: 0})
+        + A_x.diff(x).evaluate_at({x: 0}) * b_0,
+    )
+
+    ketbra = KetBra(a, b)
+    expr = KetBra.create((1 + x) * a, (1 + x) * b)
+    assert expr.series_expand(x, 0, 2) == (ketbra, 2 * ketbra, ketbra)
+    expr = KetBra((1 + x) * a, (1 + x) * b)
+    assert expr.series_expand(x, 0, 2) == (ketbra, 2 * ketbra, ketbra)
+    expr = KetBra(a + x * b, a + I * x * b)
+    assert expr.series_expand(x, 0, 3) == (
+        KetBra(a, a),
+        KetBra(b, a) - I * KetBra(a, b),
+        -I * KetBra(b, b),
+        ZeroOperator,
+    )
+    assert ketbra.series_expand(x, 0, 2) == (
+        ketbra,
+        ZeroOperator,
+        ZeroOperator,
+    )
+
+    braket = BraKet(a, b)
+    expr = BraKet((1 + x) * a, (1 + x) * b)
+    assert expr.series_expand(x, 0, 3) == (braket, 2 * braket, braket, Zero)
+
+    expr = TensorKet(a + x * b, (1 + x) * c)
+    assert expr.series_expand(x, 0, 3) == (
+        a * c,
+        a * c + b * c,
+        b * c,
+        ZeroKet,
+    )
