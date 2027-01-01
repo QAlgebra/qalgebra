@@ -7,12 +7,14 @@ from qalgebra import (
     BraKet,
     FockLabel,
     IdxSym,
+    IndexedSum,
     IndexOverFockSpace,
     IndexOverList,
     IndexOverRange,
     KetSymbol,
     KroneckerDelta,
     LocalSpace,
+    One,
     OperatorSymbol,
     Scalar,
     ScalarIndexedSum,
@@ -21,10 +23,14 @@ from qalgebra import (
     ScalarValue,
     SpinIndex,
     SpinSpace,
+    SPost,
+    SPre,
     StrLabel,
     Sum,
     Zero,
     ZeroKet,
+    ZeroOperator,
+    ZeroSuperOperator,
     srepr,
     symbols,
 )
@@ -270,3 +276,42 @@ def test_cancel_scalar_indexed_sums(infinite):
         assert -sum_i + sum_i == Zero
         assert (sum_i + braket + 1) - sum_i == braket + 1
         assert (sum_i + sum_i) + (-sum_i - sum_i) == Zero
+
+
+def test_scalar_sum_times_expr_with_coeff():
+    """Test the product of a sum of scalars with an operator, state, or
+    super-operator, which may have a prefactor"""
+    i = IdxSym('i')
+    x = symbols('x')
+    s = Sum(i, 0, 2)(i + 1)  # = 6
+    A = OperatorSymbol('A', i, hs=0)
+    ket = KetSymbol('Psi', i, hs=0)
+    for expr in (A, ket, ket.dag(), SPre(A), SPre(A) + SPost(A)):
+        assert (s * expr).doit([IndexedSum]) == 6 * expr
+        for coeff in (x, i, 2):
+            assert (s * (coeff * expr)).doit([IndexedSum]) == (
+                6 * coeff * expr
+            )
+    assert s * (x * A) == x * Sum(i.prime, 0, 2)((i.prime + 1) * A)
+    assert s * SPre(A) == SPre(A) * s
+    assert s * ZeroSuperOperator == ZeroSuperOperator
+
+
+def test_indexed_sum_times_zero_one():
+    """Test that the product of an indexed sum with the neutral elements is
+    simplified, in any order"""
+    i = IdxSym('i')
+    ket = KetSymbol('Psi', i, hs=0)
+    for term, zero in (
+        (i, Zero),
+        (ket.dag() * KetSymbol('Psi', hs=0), Zero),
+        (OperatorSymbol('A', i, hs=0), ZeroOperator),
+        (ket, ZeroKet),
+    ):
+        expr = Sum(i, 0, 2)(term)
+        for factor in (Zero, 0):
+            assert expr * factor == zero
+            assert factor * expr == zero
+        for factor in (One, 1):
+            assert expr * factor == expr
+            assert factor * expr == expr

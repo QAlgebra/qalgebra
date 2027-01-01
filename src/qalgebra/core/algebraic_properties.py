@@ -96,6 +96,9 @@ def assoc_indexed(cls, ops, kwargs):
     $$
     \sum_j \left( a \sum_i \dots \right) = a \sum_{j, i} \dots
     $$
+
+    This does not apply if the values for the index of the inner structure
+    depend on the index of the outer structure.
     """
     from qalgebra.core.abstract_quantum_algebra import (
         ScalarTimesQuantumExpression,
@@ -114,6 +117,10 @@ def assoc_indexed(cls, ops, kwargs):
         if not isinstance(term, cls):
             return ops, kwargs
     else:
+        return ops, kwargs
+
+    outer_indices = {r.index_symbol for r in ranges}
+    if any(not outer_indices.isdisjoint(r.free_symbols) for r in term.ranges):
         return ops, kwargs
 
     if coeff == 1:

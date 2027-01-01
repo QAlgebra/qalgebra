@@ -1149,6 +1149,12 @@ class ScalarIndexedSum(QuantumIndexedSum, Scalar):
             except AttributeError:
                 pass
             return self.__class__.create(sum.term * other, ranges=sum.ranges)
+        elif (
+            isinstance(other, QuantumExpression)
+            and other._indexed_sum_cls is None
+        ):
+            # There are no indexed sums over super-operators
+            return other._scalar_times_expr_cls.create(self, other)
         else:
             return super().__mul__(other)
 

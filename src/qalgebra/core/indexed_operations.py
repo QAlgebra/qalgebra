@@ -2,6 +2,8 @@
 
 from abc import ABCMeta
 
+import attr
+
 from ..pattern_matching import wc
 from ..utils.indices import (
     IdxSym,
@@ -9,7 +11,7 @@ from ..utils.indices import (
     SymbolicLabelBase,
     yield_from_ranges,
 )
-from .abstract_algebra import Expression, Operation
+from .abstract_algebra import Expression, Operation, _free_symbols, substitute
 from .exceptions import InfiniteSumError
 
 __all__ = ["IndexedSum"]
@@ -112,13 +114,13 @@ class IndexedSum(Operation, metaclass=ABCMeta):
 
     @property
     def free_symbols(self):
-        """Set of all free symbols, excluding the index symbols of the sum."""
-        return set(
-            [
-                sym
-                for sym in self.term.free_symbols
-                if sym not in self.bound_symbols
-            ]
+        """Set of all free symbols, excluding the index symbols of the sum.
+
+        This includes any symbols in the values of an {class}`.IndexOverList`.
+        These are free even if they are the same as an index symbol.
+        """
+        return (self.term.free_symbols - self.bound_symbols).union(
+            *[r.free_symbols for r in self.ranges]
         )
 
     @property
@@ -261,6 +263,121 @@ class IndexedSum(Operation, metaclass=ABCMeta):
             return term
         return self.__class__.create(term, ranges=ranges)
 
+    def substitute(self, var_map):
+        """Substitute sub-expressions.
+
+        Arguments:
+
+        - `var_map`: Dictionary with entries of the form `{expr:
+          substitution}`.
+
+        The index symbols of the sum are bound, and do not take part in the
+        substitution: an entry for an index symbol only renames the index if
+        its `substitution` is another {class}`.IdxSym` that does not occur in
+        the sum yet, and has no effect on the sum otherwise. Conversely, if the
+        `substitution` for any other symbol or sub-expression contains an index
+        symbol of the sum, the index of the sum is primed, so that the two
+        remain distinct:
+
+        ```python
+        >>> i, j = symbols('i, j', cls=IdxSym)
+        >>> s = Sum(i, 0, 2)(OperatorSymbol('A', i, j, hs=0))
+        >>> print(ascii(s.substitute({i: 1, j: 2})))
+        Sum_{i=0}^{2} A^(0)(i, 2)
+        >>> print(ascii(s.substitute({j: i})))
+        Sum_{i'=0}^{2} A^(0)(i', i)
+
+        ```
+
+        The exception is an entry for a compound expression that contains an
+        index symbol of the sum. This replaces the expression inside of the
+        sum, and the index symbol is the index of the sum also in the
+        `substitution`:
+
+        ```python
+        >>> A_ij = OperatorSymbol('A', i, j, hs=0)
+        >>> B_i = OperatorSymbol('B', i, hs=0)
+        >>> print(ascii(s.substitute({A_ij: B_i})))
+        Sum_{i=0}^{2} B^(0)(i)
+
+        ```
+
+        Returns the expression that results from the substitution.
+        """
+        return super().substitute(var_map)
+
+    def _substitute(self, var_map, safe=False):
+        if self in var_map:
+            if not safe or (type(var_map[self]) == type(self)):
+                return var_map[self]
+
+        # Entries for an index symbol do not apply to the term, other than for
+        # renaming the index
+        bound = self.bound_symbols
+        term_map = {k: v for (k, v) in var_map.items() if k not in bound}
+        renamed = self._indices_to_rename(var_map)
+        if len(renamed) > 0:
+            # None of the new symbols are in `self` or in `term_map`, so this
+            # can precede the actual substitution
+            self = self._rename_indices(renamed)
+            term_map = {
+                substitute(k, renamed): (
+                    v
+                    if bound.isdisjoint(_free_symbols(k))
+                    else substitute(v, renamed)
+                )
+                for (k, v) in term_map.items()
+            }
+        term = substitute(self.term, term_map)
+        ranges = tuple(
+            attr.evolve(r.substitute(var_map), index_symbol=r.index_symbol)
+            for r in self.ranges
+        )
+        if safe:
+            return self.__class__(term, ranges=ranges)
+        else:
+            return self.create(term, ranges=ranges)
+
+    def _rename_indices(self, renamed):
+        """Return a copy with the index symbols replaced according to the dict
+        `renamed`. None of the new symbols may occur in the sum.
+        """
+        return self.__class__(
+            substitute(self.term, renamed),
+            ranges=tuple(
+                attr.evolve(
+                    r, index_symbol=renamed.get(r.index_symbol, r.index_symbol)
+                )
+                for r in self.ranges
+            ),
+        )
+
+    def _indices_to_rename(self, var_map):
+        """Return a dict that maps the index symbols that have to be renamed
+        for the substitution of `var_map` to new symbols.
+        """
+        free, bound = self.free_symbols, self.bound_symbols
+        captured = set()  # symbols that the sum would bind by mistake
+        used = free | bound
+        for key, val in var_map.items():
+            if key in bound and key not in free:
+                continue
+            used |= _free_symbols(key) | _free_symbols(val)
+            if _free_symbols(key) <= free:
+                captured |= _free_symbols(val)
+        renamed = {}
+        for index_symbol in self.variables:
+            new = var_map.get(index_symbol)
+            if not isinstance(new, IdxSym) or new in used:
+                new = index_symbol
+                if new in captured:
+                    while new in used:
+                        new = new.incr_primed()
+            if new != index_symbol:
+                renamed[index_symbol] = new
+                used.add(new)
+        return renamed
+
     def make_disjunct_indices(self, *others):
         """Return a copy with modified indices to ensure disjunct indices with
         `others`.
@@ -274,16 +391,16 @@ class IndexedSum(Operation, metaclass=ABCMeta):
         until it matches neither an index symbol in `others` nor any other
         index symbol in the sum itself, whether free or bound.
         """
-        new = self
         other_index_symbols = set()
         for other in others:
             try:
                 if isinstance(other, IndexRangeBase):
-                    other_index_symbols.add(other.index_symbol)
+                    other_index_symbols.update(_range_index_symbols(other))
                 elif hasattr(other, 'free_symbols'):
                     other_index_symbols.update(_all_index_symbols(other))
                 else:
-                    other_index_symbols.update([r.index_symbol for r in other])
+                    for r in other:
+                        other_index_symbols.update(_range_index_symbols(r))
             except AttributeError:
                 raise ValueError(
                     "Each element of others must be an instance of "
@@ -291,16 +408,15 @@ class IndexedSum(Operation, metaclass=ABCMeta):
                     "an expression with a `free_symbols` attribute."
                 )
         used_index_symbols = other_index_symbols | _all_index_symbols(self)
+        renamed = {}
         for r in self.ranges:
             if r.index_symbol in other_index_symbols:
                 index_symbol = r.index_symbol
                 while index_symbol in used_index_symbols:
                     index_symbol = index_symbol.incr_primed()
                 used_index_symbols.add(index_symbol)
-                new = new._substitute(
-                    {r.index_symbol: index_symbol}, safe=True
-                )
-        return new
+                renamed[r.index_symbol] = index_symbol
+        return self._rename_indices(renamed) if len(renamed) > 0 else self
 
     def __mul__(self, other):
         if isinstance(other, IndexedSum):
@@ -327,6 +443,15 @@ class IndexedSum(Operation, metaclass=ABCMeta):
             return super().__rmul__(other)
         except AttributeError:
             return NotImplemented
+
+
+def _range_index_symbols(index_range):
+    """Set of the index symbol of `index_range`, and of all free index symbols
+    in its values.
+    """
+    res = {s for s in index_range.free_symbols if isinstance(s, IdxSym)}
+    res.add(index_range.index_symbol)
+    return res
 
 
 def _all_index_symbols(expr):

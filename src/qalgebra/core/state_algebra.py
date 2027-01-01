@@ -512,7 +512,8 @@ class CoherentStateKet(LocalKet):
         Arguments:
 
         - `index_symbol`: The summation index, as an {class}`.IdxSym` or the
-          name of the symbol.
+          name of the symbol. It is primed if the state already contains the
+          same symbol.
         - `max_terms`: The number of terms in the sum. If None, sum over the
           entire Fock space.
         """
@@ -521,6 +522,8 @@ class CoherentStateKet(LocalKet):
         )
         if not isinstance(index_symbol, IdxSym):
             index_symbol = IdxSym(index_symbol)
+        while index_symbol in self.free_symbols:
+            index_symbol = index_symbol.incr_primed()
         n = index_symbol
         if max_terms is None:
             index_range = IndexOverFockSpace(n, hs=self._hs)

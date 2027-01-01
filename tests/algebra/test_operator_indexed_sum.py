@@ -203,3 +203,46 @@ def test_nested_operator_kronecker_sum():
     B1 = OperatorSymbol('B_1', hs=0)
     B2 = OperatorSymbol('B_2', hs=0)
     assert expr == sum_j * B1 + sum_j * B2
+
+
+def test_indexed_sum_over_symbolic_values():
+    """Test that the symbols in the list of values for an index are free
+    symbols of the sum"""
+    i, j, k = symbols('i, j, k', cls=IdxSym)
+    x = symbols('x')
+
+    def A(i):
+        return OperatorSymbol('A', i, hs=0)
+
+    def B(i):
+        return OperatorSymbol('B', i, hs=0)
+
+    expr = Sum(i, (j, 2 * k + x, 3))(A(i))
+    assert expr.free_symbols == {j, k, x}
+    assert expr.substitute({j: 1, k: 2}) == Sum(i, (1, x + 4, 3))(A(i))
+    assert expr.substitute({j: i}) == Sum(i.prime, (i, 2 * k + x, 3))(
+        A(i.prime)
+    )
+
+    # the values are not in the scope of the index
+    expr = Sum(i, (i, 2))(A(i))
+    assert expr.free_symbols == {i}
+    assert expr.substitute({i: 1}) == Sum(i, (1, 2))(A(i))
+    assert expr.substitute({i: k}) == Sum(i, (k, 2))(A(i))
+    assert expr * B(i) == Sum(i.prime, (i, 2))(A(i.prime) * B(i))
+
+    # products with a sum over a symbol in the values
+    expr = Sum(i, (j, 3))(A(i)) * Sum(j, 0, 1)(B(j))
+    assert expr.free_symbols == {j}
+    assert expr.doit().expand() == ((A(j) + A(3)) * (B(0) + B(1))).expand()
+    expr = Sum(j, (i, 3))(x * Sum(i, 0, 1)(A(i) * B(j)))
+    assert expr.free_symbols == {i, x}
+    assert expr.doit().expand() == (x * (A(0) + A(1)) * (B(i) + B(3))).expand()
+
+    # nested sums with values that depend on the outer index
+    expr = Sum(j, 1, 2)(Sum(i, (j, 2 * j))(A(i)))
+    assert expr.free_symbols == set()
+    assert expr.doit() == A(1) + 2 * A(2) + A(4)
+    expr = Sum(j, 1, 2)(j * Sum(i, (j, 2 * j))(A(i)))
+    assert expr.free_symbols == set()
+    assert expr.doit() == (A(1) + A(2)) + 2 * (A(2) + A(4))

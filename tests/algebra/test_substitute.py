@@ -5,11 +5,20 @@ from sympy import Matrix as SympyMatrix
 from sympy import SparseMatrix, symbols
 
 from qalgebra.core.abstract_algebra import substitute
+from qalgebra.core.abstract_quantum_algebra import Sum
 from qalgebra.core.exceptions import BasisNotSetError
 from qalgebra.core.hilbert_space_algebra import LocalSpace
+from qalgebra.core.indexed_operations import IndexedSum
 from qalgebra.core.matrix_algebra import Matrix
-from qalgebra.core.operator_algebra import II, IdentityOperator, OperatorSymbol
+from qalgebra.core.operator_algebra import (
+    II,
+    Commutator,
+    IdentityOperator,
+    OperatorSymbol,
+)
+from qalgebra.core.state_algebra import BasisKet
 from qalgebra.library.fock_operators import Destroy
+from qalgebra.utils.indices import FockIndex, IdxSym
 
 
 @pytest.fixture
@@ -239,3 +248,82 @@ def test_singleton_substitute():
     """Test that calling the substitute method on a Singleton returns the
     Singleton"""
     assert II.substitute({}) is II
+
+
+def test_substitute_bound_index():
+    """Test that substituting a symbol does not affect the index of an indexed
+    sum over the same symbol"""
+    i, j, k = symbols('i, j, k', cls=IdxSym)
+
+    def A(*args):
+        return OperatorSymbol('A', *args, hs=0)
+
+    def sum_i(term):
+        return Sum(i, 0, 2)(term)
+
+    for value in (1, 2 * j, symbols('x')):
+        assert sum_i(A(i)).substitute({i: value}) == sum_i(A(i))
+        assert (i * sum_i(A(i))).substitute({i: value}) == value * sum_i(A(i))
+    ket = BasisKet(FockIndex(i), hs=1)
+    assert sum_i(ket).dag().substitute({i: 1}) == sum_i(ket).dag()
+    assert sum_i(i).substitute({i: 1}) == sum_i(i)
+    assert sum_i(A(i, j)).substitute({i: 1, j: 2}) == sum_i(A(i, 2))
+
+    # the index can be renamed, unless that would change the sum
+    sum_k = Sum(k, 0, 2)
+    assert sum_i(A(i, j)).substitute({i: k}) == sum_k(A(k, j))
+    assert (i * sum_i(A(i))).substitute({i: k}) == k * sum_k(A(k))
+    assert sum_i(A(i, j)).substitute({i: j}) == sum_i(A(i, j))
+    expr = sum_k(sum_i(A(i, k)))
+    assert expr.substitute({i: k}) == expr
+
+    # a sum inside the term of another sum over the same symbol
+    inner = sum_i(OperatorSymbol('C', i, hs=0))
+    B = OperatorSymbol('B', hs=0)
+    expr = sum_i(A(i) * Commutator.create(B, inner))
+    assert expr.doit([IndexedSum]) == (
+        A(0) * Commutator.create(B, inner.doit())
+        + A(1) * Commutator.create(B, inner.doit())
+        + A(2) * Commutator.create(B, inner.doit())
+    )
+
+
+def test_substitute_indexed_sum_capture():
+    """Test that an indexed sum does not capture the index symbols in the
+    result of a substitution"""
+    i, j, x = IdxSym('i'), IdxSym('j'), symbols('x')
+    i_prime = i.prime
+
+    def A(*args):
+        return OperatorSymbol('A', *args, hs=0)
+
+    def sum_i(term):
+        return Sum(i, 0, 2)(term)
+
+    sum_i_prime = Sum(i_prime, 0, 2)
+
+    expr = sum_i(A(i, j))
+    assert expr.substitute({j: i}) == sum_i_prime(A(i_prime, i))
+    assert expr.substitute({j: 2 * i}) == sum_i_prime(A(i_prime, 2 * i))
+    assert expr.substitute({i: j, j: i}) == sum_i_prime(A(i_prime, i))
+    assert expr.substitute({x: i}) == expr
+    assert expr.substitute({j: i}).doit() == A(0, i) + A(1, i) + A(2, i)
+    assert sum_i(A(i, j, i_prime)).substitute({j: i}) == Sum(
+        i_prime.prime, 0, 2
+    )(A(i_prime.prime, i, i_prime))
+
+    B = OperatorSymbol('B', hs=0)
+    C_i = OperatorSymbol('C', i, hs=0)
+    C_i_prime = OperatorSymbol('C', i_prime, hs=0)
+    D_i = OperatorSymbol('D', i, hs=0)
+    D_i_prime = OperatorSymbol('D', i_prime, hs=0)
+    expr = sum_i(A(i) * B)
+    assert expr.substitute({B: C_i}) == sum_i_prime(A(i_prime) * C_i)
+
+    # a compound expression that contains the index
+    expr = sum_i(A(i, j) * C_i)
+    assert expr.substitute({C_i: D_i}) == sum_i(A(i, j) * D_i)
+    assert expr.substitute({C_i: D_i, j: i}) == sum_i_prime(
+        A(i_prime, i) * D_i_prime
+    )
+    assert expr.substitute({C_i_prime: D_i}) == expr
