@@ -344,12 +344,23 @@ class ScalarValue(Scalar):
                 c = self.val.subs({param: about + param})
             else:
                 c = self.val
+            for power in c.atoms(sympy.Pow):
+                # SymPy may not terminate for these powers
+                base, exponent = power.as_base_exp()
+                if exponent.is_number or param not in base.free_symbols:
+                    continue
+                if base.subs({param: 0}) in (0, sympy.zoo):
+                    raise ValueError(
+                        "Cannot expand %s about %s=%s, because the orders of "
+                        "its terms depend on the symbolic exponent %s"
+                        % (self, param, about, exponent)
+                    )
             series = sympy.series(c, x=param, x0=0, n=None)
             res = []
             next_order = 0
             for term in series:
                 c, o = term.as_coeff_exponent(param)
-                if o < 0 or o.is_noninteger:
+                if o < 0 or o.is_noninteger or param in c.free_symbols:
                     raise ValueError(
                         "%s is singular at expansion point %s=%s."
                         % (self, param, about)

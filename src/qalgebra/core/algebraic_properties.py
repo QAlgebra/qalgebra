@@ -272,6 +272,7 @@ def collect_scalar_summands(cls, ops, kwargs):
     from qalgebra.core.scalar_algebra import (
         One,
         Scalar,
+        ScalarIndexedSum,
         ScalarTimes,
         ScalarValue,
         Zero,
@@ -299,6 +300,12 @@ def collect_scalar_summands(cls, ops, kwargs):
             coeff, term = One, op
         if term in coeff_map:
             coeff_map[term] += coeff
+        elif (
+            # a sum includes its minus sign in the term, not in `coeff`
+            isinstance(term, ScalarIndexedSum)
+            and coeff_map.get(-term, None) == coeff
+        ):
+            del coeff_map[-term]
         else:
             coeff_map[term] = coeff
     a_0 = ScalarValue.create(a_0)

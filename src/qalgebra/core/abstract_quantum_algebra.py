@@ -224,6 +224,13 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         Returns a tuple of length `order + 1`, where the entries are the
         expansion coefficients $(c_0, \dots, c_N)$.
 
+        Raises:
+
+        - {exc}`ValueError`: if a coefficient of the expression is singular at
+          `about`, or if it contains a power such as $(x - x_0)^n$ with a
+          symbolic exponent $n$. For an indexed sum over such an exponent, call
+          `doit` before the expansion.
+
         The expansion coefficients are "type-stable", in that they share a
         common base class with the original expression. In particular, this
         applies to "zero" coefficients:
