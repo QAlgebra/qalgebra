@@ -1224,6 +1224,26 @@ def test_floor_divide_by_one(cls):
         None // One
 
 
+@pytest.mark.parametrize(
+    'val', [3, 2.5, -2.5, Rational(3, 2), symbols('x'), IdxSym('i')]
+)
+def test_modulo_one(val):
+    """Test that `//` and `%` with One are the same as with the number 1"""
+    scalar = ScalarValue(val)
+    assert scalar % One == scalar % 1 == val % 1
+    assert scalar // One == scalar // 1 == val // 1
+
+
+def test_expression_modulo_one(braket):
+    """Test that `//` and `%` are not defined for a ScalarExpression"""
+    for expr in (braket, 1 + braket, 2 * braket):
+        for one in (1, 1.0, One):
+            with pytest.raises(TypeError):
+                expr // one
+            with pytest.raises(TypeError):
+                expr % one
+
+
 def test_arithmetic_with_fraction(braket):
     """Test operators for numbers that cannot be wrapped in a ScalarValue"""
     assert Fraction(0) - One == -1
