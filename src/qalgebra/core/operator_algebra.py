@@ -917,6 +917,9 @@ class PseudoInverse(SingleQuantumOperation, Operator):
     (\Op{X} \Op{X}^+)^\dagger &= \Op{X} \Op{X}^+
     \end{aligned}
     $$
+
+    Derivatives with respect to a parameter of $\Op{X}$, and the coefficients
+    of a series expansion, contain an unevaluated {class}`.OperatorDerivative`.
     """
 
     simplifications = [scalars_to_op, delegate_to_method('_pseudo_inverse')]
@@ -925,6 +928,16 @@ class PseudoInverse(SingleQuantumOperation, Operator):
 
     def _expand(self):
         return self
+
+    def _diff(self, sym):
+        if self.operand.diff(sym).is_zero:
+            return ZeroOperator
+        return OperatorDerivative(self, derivs={sym: 1})
+
+    def _series_expand(self, param, about, order):
+        # not linear, so we need the general Taylor series, not the
+        # term-by-term expansion of SingleQuantumOperation
+        return QuantumExpression._series_expand(self, param, about, order)
 
     def _pseudo_inverse(self):
         return self.operand
@@ -948,6 +961,9 @@ class NullSpaceProjector(SingleQuantumOperation, Operator):
     = \mathcal{P}_{{\rm Ker} X}^2
     \end{gathered}
     $$
+
+    Derivatives with respect to a parameter of $X$, and the coefficients of a
+    series expansion, contain an unevaluated {class}`.OperatorDerivative`.
     """
 
     _rules = OrderedDict()
@@ -958,6 +974,16 @@ class NullSpaceProjector(SingleQuantumOperation, Operator):
 
     def _expand(self):
         return self
+
+    def _diff(self, sym):
+        if self.operand.diff(sym).is_zero:
+            return ZeroOperator
+        return OperatorDerivative(self, derivs={sym: 1})
+
+    def _series_expand(self, param, about, order):
+        # not linear, so we need the general Taylor series, not the
+        # term-by-term expansion of SingleQuantumOperation
+        return QuantumExpression._series_expand(self, param, about, order)
 
     def _adjoint(self):
         return Adjoint(self)
