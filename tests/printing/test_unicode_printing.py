@@ -455,6 +455,20 @@ def test_unicode_sop_elements():
     assert unicode(ZeroSuperOperator) == "0"
 
 
+def test_unicode_adjoint_of_sigma():
+    """Test that the adjoint of a `LocalSigma` printed as an operator symbol
+    has exchanged labels, and no dagger"""
+    hs = LocalSpace(1, basis=('g', 'e'))
+    sig = LocalSigma('g', 'e', hs=hs)
+    proj = LocalProjector('e', hs=hs)
+    ket = KetSymbol('Psi', hs=hs)
+    render = partial(unicode, sig_as_ketbra=False)
+    assert render(sig.dag()) == 'σ\u0302_e,g^(1)'
+    assert render(Adjoint(sig)) == 'σ\u0302_e,g^(1)'
+    assert render((sig * ket).dag()) == '⟨Ψ|⁽¹⁾ σ\u0302_e,g^(1)'
+    assert render((proj * ket).dag()) == '⟨Ψ|⁽¹⁾ Π\u0302ₑ⁽¹⁾'
+
+
 def test_unicode_adjoint_with_args():
     """Test that the adjoint of a symbol includes the arguments"""
     x, y = symbols('x, y', real=True)

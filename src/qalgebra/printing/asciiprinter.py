@@ -274,7 +274,8 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
                     identifier = "%s_%s,%s" % (expr.identifier, expr.k, expr.j)
                 else:
                     identifier = "%s_%s,%s" % (expr.identifier, expr.j, expr.k)
-            return self._render_op(identifier, expr._hs, dagger=adjoint)
+            # the adjoint only exchanges the labels, without a dagger
+            return self._render_op(identifier, expr._hs)
 
     def _print_IdentityOperator(self, expr):
         return "1"

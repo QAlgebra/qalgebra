@@ -811,6 +811,21 @@ def test_tex_sop_elements():
     assert latex(ZeroSuperOperator) == r'\mathbb{0}'
 
 
+def test_tex_adjoint_of_sigma():
+    """Test that the adjoint of a `LocalSigma` printed as an operator symbol
+    has exchanged labels, and no dagger"""
+    hs = LocalSpace(1, basis=('g', 'e'))
+    sig = LocalSigma('g', 'e', hs=hs)
+    proj = LocalProjector('e', hs=hs)
+    ket = KetSymbol('Psi', hs=hs)
+    render = partial(latex, sig_as_ketbra=False)
+    bra = r'\left\langle \Psi \right\rvert^{(1)}'
+    assert render(sig.dag()) == r'\hat{\sigma}_{e,g}^{(1)}'
+    assert render(Adjoint(sig)) == r'\hat{\sigma}_{e,g}^{(1)}'
+    assert render((sig * ket).dag()) == bra + r' \hat{\sigma}_{e,g}^{(1)}'
+    assert render((proj * ket).dag()) == bra + r' \hat{\Pi}_{e}^{(1)}'
+
+
 def test_tex_adjoint_with_args():
     """Test that the adjoint of a symbol includes the arguments"""
     x, y = symbols('x, y', real=True)
