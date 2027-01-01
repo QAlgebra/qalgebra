@@ -7,6 +7,7 @@ from qalgebra import (
     Bra,
     BraKet,
     CoherentStateKet,
+    Commutator,
     Create,
     FockIndex,
     IdxSym,
@@ -21,6 +22,7 @@ from qalgebra import (
     KetSymbol,
     LocalSpace,
     OperatorIndexedSum,
+    OperatorSymbol,
     ScalarIndexedSum,
     ScalarTimesKet,
     StrLabel,
@@ -384,6 +386,29 @@ def test_make_disjunct_indices():
     others = [sum(Psi(i), i), sum(Psi(i.prime), i.prime)]
     assert expr.make_disjunct_indices(*others) == expr.substitute(
         {i: i.prime.prime}
+    )
+
+    # avoid free symbols and other indices in the sum itself
+    expr = sum(Psi(i, i.prime), i)
+    assert expr.make_disjunct_indices(i) == sum(
+        Psi(i.prime.prime, i.prime), i.prime.prime
+    )
+    expr = sum(Psi(i, i.prime, j), i, i.prime)
+    assert expr.make_disjunct_indices(i) == sum(
+        Psi(i.prime.prime, i.prime, j), i.prime.prime, i.prime
+    )
+    assert expr.make_disjunct_indices(j, k) == expr
+
+    # avoid the indices of sums at a lower level
+    i_prime = i.prime
+
+    def comm(i):
+        inner = Sum(i_prime, 0, 2)(OperatorSymbol('A', i_prime, hs=0))
+        return Commutator.create(OperatorSymbol('B', i, hs=0), inner)
+
+    expr = Sum(i, 0, 2)(comm(i))
+    assert expr.make_disjunct_indices(i) == Sum(i_prime.prime, 0, 2)(
+        comm(i_prime.prime)
     )
 
 

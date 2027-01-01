@@ -272,42 +272,38 @@ class IndexedSum(Operation, metaclass=ABCMeta):
         """Return a copy with modified indices to ensure disjunct indices with
         `others`.
 
-        Each element in `others` may be an index symbol ({class}`.IdxSym`), an
-        index range object (e.g. {class}`.IndexOverRange`) or a list of index
-        range objects, or an indexed operation (something with a `ranges`
-        attribute).
+        Each element in `others` may be an index range object (e.g.
+        {class}`.IndexOverRange`) or a list of index range objects, or any
+        expression, including a symbol. For an expression, this takes into
+        account both the free and the bound index symbols ({class}`.IdxSym`).
 
-        Each index symbol is primed until it does not match any index symbol in
-        `others`.
+        Each index symbol that matches an index symbol in `others` is primed
+        until it matches neither an index symbol in `others` nor any other
+        index symbol in the sum itself, whether free or bound.
         """
         new = self
         other_index_symbols = set()
         for other in others:
             try:
-                if isinstance(other, IdxSym):
-                    other_index_symbols.add(other)
-                elif isinstance(other, IndexRangeBase):
+                if isinstance(other, IndexRangeBase):
                     other_index_symbols.add(other.index_symbol)
-                elif hasattr(other, 'ranges'):
-                    other_index_symbols.update(
-                        [r.index_symbol for r in other.ranges]
-                    )
+                elif hasattr(other, 'free_symbols'):
+                    other_index_symbols.update(_all_index_symbols(other))
                 else:
                     other_index_symbols.update([r.index_symbol for r in other])
             except AttributeError:
                 raise ValueError(
-                    "Each element of other must be an an instance of IdxSym, "
-                    "IndexRangeBase, an object with a `ranges` attribute "
-                    "with a list of IndexRangeBase instances, or a list of"
-                    "IndexRangeBase objects."
+                    "Each element of others must be an instance of "
+                    "IndexRangeBase, a list of IndexRangeBase instances, or "
+                    "an expression with a `free_symbols` attribute."
                 )
+        used_index_symbols = other_index_symbols | _all_index_symbols(self)
         for r in self.ranges:
-            index_symbol = r.index_symbol
-            modified = False
-            while index_symbol in other_index_symbols:
-                modified = True
-                index_symbol = index_symbol.incr_primed()
-            if modified:
+            if r.index_symbol in other_index_symbols:
+                index_symbol = r.index_symbol
+                while index_symbol in used_index_symbols:
+                    index_symbol = index_symbol.incr_primed()
+                used_index_symbols.add(index_symbol)
                 new = new._substitute(
                     {r.index_symbol: index_symbol}, safe=True
                 )
@@ -316,6 +312,7 @@ class IndexedSum(Operation, metaclass=ABCMeta):
     def __mul__(self, other):
         if isinstance(other, IndexedSum):
             other = other.make_disjunct_indices(self)
+            self = self.make_disjunct_indices(other)
             new_ranges = self.ranges + other.ranges
             return self.__class__.create(
                 self.term * other.term, ranges=new_ranges
@@ -328,6 +325,7 @@ class IndexedSum(Operation, metaclass=ABCMeta):
     def __rmul__(self, other):
         if isinstance(other, IndexedSum):
             self = self.make_disjunct_indices(other)
+            other = other.make_disjunct_indices(self)
             new_ranges = other.ranges + self.ranges
             return self.__class__.create(
                 other.term * self.term, ranges=new_ranges
@@ -336,3 +334,16 @@ class IndexedSum(Operation, metaclass=ABCMeta):
             return super().__rmul__(other)
         except AttributeError:
             return NotImplemented
+
+
+def _all_index_symbols(expr):
+    """Set of all free and bound index symbols at any level of `expr`."""
+    res = {s for s in expr.free_symbols if isinstance(s, IdxSym)}
+    if isinstance(expr, Expression):
+        res.update(s for s in expr.bound_symbols if isinstance(s, IdxSym))
+        # For an IndexedSum, `bound_symbols` does not include the index symbols
+        # of any sums inside of its term, hence the recursion
+        for arg in (*expr.args, *expr.kwargs.values()):
+            if isinstance(arg, Expression):
+                res |= _all_index_symbols(arg)
+    return res

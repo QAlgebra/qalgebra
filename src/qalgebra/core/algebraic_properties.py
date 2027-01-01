@@ -116,7 +116,10 @@ def assoc_indexed(cls, ops, kwargs):
     else:
         return ops, kwargs
 
-    term = term.make_disjunct_indices(*ranges)
+    if coeff == 1:
+        term = term.make_disjunct_indices(*ranges)
+    else:
+        term = term.make_disjunct_indices(*ranges, coeff)
     combined_ranges = tuple(ranges) + term.ranges
 
     if coeff == 1:

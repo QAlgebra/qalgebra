@@ -997,8 +997,9 @@ class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
 
         if isinstance(other, IndexedSum):
             other = other.make_disjunct_indices(self)
-            new_ranges = self.ranges + other.ranges
-            new_term = self.term * other.term
+            self_new = self.make_disjunct_indices(other)
+            new_ranges = self_new.ranges + other.ranges
+            new_term = self_new.term * other.term
             # note that class may change, depending on type of new_term
             return new_term.__class__._indexed_sum_cls.create(
                 new_term, ranges=new_ranges
@@ -1010,7 +1011,7 @@ class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
                 other.coeff, self * other.term
             )
         else:
-            sum = self.make_disjunct_indices(*other.bound_symbols)
+            sum = self.make_disjunct_indices(other)
             new_term = sum.term * other
             return new_term.__class__._indexed_sum_cls.create(
                 new_term, ranges=sum.ranges
@@ -1021,6 +1022,7 @@ class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
 
         if isinstance(other, IndexedSum):
             self_new = self.make_disjunct_indices(other)
+            other = other.make_disjunct_indices(self_new)
             new_ranges = other.ranges + self_new.ranges
             new_term = other.term * self_new.term
             # note that class may change, depending on type of new_term
@@ -1034,7 +1036,7 @@ class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
                 other.coeff, other.term * self
             )
         else:
-            sum = self.make_disjunct_indices(*other.bound_symbols)
+            sum = self.make_disjunct_indices(other)
             new_term = other * sum.term
             return new_term.__class__._indexed_sum_cls.create(
                 new_term, ranges=sum.ranges

@@ -862,6 +862,22 @@ def test_scalar_indexed_sum_times_free_index():
             assert sympy.expand(expr.doit().val - expected) == 0
 
 
+def test_scalar_indexed_sum_repeated_index():
+    """Test that renaming an index does not result in an index or a free symbol
+    that is already in use"""
+    i = IdxSym('i')
+    s = Sum(i, 0, 2)(i)
+
+    expr = (i.prime * s) * i
+    assert expr == Sum(i.prime.prime, 0, 2)(i * i.prime * i.prime.prime)
+    assert expr.doit() == 3 * i * i.prime
+
+    expr = (s * s) * i
+    assert len(expr.ranges) == 2
+    assert expr.free_symbols == {i}
+    assert expr.doit() == 9 * i
+
+
 def test_sqrt(braket):
     """Test QAlgebra's scalar sqrt"""
     half = sympify(1) / 2
