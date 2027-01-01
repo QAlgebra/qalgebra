@@ -296,6 +296,10 @@ def test_print_sum_over_range_with_step():
     expr = Sum(i, 10, 1, -2)(ket(i))
     assert ascii(expr) == 'Sum_{i=10, 8, ...}^{1} |i>^(0)'
 
+    expr = Sum(i, 3, 1, -1)(ket(i))
+    assert ascii(expr) == 'Sum_{i=3, 2, ...}^{1} |i>^(0)'
+    assert unicode(expr) == '∑_{i=3, 2, …}^{1} |i⟩⁽⁰⁾'
+
     expr = Sum(i, 1, 10, 2)(Sum(j, 1, 10, 3)(ket(i + j)))
     assert (
         ascii(expr)
