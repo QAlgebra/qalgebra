@@ -178,6 +178,9 @@ class IndexedSum(Operation, metaclass=ABCMeta):
         - `kwargs`: Keyword arguments for recursive calls to `doit`, see
           {meth}`.Expression.doit`.
 
+        The result is the zero element of the algebra if there are no terms,
+        e.g. for a sum over an empty range.
+
         Raises:
 
         - {exc}`.InfiniteSumError`: if the sum has infinitely many terms, or
@@ -225,6 +228,8 @@ class IndexedSum(Operation, metaclass=ABCMeta):
                     "Cannot expand %s: more than %s terms"
                     % (self, self._expand_limit)
                 )
+        if res is None:  # empty sum
+            return self._zero
         return res
 
     def _doit_over_indices(self, indices):
@@ -254,6 +259,8 @@ class IndexedSum(Operation, metaclass=ABCMeta):
                     "Cannot expand %s: more than %s terms"
                     % (self, self._expand_limit)
                 )
+        if res_term is None:  # empty sum
+            return self._zero
         if len(other_ranges) == 0:
             res = res_term
         else:

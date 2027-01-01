@@ -617,12 +617,22 @@ class IndexOverRange(IndexRangeBase):
     - `index_symbol`: The {class}`.IdxSym` iterating over the range
     - `start_from`: Starting value (`int`) for the index
     - `to`: End value (`int`) of the index
-    - `step`: Step width (`int`) by which the index increases
+    - `step`: Non-zero step width (`int`) by which the index increases, or
+      decreases if negative
+
+    Raises:
+
+    - {exc}`ValueError`: if `step` is zero
     """
 
     start_from = attr.ib(validator=attr.validators.instance_of(int))
     to = attr.ib(validator=attr.validators.instance_of(int))
     step = attr.ib(validator=attr.validators.instance_of(int), default=1)
+
+    @step.validator
+    def _validate_step(self, attribute, value):
+        if value == 0:
+            raise ValueError("step must not be zero")
 
     def iter(self):
         """Iterate over dicts that map the index symbol to each value."""
@@ -694,13 +704,19 @@ class IndexOverFockSpace(IndexRangeBase):
                 yield {self.index_symbol: ind}
 
     def __len__(self):
+        if self.hs._dimension is None:
+            raise TypeError(
+                "The range of %s over the basis of %s is infinite: the "
+                "Hilbert space has no dimension" % (self.index_symbol, self.hs)
+            )
         return self.hs._dimension
 
     def __contains__(self, val):
         if self.hs._dimension is None:
-            return val >= 0
+            in_bounds = val >= 0
         else:
-            return 0 <= val < self.hs.dimension
+            in_bounds = 0 <= val < self.hs.dimension
+        return bool(in_bounds and val % 1 == 0)
 
     def substitute(self, var_map):
         """Substitute the index symbol and the Hilbert space.
@@ -721,6 +737,7 @@ class IndexOverFockSpace(IndexRangeBase):
             to_val = sympy.oo
         else:
             to_val = self.hs.dimension - 1
-        return Piecewise(
-            (1, sympy.Interval(0, to_val).as_relational(expr)), (0, True)
-        )
+        in_bounds = sympy.Interval(0, to_val).as_relational(expr)
+        # The second condition is trivial if `expr` is known to be an integer
+        is_integer = sympy.Eq(sympy.Mod(expr, 1), 0)
+        return Piecewise((1, sympy.And(in_bounds, is_integer)), (0, True))

@@ -27,6 +27,7 @@ from qalgebra import (
     Sum,
     TensorKet,
     TrivialSpace,
+    ZeroKet,
     ascii,
     configure_printing,
     latex,
@@ -294,6 +295,10 @@ def test_print_sum_over_range_with_step():
 
     expr = Sum(i, 10, 1, -2)(ket(i))
     assert ascii(expr) == 'Sum_{i=10, 8, ...}^{1} |i>^(0)'
+
+    expr = Sum(i, 3, 1, -1)(ket(i))
+    assert ascii(expr) == 'Sum_{i=3, 2, ...}^{1} |i>^(0)'
+    assert unicode(expr) == '∑_{i=3, 2, …}^{1} |i⟩⁽⁰⁾'
 
     expr = Sum(i, 1, 10, 2)(Sum(j, 1, 10, 3)(ket(i + j)))
     assert (
@@ -581,3 +586,30 @@ def test_ket_indexed_sum_simplify_scalar():
 
 
 # TODO: ketplus
+
+
+def test_add_ket_indexed_sum():
+    """Test the sum and difference of an indexed sum and another state"""
+    i, j = symbols('i, j', cls=IdxSym)
+    psi = KetSymbol('psi', hs=0)
+    sum_i = Sum(i, 0, 2)(BasisKet(FockIndex(i), hs=0))
+    sum_j = Sum(j, 3, 4)(BasisKet(FockIndex(j), hs=0))
+
+    for other in (psi, 2 * psi, sum_j):
+        assert sum_i + other == other + sum_i == KetPlus.create(sum_i, other)
+        assert sum_i - other == KetPlus.create(sum_i, -other)
+        assert other - sum_i == KetPlus.create(other, -sum_i)
+        # the sums of bras
+        assert sum_i.dag() + other.dag() == (sum_i + other).dag()
+        assert sum_i.dag() - other.dag() == (sum_i - other).dag()
+    for zero in (0, ZeroKet):
+        assert sum_i + zero == zero + sum_i == sum_i - zero == sum_i
+        assert zero - sum_i == -sum_i
+
+    assert sum_i + sum_i == 2 * sum_i
+    assert sum_i - sum_i == ZeroKet
+    assert (sum_i + sum_j).doit() == KetPlus(
+        *[BasisKet(n, hs=0) for n in range(5)]
+    )
+    with pytest.raises(TypeError):
+        sum_i + sum_i.dag()

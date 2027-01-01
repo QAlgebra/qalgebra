@@ -16,6 +16,7 @@ from qalgebra import (
     OperatorSymbol,
     Scalar,
     ScalarIndexedSum,
+    ScalarPlus,
     ScalarTimes,
     ScalarValue,
     SpinIndex,
@@ -24,6 +25,7 @@ from qalgebra import (
     Sum,
     Zero,
     ZeroKet,
+    srepr,
     symbols,
 )
 from qalgebra.core.algebraic_properties import indexed_sum_over_kronecker
@@ -209,3 +211,36 @@ def test_indexed_sum_over_kronecker_bare_index():
     term = KroneckerDelta(i, 1) * KroneckerDelta(j, 2)
     assert Sum(i, 0, 2)(Sum(j, 0, 2)(term * j)) == 2
     assert Sum(i, 0, 2)(Sum(j, 0, 1)(term * j)) == Zero
+
+
+def test_add_scalar_indexed_sum():
+    """Test the sum and difference of an indexed sum and another scalar"""
+    i, j = symbols('i, j', cls=IdxSym)
+    sum_i = Sum(i, 0, 2)(i)
+    sum_j = Sum(j, 0, 2)(j**2)
+    braket = KetSymbol('Chi', hs=0).dag() * KetSymbol('Psi', hs=0)
+
+    for val in (1, 1.5, 2j, symbols('x'), ScalarValue(3), i, braket, sum_j):
+        other = ScalarValue.create(val)
+        assert sum_i + val == val + sum_i == ScalarPlus.create(sum_i, other)
+        assert sum_i - val == ScalarPlus.create(sum_i, -other)
+        assert val - sum_i == ScalarPlus.create(-sum_i, other)
+    for zero in (0, Zero):
+        assert sum_i + zero == zero + sum_i == sum_i - zero == sum_i
+        assert zero - sum_i == -sum_i == Sum(i, 0, 2)(-i)
+
+    assert (sum_i + sum_i).doit() == 6
+    assert (sum_i - sum_i).doit() == 0
+    assert (sum_i - sum_j).doit() == -2
+    assert srepr(sum_i + 1) == (
+        "ScalarPlus(One, ScalarIndexedSum(ScalarValue(IdxSym('i', "
+        "integer=True)), ranges=(IndexOverRange(IdxSym('i', integer=True), "
+        "0, 2),)))"
+    )
+
+
+def test_nested_scalar_kronecker_sum():
+    """Test a Kronecker delta in a sum, multiplied with an indexed sum"""
+    i, j = symbols('i, j', cls=IdxSym)
+    expr = Sum(i, 0, 2)((KroneckerDelta(i, 1) + 1) * Sum(j, 0, 2)(i * j))
+    assert expr == Sum(j, 0, 2)(j) + Sum(i, 0, 2)(Sum(j, 0, 2)(i * j))

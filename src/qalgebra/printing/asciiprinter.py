@@ -572,7 +572,7 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
         if 'bottom' in which:
             bottom_index = self.doprint(expr.index_symbol)
             bottom_rhs = "=%s" % expr.start_from
-            if abs(expr.step) > 1:
+            if expr.step != 1:
                 bottom_rhs += ", %s" % (expr.start_from + expr.step)
                 bottom_rhs += ", " + self._ellipsis
             if which == 'bottom_index':

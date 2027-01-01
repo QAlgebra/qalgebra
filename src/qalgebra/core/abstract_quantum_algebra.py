@@ -1040,18 +1040,6 @@ class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
                 new_term, ranges=sum.ranges
             )
 
-    def __add__(self, other):
-        raise NotImplementedError()
-
-    def __radd__(self, other):
-        raise NotImplementedError()
-
-    def __sub__(self, other):
-        raise NotImplementedError()
-
-    def __rsub__(self, other):
-        raise NotImplementedError()
-
 
 def _sum_over_list(term, idx, values):
     return IndexOverList(idx, values)
@@ -1265,7 +1253,6 @@ def _series_expand_combine_prod(c1, c2, order):
         if len(summands) == 0:
             res.append(Zero)
         else:
-            # We can't use `+`, which indexed sums do not implement
             res.append(summands[0]._plus_cls.create(*summands))
     return tuple(res)
 

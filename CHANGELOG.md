@@ -77,6 +77,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: a `FockLabel` that evaluates to a negative index raises an `IndexError`, instead of counting from the end of the basis
 * Fixed: an `IntIndex`, `FockIndex`, or `FockLabel` that evaluates to a number that is not an integer raises a `ValueError`, instead of being truncated
 * Fixed: `SpinBasisKet` supports a `SpinSpace` with a custom `basis`
+* Fixed: adding to or subtracting from an indexed sum, e.g. `Sum(i, 0, 2)(A_i) + B`, no longer raises a `NotImplementedError`. This also fixes some nested sums over a `KroneckerDelta`
+* Fixed: calling `doit` for an indexed sum without any terms, e.g. over an empty range, gives zero instead of raising an exception
+* Fixed: `IndexOverRange` raises a `ValueError` for a `step` of zero
+* Fixed: the printed form of an indexed sum shows a `step` of -1
+* Fixed: `IndexOverFockSpace` no longer treats non-integer numbers as part of the range, in `piecewise_one` and for the `in` operator
+* Fixed: `len` of an `IndexOverFockSpace` for a Hilbert space without a dimension raises a `TypeError` with a clear message
 
 ## [v0.2.0] - 2020-12-30
 
