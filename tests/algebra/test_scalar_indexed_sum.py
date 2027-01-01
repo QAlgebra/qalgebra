@@ -1,10 +1,14 @@
 import pytest
-from sympy import IndexedBase
+from sympy import Float, I, IndexedBase, Rational
+from sympy import sqrt as sympy_sqrt
 
 from qalgebra import (
+    BasisKet,
     BraKet,
+    FockLabel,
     IdxSym,
     IndexOverFockSpace,
+    IndexOverList,
     IndexOverRange,
     KetSymbol,
     KroneckerDelta,
@@ -13,8 +17,12 @@ from qalgebra import (
     ScalarIndexedSum,
     ScalarTimes,
     ScalarValue,
+    SpinIndex,
+    SpinSpace,
     StrLabel,
     Sum,
+    Zero,
+    ZeroKet,
     symbols,
 )
 from qalgebra.core.algebraic_properties import indexed_sum_over_kronecker
@@ -97,3 +105,72 @@ def test_indexed_sum_over_kronecker_expand_scalartimes():
     assert isinstance(term, ScalarTimes)
     expr = Sum(i, 0, 2)(term)
     assert expr == braket(j, j) + 2 * braket(k, j)
+
+
+@pytest.mark.parametrize(
+    'number',
+    [-1, 0, 1, 2, 4, 5, Float(2.0), Rational(1, 2), sympy_sqrt(2), I],
+)
+@pytest.mark.parametrize(
+    'range_cls, args',
+    [
+        (IndexOverRange, (0, 2)),
+        (IndexOverRange, (0, 5, 2)),
+        (IndexOverRange, (4, 0, -2)),
+        (IndexOverList, ((0, 2, 2),)),
+        (IndexOverList, ((Rational(1, 2), 2.0),)),
+        (IndexOverFockSpace, (LocalSpace(1, dimension=3),)),
+        (IndexOverFockSpace, (LocalSpace(1),)),  # infinite
+    ],
+)
+def test_indexed_sum_over_kronecker_number(range_cls, args, number):
+    """Test that a sum over the delta of the index and a number takes into
+    account the range of the index."""
+    # without assumptions, the delta for a non-integer does not vanish
+    i = IdxSym('i', integer=None)
+    index_range = range_cls(i, *args)
+    term = KroneckerDelta(i, number)
+    # all numbers are smaller than 10, so this is complete for infinite sums
+    mappings = [mapping for (mapping, _) in zip(index_range.iter(), range(10))]
+    expected = sum(term.substitute(mapping) for mapping in mappings)
+    assert ScalarIndexedSum.create(term, ranges=(index_range,)) == expected
+
+
+def test_indexed_sum_over_kronecker_number_outside_range():
+    """Test sums where the only contribution is from an index outside of the
+    range."""
+    i, j = symbols('i, j', cls=IdxSym)
+    assert Sum(i, 0, 2)(KroneckerDelta(i, 5)) == Zero
+    assert Sum(i, 0, 2)(KroneckerDelta(i, 5) + KroneckerDelta(i, 1)) == 1
+    assert Sum(i, 0, 2)(KroneckerDelta(i, 5) * KroneckerDelta(i, j)) == Zero
+
+    def A(index):
+        return OperatorSymbol(StrLabel(IndexedBase('A')[index]), hs=0)
+
+    term = (KroneckerDelta(i, 5) + KroneckerDelta(i, 1)) * A(i)
+    assert Sum(i, 0, 2)(term) == A(i).substitute({i: 1})
+    assert Sum(i, (1, 1))(term) == 2 * A(i).substitute({i: 1})
+
+    # sum over multiple indices, one of them infinite
+    hs = LocalSpace(1)
+    term = KroneckerDelta(j, 5) * BasisKet(FockLabel(i, hs=hs), hs=hs)
+    assert Sum(i, hs)(Sum(j, 0, 2)(term)) == ZeroKet
+
+    # the term is undefined outside of the range
+    hs = LocalSpace('tls', basis=('g', 'e'))
+    term = KroneckerDelta(i, 5) * BasisKet(FockLabel(i, hs=hs), hs=hs)
+    assert Sum(i, hs)(term) == ZeroKet
+    hs = SpinSpace('s', spin=1)
+    term = KroneckerDelta(i, 5) * BasisKet(SpinIndex(i, hs=hs), hs=hs)
+    assert Sum(i, -1, 1)(term) == ZeroKet
+
+
+def test_indexed_sum_over_kronecker_undetermined():
+    """Test sums where it is unknown whether the delta is in the range.
+
+    The range of the index is ignored.
+    """
+    i = IdxSym('i')
+    n = symbols('n', integer=True)
+    assert Sum(i, 0, 2)(KroneckerDelta(i, n)) == 1
+    assert Sum(i, (n, 1))(KroneckerDelta(i, 5)) == 1
