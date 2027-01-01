@@ -44,6 +44,7 @@ from qalgebra import (
     SuperAdjoint,
     SuperOperatorSymbol,
     SuperOperatorTimesOperator,
+    TensorKet,
     TrivialKet,
     TrivialSpace,
     ZeroKet,
@@ -730,6 +731,33 @@ def test_tex_ket_operations():
         assert latex(expr) == r'\Braket{i | \Psi}^{(0)}'
 
 
+@pytest.mark.parametrize(
+    "labels, tex",
+    [
+        (('alpha', 'A'), r'\alpha A'),
+        (('A', 'alpha'), r'A\alpha'),
+        (('up', 'A', 'B'), r'\uparrow AB'),
+        (('up', 'down', 'A'), r'\uparrow\downarrow A'),
+        (('alpha', '0'), r'\alpha0'),
+        (('A', 'B'), 'AB'),
+    ],
+)
+def test_tex_tensor_ket_labels(labels, tex):
+    """Test that a macro in the label of a `TensorKet` is separated from a
+    letter that follows it"""
+    basis = ('alpha', 'up', 'down', 'A', 'B', '0')
+    ket = TensorKet.create(
+        *[
+            BasisKet(label, hs=LocalSpace(i, basis=basis))
+            for i, label in enumerate(labels)
+        ]
+    )
+    fmt_ket = r'\left\lvert %s \right\rangle'
+    fmt_bra = r'\left\langle %s \right\rvert'
+    assert latex(ket, show_hs_label=False) == fmt_ket % tex
+    assert latex(ket.dag(), show_hs_label=False) == fmt_bra % tex
+
+
 def test_tex_bra_operations():
     """Test the tex representation of bra operations"""
     hs1 = LocalSpace('q_1', dimension=2)
@@ -809,6 +837,21 @@ def test_tex_sop_elements():
     )
     assert latex(IdentitySuperOperator) == r'\mathbb{1}'
     assert latex(ZeroSuperOperator) == r'\mathbb{0}'
+
+
+def test_tex_adjoint_of_sigma():
+    """Test that the adjoint of a `LocalSigma` printed as an operator symbol
+    has exchanged labels, and no dagger"""
+    hs = LocalSpace(1, basis=('g', 'e'))
+    sig = LocalSigma('g', 'e', hs=hs)
+    proj = LocalProjector('e', hs=hs)
+    ket = KetSymbol('Psi', hs=hs)
+    render = partial(latex, sig_as_ketbra=False)
+    bra = r'\left\langle \Psi \right\rvert^{(1)}'
+    assert render(sig.dag()) == r'\hat{\sigma}_{e,g}^{(1)}'
+    assert render(Adjoint(sig)) == r'\hat{\sigma}_{e,g}^{(1)}'
+    assert render((sig * ket).dag()) == bra + r' \hat{\sigma}_{e,g}^{(1)}'
+    assert render((proj * ket).dag()) == bra + r' \hat{\Pi}_{e}^{(1)}'
 
 
 def test_tex_adjoint_with_args():

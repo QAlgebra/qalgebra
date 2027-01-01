@@ -1,9 +1,11 @@
+import unicodedata
 from functools import partial
 
 import pytest
 import sympy
 from symbolic_equation import Eq
 from sympy import I, IndexedBase, Rational, exp, sqrt, symbols
+from sympy.printing.latex import greek_letters_set
 
 from qalgebra import (
     Adjoint,
@@ -216,6 +218,43 @@ def test_unicode_operator_elements():
         == '|0,0,0⟩^(1⊗2⊗3)'
     )
     assert unicode(BasisKet(0, hs=hs1) * BasisKet(0, hs=hs2)) == '|00⟩^(q₁⊗q₂)'
+
+
+@pytest.mark.parametrize("letter", sorted(greek_letters_set))
+def test_unicode_greek_letters(letter):
+    """Test the symbols for all lowercase and capitalized Greek letters"""
+    name = letter.replace('lambda', 'lamda').upper()  # spelling in Unicode
+    small = unicodedata.lookup(f'GREEK SMALL LETTER {name}')
+    capital = unicodedata.lookup(f'GREEK CAPITAL LETTER {name}')
+    assert unicode(KetSymbol(letter, hs=0)) == f'|{small}⟩⁽⁰⁾'
+    assert unicode(KetSymbol(letter.capitalize(), hs=0)) == f'|{capital}⟩⁽⁰⁾'
+
+
+@pytest.mark.parametrize(
+    "label, op, sop",
+    [
+        ('A1', 'A\u0302₁⁽⁰⁾', 'A₁⁽⁰⁾'),
+        ('A_1', 'A\u0302₁⁽⁰⁾', 'A₁⁽⁰⁾'),
+        ('A12', 'A\u0302_12^(0)', 'A_12^(0)'),
+        ('A_12', 'A\u0302_12^(0)', 'A_12^(0)'),
+        ('A1_2', 'A\u0302_1,2^(0)', 'A_1,2^(0)'),
+        ('alpha1', 'α\u0302₁⁽⁰⁾', 'α₁⁽⁰⁾'),
+        ('ab1', 'ab₁⁽⁰⁾', 'ab₁⁽⁰⁾'),
+    ],
+)
+def test_unicode_symbol_with_digits(label, op, sop):
+    """Test that digits at the end of a name are treated as a subscript"""
+    A = OperatorSymbol(label, hs=0)
+    assert unicode(A) == op
+    assert unicode(A, unicode_op_hats=False) == op.replace('\u0302', '')
+    assert unicode(SuperOperatorSymbol(label, hs=0)) == sop
+
+
+def test_unicode_lamda():
+    """Test that `lamda`, the spelling in SymPy and Unicode, is a symbol"""
+    assert unicode(OperatorSymbol('lamda', hs=0)) == 'λ\u0302⁽⁰⁾'
+    assert unicode(OperatorSymbol('lamda_1', hs=0)) == 'λ\u0302₁⁽⁰⁾'
+    assert unicode(KetSymbol('Lamda', hs=0)) == '|Λ⟩⁽⁰⁾'
 
 
 def test_unicode_capitalization():
@@ -453,6 +492,20 @@ def test_unicode_sop_elements():
     )
     assert unicode(IdentitySuperOperator) == "𝟙"
     assert unicode(ZeroSuperOperator) == "0"
+
+
+def test_unicode_adjoint_of_sigma():
+    """Test that the adjoint of a `LocalSigma` printed as an operator symbol
+    has exchanged labels, and no dagger"""
+    hs = LocalSpace(1, basis=('g', 'e'))
+    sig = LocalSigma('g', 'e', hs=hs)
+    proj = LocalProjector('e', hs=hs)
+    ket = KetSymbol('Psi', hs=hs)
+    render = partial(unicode, sig_as_ketbra=False)
+    assert render(sig.dag()) == 'σ\u0302_e,g^(1)'
+    assert render(Adjoint(sig)) == 'σ\u0302_e,g^(1)'
+    assert render((sig * ket).dag()) == '⟨Ψ|⁽¹⁾ σ\u0302_e,g^(1)'
+    assert render((proj * ket).dag()) == '⟨Ψ|⁽¹⁾ Π\u0302ₑ⁽¹⁾'
 
 
 def test_unicode_adjoint_with_args():

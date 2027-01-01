@@ -93,6 +93,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Changed: `convert_to_qutip` orders the basis states for `Jz`, `Jplus`, and `Jminus` from the lowest to the highest level, as for `BasisKet` and `LocalSigma`. Before, expressions that combine them were converted to wrong matrices. The matrices of the spin operators have reversed rows and columns, and no longer match `qutip.jmat`
 * Fixed: `convert_to_qutip` ignored the `mapping` for a sum of operators or states that is a factor in a product
 * Fixed: `convert_to_qutip` raises a `ValueError` if the `mapping` gives an object with the wrong number of tensor factors for a factor in a product, instead of returning a result with the wrong dimensions
+* Fixed: with `sig_as_ketbra=False`, the adjoint of a `LocalSigma` inside of a larger expression was printed with both exchanged labels and a dagger
+* Fixed: `unicode` printed `psi` as the capital letter `Ψ`
+* Fixed: `unicode` prints the names `lamda` and `Lamda` as Greek letters, like `latex`
+* Fixed: `latex` returned undefined commands such as `\alphaA` for a `TensorKet` of basis states with single-letter labels
+* Fixed: `unicode` draws the hat for operator symbols with a name that ends in digits, such as `A1`
 
 ## [v0.2.0] - 2020-12-30
 

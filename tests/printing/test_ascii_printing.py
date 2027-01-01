@@ -472,6 +472,20 @@ def test_ascii_sop_elements():
     assert ascii(ZeroSuperOperator) == "0"
 
 
+def test_ascii_adjoint_of_sigma():
+    """Test that the adjoint of a `LocalSigma` printed as an operator symbol
+    has exchanged labels, and no dagger"""
+    hs = LocalSpace(1, basis=('g', 'e'))
+    sig = LocalSigma('g', 'e', hs=hs)
+    proj = LocalProjector('e', hs=hs)
+    ket = KetSymbol('Psi', hs=hs)
+    render = partial(ascii, sig_as_ketbra=False)
+    assert render(sig.dag()) == 'sigma_e,g^(1)'
+    assert render(Adjoint(sig)) == 'sigma_e,g^(1)'
+    assert render((sig * ket).dag()) == '<Psi|^(1) sigma_e,g^(1)'
+    assert render((proj * ket).dag()) == '<Psi|^(1) Pi_e^(1)'
+
+
 def test_ascii_adjoint_with_args():
     """Test that the adjoint of a symbol includes the arguments"""
     x, y = symbols('x, y', real=True)

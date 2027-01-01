@@ -51,6 +51,7 @@ class QalgebraLatexPrinter(QalgebraAsciiPrinter):
     _ellipsis = r'\dots'
     _set_delim_left = r'\{'
     _set_delim_right = r'\}'
+    _digits_as_subscript = True
 
     def __init__(self, *, cache=None, settings=None):
         super().__init__(cache=cache, settings=settings)
@@ -72,22 +73,17 @@ class QalgebraLatexPrinter(QalgebraAsciiPrinter):
     def _is_single_letter(cls, label):
         return len(label) == 1 or label in _TEX_SINGLE_LETTER_SYMBOLS
 
-    def _split_identifier(self, identifier):
-        """Split the given identifier at the first underscore.
+    def _join_single_letters(self, labels):
+        r"""Join rendered single-letter labels without a visible separator.
 
-        Returns the name and the subscript, both rendered as strings. Digits at
-        the end of the name are part of the subscript.
+        A space separates a macro such as `\alpha` from a letter after it.
         """
-        name, _, subscript = identifier.partition("_")
-        subscripts = [subscript] if subscript else []
-        match = re.match(r'^([^\W\d_]+)(\d+)$', name)
-        if match:
-            name, digits = match.groups()
-            subscripts.insert(0, digits)
-        return (
-            self._render_str(name),
-            ",".join([self._render_str(sub) for sub in subscripts]),
-        )
+        res = ""
+        for label in labels:
+            if label[0].isalpha() and re.search(r'\\[a-zA-Z]+$', res):
+                res += " "
+            res += label
+        return res
 
     def _render_str(self, string):
         """Return a texified version of the string."""
