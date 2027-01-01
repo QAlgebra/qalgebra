@@ -56,6 +56,44 @@ def test_matrix_block_structure():
     assert m.block_structure == (2, 1, 3)
 
 
+def test_matrix_get_blocks():
+    """Test splitting square matrices and column vectors into blocks"""
+    m = Matrix(
+        [
+            [1, 2, 0, 0, 0, 0],
+            [3, 4, 0, 0, 0, 0],
+            [0, 0, 5, 0, 0, 0],
+            [0, 0, 0, 1, 2, 3],
+            [0, 0, 0, 4, 5, 6],
+            [0, 0, 0, 7, 8, 9],
+        ]
+    )
+    blocks = m._get_blocks((2, 1, 3))
+    assert [b.matrix.tolist() for b in blocks] == [
+        [[1, 2], [3, 4]],
+        [[5]],
+        [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+    ]
+    with pytest.raises(ValueError):
+        m._get_blocks((1, 2, 3))  # not block-diagonal
+
+    v = Matrix([1, 2, 3, 4, 5, 6])
+    blocks = v._get_blocks((2, 1, 3))
+    assert [b.matrix.tolist() for b in blocks] == [
+        [[1], [2]],
+        [[3]],
+        [[4], [5], [6]],
+    ]
+
+    for matrix in (m, v):
+        for block_structure in [(), (2, 1), (2, 1, 4), (2, 1, 3, 1)]:
+            with pytest.raises(ValueError):
+                matrix._get_blocks(block_structure)
+
+    with pytest.raises(ValueError):
+        Matrix([[1, 2, 3], [4, 5, 6]])._get_blocks((1, 1))
+
+
 def test_matrix_real_imag_conjugate():
     """Test getting a real and imaginary part and conjugate of a matrix"""
     a, b, c, d = symbols('a, b, c, d')

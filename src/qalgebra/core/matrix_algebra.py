@@ -86,10 +86,23 @@ class Matrix:
         return (n,)
 
     def _get_blocks(self, block_structure):
+        """Split the matrix into a tuple of blocks.
+
+        A square matrix is split into its diagonal blocks, and a matrix with a
+        single column is split into consecutive groups of rows. The
+        `block_structure` is a tuple of block sizes, as in
+        {attr}`.Matrix.block_structure`.
+
+        Raises:
+
+        - {exc}`ValueError`: if `block_structure` does not sum up to the number
+          of rows, if a square matrix is not block-diagonal with the given
+          structure, or if the matrix has any other shape.
+        """
         n, m = self.shape
+        if not sum(block_structure) == n:
+            raise ValueError()
         if n == m:
-            if not sum(block_structure) == n:
-                raise ValueError()
             if not len(block_structure):
                 return ()
             j = block_structure[0]
@@ -107,7 +120,7 @@ class Matrix:
                 return ()
             else:
                 return (self[: block_structure[0], :],) + self[
-                    : block_structure[0], :
+                    block_structure[0] :, :
                 ]._get_blocks(block_structure[1:])
         else:
             raise ValueError()
