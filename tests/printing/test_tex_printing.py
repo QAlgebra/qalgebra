@@ -323,6 +323,24 @@ def test_tex_symbol_with_digits(label, op, sop):
     assert latex(S) == sop + '^{(0)}'
 
 
+@pytest.mark.parametrize(
+    "label, tex",
+    [
+        ('hbar', r'\hbar'),
+        ('aleph', r'\aleph'),
+        ('varpi', r'\varpi'),
+        ('varsigma', r'\varsigma'),
+        ('OMICRON', 'o'),
+    ],
+)
+def test_tex_symbol_math_macro(label, tex):
+    """Test that a name that is rendered as a math symbol is not enclosed in
+    `\\text`"""
+    assert latex(OperatorSymbol(label, hs=0)) == r'\hat{%s}^{(0)}' % tex
+    A = OperatorSymbol(label + '_1', hs=0)
+    assert latex(A) == r'\hat{%s}_{1}^{(0)}' % tex
+
+
 def test_tex_operator_operations():
     """Test the tex representation of operator algebra operations"""
     hs1 = LocalSpace('q_1', dimension=2)
