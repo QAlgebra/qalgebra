@@ -720,6 +720,22 @@ def test_scalar_plus(braket):
     assert expr == (1 + alpha) + braket
 
 
+def test_scalar_plus_combine_numbers(braket):
+    """Test that all numbers in a sum are combined, including One"""
+    alpha = symbols('alpha')
+    expr = (1 + braket) + 3
+    assert expr == braket + 4
+    assert expr.operands == (4, braket)
+    assert (3 + braket) + 1 == braket + 4
+    assert (1 + braket) - 1 is braket
+    assert (1 + braket) - 2 == braket - 1
+    assert (1 + braket) + 0.5 == braket + 1.5
+    assert (1 + braket) + alpha == braket + (1 + alpha)
+    assert (1 + braket) + (2 + braket) == 2 * braket + 3
+    assert ScalarPlus.create(One, braket, Zero, ScalarValue(3)) == braket + 4
+    assert ScalarPlus.create(One, One, ScalarValue(-2)) is Zero
+
+
 def test_scalar_times(braket):
     """Test instantiation of a ScalarTimes expression"""
     expr = 2 * braket

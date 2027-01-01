@@ -274,11 +274,15 @@ def collect_scalar_summands(cls, ops, kwargs):
         Zero,
     )
 
-    a_0 = Zero
+    a_0 = 0  # the sum of the unwrapped numbers
     coeff_map = OrderedDict()
     for op in ops:
-        if isinstance(op, ScalarValue) or isinstance(op, Scalar._val_types):
+        if isinstance(op, Scalar._val_types):
             a_0 += op
+            continue
+        elif isinstance(op, ScalarValue) or op is One or op is Zero:
+            # One and Zero are not instances of ScalarValue
+            a_0 += op.val
             continue
         elif isinstance(op, ScalarTimes):
             if isinstance(op.operands[0], ScalarValue):
@@ -294,6 +298,7 @@ def collect_scalar_summands(cls, ops, kwargs):
             coeff_map[term] += coeff
         else:
             coeff_map[term] = coeff
+    a_0 = ScalarValue.create(a_0)
     if a_0 == Zero:
         fops = []
     else:
