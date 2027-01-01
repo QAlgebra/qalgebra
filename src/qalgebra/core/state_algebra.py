@@ -683,7 +683,8 @@ class StateDerivative(QuantumDerivative, State):
     See {class}`.QuantumDerivative`.
     """
 
-    pass
+    # The adjoint of any ket is a Bra instance at the top level
+    _adjoint = State._adjoint
 
 
 class Bra(State, QuantumAdjoint):

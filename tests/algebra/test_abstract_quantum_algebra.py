@@ -27,6 +27,7 @@ from qalgebra import (
     Scalar,
     ScalarExpression,
     ScalarTimes,
+    ScalarValue,
     StrLabel,
     Sum,
     TrivialKet,
@@ -247,6 +248,57 @@ def test_quantum_derivative_evaluated_at_number(val):
     dA = dAdy.evaluate_at({y: x0 + 1})
     assert dA.free_symbols == {x0}
     assert dA.bound_symbols == {x, y}
+
+
+def test_quantum_derivative_evaluated_at_expression():
+    """Test the derivative and the series expansion of a QuantumDerivative
+    that is evaluated at a point that depends on a symbol"""
+    x, y, z, x0 = symbols('x, y, z, x_0')
+    A = OperatorSymbol("A", x, y, hs=0)
+    D = OperatorDerivative
+    dA = A.diff(x)
+
+    # the value depends on a symbol that `A` may also depend on
+    for val, sym in (
+        (y, y),
+        (y**2, y),
+        (ScalarValue(y) + 2, y),
+        (z + 1, z),
+        (y * z, y),
+        (y * z, z),
+    ):
+        expr = dA.evaluate_at({x: val})
+        assert expr.diff(sym) == D(expr, derivs={sym: 1})
+        assert expr.diff(sym, n=2) == D(expr, derivs={sym: 2})
+        assert expr.diff(x) == ZeroOperator
+    expr = dA.evaluate_at({x: y**2})
+    assert expr.series_expand(y, about=3, order=2) == (
+        D(OperatorSymbol("A", x, 3, hs=0), derivs={x: 1}, vals={x: 9}),
+        D(expr, derivs={y: 1}, vals={y: 3}),
+        D(expr, derivs={y: 2}, vals={y: 3}) / 2,
+    )
+
+    # the value depends on the bound symbol
+    for val in (x, x**2, x + y):
+        expr = dA.evaluate_at({x: val})
+        assert x in expr.free_symbols
+        assert expr.diff(x) == D(expr, derivs={x: 1})
+        assert expr.diff(x, n=2) == D(expr, derivs={x: 2})
+    expr = dA.evaluate_at({x: x**2})
+    assert expr.diff(y) == D(A, derivs={x: 1, y: 1}, vals={x: x**2})
+    assert expr.series_expand(x, about=x0, order=2) == (
+        D(A, derivs={x: 1}, vals={x: x0**2}),
+        D(expr, derivs={x: 1}, vals={x: x0}),
+        D(expr, derivs={x: 2}, vals={x: x0}) / 2,
+    )
+
+    # the value depends on another symbol of the derivative
+    expr = dA.diff(y).evaluate_at({x: y**2})
+    assert expr.diff(y) == D(expr, derivs={y: 1})
+    assert expr.series_expand(y, about=3, order=1) == (
+        D(A, derivs={x: 1, y: 1}, vals={x: 9, y: 3}),
+        D(expr, derivs={y: 1}, vals={y: 3}),
+    )
 
 
 def test_quantum_derivative_nonatomic_free_symbols(MyScalarFunc):

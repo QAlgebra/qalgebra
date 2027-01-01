@@ -46,6 +46,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `convert_to_sympy_matrix` raised an `AttributeError` for `Displace` and `Squeeze`
 * Fixed: exceptions when creating indexed sums over products that contain a `KroneckerDelta` together with a numeric factor or a scalar expression such as a `BraKet`
 * Fixed: the settings of `configure_printing` were not undone if `init_printing` had not been called before, if they included `reset=True`, or if they were invalid
+* Fixed: the derivative and the series expansion of a derivative that is evaluated at a point depending on a symbol, e.g. `A(x, y).diff(x).evaluate_at({x: y**2})`, ignored that dependency, or were zero if the point contained `x` itself
+* Fixed: the adjoint of the derivative of a state is a `Bra`, so that it can be multiplied with and added to other states. Previously, this raised an exception, as did the second-order series expansion of a `KetBra` or `BraKet` of states that depend on the expansion parameter
 
 ## [v0.2.0] - 2020-12-30
 

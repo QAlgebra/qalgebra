@@ -10,8 +10,7 @@ All of these bugs were reproduced by running the code, unless marked otherwise. 
 - In a product of scalars, `(i.prime * Sum(i, 0, 2)(i)) * i` renames the index to `i.prime`, which is already in use as a free symbol. For the same reason, `(s * s) * i` with `s = Sum(i, 0, 2)(i)` raises a `ValueError`.
 - A sum over a `KroneckerDelta` ignores the range of the index: `Sum(i, 0, 2)(KroneckerDelta(i, 5))` gives 1 instead of 0. This is a documented trade-off, see `_RESOLVE_KRONECKER_WITH_PIECEWISE` in `algebraic_properties.py`. The range could be checked if both indices are numbers.
 - Eliminating a `KroneckerDelta` with a plain SymPy symbol `n` turns `n` into a fixed part of the label of a symbol. A later `substitute({n: 1})` has no effect.
-- The derivative of `A(x, y).diff(x).evaluate_at({x: y**2})` with respect to `y` does not apply the chain rule. If the evaluation point contains `x` itself, the derivative with respect to `x` is zero.
-- Substituting `y` by `x` in `A(x, y).diff(x)` gives the derivative of `A(x, x)`, so that `x` has two meanings.
+- The method `substitute` treats the symbols of a derivative like any other argument. Substituting `y` by `x` in `A(x, y).diff(x)` gives the derivative of `A(x, x)`, so that `x` has two meanings, and substituting `x` by 3 gives a derivative with respect to 3. The expansion of `A(x, y).diff(x)` in `y` about a point that contains `x` is wrong for the same reason. A solution is to allow `evaluate_at` for every symbol that the operand depends on, and to use it in `substitute`.
 - Comparing two `Matrix` instances of different shapes broadcasts the elements: `Matrix([[1, 1]]) == Matrix([[1]])` is true.
 - The printers omit the arguments of a symbol in its adjoint: `C(x).dag()` prints as the adjoint of `C`.
 - `OperatorPlusMinusCC(x * B).series_expand(x, 0, 1)` treats `x` as real, even if it is not declared as such. The coefficients that are zero are returned as `0 + c.c.` instead of `ZeroOperator`.
@@ -26,7 +25,6 @@ All of these bugs were reproduced by running the code, unless marked otherwise. 
 
 - Adding anything to an indexed sum from the right raises a `NotImplementedError`, as does the difference of two sums. `A + Sum(...)` works. This also affects the creation of some nested sums over a `KroneckerDelta`.
 - Multiplying an indexed sum with a derivative that is evaluated at a point raises a `TypeError`.
-- The adjoint of a `StateDerivative` is not a `Bra`. The second-order expansion of a `KetBra` of states that depend on the parameter raises an `OverlappingSpaces` exception.
 - `Destroy * LocalSigma`, and `LocalSigma * Create`, raise a `SympifyError` if the `LocalSigma` has a symbolic `FockIndex`.
 - Applying `Jplus` or `Jminus` to an indexed sum over all states of a `SpinSpace`, and then calling `doit`, raises a `ValueError` for the term outside of the Hilbert space. That term should be zero.
 - Substituting a number for the index in a `SpinIndex` raises a `ValueError` if the `SpinSpace` has a custom `basis`.

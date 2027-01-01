@@ -940,19 +940,18 @@ class QuantumDerivative(SingleQuantumOperation):
         return self._n
 
     def _diff(self, sym):
+        if not isinstance(sym, sympy.Basic):
+            raise TypeError("%s must be a Sympy symbol" % sym)
+        for val in self._vals.values():
+            if sym.free_symbols.issubset(_free_symbols(val)):
+                # The point of the evaluation depends on `sym`. This includes
+                # the case where `sym` is also a bound symbol.
+                return self.__class__(self, derivs={sym: 1})
         if sym in self._vals.keys():
             return self.__class__._zero
-        else:
-            if not isinstance(sym, sympy.Basic):
-                raise TypeError("%s must be a Sympy symbol" % sym)
-            if sym in self._vals.values():
-                return self.__class__(self, derivs={sym: 1})
-            else:
-                derivs = self._derivs.copy()
-                derivs[sym] += 1
-                return self.__class__(
-                    self.operand, derivs=derivs, vals=self._vals
-                )
+        derivs = self._derivs.copy()
+        derivs[sym] += 1
+        return self.__class__(self.operand, derivs=derivs, vals=self._vals)
 
     def _series_expand(self, param, about, order):
         # The derivative does not commute with the expansion if it is with
@@ -1273,10 +1272,11 @@ def _series_expand_combine_prod(c1, c2, order):
 
 def _evaluate_at(expr, sym, val):
     if isinstance(expr, QuantumDerivative):
-        if sym in expr.vals:
-            return expr  # already evaluated, does not depend on `sym`
         if sym in expr.derivs:
-            return expr.evaluate_at({sym: val})
+            # If `sym` is already evaluated, `expr` can only depend on it
+            # through the values
+            vals = {s: substitute(v, {sym: val}) for s, v in expr.vals.items()}
+            return expr.evaluate_at({sym: val, **vals})
     return expr.substitute({sym: val})
 
 
