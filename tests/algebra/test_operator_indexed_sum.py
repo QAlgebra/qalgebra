@@ -1,10 +1,12 @@
 """Test indexed sums over operators"""
 
-from sympy import IndexedBase, symbols
+import pytest
+from sympy import IndexedBase, exp, symbols
 
 from qalgebra import (
     BasisKet,
     FockIndex,
+    IdentityOperator,
     IdxSym,
     IndexOverFockSpace,
     IndexOverList,
@@ -12,10 +14,15 @@ from qalgebra import (
     LocalSigma,
     LocalSpace,
     OperatorIndexedSum,
+    OperatorPlus,
     OperatorSymbol,
     ScalarTimesOperator,
     StrLabel,
     Sum,
+    ZeroOperator,
+    ascii,
+    latex,
+    unicode,
 )
 
 
@@ -102,3 +109,97 @@ def test_rmul_scalar_times_operator():
     op_sum = Sum(i, 0, 2)(ket * ket.dag())
     A = OperatorSymbol('A', hs=hs)
     assert op_sum.__rmul__(2 * A) == 2 * (A * op_sum)
+
+
+def _indexed_op(name, index):
+    """Operator symbol with a symbolic index"""
+    return OperatorSymbol(StrLabel(IndexedBase(name)[index]), hs=0)
+
+
+def test_add_operator_indexed_sum():
+    """Test the sum and difference of an indexed sum and another operator"""
+    i, j = symbols('i, j', cls=IdxSym)
+    A = OperatorSymbol('A', hs=0)
+    sum_i = Sum(i, 0, 2)(_indexed_op('B', i))
+    sum_j = Sum(j, 0, 2)(_indexed_op('C', j))
+
+    for other in (A, 2 * A, sum_j, _indexed_op('B', i)):
+        assert sum_i + other == OperatorPlus.create(sum_i, other)
+        assert other + sum_i == sum_i + other
+        assert sum_i - other == OperatorPlus.create(sum_i, -other)
+        assert other - sum_i == -(sum_i - other)
+        assert (sum_i + other) - other == sum_i
+
+    assert sum_i + sum_i == 2 * sum_i
+    assert sum_i - sum_i == ZeroOperator
+    assert sum([sum_i, sum_j, A]) == OperatorPlus.create(sum_i, sum_j, A)
+
+
+@pytest.mark.parametrize('val', [1, 1.5, 2j, symbols('x')])
+def test_add_scalar_to_operator_indexed_sum(val):
+    """Test that a scalar is added as a multiple of the identity"""
+    i = IdxSym('i')
+    op_sum = Sum(i, 0, 2)(_indexed_op('B', i))
+    expected = OperatorPlus.create(op_sum, val * IdentityOperator)
+    assert op_sum + val == val + op_sum == expected
+    expected = OperatorPlus.create(op_sum, -val * IdentityOperator)
+    assert op_sum - val == -(val - op_sum) == expected
+
+
+def test_add_zero_to_operator_indexed_sum():
+    """Test that adding or subtracting zero does not change the sum"""
+    i = IdxSym('i')
+    op_sum = Sum(i, 0, 2)(_indexed_op('B', i))
+    for zero in (0, ZeroOperator):
+        assert op_sum + zero == zero + op_sum == op_sum - zero == op_sum
+        assert zero - op_sum == -op_sum
+
+
+def test_operator_indexed_sum_in_plus():
+    """Test the methods and printing of a sum that contains indexed sums"""
+    i = IdxSym('i')
+    j = IdxSym('j')
+    x = symbols('x', real=True)
+    A = OperatorSymbol('A', hs=0)
+    B_i = _indexed_op('B', i)
+    C_j = _indexed_op('C', j)
+    expr = Sum(i, 0, 1)(exp(i * x) * B_i) - Sum(j, 0, 1)(C_j) + x * A
+
+    assert ascii(expr) == (
+        'x * A^(0) - (Sum_{j=0}^{1} C_j^(0)) '
+        '+ Sum_{i=0}^{1} exp(i*x) * B_i^(0)'
+    )
+    assert unicode(expr) == (
+        'x Â⁽⁰⁾ - (∑_{j=0}^{1} Ĉ_j^(0)) ' '+ ∑_{i=0}^{1} exp(i x) B̂_i^(0)'
+    )
+    assert latex(expr) == (
+        r'x \hat{A}^{(0)} - \left(\sum_{j=0}^{1} \hat{C}_{j}^{(0)}\right) '
+        r'+ \sum_{i=0}^{1} e^{i x} \hat{B}_{i}^{(0)}'
+    )
+
+    assert expr.expand() == expr
+    assert expr.diff(x) == Sum(i, 0, 1)(i * exp(i * x) * B_i) + A
+    assert expr.series_expand(x, 0, 1) == (
+        Sum(i, 0, 1)(B_i) - Sum(j, 0, 1)(C_j),
+        Sum(i, 0, 1)(i * B_i) + A,
+    )
+    assert expr.adjoint() == (
+        Sum(i, 0, 1)(exp(i * x) * B_i.dag())
+        - Sum(j, 0, 1)(C_j.dag())
+        + x * A.dag()
+    )
+    B0, B1, C0, C1 = (
+        OperatorSymbol(label, hs=0) for label in ('B_0', 'B_1', 'C_0', 'C_1')
+    )
+    assert expr.doit().expand() == B0 + exp(x) * B1 - C0 - C1 + x * A
+
+
+def test_nested_operator_kronecker_sum():
+    """Test the sum over multiple Kronecker deltas times an indexed sum"""
+    i, j = symbols('i, j', cls=IdxSym)
+    sum_j = Sum(j, 0, 2)(_indexed_op('C', j))
+    delta = KroneckerDelta(i, 1) + KroneckerDelta(i, 2)
+    expr = Sum(i, 0, 2)(delta * sum_j * _indexed_op('B', i))
+    B1 = OperatorSymbol('B_1', hs=0)
+    B2 = OperatorSymbol('B_2', hs=0)
+    assert expr == sum_j * B1 + sum_j * B2
