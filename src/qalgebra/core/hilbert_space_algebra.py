@@ -573,8 +573,9 @@ class LocalSpace(HilbertSpace, Expression):
 
         Raises:
 
-        - {exc}`IndexError`: if going beyond the last or first basis state.
-          This is not checked for symbolic labels.
+        - {exc}`IndexError`: if going beyond the last or first basis state, or
+          if `label_or_index` is an integer that is not the index of any basis
+          state. This is not checked for symbolic labels.
         - {exc}`ValueError`: if `label_or_index` is a string that is not a
           label for any basis state in the Hilbert space.
         - {exc}`.BasisNotSetError`: if `label_or_index` is a string, but the
@@ -584,14 +585,15 @@ class LocalSpace(HilbertSpace, Expression):
         """
         if isinstance(label_or_index, int):
             new_index = label_or_index + n
-            if new_index < 0:
-                raise IndexError("index %d < 0" % new_index)
-            if self.has_basis:
-                if new_index >= self.dimension:
-                    raise IndexError(
-                        "index %d out of range for basis %s"
-                        % (new_index, self._basis)
-                    )
+            for index in (label_or_index, new_index):
+                if index < 0:
+                    raise IndexError("index %d < 0" % index)
+                if self.has_basis:
+                    if index >= self.dimension:
+                        raise IndexError(
+                            "index %d out of range for basis %s"
+                            % (index, self._basis)
+                        )
             return new_index
         elif isinstance(label_or_index, str):
             label_index = self.basis_labels.index(label_or_index)

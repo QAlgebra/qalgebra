@@ -303,6 +303,25 @@ def test_product_space_invalid_basis_state():
                 hs.basis_state(index_or_label)
 
 
+def test_next_basis_index():
+    """Test incrementing the index of a basis state, where neither the given
+    nor the resulting index may be outside of the Hilbert space"""
+    hs = LocalSpace('1')
+    hs3 = LocalSpace('3', dimension=3)
+    spin = SpinSpace('s', spin=1)
+    assert hs.next_basis_label_or_index(5, 2) == 7
+    assert hs3.next_basis_label_or_index(0, 2) == 2
+    assert spin.next_basis_label_or_index(0, 2) == '+1'
+    for space in (hs, hs3, spin):
+        for index, n in [(-1, 1), (-1, 3), (-1, 0), (0, -1)]:
+            with pytest.raises(IndexError, match="index -1 < 0"):
+                space.next_basis_label_or_index(index, n)
+    for space in (hs3, spin):
+        for index, n in [(3, -1), (3, 0), (2, 1)]:
+            with pytest.raises(IndexError, match="index 3 out of range"):
+                space.next_basis_label_or_index(index, n)
+
+
 def test_hilbertspace_free_symbols():
     """Test that Hilbert spaces with an indexed name return the index symbol in
     free_symbols"""
