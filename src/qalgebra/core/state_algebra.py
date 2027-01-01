@@ -333,6 +333,17 @@ class BasisKet(LocalKet, KetSymbol):
     ZeroKet
 
     ```
+
+    The same applies if a substitution evaluates a symbolic label to a state
+    outside of the Hilbert space:
+
+    ```python
+    >>> i = symbols('i', cls=IdxSym)
+    >>> hs = SpinSpace('s', spin=1)
+    >>> BasisKet(SpinIndex(i, hs), hs=hs).substitute({i: 2})
+    ZeroKet
+
+    ```
     """
 
     simplifications = [basis_ket_zero_outside_hs]
@@ -342,6 +353,12 @@ class BasisKet(LocalKet, KetSymbol):
         label, ind = hs._unpack_basis_label_or_index(label_or_index)
         self._index = ind
         super().__init__(label, hs=hs)
+
+    def _substitute(self, var_map, safe=False):
+        if not safe and self not in var_map:
+            if self.space._evaluates_outside(self.label, var_map):
+                return ZeroKet
+        return super()._substitute(var_map, safe=safe)
 
     @property
     def args(self):

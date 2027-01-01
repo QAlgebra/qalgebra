@@ -8,11 +8,16 @@ from qalgebra import (
     FockIndex,
     FockLabel,
     IdxSym,
+    IndexOverRange,
     Jminus,
     Jplus,
     Jz,
+    KetIndexedSum,
+    KetPlus,
     LocalSigma,
     LocalSpace,
+    OperatorIndexedSum,
+    OperatorPlus,
     SpinBasisKet,
     SpinIndex,
     SpinSpace,
@@ -202,6 +207,37 @@ def test_spin_operators_symbolic_label(spin, step):
                 expected = J * expr.substitute(vals)
                 assert (J * expr).substitute(vals) == expected
             assert (sig * J).substitute(vals) == sig.substitute(vals) * J
+
+
+@pytest.mark.parametrize(
+    'spin, basis',
+    [
+        ('1/2', None),
+        ('1/2', ('down', 'up')),
+        (1, None),
+        ('3/2', None),
+        (2, ('a', 'b', 'c', 'd', 'e')),
+    ],
+)
+def test_spin_operators_indexed_sum(spin, basis):
+    """Test applying spin operators to an indexed sum over all states, by
+    comparing with the sum of the results for explicit labels"""
+    hs = SpinSpace('s', spin=spin, basis=basis)
+    n = int(2 * hs.spin)
+    i = symbols('i', cls=IdxSym)
+    lbl = SpinIndex(i / 2, hs)
+    ranges = IndexOverRange(i, -n, n, step=2)
+    kets = KetIndexedSum(BasisKet(lbl, hs=hs), ranges=ranges)
+    sig = LocalSigma(lbl, lbl, hs=hs)
+    basis_kets = list(hs.basis_states)
+    basis_sigs = [LocalSigma(m, m, hs=hs) for m in hs.basis_labels]
+    for J in (Jz(hs=hs), Jplus(hs=hs), Jminus(hs=hs)):
+        expected = KetPlus.create(*[J * ket for ket in basis_kets])
+        assert (J * kets).doit() == expected
+        expected = OperatorPlus.create(*[J * s for s in basis_sigs])
+        assert OperatorIndexedSum(J * sig, ranges=ranges).doit() == expected
+        expected = OperatorPlus.create(*[s * J for s in basis_sigs])
+        assert OperatorIndexedSum(sig * J, ranges=ranges).doit() == expected
 
 
 def test_next_fock_label():

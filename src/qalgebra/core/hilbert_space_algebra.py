@@ -18,7 +18,7 @@ import attr
 from ..utils.indices import FockIndex, FockLabel, StrLabel, SymbolicLabelBase
 from ..utils.ordering import KeyTuple
 from ..utils.singleton import Singleton, singleton_object
-from .abstract_algebra import Expression, Operation
+from .abstract_algebra import Expression, Operation, substitute
 from .algebraic_properties import (
     assoc,
     convert_to_spaces,
@@ -424,6 +424,25 @@ class LocalSpace(HilbertSpace, Expression):
                 "not %s" % type(label_or_index)
             )
         return label, ind
+
+    def _evaluates_outside(self, label_or_index, var_map):
+        """Check if a symbolic label evaluates to an index outside the basis.
+
+        Return True if `label_or_index` is a `SymbolicLabelBase` sub-instance
+        for which the substitution `var_map` results in an integer index that
+        is negative or not smaller than the dimension of the Hilbert space.
+        The `var_map` is also applied to the Hilbert space.
+        """
+        if not isinstance(label_or_index, SymbolicLabelBase):
+            return False
+        hs = self.substitute(var_map)
+        if hasattr(label_or_index, 'hs'):
+            # the `fock_index` may depend on the Hilbert space
+            label_or_index = attr.evolve(label_or_index, hs=hs)
+        ind = substitute(label_or_index.fock_index, var_map)
+        if not ind.is_Integer:
+            return False
+        return ind < 0 or (hs._dimension is not None and ind >= hs._dimension)
 
     @property
     def args(self):
