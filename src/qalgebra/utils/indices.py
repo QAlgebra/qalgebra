@@ -708,9 +708,10 @@ class IndexOverFockSpace(IndexRangeBase):
 
     def __contains__(self, val):
         if self.hs._dimension is None:
-            return val >= 0
+            in_bounds = val >= 0
         else:
-            return 0 <= val < self.hs.dimension
+            in_bounds = 0 <= val < self.hs.dimension
+        return bool(in_bounds and val % 1 == 0)
 
     def substitute(self, var_map):
         """Substitute the index symbol and the Hilbert space.
@@ -731,6 +732,7 @@ class IndexOverFockSpace(IndexRangeBase):
             to_val = sympy.oo
         else:
             to_val = self.hs.dimension - 1
-        return Piecewise(
-            (1, sympy.Interval(0, to_val).as_relational(expr)), (0, True)
-        )
+        in_bounds = sympy.Interval(0, to_val).as_relational(expr)
+        # The second condition is trivial if `expr` is known to be an integer
+        is_integer = sympy.Eq(sympy.Mod(expr, 1), 0)
+        return Piecewise((1, sympy.And(in_bounds, is_integer)), (0, True))
