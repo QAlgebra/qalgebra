@@ -362,3 +362,30 @@ def test_series_expand_spre_spost(cls, about):
         cls(B),
         ZeroSuperOperator,
     )
+
+
+def test_series_expand_superoperator_times_operator():
+    """Test that the series of a superoperator applied to an operator takes
+    into account that both can depend on the parameter"""
+    t = symbols('t', real=True)
+    S, T = (SuperOperatorSymbol(name, hs=0) for name in ('S', 'T'))
+    S_t = SuperOperatorSymbol("S", t, hs=0)
+    A, B = (OperatorSymbol(name, hs=0) for name in ('A', 'B'))
+    B_t = OperatorSymbol("B", t, hs=0)
+
+    # only one of the two depends on the parameter
+    s0, s1 = S_t.series_expand(t, 0, 1)
+    assert (S_t * B).series_expand(t, 0, 1) == (s0 * B, s1 * B)
+    b0, b1 = B_t.series_expand(t, 0, 1)
+    assert (S * B_t).series_expand(t, 0, 1) == (S * b0, S * b1)
+    assert (S * B).series_expand(t, 0, 1) == (S * B, ZeroOperator)
+
+    # both depend on the parameter
+    expr = SuperOperatorTimesOperator(S + t * T, A + t * B)
+    terms = expr.series_expand(t, 0, 3)
+    assert [term.expand() for term in terms[:3]] == [
+        S * A,
+        S * B + T * A,
+        T * B,
+    ]
+    assert terms[3] == ZeroOperator

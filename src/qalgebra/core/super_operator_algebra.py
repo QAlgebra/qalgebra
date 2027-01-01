@@ -25,6 +25,7 @@ from .abstract_quantum_algebra import (
     QuantumSymbol,
     QuantumTimes,
     ScalarTimesQuantumExpression,
+    _series_expand_combine_prod,
 )
 from .algebraic_properties import (
     assoc,
@@ -365,8 +366,9 @@ class SuperOperatorTimesOperator(Operator, Operation):
 
     def _series_expand(self, param, about, order):
         sop, op = self.sop, self.op
+        sope = sop.series_expand(param, about, order)
         ope = op.series_expand(param, about, order)
-        return tuple(sop * opet for opet in ope)
+        return _series_expand_combine_prod(sope, ope, order)
 
     def _simplify_scalar(self, func):
         sop, op = self.sop, self.op
