@@ -25,6 +25,7 @@ from qalgebra.core.state_algebra import (
     KetSymbol,
     OperatorTimesKet,
     ScalarTimesKet,
+    StateDerivative,
     TensorKet,
     TrivialKet,
     ZeroKet,
@@ -38,6 +39,7 @@ from qalgebra.library.spin_algebra import (
     SpinSpace,
 )
 from qalgebra.pattern_matching import wc
+from qalgebra.printing import ascii, latex, srepr, unicode
 from qalgebra.toolbox.core import temporary_rules
 from qalgebra.utils.indices import (
     FockIndex,
@@ -673,3 +675,69 @@ def test_series_expand_state_products():
         b * c,
         ZeroKet,
     )
+
+
+def test_state_derivative_adjoint():
+    """Test that the adjoint of the derivative of a ket is a bra"""
+    x, y, x0, c = symbols('x, y, x_0, c')
+    psi = KetSymbol('Psi', x, y, hs=0)
+    chi = KetSymbol('chi', hs=1)
+    A = OperatorSymbol('A', hs=0)
+    dpsi = psi.diff(x)
+
+    for ket in (dpsi, psi.diff(x).diff(y).evaluate_at({x: x0})):
+        assert isinstance(ket, StateDerivative)
+        assert ket.isket and not ket.isbra
+        bra = ket.dag()
+        assert bra == Bra(ket) == ket.bra
+        assert bra.isbra and not bra.isket
+        assert bra.dag() is ket
+        assert bra.ket is ket
+
+        assert bra * psi == BraKet(ket, psi)
+        assert bra * ket == BraKet(ket, ket)
+        assert psi * bra == KetBra(psi, ket)
+        assert ket * bra == KetBra(ket, ket)
+        assert bra * A == Bra(A.dag() * ket)
+        assert bra * chi.dag() == Bra(ket * chi)
+        assert c * bra == Bra(c.conjugate() * ket)
+        assert bra + psi.dag() == Bra(ket + psi)
+        assert psi.dag() - bra == Bra(psi - ket)
+
+    bra = dpsi.dag()
+    assert psi.dag().diff(x) == bra
+    assert bra.diff(x) == Bra(psi.diff(x, n=2))
+    assert bra.expand() == bra
+    assert ascii(bra) == '(D_x |Psi(x, y)>^(0))^H'
+    assert unicode(bra) == '(∂ₓ |Ψ(x, y)⟩⁽⁰⁾)^†'
+    assert latex(bra) == (
+        r'\left(\frac{\partial}{\partial x} \left\lvert '
+        r'\Psi\left(x, y\right) \right\rangle^{(0)}\right)^{\dagger}'
+    )
+    assert srepr(bra) == 'Bra(%s)' % srepr(dpsi)
+
+
+def test_state_products_second_derivative():
+    """Test the derivatives and the series expansion of products of states that
+    implicitly depend on a parameter"""
+    x = symbols('x')
+    psi = KetSymbol('Psi', x, hs=0)
+    dpsi = psi.diff(x)
+    d2psi = psi.diff(x, n=2)
+    psi_0 = psi.substitute({x: 0})
+    dpsi_0 = dpsi.evaluate_at({x: 0})
+    d2psi_0 = d2psi.evaluate_at({x: 0})
+    for cls in (KetBra, BraKet):
+        expr = cls(psi, psi)
+        assert expr.diff(x) == cls(dpsi, psi) + cls(psi, dpsi)
+        assert expr.diff(x, n=2) == (
+            cls(d2psi, psi) + 2 * cls(dpsi, dpsi) + cls(psi, d2psi)
+        )
+        series = expr.series_expand(x, about=0, order=2)
+        assert series == (
+            cls.create(psi_0, psi_0),
+            cls(dpsi_0, psi_0) + cls(psi_0, dpsi_0),
+            cls(d2psi_0, psi_0) / 2
+            + cls(dpsi_0, dpsi_0)
+            + cls(psi_0, d2psi_0) / 2,
+        )
