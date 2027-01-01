@@ -9,6 +9,7 @@ from qalgebra.core.hilbert_space_algebra import (
     LocalSpace,
 )
 from qalgebra.core.operator_algebra import (
+    IdentityOperator,
     LocalOperator,
     LocalSigma,
     Operator,
@@ -430,6 +431,30 @@ def test_no_match():
     assert "Expressions '1' and '2' are not the same" in match.reason
 
 
+@pytest.mark.parametrize('expr', [ProtoExpr([], {}), IdentityOperator])
+def test_match_no_args(expr):
+    """Test matching an expression that has no arguments"""
+    for args in ([], [wc('___')]):
+        match = Pattern(args=args).match(expr)
+        assert match.success
+        assert dict(match) == {}
+
+    match = Pattern(args=[wc('a___')]).match(expr)
+    assert match.success
+    assert dict(match) == {'a': []}
+
+    for args in (
+        [1],
+        [wc('a')],
+        [wc('a__')],
+        [wc('a'), wc('b___')],
+        [wc('a___'), wc('b')],
+    ):
+        match = Pattern(args=args).match(expr)
+        assert not match.success
+        assert 'insufficient number of arguments' in match.reason
+
+
 def test_pattern_str():
     assert str(pattern_kwargs) == (
         "Pattern(head=ProtoExpr, args=(Pattern(head=int, wc_name='i1'), "
@@ -457,6 +482,8 @@ def test_findall():
     assert (
         len(pattern(LocalOperator).findall(expr.substitute({c: c_local}))) == 2
     )
+    # sub-expressions without arguments
+    assert pattern(Operator, wc('label')).findall(a + IdentityOperator) == [a]
 
 
 def test_finditer():

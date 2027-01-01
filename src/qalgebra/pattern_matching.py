@@ -237,12 +237,13 @@ class Pattern:
         """Check that there are no missing arguments.
 
         Given a "current" arg pattern (that was used to match the last actual
-        argument of an expression), and another ("last") argument pattern,
-        raise a {exc}`ValueError`, unless the "last" argument pattern is a
-        "zero or more" wildcard, or a "one or more" wildcard equal to the
-        "current" pattern. For a "zero or more" wildcard different from the
-        "current" pattern, return a dict that maps the wildcard name (if any)
-        to an empty list. Otherwise, return an empty dict.
+        argument of an expression, or None if the expression has no arguments),
+        and another ("last") argument pattern, raise a {exc}`ValueError`,
+        unless the "last" argument pattern is a "zero or more" wildcard, or a
+        "one or more" wildcard equal to the "current" pattern. For a "zero or
+        more" wildcard different from the "current" pattern, return a dict that
+        maps the wildcard name (if any) to an empty list. Otherwise, return an
+        empty dict.
         """
         try:
             if last_arg_pattern.mode == self.single:
@@ -299,6 +300,7 @@ class Pattern:
         try:
             if self.args is not None:
                 arg_pattern = self.extended_arg_patterns()
+                current_arg_pattern = None  # if `expr` has no arguments
                 for arg in self._arg_iterator(expr.args):
                     current_arg_pattern = next(arg_pattern)
                     res.update(match_pattern(current_arg_pattern, arg))
