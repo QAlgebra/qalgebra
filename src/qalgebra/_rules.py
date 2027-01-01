@@ -956,6 +956,10 @@ def _algebraic_rules_state():
     sum = wc('sum', head=KetIndexedSum)
     sum2 = wc('sum2', head=KetIndexedSum)
 
+    def operator_times_sum(A, sum):
+        sum = sum.make_disjunct_indices(A)
+        return KetIndexedSum.create(A * sum.term, ranges=sum.ranges)
+
     _rules = [
         ('R001', (pattern_head(1, Psi), lambda Psi: Psi)),
         ('R002', (pattern_head(0, Psi), lambda Psi: ZeroKet)),
@@ -1149,9 +1153,7 @@ def _algebraic_rules_state():
             'R021',
             (
                 pattern_head(A, sum),
-                lambda A, sum: KetIndexedSum.create(
-                    A * sum.term, ranges=sum.ranges
-                ),
+                lambda A, sum: operator_times_sum(A, sum),
             ),
         ),
     ]

@@ -14,11 +14,13 @@ from qalgebra import (
     IdentityOperator,
     IdentitySuperOperator,
     IdxSym,
+    IndexedSum,
     IndexOverFockSpace,
     IndexOverList,
     IndexOverRange,
     KetIndexedSum,
     KetPlus,
+    KetSymbol,
     LocalSigma,
     LocalSpace,
     One,
@@ -33,6 +35,8 @@ from qalgebra import (
     ScalarPlus,
     ScalarTimes,
     ScalarValue,
+    SPost,
+    SPre,
     StrLabel,
     Sum,
     SuperOperatorPlus,
@@ -486,6 +490,85 @@ def test_series_expand_indexed_sum_bound_symbols():
         Sum(i_prime, 0, 2)((x + i_prime) * ket(i_prime)),
         ZeroKet,
     )
+
+
+def test_indexed_sum_times_free_index():
+    """Test that no product of an indexed sum with another factor captures a
+    free index in either of the factors"""
+    i, j = symbols('i, j', cls=IdxSym)
+    x, y = symbols('x, y')
+
+    def op(label, *args, hs=0):
+        return OperatorSymbol(label, *args, hs=hs)
+
+    def ket(label, *args, hs=0):
+        return KetSymbol(label, *args, hs=hs)
+
+    def sum_i(term):
+        return Sum(i, 0, 2)(term)
+
+    def sum_j(term):
+        return Sum(j, 0, 2)(term)
+
+    def explicit(expr):
+        return expr.doit([IndexedSum]).expand().simplify_scalar(sympy.expand)
+
+    braket = ket('Phi', i, hs=1).dag() * ket('Chi', hs=1)
+    ket_1 = ket('Psi', i, j, hs=1)
+    super_op = SPre(op('C', i)) * SPost(op('D', i))
+    for a, b in (
+        # scalars
+        (sum_i(i + 1), braket),
+        (braket, sum_i(i + 1)),
+        (sum_i(i + j), sum_j(i * j)),
+        # operators
+        (sum_i(i + 1), op('B', i)),
+        (sum_i(op('A', i)), op('B', i)),
+        (op('B', i), sum_i(op('A', i))),
+        (sum_i(op('A', i)).dag(), op('B', i).dag()),
+        (sum_i(op('A', i)), sum_j(op('B', i, j))),
+        (sum_i(op('A', i, j)), sum_j(op('B', j))),
+        (super_op, sum_i(op('A', i))),
+        # operators and states
+        (sum_i(op('A', i)), ket('Psi', i)),
+        (op('A', i), sum_i(ket('Psi', i))),
+        (ket('Psi', i).dag(), sum_i(op('A', i))),
+        (sum_i(ket('Psi', i)).dag(), op('A', i)),
+        (sum_i(op('A', i, j)), sum_j(ket('Psi', i, j))),
+        # states
+        (sum_i(ket('Psi', i)), ket_1),
+        (ket_1, sum_i(ket('Psi', i))),
+        (sum_i(ket('Psi', i, j)), sum_j(ket_1)),
+        (sum_i(ket('Psi', i)).dag(), ket_1.dag()),
+        (sum_i(ket('Psi', i)), ket('Phi', i).dag()),
+        (ket('Phi', i), sum_i(ket('Psi', i)).dag()),
+        (sum_i(ket('Psi', i, j)), sum_j(ket('Phi', i, j)).dag()),
+        (sum_i(ket('Psi', i)).dag(), ket('Phi', i)),
+        (ket('Phi', i).dag(), sum_i(ket('Psi', i))),
+        (sum_i(ket('Psi', i, j)).dag(), sum_j(ket('Phi', i, j))),
+    ):
+        expr = a * b
+        assert expr.free_symbols == a.free_symbols | b.free_symbols
+        expected = a.doit([IndexedSum]) * b.doit([IndexedSum])
+        assert explicit(expr) == explicit(expected)
+
+    # the prefactor of an inner sum
+    expr = sum_i((i + j) * sum_j(op('A', i, j)))
+    assert expr.free_symbols == {j}
+    assert explicit(expr) == explicit(
+        sum_i((i + j) * sum_j(op('A', i, j)).doit())
+    )
+
+    # derivatives at a point have bound symbols that are not index symbols
+    term = op('C', x).diff(x).evaluate_at({x: y})
+    for a, b in (
+        (sum_i((x + i) ** 2), term),
+        (sum_i(op('A', i)), term),
+    ):
+        expr = a * b
+        assert isinstance(expr, OperatorIndexedSum)
+        assert expr.ranges == a.ranges
+        assert expr.term == a.term * b
 
 
 def test_quantum_symbols_with_symargs():

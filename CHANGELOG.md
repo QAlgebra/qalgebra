@@ -87,6 +87,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `convert_to_qutip` for superoperators in a larger `full_space`, and for sums and products of superoperators that act on different Hilbert spaces
 * Fixed: `convert_to_qutip` extends the objects from `mapping` to the `full_space`. Before, the sum of a mapped operator and an operator in another Hilbert space raised a `ValueError`
 * Fixed: `convert_to_qutip` for the product of an operator or state on a product space that is in the `mapping` with another operator or state
+* Fixed: renaming the index of an indexed sum in a product no longer results in a symbol that is already in use, which gave wrong results or a `ValueError`, e.g. for `(s * s) * i` with `s = Sum(i, 0, 2)(i)`
+* Fixed: products with an indexed sum no longer capture a free index symbol in the other factor, e.g. in `Sum(i, 0, 2)(A(i)) * B(i)`
+* Fixed: multiplying an indexed sum with a derivative that is evaluated at a point no longer raises a `TypeError`
 
 ## [v0.2.0] - 2020-12-30
 

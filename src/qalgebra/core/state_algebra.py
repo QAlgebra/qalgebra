@@ -143,17 +143,19 @@ class State(QuantumExpression, metaclass=ABCMeta):
                 is_sum = check_if_sum(self, other.ket)
                 if is_sum == [True, True]:
                     other_ket = other.ket.make_disjunct_indices(self)
-                    new_term = self.term * Bra(other_ket.term)
-                    new_ranges = self.ranges + other_ket.ranges
+                    self_ket = self.make_disjunct_indices(other_ket)
+                    new_term = self_ket.term * Bra(other_ket.term)
+                    new_ranges = self_ket.ranges + other_ket.ranges
                     return new_term.__class__._indexed_sum_cls.create(
                         new_term, ranges=new_ranges
                     )
                 elif is_sum == [True, False]:
                     return QuantumIndexedSum.__mul__(self, other)
                 elif is_sum == [False, True]:
-                    new_term = self * Bra(other.ket.term)
+                    other_ket = other.ket.make_disjunct_indices(self)
+                    new_term = self * Bra(other_ket.term)
                     return new_term.__class__._indexed_sum_cls.create(
-                        new_term, ranges=other.ket.ranges
+                        new_term, ranges=other_ket.ranges
                     )
                 elif is_sum == [False, False]:
                     return KetBra.create(self, other.ket)
@@ -162,15 +164,17 @@ class State(QuantumExpression, metaclass=ABCMeta):
                 is_sum = check_if_sum(self.ket, other)
                 if is_sum == [True, True]:
                     other = other.make_disjunct_indices(self.ket)
-                    new_term = Bra(self.ket.term) * other.term
-                    new_ranges = self.ket.ranges + other.ranges
+                    self_ket = self.ket.make_disjunct_indices(other)
+                    new_term = Bra(self_ket.term) * other.term
+                    new_ranges = self_ket.ranges + other.ranges
                     return new_term.__class__._indexed_sum_cls.create(
                         new_term, ranges=new_ranges
                     )
                 elif is_sum == [True, False]:
-                    new_term = Bra(self.ket.term) * other
+                    self_ket = self.ket.make_disjunct_indices(other)
+                    new_term = Bra(self_ket.term) * other
                     return new_term.__class__._indexed_sum_cls.create(
-                        new_term, ranges=self.ket.ranges
+                        new_term, ranges=self_ket.ranges
                     )
                 elif is_sum == [False, True]:
                     return QuantumIndexedSum.__rmul__(other, self)
