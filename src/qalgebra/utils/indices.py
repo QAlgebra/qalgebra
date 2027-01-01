@@ -399,7 +399,7 @@ class FockLabel(StrLabel):
         if self._has_idx_syms(new_expr):
             return self.__class__(expr=new_expr, hs=new_hs)
         else:
-            return self._render(new_expr)
+            return attr.evolve(self, hs=new_hs)._render(new_expr)
 
 
 @immutable_attribs

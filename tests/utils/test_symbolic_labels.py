@@ -96,6 +96,25 @@ def test_spin_index_substitute_hs():
     assert ket.substitute({hs: hs_custom}).substitute({i: 1}) == expected
 
 
+def test_fock_label_substitute_hs():
+    """Test that substituting both the index and the Hilbert space gives the
+    label of the basis state in the new Hilbert space"""
+    hs1 = LocalSpace('tls', basis=('g', 'e'))
+    hs2 = LocalSpace('tls', basis=('a', 'b', 'c'))
+    i = symbols('i', cls=IdxSym)
+    lbl = FockLabel(i, hs=hs1)
+    ket = BasisKet(lbl, hs=hs1)
+    sig = LocalSigma(lbl, lbl, hs=hs1)
+    for index, label in enumerate(hs2.basis_labels):
+        vals = {hs1: hs2, i: index}
+        assert lbl.substitute(vals) == label
+        assert ket.substitute(vals) == BasisKet(label, hs=hs2)
+        assert sig.substitute(vals) == LocalSigma(label, label, hs=hs2)
+        assert ket.substitute({hs1: hs2}).substitute(
+            {i: index}
+        ) == ket.substitute(vals)
+
+
 def test_symbolic_label_outside_hs():
     """Test that substituting a value outside of the Hilbert space gives zero,
     for all types of symbolic labels"""
