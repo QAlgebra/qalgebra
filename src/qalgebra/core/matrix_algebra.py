@@ -146,9 +146,11 @@ class Matrix:
 
     def __eq__(self, other):
         if isinstance(other, Matrix):
-            return np.all(self.matrix == other.matrix)
-        else:
-            return np.all(self.matrix == other)
+            other = other.matrix
+        if isinstance(other, np.ndarray) and other.shape != self.shape:
+            # numpy would broadcast the elements, or raise an exception
+            return False
+        return bool(np.all(self.matrix == other))
 
     def __add__(self, other):
         if isinstance(other, Matrix):

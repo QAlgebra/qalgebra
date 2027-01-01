@@ -1,3 +1,4 @@
+import numpy as np
 import pytest
 from sympy import I, im, re, symbols
 
@@ -146,3 +147,26 @@ def test_imag_from_conjugate():
 
     m = Matrix([[Entry(1 + 2 * I)]])
     assert m.imag.matrix[0, 0].expand() == 2
+
+
+def test_matrix_equality():
+    """Test that matrices are equal only if they have the same shape"""
+    row = Matrix([[1, 1]])
+    assert (row == Matrix([[1, 1]])) is True
+    assert (row != Matrix([[1, 1]])) is False
+    assert (row == Matrix([[1, 2]])) is False
+    assert (row == Matrix([[One, 1.0]])) is True
+    assert hash(row) == hash(Matrix([[One, 1.0]]))
+    others = [
+        Matrix([[1]]),
+        Matrix([[1], [1]]),
+        Matrix([[1, 1], [1, 1]]),
+        Matrix([[1, 1, 1]]),
+        Matrix(np.zeros((0, 2))),
+    ]
+    for other in others:
+        assert (row == other) is False
+        assert (other == row) is False
+        assert (row != other) is True
+        assert (row == other.matrix) is False
+    assert (row == np.array([[1, 1]])) is True
