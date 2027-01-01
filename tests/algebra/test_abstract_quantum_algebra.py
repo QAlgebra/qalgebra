@@ -308,6 +308,114 @@ def test_abstract_taylor_series(MyScalarFunc):
     assert series[3] == D(f, derivs={t[j]: 3}, vals={t[j]: t0}) / 6
 
 
+def test_series_expand_derivative():
+    """Test the series expansion of a derivative"""
+    x, y, z, x0 = symbols('x, y, z, x_0')
+    A = OperatorSymbol("A", x, y, hs=0)
+    D = OperatorDerivative
+    dA = A.diff(x)
+
+    # with respect to the symbol of the derivative
+    series = dA.series_expand(x, about=x0, order=2)
+    assert series == (
+        D(A, derivs={x: 1}, vals={x: x0}),
+        D(A, derivs={x: 2}, vals={x: x0}),
+        D(A, derivs={x: 3}, vals={x: x0}) / 2,
+    )
+    series_A = A.series_expand(x, about=x0, order=3)
+    assert series == tuple((n + 1) * series_A[n + 1] for n in range(3))
+
+    # with respect to another symbol
+    series = dA.series_expand(y, about=x0, order=2)
+    assert series == (
+        D(OperatorSymbol("A", x, x0, hs=0), derivs={x: 1}),
+        D(A, derivs={x: 1, y: 1}, vals={y: x0}),
+        D(A, derivs={x: 1, y: 2}, vals={y: x0}) / 2,
+    )
+
+    # no dependency on the expansion parameter
+    zeros = (ZeroOperator, ZeroOperator)
+    assert dA.series_expand(z, about=0, order=2) == (dA, *zeros)
+    dA0 = dA.evaluate_at({x: x0})
+    assert dA0.series_expand(x, about=0, order=2) == (dA0, *zeros)
+
+
+def _assert_series_matches_doit(expr, param, about, order):
+    """Check the series of `expr` against that of the explicit `expr.doit()`"""
+    series = expr.series_expand(param, about, order)
+    expected = expr.doit().series_expand(param, about, order)
+    assert len(series) == len(expected) == order + 1
+    for c, c_expected in zip(series, expected):
+        diff = (c.doit() - c_expected).expand().simplify_scalar()
+        assert diff.is_zero
+
+
+def test_series_expand_indexed_sum():
+    """Test the series expansion of indexed sums"""
+    x, x0 = symbols('x, x_0')
+    i = IdxSym('i')
+    hs = LocalSpace(0, dimension=5)
+    ket = BasisKet(FockIndex(i), hs=hs)
+    A = OperatorSymbol("A", i, hs=0)
+    C = OperatorSymbol("C", x, i, hs=0)
+    sum_i = Sum(i, 0, 2)
+
+    assert sum_i(x * ket).series_expand(x, 0, 1) == (ZeroKet, sum_i(ket))
+    assert sum_i((x + i) ** 2 * A).series_expand(x, 0, 3) == (
+        sum_i(i**2 * A),
+        sum_i(2 * i * A),
+        sum_i(A),
+        ZeroOperator,
+    )
+    assert sum_i((x + i) ** 2).series_expand(x, 0, 3) == (
+        sum_i(i**2),
+        sum_i(2 * i),
+        3,
+        Zero,
+    )
+    # A sum with infinitely many terms is expanded term by term
+    hs_inf = LocalSpace(1)
+    ket_inf = BasisKet(FockIndex(i), hs=hs_inf)
+    assert Sum(i, hs_inf)(sympy.exp(x * i) * ket_inf).series_expand(
+        x, 0, 1
+    ) == (Sum(i, hs_inf)(ket_inf), Sum(i, hs_inf)(i * ket_inf))
+
+    for expr in (
+        sum_i(sympy.exp(x * i) * ket),
+        sum_i(sympy.exp(x * i) * ket * ket.dag()),
+        sum_i((x + i) ** 3),
+        sum_i((x + i) * C),
+        # products that add up several indexed sums in one order
+        (1 + x) * sum_i(x * ket),
+        sympy.exp(x) * sum_i(sympy.exp(x * i) * ket),
+        OperatorSymbol("B", x, hs=0) * sum_i((x + i) * A),
+    ):
+        _assert_series_matches_doit(expr, x, about=0, order=3)
+        _assert_series_matches_doit(expr, x, about=x0, order=2)
+
+
+def test_series_expand_indexed_sum_bound_symbols():
+    """Test that the index of a sum is not confused with the same symbol in the
+    arguments of the series expansion"""
+    x = symbols('x')
+    i = IdxSym('i')
+    i_prime = i.incr_primed()
+    hs = LocalSpace(0, dimension=5)
+
+    def ket(i):
+        return BasisKet(FockIndex(i), hs=hs)
+
+    expr = Sum(i, 0, 2)((x + i) * ket(i))
+    assert expr.series_expand(x, about=i, order=1) == (
+        Sum(i_prime, 0, 2)((i + i_prime) * ket(i_prime)),
+        Sum(i_prime, 0, 2)(ket(i_prime)),
+    )
+    assert expr.series_expand(i, about=0, order=1) == (
+        Sum(i_prime, 0, 2)((x + i_prime) * ket(i_prime)),
+        ZeroKet,
+    )
+
+
 def test_quantum_symbols_with_symargs():
     """Test properties and behavior of symbols with scalar arguments,
     through the example of an OperatorSymbol"""
