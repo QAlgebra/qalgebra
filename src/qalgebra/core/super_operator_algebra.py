@@ -330,7 +330,7 @@ class SPre(SuperOperator, Operation):
         return self.create(self.operands[0].simplify_scalar(func=func))
 
     def _diff(self, sym):
-        return SPre.create(self.operands[0].diff(sym))
+        return SPre.create(self.operands[0]._partial_diff(sym))
 
     def _series_expand(self, param, about, order):
         ope = self.operands[0].series_expand(param, about, order)
@@ -371,7 +371,7 @@ class SPost(SuperOperator, Operation):
         return self.create(self.operands[0].simplify_scalar(func=func))
 
     def _diff(self, sym):
-        return SPost.create(self.operands[0].diff(sym))
+        return SPost.create(self.operands[0]._partial_diff(sym))
 
     def _series_expand(self, param, about, order):
         ope = self.operands[0].series_expand(param, about, order)
@@ -447,7 +447,8 @@ class SuperOperatorTimesOperator(Operator, Operation):
         return PseudoInverse(self)
 
     def _diff(self, sym):
-        return self.sop.diff(sym) * self.op + self.sop * self.op.diff(sym)
+        d_sop, d_op = (o._partial_diff(sym) for o in (self.sop, self.op))
+        return d_sop * self.op + self.sop * d_op
 
 
 class SuperOperatorDerivative(QuantumDerivative, SuperOperator):

@@ -321,6 +321,16 @@ class ScalarValue(Scalar):
 
     def _diff(self, sym):
         if isinstance(self.val, sympy.Basic):
+            for element in self.val.free_symbols:
+                if (
+                    isinstance(element, sympy.Indexed)
+                    and any(sym in i.free_symbols for i in element.indices)
+                    and _diff_sympy(self.val, element) != 0
+                ):
+                    raise ValueError(
+                        "Cannot differentiate %s with respect to %s, which is "
+                        "an index of %s" % (self, sym, element)
+                    )
             return ScalarValue.create(_diff_sympy(self.val, sym))
         else:
             return Zero
@@ -1534,7 +1544,15 @@ def _diff_sympy(expr, sym):
 
     SymPy only knows the derivative of the complex conjugate, of the real and
     imaginary part, and of the sign if `sym` was declared as real or imaginary.
+
+    An element `t[j]` of an `IndexedBase` is independent of any other element
+    `t[i]`, unlike in SymPy.
     """
+    if isinstance(sym, sympy.Indexed):
+        elements = {s for s in expr.atoms(sympy.Indexed) if s != sym}
+        if any(s.base == sym.base for s in elements):
+            x = sympy.Dummy('x', **sym.assumptions0)
+            return _diff_sympy(expr.subs(sym, x), x).subs(x, sym)
     if sym.is_extended_real or sym.is_imaginary:
         return expr.diff(sym)
 

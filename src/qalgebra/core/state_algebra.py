@@ -516,8 +516,8 @@ class CoherentStateKet(LocalKet):
         # derivative, so this differentiates the normal-ordered form
         # `exp(-|ampl|^2 / 2) * exp(ampl * Create) * |0>`
         ampl = ScalarValue.create(self._ampl)
-        d_norm = -(ampl * ampl.conjugate()).diff(sym) / 2
-        return (ampl.diff(sym) * Create(hs=hs) + d_norm) * self
+        d_norm = -(ampl * ampl.conjugate())._partial_diff(sym) / 2
+        return (ampl._partial_diff(sym) * Create(hs=hs) + d_norm) * self
 
     def _series_expand(self, param, about, order):
         about_scalar = ScalarValue.create(about)
@@ -740,8 +740,8 @@ class OperatorTimesKet(State, Operation):
         return ct * et
 
     def _diff(self, sym):
-        t1 = self.operator.diff(sym) * self.ket
-        t2 = self.operator * self.ket.diff(sym)
+        t1 = self.operator._partial_diff(sym) * self.ket
+        t2 = self.operator * self.ket._partial_diff(sym)
         return t1 + t2
 
     def _series_expand(self, param, about, order):
@@ -857,8 +857,8 @@ class BraKet(ScalarExpression, Operation):
 
     def _diff(self, sym):
         bra, ket = self.operands
-        t1 = self.__class__.create(Bra(bra).diff(sym).ket, ket)
-        t2 = self.__class__.create(bra, ket.diff(sym))
+        t1 = self.__class__.create(Bra(bra)._partial_diff(sym).ket, ket)
+        t2 = self.__class__.create(bra, ket._partial_diff(sym))
         return t1 + t2
 
     def _adjoint(self):
@@ -923,8 +923,8 @@ class KetBra(Operator, Operation):
 
     def _diff(self, sym):
         ket, bra = self.operands
-        t1 = self.__class__.create(ket.diff(sym), bra)
-        t2 = self.__class__.create(ket, Bra(bra).diff(sym).ket)
+        t1 = self.__class__.create(ket._partial_diff(sym), bra)
+        t2 = self.__class__.create(ket, Bra(bra)._partial_diff(sym).ket)
         return t1 + t2
 
     def _expand(self):
