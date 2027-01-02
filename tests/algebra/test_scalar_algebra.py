@@ -1147,7 +1147,7 @@ def test_float_one():
         sympy.zoo,
     ],
 )
-def test_create_invalid_value(val):
+def test_create_invalid_value(val, braket):
     """Test that infinite and undefined values are rejected"""
     with pytest.raises(ValueError, match='Invalid value'):
         ScalarValue.create(val)
@@ -1155,6 +1155,17 @@ def test_create_invalid_value(val):
         ScalarValue.create(ScalarValue(val))
     with pytest.raises(ValueError, match='Invalid value'):
         OperatorSymbol('A', hs=0) * val
+    i = IdxSym('i')
+    for s in (braket, 2 * braket, 1 + braket, Sum(i, 0, 2)(i * braket)):
+        with pytest.raises(ValueError, match='Invalid value'):
+            s**val
+        with pytest.raises(ValueError, match='Invalid value'):
+            val**s
+        with pytest.raises(ValueError, match='Invalid value'):
+            s + val
+        if val != val or val is sympy.nan:
+            with pytest.raises(ValueError, match='Invalid value'):
+                s / val
 
 
 def test_zero():

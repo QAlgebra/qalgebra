@@ -990,15 +990,15 @@ def zero_operand(cls, ops, kwargs):
 def convert_to_scalars(cls, ops, kwargs):
     """Convert all `ops` to {class}`.Scalar` instances.
 
-    Any entry that is not a {class}`.Scalar` is wrapped in a
-    {class}`.ScalarValue`.
+    Any entry that is not a {class}`.Scalar` is converted with
+    {meth}`.ScalarValue.create`.
     """
     from qalgebra.core.scalar_algebra import Scalar, ScalarValue
 
     scalar_ops = []
     for op in ops:
         if not isinstance(op, Scalar):
-            scalar_ops.append(ScalarValue(op))
+            scalar_ops.append(ScalarValue.create(op))
         else:
             scalar_ops.append(op)
     return scalar_ops, kwargs

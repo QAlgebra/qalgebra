@@ -133,9 +133,9 @@ class Scalar(QuantumExpression, metaclass=ABCMeta):
         if isinstance(other, ScalarValue):
             other = other.val
         if isinstance(other, (float, complex, complex128, float64)):
-            return (ScalarValue(1 / to_python_number(other))) * self
+            return ScalarValue.create(1 / to_python_number(other)) * self
         elif isinstance(other, (int, sympy.Basic, int64)):
-            return (ScalarValue(_sympyOne / other)) * self
+            return ScalarValue.create(_sympyOne / other) * self
         return super().__truediv__(other)
 
     def __mod__(self, other):
