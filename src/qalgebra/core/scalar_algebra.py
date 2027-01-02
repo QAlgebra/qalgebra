@@ -12,7 +12,7 @@ from sympy.concrete.delta import _simplify_delta
 from sympy.core.function import AppliedUndef
 
 from ..utils.indices import IdxSym, SymbolicLabelBase
-from ..utils.numeric import to_python_number
+from ..utils.numeric import to_python_int, to_python_number
 from ..utils.ordering import KeyTuple
 from ..utils.singleton import Singleton, singleton_object
 from .abstract_quantum_algebra import (
@@ -1205,27 +1205,21 @@ class ScalarIndexedSum(QuantumIndexedSum, Scalar):
             return super().__rmul__(other)
 
     def __pow__(self, other):
+        other = to_python_int(other)
         if other == 0:
             return self._one
         elif other == 1:
             return self
-        else:
-            other = to_python_number(other)
-            try:
-                other_is_int = other == int(other)
-            except TypeError:
-                other_is_int = False
-            if other_is_int:
-                if other > 1:
-                    res = self
-                    for _ in range(other - 1):
-                        res = res * self
-                    return res
-                else:
-                    assert other < 1
-                    return 1 / self ** (-other)
+        elif isinstance(other, int):
+            if other > 1:
+                res = self
+                for _ in range(other - 1):
+                    res = res * self
+                return res
             else:
-                return ScalarPower.create(self, other)
+                return 1 / self ** (-other)
+        else:
+            return ScalarPower.create(self, other)
 
 
 class ScalarPower(QuantumOperation, Scalar):

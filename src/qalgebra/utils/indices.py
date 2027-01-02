@@ -255,6 +255,16 @@ class IdxSym(sympy.Symbol):
     def _hashable_content(self):
         return (sympy.Symbol._hashable_content(self), self.params)
 
+    @sympy_cacheit
+    def sort_key(self, order=None):
+        """Key for the canonical order of SymPy expressions.
+
+        Extends the key of a {class}`~sympy.core.symbol.Symbol` so that indices
+        with the same name are ordered by the number of prime marks.
+        """
+        cls_key, (n, args), exp_key, coeff = super().sort_key(order)
+        return cls_key, (n, args + (self._primed,)), exp_key, coeff
+
     def __getnewargs_ex__(self):
         # SymPy uses this for copying and pickling
         args, kwargs = super().__getnewargs_ex__()

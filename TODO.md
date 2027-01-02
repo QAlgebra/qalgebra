@@ -4,11 +4,13 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 ## Wrong results
 
+- Substituting the Hilbert space of a `BasisKet` or `LocalSigma` keeps the label of the state if the space has a basis, and the index otherwise. This is inconsistent with symbolic labels and with applying operators such as `Create`, and raises a `TypeError` when replacing a `LocalSpace` without a basis with a `SpinSpace`.
 
 ## Exceptions
 
-- Substituting the Hilbert space of `BasisKet(0, hs=LocalSpace('1'))` with a `SpinSpace` raises a `TypeError` about the type of a label.
-- The `to_fock_representation` of a `CoherentStateKet` with a `BraKet` as the amplitude raises a `SympifyError`.
+- Substituting a `BraKet` for a symbol `x` raises a `SympifyError` if the expression contains a symbolic label such as `FockIndex(i)`, even if `x` is not in the label.
+- The series expansion of a scalar about a product such as `2 * p` for a `BraKet` `p` raises a `SympifyError`.
+- The power `p**float('inf')` for a `BraKet` `p` raises an `OverflowError` instead of a `ValueError`.
 - The function `convert_to_sympy_matrix` cannot convert scalars, or an operator with a `BraKet` in its coefficient.
 
 In `convert_to_qutip`:

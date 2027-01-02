@@ -1,10 +1,12 @@
 import copy
 import pickle
+from itertools import permutations
 
 import pytest
 import sympy
 
 from qalgebra.core.abstract_algebra import substitute
+from qalgebra.core.scalar_algebra import KroneckerDelta
 from qalgebra.utils.indices import IdxSym
 
 
@@ -75,3 +77,20 @@ def test_copy_index(sym):
         assert res == sym
         assert res.primed == sym.primed
         assert res.assumptions0 == sym.assumptions0
+
+
+def test_index_order():
+    """Test that indices with the same name are ordered by the number of prime
+    marks in a SymPy expression"""
+    i, j = IdxSym('i'), IdxSym('j')
+    ordered = [i, i.prime, i.prime.prime, j, j.prime]
+    for syms in permutations(ordered):
+        assert sorted(syms, key=sympy.default_sort_key) == ordered
+    for expr1, expr2 in [(i, i.prime), (2 * i, 2 * i.prime)]:
+        delta = KroneckerDelta(expr1, expr2, simplify=False)
+        assert delta == KroneckerDelta(expr2, expr1, simplify=False)
+        assert delta.val.args == (expr1, expr2)
+    assert str(i.prime + i) == "i + i'"
+    assert str(i - i.prime) == "i - i'"
+    assert str((i.prime + i) ** 2) == "(i + i')**2"
+    assert str(sympy.Max(i.prime, i)) == "Max(i, i')"

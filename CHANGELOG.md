@@ -206,6 +206,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: the order of summands no longer depends on whether a complex coefficient is a `numpy.complex128`, and there is no `ComplexWarning` when printing
 * Fixed: any expression can be copied with `copy.deepcopy` and pickled, and has the correct hash when unpickled in another process
 * Fixed: copying an `IdxSym` keeps its prime marks
+* Fixed: a power with a floating point exponent that has an integer value, such as `A**3.0`, is the same as `A**3` for operators, superoperators, and indexed sums of scalars, instead of raising a `TypeError`
+* Fixed: a product that contains a power of an indexed sum of scalars with a symbolic integer exponent, such as `2 * s**n`, no longer raises a `TypeError`
+* Fixed: `CoherentStateKet.to_fock_representation` works for any scalar as the amplitude, such as a `BraKet`, instead of raising a `SympifyError`
+* Fixed: the order of an `IdxSym` and the same symbol with prime marks in SymPy expressions is well-defined: `i` comes before `i'`. Previously, the order of terms in the output could change each time Python was started
 
 ## [v0.2.0] - 2020-12-30
 
