@@ -344,6 +344,9 @@ class ScalarValue(Scalar):
 
     def _series_expand(self, param, about, order):
         if isinstance(self.val, sympy.Basic):
+            if isinstance(about, ScalarExpression):
+                # SymPy does not support this expansion point
+                return super()._series_expand(param, about, order)
             if about != 0:
                 c = self.val.subs({param: about + param})
             else:
