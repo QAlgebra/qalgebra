@@ -215,6 +215,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `convert_to_qutip` converts the adjoint of a derivative that is in the `mapping`, and the exception for any other derivative refers to the `mapping`
 * Fixed: `convert_to_qutip` converts a product with an indexed sum of multiples of the `IdentityOperator`, instead of raising an `AssertionError`
 * Changed: `convert_to_sympy_matrix` evaluates `Displace` and `Squeeze` numerically for a floating point amplitude, which is much faster in larger Hilbert spaces, and keeps the precision of the amplitude
+* Changed: substituting a `BraKet` or similar scalar for `x` in `exp(x)` results in a `ScalarPower` with the base `E`, instead of raising a `ValueError`
+* Fixed: substituting a `BraKet` or similar scalar for a symbol no longer raises a `SympifyError` if the expression contains a symbolic label such as `FockIndex(i)`. If the symbol occurs in the label, this raises a `ValueError`
+* Fixed: an integer power of an indexed sum of scalars that results from a substitution, e.g. `(s**m).substitute({m: 2})`, is equal to `s**2`
+* Fixed: the series expansion of a scalar about a product, sum, power, derivative, or indexed sum of `BraKet` instances, such as `2 * braket`, no longer raises a `SympifyError`
+* Fixed: infinite or undefined numbers in a power with a `BraKet` or similar scalar, and a division by `nan`, always raise a `ValueError`
 
 ## [v0.2.0] - 2020-12-30
 

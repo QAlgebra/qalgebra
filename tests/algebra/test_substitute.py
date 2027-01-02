@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 from sympy import (
     Derivative,
+    E,
     Function,
     I,
     ImmutableMatrix,
@@ -663,6 +664,8 @@ def test_substitute_scalar_expression():
         (x**z, p**z),
         (x**y, p**q),
         (2**x, ScalarPower.create(2, p)),
+        (exp(x), ScalarPower.create(E, p)),
+        (x * exp(2 * x + y), p * ScalarPower.create(E, 2 * p + q)),
         (sin(z) * x, sin(z) * p),
         (x * conjugate(x), p * p.dag()),
         (re(x), p.real),
@@ -677,11 +680,18 @@ def test_substitute_scalar_expression():
     assert CoherentStateKet(2 * x, hs=0).substitute(
         {x: p}
     ) == CoherentStateKet(2 * p, hs=0)
+    hs = LocalSpace(1)
+    for kwargs in ({}, {'max_terms': 2}):
+        ket = CoherentStateKet(x, hs=hs).to_fock_representation(**kwargs)
+        for val in (p, 2 * p, p + y):
+            assert ket.substitute({x: val}) == (
+                CoherentStateKet(val, hs=hs).to_fock_representation(**kwargs)
+            )
     assert Sum(i, 0, 2)(x * i * A).substitute({x: p}) == (
         Sum(i, 0, 2)(i * p * A)
     )
 
-    for expr in (exp(x), Function('f')(x), 1 + sin(x * y)):
+    for expr in (sin(x), Function('f')(x), 1 + sin(x * y)):
         with pytest.raises(ValueError, match='Cannot substitute'):
             substitute(expr, {x: p})
         with pytest.raises(ValueError, match='Cannot substitute'):
@@ -714,5 +724,7 @@ def test_series_expand_about_scalar_expression():
     assert ScalarValue(x**2 + y).series_expand(x, s, 0) == (s**2 + y,)
     assert ScalarValue(x + y).series_expand(x, s, 1) == (s + y, 1)
     assert ScalarValue(exp(y)).series_expand(x, p, 1) == (exp(y), 0)
+    exp_p = ScalarPower.create(E, p)
+    assert ScalarValue(exp(x)).series_expand(x, p, 1) == (exp_p, exp_p)
     with pytest.raises(ValueError, match='Cannot substitute'):
-        ScalarValue(exp(x)).series_expand(x, p, 1)
+        ScalarValue(sin(x)).series_expand(x, p, 1)
