@@ -777,6 +777,43 @@ def test_scalar_power(braket):
     assert braket**1 == braket
 
 
+def test_power_of_scalar_power(braket):
+    """Test that the exponents of nested powers are only multiplied if this is
+    correct for any complex base"""
+    half = sympify(1) / 2
+    z = symbols('z')
+    n = symbols('n', integer=True)
+    braket2 = BraKet.create(KetSymbol("Psi", hs=0), KetSymbol("Chi", hs=0))
+
+    for outer in (half, -half, 0.5, sympify(1.5), z, braket2):
+        for inner in (2, -1, 3, sympify(1.5), z, 1 + I, braket2):
+            expr = (braket**inner) ** outer
+            assert expr == ScalarPower(
+                ScalarPower(braket, ScalarValue.create(inner)),
+                ScalarValue.create(outer),
+            )
+    assert sqrt(braket**2) != braket
+    assert ScalarPower.create(2, braket) ** 2 == ScalarPower.create(
+        2, 2 * braket
+    )
+    assert sqrt((braket * braket2) ** 2) != braket * braket2
+    assert sqrt(braket**2).substitute({braket: ScalarValue(-3)}) == 3
+    assert (1 / braket) ** half != 1 / sqrt(braket)
+
+    # The outer exponent is an integer
+    assert sqrt(braket**2) ** 2 == braket**2
+    assert sqrt(braket) ** 2 == braket
+    assert sqrt(braket) ** 2.0 == braket
+    assert sqrt(braket) ** sympify(2.0) == braket
+    assert (braket**z) ** -2 == braket ** (-2 * z)
+    assert (braket**z) ** n == braket ** (n * z)
+    assert 1 / (1 / braket) == braket
+
+    # The real part of the exponent is between -1 and 1
+    assert sqrt(sqrt(braket)) == braket ** (half**2)
+    assert (1 / sqrt(braket)) ** z == braket ** (-z / 2)
+
+
 def test_expand_scalar_power(braket):
     """Test that `expand` multiplies out the power of a sum"""
     x = symbols('x')

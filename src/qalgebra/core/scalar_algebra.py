@@ -1205,7 +1205,7 @@ class ScalarIndexedSum(QuantumIndexedSum, Scalar):
 
 
 class ScalarPower(QuantumOperation, Scalar):
-    """A scalar raised to a power.
+    r"""A scalar raised to a power.
 
     Generally, {class}`.ScalarValue` instances are exponentiated directly:
 
@@ -1223,6 +1223,19 @@ class ScalarPower(QuantumOperation, Scalar):
 
     - `b`: The base ({class}`.Scalar`).
     - `e`: The exponent ({class}`.Scalar`).
+
+    As in SymPy, a power $b^e$ is the principal value $\exp(e \log b)$. The
+    exponents in a power of a power are multiplied only if this is correct for
+    any complex base, e.g. if the outer exponent is an integer:
+
+    ```python
+    >>> braket = KetSymbol('Psi', hs=0).dag() * KetSymbol('Phi', hs=0)
+    >>> sqrt(braket) ** 2 == braket
+    True
+    >>> sqrt(braket**2) == braket
+    False
+
+    ```
     """
 
     _rules = OrderedDict()
@@ -1244,7 +1257,7 @@ class ScalarPower(QuantumOperation, Scalar):
         return self._exp
 
     def __pow__(self, other):
-        return ScalarPower.create(self.base, self.exp * other)
+        return ScalarPower.create(self, other)
 
     def _adjoint(self):
         return self.__class__.create(
@@ -1441,6 +1454,34 @@ def is_scalar(scalar):
     For internal use only.
     """
     return isinstance(scalar, Scalar) or isinstance(scalar, Scalar._val_types)
+
+
+def _has_integer_value(scalar):
+    """Check if `scalar` is known to have an integer value.
+
+    This includes floating point numbers such as 2.0, and symbols that are
+    declared as an integer.
+    """
+    val = scalar.val if hasattr(scalar, 'val') else scalar
+    if isinstance(val, sympy.Basic) and not val.is_number:
+        return bool(val.is_integer)
+    try:
+        remainder = val - int(val)
+    except (TypeError, ValueError):
+        return False
+    # SymPy floats do not compare equal to integers
+    return bool(remainder == 0 or remainder == 0.0)
+
+
+def _is_real_fraction(scalar):
+    """Check if `scalar` is a real number between (excluding) -1 and 1."""
+    val = scalar.val if hasattr(scalar, 'val') else scalar
+    if isinstance(val, sympy.Basic) and not val.is_number:
+        return False
+    try:
+        return bool(-1 < val < 1)
+    except TypeError:
+        return False
 
 
 def _is_array(obj):

@@ -37,6 +37,8 @@ from .core.scalar_algebra import (
     ScalarTimes,
     ScalarValue,
     Zero,
+    _has_integer_value,
+    _is_real_fraction,
 )
 from .core.state_algebra import (
     BasisKet,
@@ -123,6 +125,14 @@ def _algebraic_rules_scalar():
     ]
     ScalarTimes._binary_rules.update(check_rules_dict(_rules))
 
+    def combine_exponents(x, y, z):
+        # Since x**y is defined as exp(y*log(x)) with the principal value of
+        # the logarithm, this is not true in general, e.g. for sqrt(x**2)
+        if _has_integer_value(z) or _is_real_fraction(y):
+            return ScalarPower.create(x, y * z)
+        else:
+            raise CannotSimplify()
+
     _rules = [
         ('R001', (pattern_head(a, b), lambda a, b: a**b)),
         ('R002', (pattern_head(x, 0), lambda x: One)),
@@ -131,7 +141,7 @@ def _algebraic_rules_scalar():
             'R004',
             (
                 pattern_head(pattern(ScalarPower, x, y), z),
-                lambda x, y, z: x ** (y * z),
+                lambda x, y, z: combine_exponents(x, y, z),
             ),
         ),
     ]
