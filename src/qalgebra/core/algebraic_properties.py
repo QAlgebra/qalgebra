@@ -16,6 +16,7 @@ from functools import partial
 
 import sympy
 from sympy.concrete.delta import _has_simple_delta, _is_simple_delta
+from sympy.core.assumptions import check_assumptions
 from sympy.core.function import AppliedUndef
 
 from ..pattern_matching import Pattern, ProtoExpr, match_pattern
@@ -1428,6 +1429,26 @@ def _count_in_range(number, index_range):
     return int(count) if count.is_Integer else None
 
 
+def _is_always_zero(delta, idx):
+    """Check if a Kronecker delta is zero for every value of `idx`.
+
+    Auxiliary routine for `_deltasummation`. The `delta` is a "simple" SymPy
+    `KroneckerDelta`, i.e., its arguments are equal for a single value of
+    `idx`. It is always zero if that value contradicts the assumptions of
+    `idx`, e.g. if it is a fraction for an integer.
+
+    Returns False if this cannot be determined.
+    """
+    # The arguments are equal for a * idx + b = 0
+    a, b = (delta.args[0] - delta.args[1]).as_poly(idx).all_coeffs()
+    if a.is_zero is not False and b.is_zero is not False:
+        return False  # equal for every `idx` if a = b = 0
+    value = sympy.expand(-b / a)
+    if value.has(sympy.Float):
+        return False  # there may be a rounding error
+    return check_assumptions(value, against=idx) is False
+
+
 def _deltasummation(term, ranges, i_range):
     """Partially execute a summation for `term` with a Kronecker delta for one
     of the summation indices.
@@ -1485,6 +1506,17 @@ def _deltasummation(term, ranges, i_range):
 
     ```
 
+    Likewise, `new_term` is zero if the Kronecker delta is zero for every value
+    that is compatible with the assumptions of the index symbol:
+
+    ```python
+    >>> term = KroneckerDelta(3 * j, 3 * k + 1) * A(i, j)
+    >>> result, flag = _deltasummation(term, [i_range, j_range], 1)
+    >>> assert result == [(ZeroOperator, [i_range])]
+    >>> assert flag == 1
+
+    ```
+
     If executing the sum for the index symbol specified via `i_range` does not
     reduce the sum, `flag` is 2, and `result` is the list `[(term, ranges)]`
     with unchanged `term` and `ranges`. This includes the case where the index
@@ -1536,12 +1568,11 @@ def _deltasummation(term, ranges, i_range):
     summands = _expand_delta(term, idx)
     if len(summands) > 1:
         return [(summand, ranges) for summand in summands], 3
+    new_ranges = ranges[:i_range] + ranges[i_range + 1 :]
     for delta, expr in _extract_deltas(summands[0], idx):
         solns = sympy.solve(delta.args[0] - delta.args[1], idx)
-        # I can't think of an example that might cause this
-        assert len(solns) > 0
-        #     if len(solns) == 0:
-        #         return [(term._zero, [])], 4
+        if len(solns) == 0 and _is_always_zero(delta, idx):
+            return [(expr._zero, new_ranges)], 1
         if len(solns) != 1:
             continue
         value = solns[0]
@@ -1549,7 +1580,6 @@ def _deltasummation(term, ranges, i_range):
             break
     else:  # there is no delta that we can resolve
         return [(term, ranges)], 2
-    new_ranges = ranges[:i_range] + ranges[i_range + 1 :]
     count = None
     if value.is_number:
         count = _count_in_range(value, ranges[i_range])
