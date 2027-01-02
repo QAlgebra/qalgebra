@@ -14,12 +14,12 @@ from collections import OrderedDict
 from functools import partial
 
 import sympy
-from sympy.concrete.delta import _extract_delta as _sympy_extract_delta
-from sympy.concrete.delta import _has_simple_delta
+from sympy.concrete.delta import _has_simple_delta, _is_simple_delta
+from sympy.core.function import AppliedUndef
 
 from ..pattern_matching import Pattern, ProtoExpr, match_pattern
-from ..utils.indices import IdxSym, IndexOverList
-from .abstract_algebra import LEVEL, LOG, LOG_NO_MATCH
+from ..utils.indices import IdxSym, IndexOverList, SymbolicLabelBase
+from .abstract_algebra import LEVEL, LOG, LOG_NO_MATCH, Expression
 from .exceptions import CannotSimplify
 
 __all__ = []
@@ -61,6 +61,10 @@ _RESOLVE_KRONECKER_WITH_PIECEWISE = False
 #
 # The flag does not affect a summation index that is replaced by a number: this
 # always takes into account the range of the summation.
+#
+# It also does not affect a summation index in a label that would be replaced by
+# an expression with a symbol that is not an `IdxSym`. The sum then remains
+# unevaluated, see `_puts_symbol_in_label`.
 #
 # An example where one gets the wrong result by ignoring the summation range is
 # this:
@@ -841,7 +845,39 @@ def _ranges_key(r, delta_indices):
 
 
 def indexed_sum_over_kronecker(cls, ops, kwargs):
-    """Execute sums over {func}`.KroneckerDelta` prefactors."""
+    r"""Execute sums over {func}`.KroneckerDelta` prefactors.
+
+    $$
+    \sum_{i} \delta_{ij} A_i = A_j
+    $$
+
+    For example:
+
+    ```python
+    >>> i, j = symbols('i, j', cls=IdxSym)
+    >>> n = symbols('n')
+    >>> A_i = OperatorSymbol(StrLabel(sympy.IndexedBase('A')[i]), hs=0)
+    >>> print(ascii(Sum(i, 0, 2)(KroneckerDelta(i, j) * A_i)))
+    A_j^(0)
+
+    ```
+
+    The sum remains unevaluated if this would put a symbol other than an
+    {class}`.IdxSym` into a label. Such a symbol would become a fixed part of
+    the label, or result in an invalid label. Substituting a number for the
+    symbol resolves the sum:
+
+    ```python
+    >>> expr = Sum(i, 0, 2)(KroneckerDelta(i, n) * A_i)
+    >>> print(ascii(expr))
+    Sum_{i=0}^{2} KroneckerDelta(i, n) * A_i^(0)
+    >>> print(ascii(expr.substitute({n: 1})))
+    A_1^(0)
+    >>> expr.substitute({n: 5})
+    ZeroOperator
+
+    ```
+    """
     from qalgebra.core.abstract_quantum_algebra import QuantumExpression
 
     assert len(ops) == 1  # only 'term'
@@ -1016,13 +1052,12 @@ def _split_sympy_quantum_factor(expr):
     return sympy_factor, quantum_factor
 
 
-def _extract_delta(expr, idx):
-    """Extract a "simple" Kronecker delta containing `idx` from `expr`.
+def _extract_deltas(expr, idx):
+    """Extract each "simple" Kronecker delta containing `idx` from `expr`.
 
-    Assuming `expr` can be written as the product of a Kronecker delta and a
-    `new_expr`, return a tuple of the SymPy `KroneckerDelta` instance and
-    `new_expr`. Otherwise, return a tuple of None and the original `expr`
-    (possibly converted to a {class}`.QuantumExpression`).
+    For every way to write `expr` as the product of a simple Kronecker delta
+    and a `new_expr`, yield a tuple of the SymPy `KroneckerDelta` instance and
+    `new_expr`.
 
     On input, `expr` can be a {class}`.QuantumExpression` or a
     {class}`sympy.core.basic.Basic` object. On output, `new_expr` is guaranteed
@@ -1032,15 +1067,51 @@ def _extract_delta(expr, idx):
     from qalgebra.core.scalar_algebra import ScalarValue
 
     sympy_factor, quantum_factor = _split_sympy_quantum_factor(expr)
-    delta, new_expr = _sympy_extract_delta(sympy_factor, idx)
-    if delta is None:
-        new_expr = expr
-    else:
-        new_expr = new_expr * quantum_factor
-    if isinstance(new_expr, ScalarValue._val_types):
-        new_expr = ScalarValue.create(new_expr)
-    assert isinstance(new_expr, QuantumExpression)
-    return delta, new_expr
+    factors = sympy.Mul.make_args(sympy_factor)
+    for i, delta in enumerate(factors):
+        if not _is_simple_delta(delta, idx):
+            continue
+        new_expr = sympy.Mul(*factors[:i], *factors[i + 1 :]) * quantum_factor
+        if isinstance(new_expr, ScalarValue._val_types):
+            new_expr = ScalarValue.create(new_expr)
+        assert isinstance(new_expr, QuantumExpression)
+        yield delta, new_expr
+
+
+def _labels_with_index(expr, idx):
+    """Yield all symbolic labels in `expr` that contain the free symbol `idx`.
+
+    Auxiliary routine for `_puts_symbol_in_label`. The `expr` may be an
+    {class}`.Expression`, or any argument of an {class}`.Expression`.
+    """
+    from qalgebra.core.indexed_operations import IndexedSum
+
+    if isinstance(expr, SymbolicLabelBase):
+        if idx in expr.free_symbols:
+            yield expr
+    elif isinstance(expr, IndexedSum) and idx in expr.bound_symbols:
+        return  # `idx` is a different symbol inside of the sum
+    elif isinstance(expr, Expression):
+        for arg in (*expr.args, *expr.kwargs.values()):
+            yield from _labels_with_index(arg, idx)
+
+
+def _puts_symbol_in_label(expr, idx, value):
+    """Check if replacing `idx` by `value` puts a symbol into a label.
+
+    Return True if replacing the index symbol `idx` by the SymPy expression
+    `value` in `expr` results in any symbolic label that contains a symbol (or
+    an undefined function) from `value`, other than an {class}`.IdxSym`. The
+    value of such a symbol must be known to render the label.
+    """
+    symbols = {s for s in value.free_symbols if not isinstance(s, IdxSym)}
+    symbols |= value.atoms(AppliedUndef)
+    if len(symbols) == 0:
+        return False
+    return any(
+        label.expr.subs(idx, value).has(*symbols)
+        for label in _labels_with_index(expr, idx)
+    )
 
 
 def _count_in_range(number, index_range):
@@ -1122,10 +1193,16 @@ def _deltasummation(term, ranges, i_range):
 
     If executing the sum for the index symbol specified via `i_range` does not
     reduce the sum, `flag` is 2, and `result` is the list `[(term, ranges)]`
-    with unchanged `term` and `ranges`:
+    with unchanged `term` and `ranges`. This includes the case where the index
+    symbol occurs in a label, and would be replaced by an expression with a
+    symbol that is not an {class}`.IdxSym`:
 
     ```python
     >>> term = KroneckerDelta(j, k) * A(i, j)
+    >>> result, flag = _deltasummation(term, [i_range, j_range], 0)
+    >>> assert result == [(term, [i_range, j_range])]
+    >>> assert flag == 2
+    >>> term = KroneckerDelta(i, symbols('n')) * A(i, j)
     >>> result, flag = _deltasummation(term, [i_range, j_range], 0)
     >>> assert result == [(term, [i_range, j_range])]
     >>> assert flag == 2
@@ -1165,17 +1242,19 @@ def _deltasummation(term, ranges, i_range):
     summands = _expand_delta(term, idx)
     if len(summands) > 1:
         return [(summand, ranges) for summand in summands], 3
-    else:
-        delta, expr = _extract_delta(summands[0], idx)
-    if not delta:
+    for delta, expr in _extract_deltas(summands[0], idx):
+        solns = sympy.solve(delta.args[0] - delta.args[1], idx)
+        # I can't think of an example that might cause this
+        assert len(solns) > 0
+        #     if len(solns) == 0:
+        #         return [(term._zero, [])], 4
+        if len(solns) != 1:
+            continue
+        value = solns[0]
+        if not _puts_symbol_in_label(expr, idx, value):
+            break
+    else:  # there is no delta that we can resolve
         return [(term, ranges)], 2
-    solns = sympy.solve(delta.args[0] - delta.args[1], idx)
-    assert len(solns) > 0  # I can't think of an example that might cause this
-    #     if len(solns) == 0:
-    #         return [(term._zero, [])], 4
-    if len(solns) != 1:
-        return [(term, ranges)], 2
-    value = solns[0]
     new_ranges = ranges[:i_range] + ranges[i_range + 1 :]
     count = None
     if value.is_number:

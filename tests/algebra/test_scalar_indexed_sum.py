@@ -1,10 +1,12 @@
 import pytest
-from sympy import Float, I, IndexedBase, Rational
+from sympy import Float, Function, I, IndexedBase, Rational
 from sympy import sqrt as sympy_sqrt
 
 from qalgebra import (
     BasisKet,
+    Bra,
     BraKet,
+    FockIndex,
     FockLabel,
     IdxSym,
     IndexedSum,
@@ -13,6 +15,7 @@ from qalgebra import (
     IndexOverRange,
     KetSymbol,
     KroneckerDelta,
+    LocalSigma,
     LocalSpace,
     One,
     OperatorSymbol,
@@ -183,6 +186,180 @@ def test_indexed_sum_over_kronecker_undetermined():
     n = symbols('n', integer=True)
     assert Sum(i, 0, 2)(KroneckerDelta(i, n)) == 1
     assert Sum(i, (n, 1))(KroneckerDelta(i, 5)) == 1
+
+
+def _indexed_symbol(cls, name, *indices, hs=0):
+    return cls(StrLabel(IndexedBase(name)[indices]), hs=hs)
+
+
+@pytest.mark.parametrize(
+    'term',
+    [
+        lambda i: _indexed_symbol(OperatorSymbol, 'A', i),
+        lambda i: _indexed_symbol(OperatorSymbol, 'A', i, 1).dag(),
+        lambda i: _indexed_symbol(KetSymbol, 'Psi', i),
+        lambda i: BraKet(
+            _indexed_symbol(KetSymbol, 'Psi', i), KetSymbol('Phi', hs=0)
+        ),
+        lambda i: BasisKet(FockIndex(i), hs=LocalSpace(1, dimension=3)),
+        lambda i: BasisKet(FockIndex(i), hs=LocalSpace(1)).dag(),
+        lambda i: BasisKet(
+            FockLabel(i, hs=LocalSpace('s', basis=('g', 'e', 'f'))),
+            hs=LocalSpace('s', basis=('g', 'e', 'f')),
+        ),
+        lambda i: BasisKet(
+            SpinIndex(i - 1, hs=SpinSpace('s', spin=1)),
+            hs=SpinSpace('s', spin=1),
+        ),
+        lambda i: LocalSigma(FockIndex(i), 0, hs=LocalSpace(1, dimension=3)),
+        lambda i: OperatorSymbol(
+            'H', hs=LocalSpace(StrLabel(IndexedBase('q')[i]))
+        ),
+    ],
+)
+@pytest.mark.parametrize(
+    'value', [lambda n: n, lambda n: n + 1, lambda n: 2 * n, lambda n: n / 2]
+)
+def test_indexed_sum_over_kronecker_symbol_in_label(term, value):
+    """Test that a delta is not eliminated if this would put a symbol in a
+    label, and that the sum is resolved when the symbol has a value."""
+    i = IdxSym('i')
+    n = symbols('n')
+    term_i = term(i)
+    delta = KroneckerDelta(i, value(n))
+    for index_range in (
+        IndexOverRange(i, 0, 2),
+        IndexOverList(i, (0, 2, 2)),
+        IndexOverFockSpace(i, LocalSpace(1, dimension=3)),
+    ):
+        create = term_i._indexed_sum_cls.create
+        expr = create(delta * term_i, ranges=(index_range,))
+        assert expr.adjoint().adjoint() == expr
+        assert expr.expand() == expr
+        sum_expr = expr.ket if isinstance(expr, Bra) else expr
+        assert isinstance(sum_expr, IndexedSum)
+        assert sum_expr.ranges == (index_range,)
+        for number in (-1, 0, 1, 2, 3, 4):
+            values = {n: number}
+            terms = [
+                (delta * term_i).substitute({**mapping, **values})
+                for mapping in index_range.iter()
+            ]
+            expected = sum(terms[1:], terms[0])
+            assert expr.substitute(values) == expected
+            assert expr.doit().substitute(values) == expected
+
+
+def test_indexed_sum_over_kronecker_symbol_infinite_range():
+    """Test the sum over a delta with a symbol for an infinite range"""
+    i = IdxSym('i')
+    n = symbols('n')
+    hs = LocalSpace(1)
+    expr = Sum(i, hs)(KroneckerDelta(i, n) * BasisKet(FockIndex(i), hs=hs))
+    assert isinstance(expr, IndexedSum)
+    assert expr.substitute({n: 7}) == BasisKet(7, hs=hs)
+    assert expr.substitute({n: -1}) == ZeroKet
+    assert BasisKet(3, hs=hs).dag() * expr == KroneckerDelta(3, n)
+
+
+def test_indexed_sum_over_kronecker_symbol_not_in_label():
+    """Test that a delta with a symbol is eliminated if this doesn't put the
+    symbol in a label."""
+    i, j = symbols('i, j', cls=IdxSym)
+    n, x = symbols('n, x')
+    sum_i = Sum(i, 0, 2)
+
+    def A(index):
+        return _indexed_symbol(OperatorSymbol, 'A', index)
+
+    assert sum_i(KroneckerDelta(i, n) * x**i) == ScalarValue(x**n)
+    term = KroneckerDelta(i, n + 1) * OperatorSymbol('A', i, hs=0)
+    assert sum_i(term) == OperatorSymbol('A', n + 1, hs=0)
+    assert sum_i(KroneckerDelta(i, j + n) * A(i - n)) == A(j)
+    assert sum_i(KroneckerDelta(i, n) * A(j)) == A(j)
+    # The index inside of the other sum is a different symbol
+    inner = Sum(i, 0, 1)(_indexed_symbol(KetSymbol, 'Psi', i))
+    scalar = inner.dag() * KetSymbol('Phi', hs=0) + i
+    res = sum_i(KroneckerDelta(i, n) * scalar)
+    assert res == inner.dag() * KetSymbol('Phi', hs=0) + n
+
+
+def test_indexed_sum_over_kronecker_symbol_multiple_deltas():
+    """Test sums where only some of the deltas can be eliminated"""
+    i, j = symbols('i, j', cls=IdxSym)
+    m, n = symbols('m, n')
+    sum_i = Sum(i, 0, 2)
+    delta = KroneckerDelta
+
+    def A(index):
+        return _indexed_symbol(OperatorSymbol, 'A', index)
+
+    A_1 = A(i).substitute({i: 1})
+
+    # Several deltas for the same index, one of which can be eliminated. The
+    # names of the symbols determine the order of the factors
+    for symbol in symbols('a, n, z'):
+        term = delta(i, symbol) * delta(i, j) * A(i)
+        assert sum_i(term) == delta(j, symbol) * A(j)
+        term = delta(i, symbol) * delta(i, 1) * A(i)
+        assert sum_i(term) == delta(1, symbol) * A_1
+    term = delta(i, m) * delta(i, n) * A(i)
+    assert sum_i(term).term == term
+    assert sum_i(term).substitute({m: 1}) == delta(1, n) * A_1
+
+    # Sum of deltas
+    expr = sum_i((delta(i, n) + delta(i, 1) + 1) * A(i))
+    assert expr == A_1 + sum_i(delta(i, n) * A(i)) + sum_i(A(i))
+    assert expr.substitute({n: 1}) == 2 * A_1 + sum_i(A(i))
+
+    # Mixture of an index symbol and another symbol
+    term = delta(i, j + n) * A(i)
+    assert sum_i(term).term == term
+
+    # Undefined function of an index symbol
+    f = Function('f')
+    term = delta(i, f(j)) * A(i)
+    assert sum_i(term).term == term
+    assert sum_i(term).substitute({f(j): 1}) == A_1
+
+
+def test_indexed_sum_over_kronecker_symbol_multiple_indices():
+    """Test sums over a delta with a symbol for multiple indices"""
+    i, j = symbols('i, j', cls=IdxSym)
+    n = symbols('n')
+    sum_i, sum_j = Sum(i, 0, 2), Sum(j, 0, 2)
+    delta = KroneckerDelta
+
+    def A(*indices):
+        return _indexed_symbol(OperatorSymbol, 'A', *indices)
+
+    # Mixture of an index symbol and another symbol
+    term = delta(i, j + n) * A(i, j)
+    expr = sum_i(sum_j(term))
+    assert expr.term == term
+    assert set(expr.variables) == {i, j}
+    for number in (-3, -1, 0, 1, 2, 3):
+        expected = sum(
+            term.substitute({i: a, j: b, n: number})
+            for a in range(3)
+            for b in range(3)
+        )
+        assert expr.doit().substitute({n: number}) == expected
+        assert sum_j(sum_i(term)).doit().substitute({n: number}) == expected
+
+    # One index can be eliminated
+    term = delta(i, n) * delta(j, 1) * A(i, j)
+    for expr in (sum_i(sum_j(term)), sum_j(sum_i(term))):
+        assert expr == sum_i(delta(i, n) * A(i, j).substitute({j: 1}))
+        assert expr.substitute({n: 2}) == A(i, j).substitute({i: 2, j: 1})
+
+    # Product of sums
+    A_1 = A(i).substitute({i: 1})
+    expr = sum_i(delta(i, n) * A(i))
+    prod = expr * expr
+    assert len(prod.ranges) == 2
+    assert prod.substitute({n: 1}) == A_1 * A_1
+    assert prod.substitute({n: 3}) == ZeroOperator
 
 
 def test_indexed_sum_over_kronecker_bare_index():

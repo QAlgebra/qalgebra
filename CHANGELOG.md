@@ -130,6 +130,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: substituting a symbol in a symbolic derivative confused the symbols of the derivative with other symbols, e.g. when replacing `y` with `x`, or `x` with a number, in `A(x, y).diff(x)`. The result is now the derivative evaluated at that point. This also fixes the series expansion of a derivative about a point that contains a symbol of the derivative
 * Fixed: `OperatorDerivative.create` and its equivalents for states, superoperators, and scalars ignored `vals` if the derivative has an explicit form
 * Changed: the `vals` of a derivative and the method `evaluate_at` accept any symbol that the operand depends on, not only the symbols of the derivative
+* Fixed: a sum over a `KroneckerDelta` with a SymPy symbol that is not an `IdxSym`, e.g. `Sum(i, 0, 2)(KroneckerDelta(i, n) * A_i)`, remains unevaluated if resolving it would put the symbol in a label. It is resolved when a number is substituted for the symbol. Previously, the symbol became a fixed part of the label, or creating the sum raised an exception
 
 ## [v0.2.0] - 2020-12-30
 
