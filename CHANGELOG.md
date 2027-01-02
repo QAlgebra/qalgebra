@@ -220,6 +220,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: an integer power of an indexed sum of scalars that results from a substitution, e.g. `(s**m).substitute({m: 2})`, is equal to `s**2`
 * Fixed: the series expansion of a scalar about a product, sum, power, derivative, or indexed sum of `BraKet` instances, such as `2 * braket`, no longer raises a `SympifyError`
 * Fixed: infinite or undefined numbers in a power with a `BraKet` or similar scalar, and a division by `nan`, always raise a `ValueError`
+* Fixed: an operation with a `numpy` array on the left and a `Matrix` on the right, e.g. `array + matrix`, results in a `Matrix`, and `array == matrix` is a single `bool`, as for the opposite order. Before, each element of the array was combined with the entire matrix
+* Fixed: creating a `TensorKet` or any other expression in a product space, and `ProductSpace.basis_state`, no longer take time and memory proportional to the dimension of the space
+* Fixed: substituting an index in an `IntIndex`, `FockIndex`, `FockLabel`, or `SpinIndex` with a symbol that is not an `IdxSym`, or with an imaginary or infinite value, raises a `ValueError` that gives the reason, instead of a `TypeError`
 
 ## [v0.2.0] - 2020-12-30
 

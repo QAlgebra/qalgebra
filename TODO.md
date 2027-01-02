@@ -6,13 +6,8 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 - Substituting the Hilbert space of a `BasisKet` or `LocalSigma` keeps the label of the state if the space has a basis, and the index otherwise. This is inconsistent with symbolic labels and with applying operators such as `Create`, and raises a `TypeError` when replacing a `LocalSpace` without a basis with a `SpinSpace`.
 
-## Exceptions
-
-- The substitution `FockIndex(i).substitute({i: x})` raises a `TypeError` ("Cannot round symbolic expression") for a symbol `x` that is not an `IdxSym`.
-
 ## Limitations
 
-- With a `numpy` array on the left, `array == matrix` compares each element of the array with the entire `Matrix`, and `array + matrix` returns an array instead of a `Matrix`.
 - The complex conjugate of `p**a` for a `BraKet` `p` is always `conjugate(p)**conjugate(a)`, which is wrong for a negative real value of `p` if `a` is not an integer. This is documented in `ScalarPower`. A solution would require a class for the unevaluated conjugate of a scalar.
 - A sum over a `KroneckerDelta` ignores the range of the index if the index is replaced by a symbol: `Sum(i, 0, 2)(KroneckerDelta(i, j))` is 1 for any `j`, and `Sum(i, 0, 6)(Sum(j, 0, 6)(KroneckerDelta(i, j + 5)))` is 7 instead of 2. This is a documented trade-off, see `_RESOLVE_KRONECKER_WITH_PIECEWISE` in `algebraic_properties.py`.
 - `convert_to_sympy_matrix` is slow for `Displace` and `Squeeze` with an exact amplitude: for `Displace(1)`, dimension 5 takes 5 seconds, and dimension 6 more than a minute.
@@ -29,4 +24,3 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 - An expression that depends on an element `t[i]` of an `IndexedBase` cannot be expanded in another element `t[j]` with `series_expand`.
 - Copying or pickling an expression evaluates its SymPy expressions again, so that a copy may have a different form: `1/(1.0 - 2.0*I)` is `0.2*(1.0 + 2.0*I)`, but its copy is `0.2 + 0.4*I`. This is the behavior of SymPy.
 - There are no indexed sums of superoperators.
-- Creating a `TensorKet` of basis states builds the labels of all basis states of the product space. This takes 0.13 seconds for six factors of dimension 10, and ten times longer for each additional factor.

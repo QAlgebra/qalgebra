@@ -81,15 +81,20 @@ def yield_from_ranges(ranges):
 
 
 def _int_value(expr):
-    """Convert the SymPy number `expr` to an `int`.
+    """Convert the SymPy expression `expr` to an `int`.
 
-    Raises a `ValueError` if `expr` is not an integer. A floating point number
-    may deviate from an integer by a rounding error.
+    Raises a `ValueError` if `expr` is not an integer, or if it has no known
+    value, e.g. because it contains a symbol. A floating point number may
+    deviate from an integer by a rounding error.
     """
-    if expr.is_integer:
-        return int(expr)
-    int_val = int(round(expr))
-    if abs(expr - int_val) > 1e-10:
+    try:
+        if expr.is_integer:
+            return int(expr)
+        int_val = int(round(expr))
+        is_int = abs(expr - int_val) <= 1e-10
+    except TypeError:  # symbolic, complex, or infinite
+        is_int = False
+    if not is_int:
         raise ValueError("index must evaluate to an integer, not %s" % expr)
     return int_val
 
@@ -411,8 +416,9 @@ class IntIndex(SymbolicLabelBase):
 
     ```
 
-    Rendering an expression that is not integer-valued results in a
-    {exc}`ValueError`.
+    Rendering an expression that does not evaluate to an integer results in a
+    {exc}`ValueError`. This includes any expression with a symbol that is not
+    an {class}`.IdxSym`, as its value is unknown.
     """
 
     def __mul__(self, other):
@@ -433,8 +439,9 @@ class FockIndex(IntIndex):
     - `expr`: SymPy expression for the index. It must contain at least one
       {class}`.IdxSym`.
 
-    Rendering an expression that is not integer-valued results in a
-    {exc}`ValueError`.
+    Rendering an expression that does not evaluate to an integer results in a
+    {exc}`ValueError`. This includes any expression with a symbol that is not
+    an {class}`.IdxSym`, as its value is unknown.
     """
 
     @property
@@ -492,8 +499,8 @@ class FockLabel(StrLabel):
     ```
 
     An index for which there is no state in `hs` results in an
-    {exc}`IndexError`. Rendering an expression that is not integer-valued
-    results in a {exc}`ValueError`.
+    {exc}`IndexError`. Rendering an expression that does not evaluate to an
+    integer results in a {exc}`ValueError`, as for {class}`.FockIndex`.
     """
 
     hs = attr.ib()
@@ -555,8 +562,10 @@ class SpinIndex(StrLabel):
     ```
 
     A quantum number for which there is no state in `hs` always results in the
-    string representation of the number. Rendering an expression that is not
-    integer or half-integer valued results in a {exc}`ValueError`.
+    string representation of the number. Rendering an expression that does not
+    evaluate to an integer or half-integer results in a {exc}`ValueError`. This
+    includes any expression with a symbol that is not an {class}`.IdxSym`, as
+    its value is unknown.
     """
 
     hs = attr.ib()
@@ -577,7 +586,8 @@ class SpinIndex(StrLabel):
 
     @staticmethod
     def _static_render(expr):
-        if expr.is_integer:
+        # A symbol may be declared as an integer, but its value is unknown
+        if expr.is_number and expr.is_integer:
             int_val = int(expr)
             if int_val > 0:
                 return "+" + str(int_val)
@@ -585,7 +595,7 @@ class SpinIndex(StrLabel):
                 return str(int_val)
         else:  # half-integer
             numer, denom = expr.as_numer_denom()
-            if not (numer.is_integer and denom == 2):
+            if not (expr.is_number and numer.is_integer and denom == 2):
                 raise ValueError(
                     "SpinIndex must evaluate to an integer or "
                     "half-integer, not %s" % str(expr)

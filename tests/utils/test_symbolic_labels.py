@@ -1,7 +1,7 @@
 """Test properties of SymbolicLabelBase and its subclasses"""
 
 import pytest
-from sympy import IndexedBase, Rational, cos, sin
+from sympy import Function, I, IndexedBase, Rational, cos, nan, oo, sin
 
 from qalgebra import (
     BasisKet,
@@ -180,6 +180,49 @@ def test_index_not_an_integer():
         for expr in (ket, sig):
             with pytest.raises(ValueError):
                 expr.substitute({i: val})
+
+
+@pytest.mark.parametrize(
+    'val',
+    [
+        symbols('x'),
+        symbols('x') + 1,
+        symbols('n', integer=True),
+        symbols('n', integer=True, positive=True),
+        symbols('n', integer=True) + Rational(1, 2),
+        IndexedBase('a')[1],
+        Function('f')(1),
+        Function('f', integer=True)(1),
+        I,
+        1 + I,
+        oo,
+        nan,
+    ],
+)
+def test_index_without_integer_value(val):
+    """Test that an integer or spin label raises a ValueError if the expression
+    does not evaluate to a real number"""
+    hs = LocalSpace('ten', dimension=10)
+    i = symbols('i', cls=IdxSym)
+    j = symbols('j', cls=IdxSym, integer=None)
+    for idx in (i, j):
+        for lbl in (
+            IntIndex(idx),
+            FockIndex(idx),
+            FockLabel(idx, hs=hs),
+            SpinIndex(idx, SpinSpace('s', spin=1)),
+            SpinIndex(idx / 2, SpinSpace('s', spin='1/2')),
+        ):
+            with pytest.raises(ValueError, match="must evaluate to an int"):
+                lbl.substitute({idx: val})
+        for expr in (
+            BasisKet(FockIndex(idx), hs=hs),
+            LocalSigma(FockIndex(idx), 0, hs=hs),
+        ):
+            with pytest.raises(ValueError, match="must evaluate to an int"):
+                expr.substitute({idx: val})
+        # String labels may contain any symbol
+        assert isinstance(StrLabel(idx).substitute({idx: val}), str)
 
 
 def test_fock_label_index_out_of_range():
