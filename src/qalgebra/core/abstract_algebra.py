@@ -65,7 +65,8 @@ class Expression(metaclass=ABCMeta):
     expr.__class__(*expr.args, **expr.kwargs)
     ```
 
-    returns an object identical to `expr`.
+    returns an object identical to `expr`. An expression is copied or pickled
+    in the same way, so that the result is equal to the original.
     """
 
     # Note: all subclasses of Expression that override `__init__` or `create`
@@ -433,6 +434,10 @@ class Expression(metaclass=ABCMeta):
             self._hash = hash(self._instance_key)
         return self._hash
 
+    def __reduce__(self):
+        # The stored hash and type signature are only valid in this process
+        return _instantiate, (self.__class__, self.args, self.kwargs)
+
     def __repr__(self):
         # This method will be replaced by init_printing()
         from qalgebra.printing import init_printing
@@ -761,6 +766,11 @@ class Expression(metaclass=ABCMeta):
         if type(eq) is bool:
             return not eq
         return NotImplemented
+
+
+def _instantiate(cls, args, kwargs):
+    """Instantiate a copied or unpickled {class}`.Expression`."""
+    return cls(*args, **kwargs)
 
 
 # Maps the signature of the args and kwargs to the signature of an expression

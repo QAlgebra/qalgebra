@@ -1,3 +1,6 @@
+import copy
+import pickle
+
 import pytest
 import sympy
 
@@ -51,3 +54,24 @@ def test_idx_sym():
     expr = sympy.sqrt(IdxSym('n') + 1)
     expr2 = substitute(expr, {IdxSym('n'): IdxSym('n', primed=1)})
     assert expr2 == sympy.sqrt(IdxSym('n', primed=1) + 1)
+
+
+@pytest.mark.parametrize(
+    'sym',
+    [
+        IdxSym('i'),
+        IdxSym('i', primed=2),
+        IdxSym('i', integer=None),
+        IdxSym('i', primed=1, positive=True),
+    ],
+)
+def test_copy_index(sym):
+    """Test that a copied index has the same prime marks"""
+    for res in (
+        copy.copy(sym),
+        copy.deepcopy(sym),
+        pickle.loads(pickle.dumps(sym)),
+    ):
+        assert res == sym
+        assert res.primed == sym.primed
+        assert res.assumptions0 == sym.assumptions0

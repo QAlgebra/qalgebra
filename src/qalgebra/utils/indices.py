@@ -255,6 +255,11 @@ class IdxSym(sympy.Symbol):
     def _hashable_content(self):
         return (sympy.Symbol._hashable_content(self), self.params)
 
+    def __getnewargs_ex__(self):
+        # SymPy uses this for copying and pickling
+        args, kwargs = super().__getnewargs_ex__()
+        return args, {**kwargs, 'primed': self._primed}
+
     @property
     def primed(self):
         """Number of prime marks associated with the symbol."""

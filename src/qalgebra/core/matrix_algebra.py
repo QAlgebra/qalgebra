@@ -153,6 +153,10 @@ class Matrix:
             )
         return self._hash
 
+    def __reduce__(self):
+        # The stored hash is only valid in this process
+        return Matrix, (self.matrix,)
+
     def __eq__(self, other):
         if isinstance(other, Matrix):
             other = other.matrix

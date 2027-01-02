@@ -8,9 +8,6 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 ## Exceptions
 
 - Substituting the Hilbert space of `BasisKet(0, hs=LocalSpace('1'))` with a `SpinSpace` raises a `TypeError` about the type of a label.
-- For `numpy` numbers, `ScalarValue(numpy.int64(6)).doit()` raises a `RecursionError`.
-- Expressions with a coefficient such as `3 * A` cannot be copied with `copy.deepcopy` or `pickle`, which raise a `RecursionError`.
-- The root of a negative `numpy.float64` raises a `ValueError`, e.g. in `ScalarValue.create(numpy.float64(-4))**0.5`.
 - The `to_fock_representation` of a `CoherentStateKet` with a `BraKet` as the amplitude raises a `SympifyError`.
 - The function `convert_to_sympy_matrix` cannot convert scalars, or an operator with a `BraKet` in its coefficient.
 
@@ -35,5 +32,6 @@ In `convert_to_qutip`:
   - A derivative that is evaluated at a symbol can be written with different bound symbols: `A(x).diff(x).substitute({x: y})` is the derivative of `A(y)`, and is not equal to `A(x).diff(x).evaluate_at({x: y})`.
   - For `F` in `FullSpace` and `B` in `h2`, the trace of `F * B` over `h1` is not equal to the trace of `F` times `B`.
 - An expression that depends on an element `t[i]` of an `IndexedBase` cannot be expanded in another element `t[j]` with `series_expand`.
+- Copying or pickling an expression evaluates its SymPy expressions again, so that a copy may have a different form: `1/(1.0 - 2.0*I)` is `0.2*(1.0 + 2.0*I)`, but its copy is `0.2 + 0.4*I`. This is the behavior of SymPy.
 - There are no indexed sums of superoperators.
 - Creating a `TensorKet` of basis states builds the labels of all basis states of the product space. This takes 0.13 seconds for six factors of dimension 10, and ten times longer for each additional factor.
