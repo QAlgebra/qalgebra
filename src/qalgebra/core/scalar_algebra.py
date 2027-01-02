@@ -12,6 +12,7 @@ from sympy.concrete.delta import _simplify_delta
 from sympy.core.function import AppliedUndef
 
 from ..utils.indices import IdxSym, SymbolicLabelBase
+from ..utils.numeric import to_python_number
 from ..utils.ordering import KeyTuple
 from ..utils.singleton import Singleton, singleton_object
 from .abstract_quantum_algebra import (
@@ -132,7 +133,7 @@ class Scalar(QuantumExpression, metaclass=ABCMeta):
         if isinstance(other, ScalarValue):
             other = other.val
         if isinstance(other, (float, complex, complex128, float64)):
-            return (ScalarValue(1 / other)) * self
+            return (ScalarValue(1 / to_python_number(other))) * self
         elif isinstance(other, (int, sympy.Basic, int64)):
             return (ScalarValue(_sympyOne / other)) * self
         return super().__truediv__(other)
@@ -230,6 +231,8 @@ class ScalarValue(Scalar):
 
     ```
 
+    A numpy number is converted to the equal Python number.
+
     A {class}`.ScalarValue` behaves exactly like its wrapped value in all
     algebraic contexts:
 
@@ -303,12 +306,13 @@ class ScalarValue(Scalar):
             return cls(val)
 
     def __init__(self, val):
-        self._val = val
         if not isinstance(val, self._val_types):
             raise TypeError(
                 "val must be one of "
                 + ", ".join(["%s" % t for t in self._val_types])
             )
+        val = to_python_number(val)
+        self._val = val
         super().__init__(val)
 
     def __getattr__(self, name):
@@ -412,31 +416,31 @@ class ScalarValue(Scalar):
         if isinstance(other, ScalarValue):
             return self.val == other.val
         else:
-            return self.val == other
+            return to_python_number(self.val == to_python_number(other))
 
     def __lt__(self, other):
         if isinstance(other, ScalarValue):
             return self.val < other.val
         else:
-            return self.val < other
+            return to_python_number(self.val < to_python_number(other))
 
     def __le__(self, other):
         if isinstance(other, ScalarValue):
             return self.val <= other.val
         else:
-            return self.val <= other
+            return to_python_number(self.val <= to_python_number(other))
 
     def __gt__(self, other):
         if isinstance(other, ScalarValue):
             return self.val > other.val
         else:
-            return self.val > other
+            return to_python_number(self.val > to_python_number(other))
 
     def __ge__(self, other):
         if isinstance(other, ScalarValue):
             return self.val >= other.val
         else:
-            return self.val >= other
+            return to_python_number(self.val >= to_python_number(other))
 
     def __hash__(self):
         return hash(self.val)
@@ -451,7 +455,7 @@ class ScalarValue(Scalar):
         if isinstance(other, ScalarValue):
             return self.create(self.val + other.val)
         elif isinstance(other, self._val_types):
-            return self.create(self.val + other)
+            return self.create(self.val + to_python_number(other))
         elif not _is_array(other) and other == 1:
             return self.create(self.val + 1)
         else:
@@ -461,7 +465,7 @@ class ScalarValue(Scalar):
         if isinstance(other, ScalarValue):
             return self.create(self.val - other.val)
         elif isinstance(other, self._val_types):
-            return self.create(self.val - other)
+            return self.create(self.val - to_python_number(other))
         elif not _is_array(other) and other == 1:
             return self.create(self.val - 1)
         else:
@@ -471,7 +475,7 @@ class ScalarValue(Scalar):
         if isinstance(other, ScalarValue):
             return self.create(self.val * other.val)
         elif isinstance(other, self._val_types):
-            return self.create(self.val * other)
+            return self.create(self.val * to_python_number(other))
         else:
             return super().__mul__(other)  # other == 0, 1
 
@@ -480,7 +484,7 @@ class ScalarValue(Scalar):
         if isinstance(other, ScalarValue):
             return self.create(self.val // other.val)
         elif isinstance(other, self._val_types):
-            return self.create(self.val // other)
+            return self.create(self.val // to_python_number(other))
         else:
             return super().__floordiv__(other)  # other == 0, 1
 
@@ -489,7 +493,7 @@ class ScalarValue(Scalar):
         if isinstance(other, ScalarValue):
             return self.create(self.val / other.val)
         elif isinstance(other, self._val_types):
-            return self.create(self.val / other)
+            return self.create(self.val / to_python_number(other))
         else:
             return super().__truediv__(other)  # other == 0, 1
 
@@ -498,7 +502,7 @@ class ScalarValue(Scalar):
         if isinstance(other, ScalarValue):
             return self.create(self.val % other.val)
         elif isinstance(other, self._val_types):
-            return self.create(self.val % other)
+            return self.create(self.val % to_python_number(other))
         else:
             return super().__mod__(other)  # other == 0, 1
 
@@ -507,7 +511,7 @@ class ScalarValue(Scalar):
         if isinstance(other, ScalarValue):
             return self.create(self.val**other.val)
         elif isinstance(other, self._val_types):
-            return self.create(self.val**other)
+            return self.create(self.val ** to_python_number(other))
         else:
             return super().__pow__(other)  # other == 0, 1
 
@@ -515,7 +519,7 @@ class ScalarValue(Scalar):
         if other == 1:
             return self.create(1 + self.val)
         elif isinstance(other, self._val_types):
-            return self.create(other + self.val)
+            return self.create(to_python_number(other) + self.val)
         else:
             return super().__radd__(other)  # other == 0
 
@@ -523,13 +527,13 @@ class ScalarValue(Scalar):
         if other == 1:
             return self.create(1 - self.val)
         elif isinstance(other, self._val_types):
-            return self.create(other - self.val)
+            return self.create(to_python_number(other) - self.val)
         else:
             return super().__rsub__(other)  # other == 0
 
     def __rmul__(self, other):
         if isinstance(other, self._val_types):
-            return self.create(other * self.val)
+            return self.create(to_python_number(other) * self.val)
         else:
             return super().__rmul__(other)  # other == 0, 1
 
@@ -538,7 +542,7 @@ class ScalarValue(Scalar):
         if other == 1:
             return self.create(1 // self.val)
         elif isinstance(other, self._val_types):
-            return self.create(other // self.val)
+            return self.create(to_python_number(other) // self.val)
         else:
             return super().__rfloordiv__(other)  # other == 0
 
@@ -547,21 +551,24 @@ class ScalarValue(Scalar):
         if other == 1:
             return self.create(_sympyOne / sympy.sympify(self.val))
         elif isinstance(other, self._val_types):
-            return self.create(sympy.sympify(other) / sympy.sympify(self.val))
+            return self.create(
+                sympy.sympify(to_python_number(other))
+                / sympy.sympify(self.val)
+            )
         else:
             return super().__rtruediv__(other)  # other == 0, 1/x -> x^(-1)
 
     def __rmod__(self, other):
         _check_divisor(self)
         if isinstance(other, self._val_types):
-            return self.create(other % self.val)
+            return self.create(to_python_number(other) % self.val)
         else:
             return super().__rmod__(other)  # other == 0
 
     def __rpow__(self, other):
         _check_power(other, self)
         if isinstance(other, self._val_types):
-            return self.create(other**self.val)
+            return self.create(to_python_number(other) ** self.val)
         else:
             return super().__rpow__(other)  # other == 0, 1
 
@@ -653,25 +660,25 @@ class Zero(Scalar, metaclass=Singleton):
         if isinstance(other, ScalarValue):
             return self._hash_val < other.val
         else:
-            return self._hash_val < other
+            return to_python_number(self._hash_val < to_python_number(other))
 
     def __le__(self, other):
         if isinstance(other, ScalarValue):
             return self._hash_val <= other.val
         else:
-            return self._hash_val <= other
+            return to_python_number(self._hash_val <= to_python_number(other))
 
     def __gt__(self, other):
         if isinstance(other, ScalarValue):
             return self._hash_val > other.val
         else:
-            return self._hash_val > other
+            return to_python_number(self._hash_val > to_python_number(other))
 
     def __ge__(self, other):
         if isinstance(other, ScalarValue):
             return self._hash_val >= other.val
         else:
-            return self._hash_val >= other
+            return to_python_number(self._hash_val >= to_python_number(other))
 
     def __add__(self, other):
         if isinstance(other, ScalarValue):
@@ -685,7 +692,7 @@ class Zero(Scalar, metaclass=Singleton):
         if isinstance(other, ScalarValue):
             return -ScalarValue.create(other)
         elif isinstance(other, self._val_types):
-            return ScalarValue.create(-other)
+            return ScalarValue.create(-to_python_number(other))
         else:
             return super().__sub__(other)
 
@@ -701,7 +708,7 @@ class Zero(Scalar, metaclass=Singleton):
         if isinstance(other, ScalarValue):
             return ScalarValue.create(0 // other.val)
         elif isinstance(other, self._val_types):
-            return ScalarValue.create(0 // other)
+            return ScalarValue.create(0 // to_python_number(other))
         else:
             return super().__floordiv__(other)
 
@@ -710,7 +717,7 @@ class Zero(Scalar, metaclass=Singleton):
         if isinstance(other, ScalarValue):
             return ScalarValue.create(0 / other.val)
         elif isinstance(other, self._val_types):
-            return ScalarValue.create(0 / other)
+            return ScalarValue.create(0 / to_python_number(other))
         else:
             return super().__truediv__(other)
 
@@ -719,7 +726,7 @@ class Zero(Scalar, metaclass=Singleton):
         if isinstance(other, ScalarValue):
             return ScalarValue.create(0 % other.val)
         elif isinstance(other, self._val_types):
-            return ScalarValue.create(0 % other)
+            return ScalarValue.create(0 % to_python_number(other))
         else:
             return super().__mod__(other)
 
@@ -728,7 +735,7 @@ class Zero(Scalar, metaclass=Singleton):
         if isinstance(other, ScalarValue):
             return ScalarValue.create(0**other.val)
         elif isinstance(other, self._val_types):
-            return ScalarValue.create(0**other)
+            return ScalarValue.create(0 ** to_python_number(other))
         else:
             return super().__pow__(other)
 
@@ -827,25 +834,25 @@ class One(Scalar, metaclass=Singleton):
         if isinstance(other, ScalarValue):
             return self._hash_val < other.val
         else:
-            return self._hash_val < other
+            return to_python_number(self._hash_val < to_python_number(other))
 
     def __le__(self, other):
         if isinstance(other, ScalarValue):
             return self._hash_val <= other.val
         else:
-            return self._hash_val <= other
+            return to_python_number(self._hash_val <= to_python_number(other))
 
     def __gt__(self, other):
         if isinstance(other, ScalarValue):
             return self._hash_val > other.val
         else:
-            return self._hash_val > other
+            return to_python_number(self._hash_val > to_python_number(other))
 
     def __ge__(self, other):
         if isinstance(other, ScalarValue):
             return self._hash_val >= other.val
         else:
-            return self._hash_val >= other
+            return to_python_number(self._hash_val >= to_python_number(other))
 
     def _adjoint(self):
         return self
@@ -860,7 +867,7 @@ class One(Scalar, metaclass=Singleton):
         if isinstance(other, ScalarValue):
             return ScalarValue.create(1 + other.val)
         elif isinstance(other, self._val_types):
-            return ScalarValue.create(1 + other)
+            return ScalarValue.create(1 + to_python_number(other))
         elif not _is_array(other) and other == 1:
             return ScalarValue(2)
         else:
@@ -870,7 +877,7 @@ class One(Scalar, metaclass=Singleton):
         if isinstance(other, ScalarValue):
             return ScalarValue.create(1 - other.val)
         elif isinstance(other, self._val_types):
-            return ScalarValue.create(1 - other)
+            return ScalarValue.create(1 - to_python_number(other))
         elif not _is_array(other) and other == 1:
             return Zero
         else:
@@ -889,7 +896,7 @@ class One(Scalar, metaclass=Singleton):
         if isinstance(other, ScalarValue):
             return ScalarValue.create(1 // other.val)
         elif isinstance(other, self._val_types):
-            return ScalarValue.create(1 // other)
+            return ScalarValue.create(1 // to_python_number(other))
         else:
             return super().__floordiv__(other)
 
@@ -898,7 +905,7 @@ class One(Scalar, metaclass=Singleton):
         if isinstance(other, ScalarValue):
             return ScalarValue.create(1 / other.val)
         elif isinstance(other, self._val_types):
-            return ScalarValue.create(1 / other)
+            return ScalarValue.create(1 / to_python_number(other))
         else:
             return super().__truediv__(other)
 
@@ -907,7 +914,7 @@ class One(Scalar, metaclass=Singleton):
         if isinstance(other, ScalarValue):
             return ScalarValue.create(1 % other.val)
         elif isinstance(other, self._val_types):
-            return ScalarValue.create(1 % other)
+            return ScalarValue.create(1 % to_python_number(other))
         else:
             return super().__mod__(other)
 
@@ -915,19 +922,19 @@ class One(Scalar, metaclass=Singleton):
         if isinstance(other, ScalarValue):
             return ScalarValue.create(1**other.val)
         elif isinstance(other, self._val_types):
-            return ScalarValue.create(1**other)
+            return ScalarValue.create(1 ** to_python_number(other))
         else:
             return super().__pow__(other)
 
     def __radd__(self, other):
         if isinstance(other, self._val_types):
-            return ScalarValue.create(other + 1)
+            return ScalarValue.create(to_python_number(other) + 1)
         else:
             return super().__radd__(other)
 
     def __rsub__(self, other):
         if isinstance(other, self._val_types):
-            return ScalarValue.create(other - 1)
+            return ScalarValue.create(to_python_number(other) - 1)
         else:
             return super().__rsub__(other)
 
@@ -935,13 +942,13 @@ class One(Scalar, metaclass=Singleton):
 
     def __rfloordiv__(self, other):
         if isinstance(other, self._val_types):
-            return ScalarValue.create(other // 1)
+            return ScalarValue.create(to_python_number(other) // 1)
         else:
             return super().__rfloordiv__(other)
 
     def __rmod__(self, other):
         if isinstance(other, self._val_types):
-            return ScalarValue.create(other % 1)
+            return ScalarValue.create(to_python_number(other) % 1)
         else:
             return super().__rmod__(other)
 
@@ -1203,6 +1210,7 @@ class ScalarIndexedSum(QuantumIndexedSum, Scalar):
         elif other == 1:
             return self
         else:
+            other = to_python_number(other)
             try:
                 other_is_int = other == int(other)
             except TypeError:

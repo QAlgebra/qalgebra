@@ -14,6 +14,8 @@ Singletons in QAlgebra should use both of these.
 
 from abc import ABCMeta
 
+from .numeric import to_python_number
+
 __all__ = ['singleton_object', 'Singleton', 'SingletonType']
 
 __private__ = []
@@ -43,7 +45,9 @@ def singleton_object(cls):
     cls.__call__ = self_instantiate
     if hasattr(cls, '_hash_val'):
         cls.__hash__ = lambda self: hash(cls._hash_val)
-        cls.__eq__ = lambda self, other: other == cls._hash_val
+        cls.__eq__ = lambda self, other: to_python_number(
+            other == cls._hash_val
+        )
     else:
         cls.__hash__ = lambda self: hash(cls)
         cls.__eq__ = lambda self, other: other is self

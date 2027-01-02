@@ -26,6 +26,7 @@ from ..utils.indices import (
     SymbolicLabelBase,
     _placeholder,
 )
+from ..utils.numeric import to_python_number
 from ..utils.ordering import (
     DisjunctCommutativeHSOrder,
     FullCommutativeHSOrder,
@@ -520,6 +521,7 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         elif other == 1:
             return self
         else:
+            other = to_python_number(other)
             try:
                 other_is_int = other == int(other)
             except TypeError:
