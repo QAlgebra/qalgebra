@@ -908,7 +908,7 @@ def _algebraic_rules_superop():
 
 def act_locally(op, ket):
     ket_on, ket_off = ket.factor_for_space(op.space)
-    if ket_off != TrivialKet:
+    if TrivialKet not in (ket_on, ket_off):
         return (op * ket_on) * ket_off
     raise CannotSimplify()
 

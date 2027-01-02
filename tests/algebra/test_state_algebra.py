@@ -26,6 +26,7 @@ from qalgebra.core.operator_algebra import (
     IdentityOperator,
     LocalProjector,
     LocalSigma,
+    OperatorIndexedSum,
     OperatorPlus,
     OperatorSymbol,
     ZeroOperator,
@@ -1113,3 +1114,63 @@ def test_products_in_different_spaces():
                 ket1.dag() * ket2
             with pytest.raises(UnequalSpaces):
                 ket1 * ket2.dag()
+
+
+def test_operator_times_ket_symbolic_space_labels():
+    """Test that the product of an operator and a ket is unevaluated if it
+    depends on a symbolic label whether the operator acts on the ket"""
+    i, j = symbols('i, j', cls=IdxSym)
+    h1, h2, h3 = LocalSpace(1), LocalSpace(2), LocalSpace(3)
+    h_i, h_j = LocalSpace(StrLabel(i)), LocalSpace(StrLabel(j))
+    A1, A2, A_i = (OperatorSymbol('A', hs=hs) for hs in (h1, h2, h_i))
+    sig1, sig2, sig_i = (LocalSigma(0, 1, hs=hs) for hs in (h1, h2, h_i))
+    k1, k2, k3, k_i, k_j = (
+        BasisKet(1, hs=hs) for hs in (h1, h2, h3, h_i, h_j)
+    )
+
+    for op, ket, matching, excluded in [
+        (sig1, k_i, {i: 1}, {i: 2}),
+        (A1, k_i, {i: 1}, {i: 2}),
+        (sig1, k_i * k_j, {i: 1, j: 2}, {i: 2, j: 3}),
+        (sig1, k_i * k_j, {i: 2, j: 1}, {i: 2, j: 3}),
+        (A1, k_i * k_j, {i: 1, j: 2}, {i: 2, j: 3}),
+        (sig1, k_i * k2, {i: 1}, {i: 3}),
+        (sig1 * sig2, k_i * k_j, {i: 1, j: 2}, {i: 1, j: 3}),
+        (sig_i, k1, {i: 1}, {i: 2}),
+        (A_i, k1, {i: 1}, {i: 2}),
+        (sig_i, k1 * k2, {i: 2}, {i: 3}),
+        (sig_i, k_j, {i: 1, j: 1}, {i: 1, j: 2}),
+        (sig1 * A_i, k1 * k2, {i: 2}, {i: 3}),
+    ]:
+        expr = op * ket
+        assert expr == OperatorTimesKet(op, ket)
+        assert expr.space == ket.space
+        assert expr.substitute(matching) == (
+            op.substitute(matching) * ket.substitute(matching)
+        )
+        with pytest.raises(SpaceTooLargeError):
+            expr.substitute(excluded)
+
+    expr = sig1 * (k_i * k_j)
+    assert expr.substitute({i: 1}) == BasisKet(0, hs=h1) * k_j
+    assert expr.substitute({i: 1, j: 2}) == BasisKet(0, hs=h1) * k2
+    # the factors of a ket are in different spaces
+    assert sig1 * (k_i * k1) == k_i * BasisKet(0, hs=h1)
+    assert sig_i * (k_i * k1) == BasisKet(0, hs=h_i) * k1
+
+    # a collective operator
+    op_sum = OperatorIndexedSum(sig_i, ranges=(IndexOverRange(i, 1, 2),))
+    assert (op_sum * (k1 * k2)).doit() == (
+        BasisKet(0, hs=h1) * k2 + k1 * BasisKet(0, hs=h2)
+    )
+
+    # not possible for any value of the labels
+    for op, ket in [
+        (sig1, k2),
+        (sig1, k2 * k3),
+        (sig1 * A_i, k2 * k3),
+        (OperatorSymbol('A', hs=FullSpace), k_i),
+        (sig_i, TrivialKet),
+    ]:
+        with pytest.raises(SpaceTooLargeError):
+            op * ket
