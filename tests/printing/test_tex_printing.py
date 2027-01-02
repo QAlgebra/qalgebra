@@ -1048,6 +1048,11 @@ def test_tex_derivative(MyScalarFunc):
         r'\right\vert_{s=s_{0}, t=t_{0}}'
     )
 
+    expr = f(s, t).diff(s).evaluate_at({t: s})
+    assert latex(expr) == (
+        r'\left. \frac{\partial}{\partial s} f(s, t) \right\vert_{t=s}'
+    )
+
     D = expr.__class__
 
     expr = D(f(s, t) + g(s, t), derivs={s: 2, t: 1}, vals={s: s0, t: t0})

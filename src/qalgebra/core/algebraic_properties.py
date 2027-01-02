@@ -1202,6 +1202,8 @@ def derivative_via_diff(cls, ops, kwargs):
     {meth}`.QuantumDerivative.create`, instead of the `_diff` method directly,
     we get automatic caching of derivatives.
     """
+    from qalgebra.core.abstract_quantum_algebra import _evaluate_at
+
     assert len(ops) == 1
     op = ops[0]
     derivs = kwargs['derivs']
@@ -1214,12 +1216,7 @@ def derivative_via_diff(cls, ops, kwargs):
                 op = op._diff(sym)
         else:
             return op.__class__._zero
-    if vals is not None:
-        try:
-            # for QuantumDerivative instance
-            return op.evaluate_at(vals)
-        except AttributeError:
-            # for explicit Expression
-            return op.substitute(vals)
+    if vals:
+        return _evaluate_at(op, dict(vals))
     else:
         return op
