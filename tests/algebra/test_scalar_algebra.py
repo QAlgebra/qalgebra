@@ -602,8 +602,9 @@ def test_scalar_numeric_methods(braket):
         1 // braket
     with pytest.raises(TypeError):
         3 % braket
-    with pytest.raises(TypeError):
-        3**braket
+    v = 3**braket
+    assert isinstance(v, ScalarPower)
+    assert v == three**braket == ScalarPower.create(3, braket)
     assert 0**braket is Zero
     assert 1**braket is One
     assert spZero**braket is Zero
@@ -778,6 +779,31 @@ def test_scalar_power(braket):
 
     assert braket**0 is One
     assert braket**1 == braket
+
+
+def test_scalar_power_reflected(braket):
+    """Test a power with a scalar expression as the exponent"""
+    x = symbols('x')
+    i = IdxSym('i')
+    bra = Bra(KetSymbol('Psi', hs=0))
+    for exp in (
+        braket,
+        2 * braket,
+        braket**x,
+        Sum(i, 1, 3)(bra * KetSymbol('Phi', i, hs=0)),
+    ):
+        for base in (2, 0.5, 1j, np.int64(2), np.float64(0.5), x, sympify(2)):
+            for b in (base, ScalarValue.create(base)):
+                expr = b**exp
+                assert isinstance(expr, ScalarPower)
+                assert expr == ScalarPower.create(base, exp)
+                assert expr.base == base
+                assert expr.exp == exp
+        assert 1**exp is One
+    assert x ** (1 + braket) == x * x**braket
+    for base in (KetSymbol('Psi', hs=0), OperatorSymbol('A', hs=0), 'x'):
+        with pytest.raises(TypeError):
+            base**braket
 
 
 def test_scalar_power_of_zero_and_one(braket):

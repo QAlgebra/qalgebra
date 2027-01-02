@@ -206,10 +206,9 @@ class Scalar(QuantumExpression, metaclass=ABCMeta):
             return Zero
         elif other == 1:
             return One
-        try:
-            # noinspection PyUnresolvedReferences
-            return super().__rpow__(other)
-        except AttributeError:
+        elif is_scalar(other):
+            return ScalarPower.create(other, self)
+        else:
             return NotImplemented
 
 
