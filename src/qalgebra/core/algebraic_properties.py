@@ -19,6 +19,7 @@ from sympy.core.function import AppliedUndef
 
 from ..pattern_matching import Pattern, ProtoExpr, match_pattern
 from ..utils.indices import IdxSym, IndexOverList, SymbolicLabelBase
+from ..utils.ordering import sort_commuting
 from .abstract_algebra import LEVEL, LOG, LOG_NO_MATCH, Expression
 from .exceptions import CannotSimplify
 
@@ -163,7 +164,9 @@ def idem(cls, ops, kwargs):
 def orderby(cls, ops, kwargs):
     """Re-order arguments via the `order_key` of `cls`.
 
-    Use this for commutative operations. For example:
+    Use this for commutative operations, or for operations where some of the
+    operands commute, if the `order_key` defines which ones, see
+    {mod}`qalgebra.utils.ordering`. For example:
 
     ```python
     >>> class Times(Operation):
@@ -174,7 +177,7 @@ def orderby(cls, ops, kwargs):
 
     ```
     """
-    return sorted(ops, key=cls.order_key), kwargs
+    return sort_commuting(ops, key=cls.order_key), kwargs
 
 
 def filter_neutral(cls, ops, kwargs):

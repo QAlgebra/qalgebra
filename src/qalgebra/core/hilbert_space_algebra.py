@@ -81,16 +81,24 @@ class HilbertSpace(metaclass=ABCMeta):
         """
         if TrivialSpace in (self, other):
             return True
-        elif FullSpace in (self, other):
+        factors, other_factors = self._known_factors, other._known_factors
+        if factors is None or other_factors is None:
             return False
-        else:
-            for ls in self.local_factors:
-                if isinstance(ls.label, StrLabel):
-                    return False
-            for ls in other.local_factors:
-                if isinstance(ls.label, StrLabel):
-                    return False
-            return set(self.local_factors).isdisjoint(set(other.local_factors))
+        return factors.isdisjoint(other_factors)
+
+    @property
+    def _known_factors(self):
+        """The set of local factors, or None if they are not all known.
+
+        This is the case for {obj}`.FullSpace`, and for a Hilbert space with a
+        symbolic label.
+        """
+        if self is FullSpace:
+            return None
+        factors = self.local_factors
+        if any(isinstance(ls.label, StrLabel) for ls in factors):
+            return None
+        return frozenset(factors)
 
     def is_tensor_factor_of(self, other):
         """Test if a space is included within a larger tensor product space.

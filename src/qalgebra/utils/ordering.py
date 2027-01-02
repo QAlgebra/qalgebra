@@ -17,13 +17,21 @@ products of states), or commutativity of objects only in different Hilbert
 spaces (e.g., products of operators). The former is handled by
 `FullCommutativeHSOrder`, the latter by `DisjunctCommutativeHSOrder`. These
 classes serve as the `order_key` for sums and products (e.g.,
-{class}`.OperatorPlus` and similar classes).
+{class}`.OperatorPlus` and similar classes). The function `sort_commuting`
+applies an `order_key`.
 
 A user may implement a custom ordering by subclassing (or replacing)
 `FullCommutativeHSOrder` and/or `DisjunctCommutativeHSOrder`, and assigning
-their replacements to all the desired algebraic classes.
+their replacements to all the desired algebraic classes. If all operands
+commute, any key for Python's `sorted` function will do. Otherwise, the key
+must also have a method `commutes_with`, which determines whether two operands
+commute. The `<` operator then determines which one of two commuting operands
+goes first, and is irrelevant for operands that do not commute. In both cases,
+`<` must define a total order for operands that commute with each other.
+Without that, the result would depend on the original order of the operands.
 """
 
+from bisect import insort
 from collections import OrderedDict
 from numbers import Real
 
@@ -34,6 +42,7 @@ __all__ = []
 __private__ = [  # anything not in __all__ must be in __private__
     'KeyTuple',
     'expr_order_key',
+    'sort_commuting',
     'DisjunctCommutativeHSOrder',
     'FullCommutativeHSOrder',
 ]
@@ -109,12 +118,67 @@ def expr_order_key(expr):
         return str(expr)
 
 
-class DisjunctCommutativeHSOrder:
-    """Auxiliary class with the pseudo-order relation for operator products.
+def sort_commuting(ops, key):
+    """Return a list of `ops` sorted by `key`, respecting commutativity.
 
-    Only operators acting on disjoint Hilbert spaces are commuted to reflect
-    the order the local factors have in the total Hilbert space. That is,
-    `sorted(factors, key=DisjunctCommutativeHSOrder)` achieves this ordering.
+    If the key objects have a method `commutes_with`, two operands that do not
+    commute keep their relative order. The result is built from left to right:
+    the next operand is always the smallest one (according to `key`) out of
+    those that commute with every other remaining operand to their left. Thus,
+    the result is the same for any two lists that differ only by exchanging
+    neighbors that commute.
+
+    Without a method `commutes_with`, all operands are assumed to commute, and
+    the result is `sorted(ops, key=key)`.
+    """
+    keys = [key(op) for op in ops]
+    if not all(hasattr(k, 'commutes_with') for k in keys):
+        return [ops[i] for i in sorted(range(len(ops)), key=keys.__getitem__)]
+
+    placed = set()
+
+    def find_blocker(i, start):
+        """Find an operand that has to be placed before the operand `i`.
+
+        This is the last one to the left of `start`, or None.
+        """
+        for j in range(start - 1, -1, -1):
+            if j not in placed and not keys[j].commutes_with(keys[i]):
+                return j
+        return None
+
+    available = []  # indices of operands that could be placed next, sorted
+    blocked = {}  # index of a blocker => indices of operands waiting for it
+    for i in range(len(ops)):
+        blocker = find_blocker(i, start=i)
+        if blocker is None:
+            available.append(i)
+        else:
+            blocked.setdefault(blocker, []).append(i)
+    available.sort(key=keys.__getitem__)
+
+    result = []
+    while available:
+        i_next = available.pop(0)
+        placed.add(i_next)
+        result.append(ops[i_next])
+        for i in blocked.pop(i_next, []):
+            blocker = find_blocker(i, start=i_next)
+            if blocker is None:
+                insort(available, i, key=keys.__getitem__)
+            else:
+                blocked.setdefault(blocker, []).append(i)
+    return result
+
+
+class DisjunctCommutativeHSOrder:
+    """Auxiliary class with the order relation for operator products.
+
+    Only operators acting on disjoint Hilbert spaces commute, and they are
+    ordered to reflect the order the local factors have in the total Hilbert
+    space. That is, `sort_commuting(factors, key=DisjunctCommutativeHSOrder)`
+    achieves this ordering. For operators that do not commute, the `<` operator
+    is not a meaningful relation, so `sorted` may give a wrong result.
     """
 
     def __init__(self, op, space_order=None, op_order=None):
@@ -133,6 +197,7 @@ class DisjunctCommutativeHSOrder:
         self.trivial = False
         if op.space is TrivialSpace:
             self.trivial = True
+        self._known_factors = op.space._known_factors
 
     def __repr__(self):
         from qalgebra.printing import srepr
@@ -143,6 +208,18 @@ class DisjunctCommutativeHSOrder:
             self._space_order,
             self._op_order,
         )
+
+    def commutes_with(self, other):
+        """Check whether the two operators commute.
+
+        This is equivalent to `self.space.isdisjoint(other.space)`, but fast
+        enough to compare all pairs of factors in a long product.
+        """
+        if self.trivial or other.trivial:
+            return True
+        if self._known_factors is None or other._known_factors is None:
+            return False
+        return self._known_factors.isdisjoint(other._known_factors)
 
     def __lt__(self, other):
         if self.trivial and other.trivial:
