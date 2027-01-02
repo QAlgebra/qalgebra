@@ -392,12 +392,10 @@ def collect_scalar_powers(cls, ops, kwargs):
     from qalgebra.core.scalar_algebra import (
         One,
         Scalar,
-        ScalarIndexedSum,
         ScalarPower,
         ScalarTimes,
         ScalarValue,
         Zero,
-        _has_integer_value,
     )
 
     numbers = []
@@ -482,12 +480,6 @@ def collect_scalar_powers(cls, ops, kwargs):
             res.append(base)
         elif _is_nested_base(base):
             res.append(ScalarPower(base, exp))
-        elif (
-            isinstance(base, ScalarIndexedSum)
-            and _is_real_number(exp)
-            and _has_integer_value(exp)
-        ):
-            res.append(base ** int(exp))
         else:
             res.append(ScalarPower.create(base, exp))
     return tuple(res), kwargs
@@ -998,15 +990,15 @@ def zero_operand(cls, ops, kwargs):
 def convert_to_scalars(cls, ops, kwargs):
     """Convert all `ops` to {class}`.Scalar` instances.
 
-    Any entry that is not a {class}`.Scalar` is wrapped in a
-    {class}`.ScalarValue`.
+    Any entry that is not a {class}`.Scalar` is converted with
+    {meth}`.ScalarValue.create`.
     """
     from qalgebra.core.scalar_algebra import Scalar, ScalarValue
 
     scalar_ops = []
     for op in ops:
         if not isinstance(op, Scalar):
-            scalar_ops.append(ScalarValue(op))
+            scalar_ops.append(ScalarValue.create(op))
         else:
             scalar_ops.append(op)
     return scalar_ops, kwargs

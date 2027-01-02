@@ -82,6 +82,7 @@ from .library.spin_algebra import (
 from .pattern_matching import pattern, pattern_head, wc
 from .utils.check_rules import check_rules_dict
 from .utils.indices import IndexRangeBase, SymbolicLabelBase
+from .utils.numeric import to_python_int
 
 SCALAR_TYPES = (Scalar,) + Scalar._val_types
 SCALAR_VAL_TYPES = (ScalarValue,) + Scalar._val_types
@@ -109,6 +110,7 @@ def _algebraic_rules_scalar():
     x = wc("x", head=SCALAR_TYPES)
     y = wc("y", head=SCALAR_TYPES)
     z = wc("z", head=SCALAR_TYPES)
+    s = wc("s", head=ScalarIndexedSum)
 
     indranges = wc("indranges", head=tuple)
 
@@ -127,6 +129,14 @@ def _algebraic_rules_scalar():
         else:
             raise CannotSimplify()
 
+    def expand_power_of_sum(s, x):
+        # The same as in `ScalarIndexedSum.__pow__`
+        n = to_python_int(x)
+        if isinstance(n, int) and abs(n) > 1:
+            return s**n
+        else:
+            raise CannotSimplify()
+
     _rules = [
         ('R001', (pattern_head(a, b), lambda a, b: a**b)),
         ('R002', (pattern_head(x, 0), lambda x: One)),
@@ -141,6 +151,7 @@ def _algebraic_rules_scalar():
         # Zero and One are not instances of ScalarValue
         ('R005', (pattern_head(Zero, b), lambda b: Zero**b)),
         ('R006', (pattern_head(One, x), lambda x: One)),
+        ('R007', (pattern_head(s, x), lambda s, x: expand_power_of_sum(s, x))),
     ]
     ScalarPower._rules.update(check_rules_dict(_rules))
 

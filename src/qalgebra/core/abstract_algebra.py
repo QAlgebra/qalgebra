@@ -20,9 +20,9 @@ from math import prod
 
 import numpy as np
 from sympy import Basic as SympyBasic
-from sympy import Dummy
+from sympy import Dummy, E
 from sympy import MatrixBase as SympyMatrixBase
-from sympy import conjugate, im, re
+from sympy import conjugate, exp, im, re
 
 from ..pattern_matching import ProtoExpr
 from ..utils.containers import nested_tuple
@@ -845,8 +845,8 @@ def substitute(expr, var_map):
     ```
 
     The replacement for a symbol in a SymPy expression may be any scalar, such
-    as a {class}`.BraKet`. The sums, products, and powers of the SymPy
-    expression then become operations in the algebra of scalars:
+    as a {class}`.BraKet`. The sums, products, powers, and exponentials of the
+    SymPy expression then become operations in the algebra of scalars:
 
     ```python
     >>> braket = KetSymbol("a", hs=0).dag() * KetSymbol("b", hs=0)
@@ -858,8 +858,7 @@ def substitute(expr, var_map):
     Raises:
 
     - {exc}`ValueError`: if the result would contain a function that is not
-      defined for such a scalar, such as the exponential of a
-      {class}`.BraKet`.
+      defined for such a scalar, such as the sine of a {class}`.BraKet`.
     """
     try:
         # A mutable SymPy matrix is not an instance of `SympyBasic`
@@ -934,6 +933,8 @@ def _eval_as_scalar(expr, var_map):
                 return prod(args, start=One)
             elif expr.is_Pow:
                 return ScalarPower.create(*args)
+            elif isinstance(expr, exp):
+                return ScalarPower.create(E, *args)
             elif isinstance(expr, conjugate):
                 return args[0].conjugate()
             elif isinstance(expr, re):

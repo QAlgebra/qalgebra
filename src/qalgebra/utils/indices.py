@@ -348,13 +348,30 @@ class SymbolicLabelBase(metaclass=ABCMeta):
         """
         pass
 
+    def _substitute_expr(self, var_map):
+        """Apply `var_map` to `expr`, and check the type of the result."""
+        from qalgebra.core.abstract_algebra import substitute
+
+        new_expr = substitute(self.expr, var_map)
+        if not isinstance(new_expr, sympy.Basic):
+            raise ValueError(
+                "Cannot substitute in the label %s: the result %s is not a "
+                "SymPy expression" % (self.expr, new_expr)
+            )
+        return new_expr
+
     def substitute(self, var_map):
         """Substitute in the expression describing the label.
 
         If the result of the substitution no longer contains any
         {class}`.IdxSym`, this returns a "rendered" label.
+
+        Raises:
+
+        - {exc}`ValueError`: if the result is not a valid label, e.g. because
+          the replacement for a symbol in the label is a {class}`.BraKet`.
         """
-        new_expr = _subs(self.expr, var_map)
+        new_expr = self._substitute_expr(var_map)
         if self._has_idx_syms(new_expr):
             return self.__class__(expr=new_expr)
         else:
@@ -501,7 +518,7 @@ class FockLabel(StrLabel):
         If the result of the substitution no longer contains any
         {class}`.IdxSym`, this returns a "rendered" label.
         """
-        new_expr = _subs(self.expr, var_map)
+        new_expr = self._substitute_expr(var_map)
         new_hs = self.hs.substitute(var_map)
         if self._has_idx_syms(new_expr):
             return self.__class__(expr=new_expr, hs=new_hs)
@@ -589,7 +606,7 @@ class SpinIndex(StrLabel):
         If the result of the substitution no longer contains any
         {class}`.IdxSym`, this returns a "rendered" label.
         """
-        new_expr = _subs(self.expr, var_map)
+        new_expr = self._substitute_expr(var_map)
         new_hs = self.hs.substitute(var_map)
         if self._has_idx_syms(new_expr):
             return self.__class__(expr=new_expr, hs=new_hs)

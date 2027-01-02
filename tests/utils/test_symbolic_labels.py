@@ -9,11 +9,13 @@ from qalgebra import (
     FockLabel,
     IdxSym,
     IntIndex,
+    KetSymbol,
     LocalSigma,
     LocalSpace,
     SpinIndex,
     SpinSpace,
     StrLabel,
+    Sum,
     ZeroKet,
     ZeroOperator,
     symbols,
@@ -55,6 +57,48 @@ def test_evaluate_symbolic_labels():
     assert lbl.substitute({j: 2}) == SpinIndex((i + 2) / 2, hs)
     assert lbl.substitute({i: 1}).substitute({j: 2}) == '+3/2'
     assert lbl.substitute({}) == lbl
+
+
+def test_substitute_scalar_expression_in_label():
+    """Test a substitution with a scalar that SymPy does not support"""
+    i, j = symbols('i j', cls=IdxSym)
+    x = symbols('x')
+    A = IndexedBase('A')
+    hs = LocalSpace('1', basis=('g', 'e'))
+    spin = SpinSpace('s', spin=3)
+    p = KetSymbol('a', hs=0).dag() * KetSymbol('b', hs=0)
+
+    for val in (p, 2 * p, 1 + p, p**2):
+        # labels that do not contain `x`
+        for lbl, rendered in (
+            (IntIndex(i), 1),
+            (FockIndex(i), 1),
+            (StrLabel(A[i]), 'A_1'),
+            (FockLabel(i, hs=hs), 'e'),
+            (SpinIndex(i, hs=spin), '+1'),
+        ):
+            assert lbl.substitute({x: val}) == lbl
+            assert lbl.substitute({x: val, i: 1}) == rendered
+            assert lbl.substitute({x: val, i: j}) == lbl.substitute({i: j})
+        ket = BasisKet(FockIndex(i), hs=hs)
+        assert (x * ket).substitute({x: val}) == val * ket
+        assert Sum(i, 0, 1)(x**i * ket).substitute({x: val}) == (
+            Sum(i, 0, 1)(val**i * ket)
+        )
+
+        # labels that do contain `x`
+        for lbl in (
+            IntIndex(i + x),
+            FockIndex(i + x),
+            StrLabel(A[i, x]),
+            FockLabel(i * x, hs=hs),
+            SpinIndex(i + x, hs=spin),
+        ):
+            for var_map in ({x: val}, {x: val, i: 1}, {i: val}):
+                with pytest.raises(ValueError, match='Cannot substitute'):
+                    lbl.substitute(var_map)
+        with pytest.raises(ValueError, match='Cannot substitute'):
+            BasisKet(FockIndex(i + x), hs=hs).substitute({x: val})
 
 
 @pytest.mark.parametrize(

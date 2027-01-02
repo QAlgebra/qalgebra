@@ -457,7 +457,7 @@ class LocalSpace(HilbertSpace, Expression):
             # the `fock_index` may depend on the Hilbert space
             label_or_index = attr.evolve(label_or_index, hs=hs)
         ind = substitute(label_or_index.fock_index, var_map)
-        if not ind.is_Integer:
+        if not getattr(ind, 'is_Integer', False):
             return False
         return ind < 0 or (hs._dimension is not None and ind >= hs._dimension)
 

@@ -1012,6 +1012,26 @@ def test_scalar_indexed_sum(braket):
     assert expr.conjugate() == -expr
 
 
+def test_substitute_exponent_of_scalar_indexed_sum(braket):
+    """Test that the power of a sum has the same form if the exponent or the
+    base results from a substitution"""
+    i = IdxSym('i')
+    m = symbols('m')
+    for s in (Sum(i, 0, 2)(i * braket), 2 * Sum(i, 0, 2)(i * braket)):
+        for n in (2, 3, -1, -2, 2.0, sympify(2.0), ScalarValue(-2)):
+            expected = s**n
+            assert (s**m).substitute({m: n}) == expected
+            assert ScalarPower.create(s, n) == expected
+            assert (braket**n).substitute({braket: s}) == expected
+            assert ((s**m) * braket).substitute({m: n}) == expected * braket
+        assert isinstance(s**2, ScalarIndexedSum)
+        assert (s**m).substitute({m: 0}) is One
+        assert (s**m).substitute({m: 1}) == s
+        for exp in (sympify(1) / 2, symbols('n', integer=True)):
+            power = (s**m).substitute({m: exp})
+            assert power == ScalarPower(s, ScalarValue(exp))
+
+
 def test_scalar_indexed_sum_times_free_index():
     """Test that a product does not capture a free index in the scalar factor"""
     i = IdxSym('i')
@@ -1127,7 +1147,7 @@ def test_float_one():
         sympy.zoo,
     ],
 )
-def test_create_invalid_value(val):
+def test_create_invalid_value(val, braket):
     """Test that infinite and undefined values are rejected"""
     with pytest.raises(ValueError, match='Invalid value'):
         ScalarValue.create(val)
@@ -1135,6 +1155,17 @@ def test_create_invalid_value(val):
         ScalarValue.create(ScalarValue(val))
     with pytest.raises(ValueError, match='Invalid value'):
         OperatorSymbol('A', hs=0) * val
+    i = IdxSym('i')
+    for s in (braket, 2 * braket, 1 + braket, Sum(i, 0, 2)(i * braket)):
+        with pytest.raises(ValueError, match='Invalid value'):
+            s**val
+        with pytest.raises(ValueError, match='Invalid value'):
+            val**s
+        with pytest.raises(ValueError, match='Invalid value'):
+            s + val
+        if val != val or val is sympy.nan:
+            with pytest.raises(ValueError, match='Invalid value'):
+                s / val
 
 
 def test_zero():

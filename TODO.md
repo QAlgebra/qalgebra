@@ -8,9 +8,7 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 ## Exceptions
 
-- Substituting a `BraKet` for a symbol `x` raises a `SympifyError` if the expression contains a symbolic label such as `FockIndex(i)`, even if `x` is not in the label.
-- The series expansion of a scalar about a product such as `2 * p` for a `BraKet` `p` raises a `SympifyError`.
-- The power `p**float('inf')` for a `BraKet` `p` raises an `OverflowError` instead of a `ValueError`.
+- The substitution `FockIndex(i).substitute({i: x})` raises a `TypeError` ("Cannot round symbolic expression") for a symbol `x` that is not an `IdxSym`.
 
 ## Limitations
 
@@ -22,7 +20,7 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 - Some equal expressions have different forms, and are not equal when compared:
   - For a sum `P`, the products `(-P) * Q` and `-(P * Q)` are not equal, and `2 * P - P` is not simplified to `P`. Call `expand` to compare them. For a sum of scalars, `(-P) / P` is not simplified to -1, even with `expand`.
   - The sum of `Sum(i, 0, 2)(P)` and `Sum(i, 0, 2)(-P)` for a sum `P` of operators or states that depends on `i` is zero only after calling `doit`.
-  - For an indexed sum of scalars `s = Sum(i, 0, 2)(i)`, `s + s` is not equal to `2 * s`, and `2 * s - s` is not simplified to `s`.
+  - For an indexed sum of scalars `s = Sum(i, 0, 2)(i)`, `s + s` is not equal to `2 * s`, and `2 * s - s` is not simplified to `s`. Likewise, `2 * s` is not equal to `ScalarValue(2) * s`.
   - An `OperatorSymbol` is not applied to the matching factor of a `TensorKet`, unlike a `LocalOperator` such as `Create`. Thus, a product of operator symbols times `k * l` is not equal to the product of the states that result from applying each of them.
   - `KroneckerDelta(i, 2*j).substitute({i: n})` is not equal to `KroneckerDelta(n, 2*j)`.
   - Products of superoperators that combine symbols with `SPre` and `SPost` can depend on the grouping of the factors, because the product of `SPre(A)` and `SPre(B)` is always combined to `SPre(A * B)`, even if `A` and `B` are in different Hilbert spaces.
