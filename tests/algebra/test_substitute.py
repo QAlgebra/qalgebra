@@ -41,6 +41,7 @@ from qalgebra.core.operator_algebra import (
 )
 from qalgebra.core.scalar_algebra import (
     KroneckerDelta,
+    ScalarDerivative,
     ScalarPower,
     ScalarValue,
 )
@@ -696,7 +697,22 @@ def test_series_expand_about_scalar_expression():
     x, y = symbols('x, y')
     A = OperatorSymbol('A', hs=0)
     p = KetSymbol('a', hs=0).dag() * KetSymbol('b', hs=0)
-    assert (x**2 * A).series_expand(x, p, 2) == (p**2 * A, 2 * p * A, A)
+    i = IdxSym('i')
+    for x0 in (
+        p,
+        2 * p,
+        1 + p,
+        p**2,
+        p * p.dag(),
+        p ** Rational(1, 2),
+        ScalarDerivative(p, derivs={y: 1}),
+    ):
+        assert ScalarValue(x**2).series_expand(x, x0, 2) == (x0**2, 2 * x0, 1)
+        assert ScalarValue(y).series_expand(x, x0, 1) == (y, 0)
+        assert (x**2 * A).series_expand(x, x0, 2) == (x0**2 * A, 2 * x0 * A, A)
+    s = Sum(i, 0, 2)(i * p)
+    assert ScalarValue(x**2 + y).series_expand(x, s, 0) == (s**2 + y,)
+    assert ScalarValue(x + y).series_expand(x, s, 1) == (s + y, 1)
     assert ScalarValue(exp(y)).series_expand(x, p, 1) == (exp(y), 0)
     with pytest.raises(ValueError, match='Cannot substitute'):
         ScalarValue(exp(x)).series_expand(x, p, 1)

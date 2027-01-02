@@ -357,7 +357,7 @@ class ScalarValue(Scalar):
 
     def _series_expand(self, param, about, order):
         if isinstance(self.val, sympy.Basic):
-            if isinstance(about, ScalarExpression):
+            if isinstance(about, Scalar) and not hasattr(about, '_sympy_'):
                 # SymPy does not support this expansion point
                 return super()._series_expand(param, about, order)
             if about != 0:
