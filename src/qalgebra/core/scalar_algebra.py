@@ -321,7 +321,7 @@ class ScalarValue(Scalar):
 
     def _diff(self, sym):
         if isinstance(self.val, sympy.Basic):
-            return ScalarValue.create(sympy.diff(self.val, sym))
+            return ScalarValue.create(_diff_sympy(self.val, sym))
         else:
             return Zero
 
@@ -1527,6 +1527,42 @@ def _is_real_fraction(scalar):
         return bool(-1 < val < 1)
     except TypeError:
         return False
+
+
+def _diff_sympy(expr, sym):
+    """Differentiate a SymPy expression for a real change of `sym`.
+
+    SymPy only knows the derivative of the complex conjugate, of the real and
+    imaginary part, and of the sign if `sym` was declared as real or imaginary.
+    """
+    if sym.is_extended_real or sym.is_imaginary:
+        return expr.diff(sym)
+
+    def is_complex_sign(e):
+        return (
+            isinstance(e, sympy.sign)
+            and sym in e.free_symbols
+            and not (e.args[0].is_extended_real or e.args[0].is_imaginary)
+        )
+
+    def is_unevaluated(e):
+        return (
+            isinstance(e, sympy.Derivative)
+            and e.variable_count == ((sym, 1),)
+            and isinstance(e.expr, (sympy.conjugate, sympy.re, sympy.im))
+        )
+
+    def normalize(e):
+        return e.args[0] / sympy.Abs(e.args[0])
+
+    res = expr.replace(is_complex_sign, normalize).diff(sym)
+    # The derivative of an absolute value contains the sign
+    res = res.replace(is_complex_sign, normalize)
+    # These functions commute with the derivative for a real change of `sym`
+    return res.replace(
+        is_unevaluated,
+        lambda e: e.expr.func(_diff_sympy(e.expr.args[0], sym)),
+    )
 
 
 def _expand_sympy(expr, param, order):

@@ -449,11 +449,6 @@ class SuperOperatorTimesOperator(Operator, Operation):
     def _diff(self, sym):
         return self.sop.diff(sym) * self.op + self.sop * self.op.diff(sym)
 
-    def _diff_via_adjoint(self, sym):
-        t1 = self.sop._diff_via_adjoint(sym) * self.op
-        t2 = self.sop * self.op._diff_via_adjoint(sym)
-        return t1 + t2
-
 
 class SuperOperatorDerivative(QuantumDerivative, SuperOperator):
     """Symbolic partial derivative of a super-operator.

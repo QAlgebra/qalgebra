@@ -65,7 +65,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `TensorKet.create()` and `KetPlus.create()` without operands return the neutral element, and `TensorKet.factor_for_space` works if none or all of the factors overlap with the given space, instead of raising a `RecursionError`
 * Fixed: `Bra(ZeroKet).is_zero` is true, and the derivative of a constant bra, its product with `Zero`, and its zeroth power are bras instead of kets
 * Fixed: the derivative and the series expansion of a `PseudoInverse` or `NullSpaceProjector` treated these operations as linear. The result now contains an unevaluated `OperatorDerivative`
-* Fixed: `series_expand` of an `OperatorPlusMinusCC` for a parameter or expansion point that is not known to be real, and `ZeroOperator` instead of `0 + c.c.` for coefficients that are zero
+* Fixed: `series_expand` of an `OperatorPlusMinusCC` for a parameter that was declared as imaginary, or for a real parameter and an expansion point that is not known to be real, and `ZeroOperator` instead of `0 + c.c.` for coefficients that are zero
 * Fixed: `rewrite_with_operator_pm_cc` finds all pairs of terms in a sum, not only neighboring ones, and rewrites `c * A - conjugate(c) * A.dag()`
 * Fixed: a `Pattern` with more than one wildcard that matches multiple arguments raises a `ValueError`, instead of ignoring the first wildcard
 * Fixed: the adjoint of an `OperatorSymbol` or `SuperOperatorSymbol` with arguments is printed with the arguments, e.g. `C^(0)H(x)`
@@ -148,10 +148,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: a product of non-commuting operators applied to a `TensorKet` could incorrectly give zero, or lose some of the operators
 * Fixed: the two products returned by `factor_for_space` always multiply to the original product, also for operators that do not commute
 * Fixed: a product of superoperators is `ZeroSuperOperator` if some of its factors multiply to zero
-* Fixed: the derivatives of a `Bra`, `BraKet`, and `KetBra` with respect to a symbol that is not known to be real differentiate the conjugated coefficients of the bra, like the derivative of the adjoint of an operator
-* Fixed: the derivative of the adjoint of an `OperatorTrace` or a `SuperOperatorTimesOperator` with respect to a symbol that is not known to be real no longer depends on whether the expression was expanded
+* Changed: the derivative with respect to a symbol `z` that is not known to be real is defined for a real change of `z`, as in `series_expand`. Thus, the derivatives of `conjugate(z)` and `re(z)` are 1, and that of `im(z)` is 0, instead of an unevaluated `Derivative(conjugate(z), z)`, and the derivative always commutes with the adjoint
+* Changed: `diff` raises a `ValueError` for anything that is not a symbol, such as `conjugate(z)`, and for a function such as `f(x)` that the expression depends on. Previously, the result was zero. This also applies to the derivative of an indexed sum over the elements of an `IndexedBase` with respect to one of these elements, which requires calling `doit` first
+* Fixed: for a symbol that was declared as imaginary, the derivative and the series expansion of a `Bra`, and the adjoint of a symbolic derivative, had the wrong sign
 * Fixed: the derivative and the series expansion of a `CoherentStateKet` are correct for an amplitude with a phase that depends on the symbol
-* Fixed: the series expansion of a `CoherentStateKet` takes the distance from the expansion point as real, as documented, for a symbol that is not known to be real, or about a complex point
 * Fixed: applying a product of operators to a local state no longer raises a `RecursionError`, e.g. for `Create` applied twice to a `CoherentStateKet`. Higher derivatives and series expansions of coherent states now work
 * Fixed: any superoperator applied to `ZeroOperator` is simplified to `ZeroOperator`
 * Changed: the product of an operator and a ket remains unevaluated if it depends on the value of a symbolic Hilbert space label whether the operator acts on the ket. Previously, this raised a `SpaceTooLargeError`

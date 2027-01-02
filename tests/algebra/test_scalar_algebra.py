@@ -1332,6 +1332,70 @@ def test_differentiation(braket):
     assert expr.diff(t, 1) is Zero
 
 
+@pytest.mark.parametrize(
+    'z',
+    [
+        symbols('z'),
+        symbols('z', complex=True),
+        symbols('z', real=False),
+        IndexedBase('z')[1],
+    ],
+)
+def test_diff_real_change(z):
+    """Test the derivative for a symbol that is not known to be real, which is
+    defined for a real change of the symbol"""
+    a = symbols('a')
+    f = sympy.Function('f')
+    conj, re, im = sympy.conjugate, sympy.re, sympy.im
+
+    def diff(expr, n=1):
+        return ScalarValue.create(expr).diff(z, n)
+
+    assert diff(conj(z)) == diff(re(z)) == One
+    assert diff(im(z)) == Zero
+    assert diff(conj(z), 2) == diff(re(z), 2) == Zero
+    assert diff(z * conj(z)) == z + conj(z)
+    assert diff(Abs(z)) == re(z) / Abs(z)
+    assert diff(Abs(z) ** 2) == 2 * re(z)
+    assert diff(a * conj(a * z)) == a * conj(a)
+    assert diff(conj(f(z))) == conj(f(z).diff(z))
+    assert diff(conj(f(z)), 2) == conj(f(z).diff(z, 2))
+    assert diff(f(z)) == f(z).diff(z)
+
+    def complex_sign(val):
+        # numpy.sign ignores the imaginary part in versions before 2.0
+        return val / abs(val)
+
+    z0 = 0.4 + 0.7j
+    h = 1e-4
+    for expr in (
+        re(z**2),
+        Abs(z),
+        Abs(z) ** 3,
+        Abs(z**2 + I),
+        sympy.arg(z),
+        sign(z),
+        sign(z**2 + 1) * conj(z),
+        conj(sympy_sqrt(z)),
+        sympy.exp(I * conj(z)) * z**2,
+        conj(sympy.log(z)) * im(z),
+        sympy.Heaviside(re(z)) * conj(z),
+    ):
+        func = sympy.lambdify(z, expr, [{'sign': complex_sign}, 'numpy'])
+        left, center, right = (func(z0 + d) for d in (-h, 0, h))
+        for n, expected in (
+            (1, (right - left) / (2 * h)),
+            (2, (right - 2 * center + left) / h**2),
+        ):
+            val = complex(diff(expr, n).val.subs(z, z0).evalf())
+            assert abs(val - expected) < 1e-6
+            val = complex(diff(conj(expr), n).val.subs(z, z0).evalf())
+            assert abs(val - np.conjugate(expected)) < 1e-6
+        # The series expansion uses the same convention
+        coeff = ScalarValue(expr.subs(z, a)).series_expand(a, z0, 1)[1]
+        assert abs(complex(coeff) - (right - left) / (2 * h)) < 1e-6
+
+
 def test_series_expand(braket):
     """Test expansion of scalar into a series"""
     t = symbols('t', real=True)

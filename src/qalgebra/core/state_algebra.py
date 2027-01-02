@@ -507,21 +507,6 @@ class CoherentStateKet(LocalKet):
         return self._ampl
 
     def _diff(self, sym):
-        ampl = ScalarValue.create(self._ampl)
-        return self._diff_ampl(sym, ampl.diff(sym), ampl.conjugate().diff(sym))
-
-    def _diff_via_adjoint(self, sym):
-        ampl = ScalarValue.create(self._ampl)
-        return self._diff_ampl(
-            sym,
-            ampl.conjugate().diff(sym).conjugate(),
-            ampl.diff(sym).conjugate(),
-        )
-
-    def _diff_ampl(self, sym, d_ampl, d_ampl_cc):
-        """Derivative for the given derivatives of the amplitude and of its
-        complex conjugate.
-        """
         from qalgebra.library.fock_operators import Create
 
         hs = self.space
@@ -531,21 +516,20 @@ class CoherentStateKet(LocalKet):
         # derivative, so this differentiates the normal-ordered form
         # `exp(-|ampl|^2 / 2) * exp(ampl * Create) * |0>`
         ampl = ScalarValue.create(self._ampl)
-        d_exponent = (
-            d_ampl * Create(hs=hs)
-            - (d_ampl * ampl.conjugate() + ampl * d_ampl_cc) / 2
-        )
-        return d_exponent * self
+        d_norm = -(ampl * ampl.conjugate()).diff(sym) / 2
+        return (ampl.diff(sym) * Create(hs=hs) + d_norm) * self
 
     def _series_expand(self, param, about, order):
         about_scalar = ScalarValue.create(about)
         about_is_real = about_scalar.conjugate() == about_scalar
-        if param in self.space.free_symbols or (
-            param.is_extended_real and about_is_real
+        if (
+            param in self.space.free_symbols
+            or not param.is_extended_real
+            or about_is_real
         ):
             return super()._series_expand(param, about, order)
-        # The derivative of the conjugate of the amplitude is only known for a
-        # real symbol, so we expand in the (real) distance from `about`
+        # A real symbol cannot have the value `about`, so we expand in the
+        # (real) distance from `about`
         distance = sympy.Dummy(real=True)
         shifted = self.substitute({param: about + distance})
         return shifted._series_expand(distance, 0, order)
@@ -758,11 +742,6 @@ class OperatorTimesKet(State, Operation):
     def _diff(self, sym):
         t1 = self.operator.diff(sym) * self.ket
         t2 = self.operator * self.ket.diff(sym)
-        return t1 + t2
-
-    def _diff_via_adjoint(self, sym):
-        t1 = self.operator._diff_via_adjoint(sym) * self.ket
-        t2 = self.operator * self.ket._diff_via_adjoint(sym)
         return t1 + t2
 
     def _series_expand(self, param, about, order):
