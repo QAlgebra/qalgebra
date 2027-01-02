@@ -4,11 +4,12 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 ## Wrong results
 
+- For a symbol `z` that is not known to be real, the derivative of a bra is inconsistent with that of an operator: with a ket `k`, `(z * k).dag().diff(z)` gives `k.dag()` instead of a term with the derivative of `conjugate(z)`, and the derivative of `(conjugate(z) * k).dag()` is not simplified to `k.dag()`. The derivative of a `BraKet` is wrong for the same reason.
+- The series expansion of `Abs(z)` about 0 gives `(0, 1)`, which is only correct for a positive `z`. About a negative or symbolic point, it never returns.
 - The factors in a product of operators can be sorted incorrectly: for `A` in `h1 * h3`, `B` in `h3`, and `C` in `h1`, `(A * B) * C` gives `C * A * B`, although `A` and `C` don't commute.
 - The square root of the square of a `BraKet` `p` is always `p`, which is wrong for, e.g., a negative value.
 - The factors in a product of superoperators can be sorted incorrectly: with a superoperator symbol `S`, `(S * SPost(B)) * SPre(A)` gives `SPre(A) * S * SPost(B)`, although `SPre(A)` and `S` don't commute.
 - Products of scalars with a power can have two forms that are not equal: for two different `BraKet` instances `p` and `q`, `p * (p * q)` is not equal to `p**2 * q`.
-- The series expansion of a scalar treats a parameter as real if it has no assumptions: `ScalarValue(conjugate(z)).series_expand(z, 0, 1)` gives `(0, 1)`, because SymPy expands `conjugate(z)` as `z`. This also affects `OperatorPlusMinusCC`.
 - Derivatives and series expansions ignore the symbols in the values of an `IndexOverList`: `Sum(i, (x, 2))(i).diff(x)` is zero, although the sum is `x + 2`.
 - Replacing a compound expression in a derivative with a value that contains a symbol of the derivative mixes up the two: with a SymPy function `f`, `A(x, f(y)).diff(x).substitute({f(y): x})` gives the derivative of `A(x, x)`.
 - The `free_symbols` of an evaluated derivative don't include any `sympy.Dummy`.

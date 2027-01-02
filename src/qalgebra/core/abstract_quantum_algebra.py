@@ -242,6 +242,37 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         >>> assert expr.series_expand(t, 0, 1) == (expr, ZeroKet)
 
         ```
+
+        For a symbol $x$ without assumptions, or declared only as
+        `complex=True`, the expansion of a scalar coefficient assumes that
+        $x - x_0$ is real. This matters if the coefficient contains $x^*$, or
+        the real or imaginary part of $x$, and also for the conjugate in an
+        {class}`.OperatorPlusMinusCC`. If $x$ was declared as `real=False`,
+        such a coefficient cannot be expanded. In contrast,
+        {meth}`.QuantumExpression.diff` leaves the derivative of $x^*$ in an
+        expression such as $x^* \Op{A}$ unevaluated, unless $x$ was declared as
+        real:
+
+        ```python
+        >>> x = sympy.symbols("x")
+        >>> A = OperatorSymbol("A", hs=0)
+        >>> expr = sympy.conjugate(x) * A
+        >>> assert expr.series_expand(x, 0, 1) == (ZeroOperator, A)
+        >>> print(ascii(expr.diff(x)))
+        Derivative(conjugate(x), x) * A^(0)
+
+        ```
+
+        For a complex parameter, substitute $x = a + i b$ with two real symbols
+        $a$ and $b$, and expand in each of them:
+
+        ```python
+        >>> a, b = sympy.symbols("a, b", real=True)
+        >>> expr = expr.substitute({x: a + sympy.I * b})
+        >>> assert expr.series_expand(a, 0, 1) == (-sympy.I * b * A, A)
+        >>> assert expr.series_expand(b, 0, 1) == (a * A, -sympy.I * A)
+
+        ```
         """
         expansion = self._series_expand(param, about, order)
         # _series_expand is generally not "type-stable", so we continue to
