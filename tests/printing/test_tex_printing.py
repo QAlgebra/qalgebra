@@ -130,6 +130,29 @@ def test_tex_hilbert_elements():
     assert latex(LocalSpace(StrLabel(IdxSym('i')))) == r'\mathcal{H}_{i}'
 
 
+def test_tex_scalar_power():
+    """Test rendering of powers of scalar expressions"""
+    x, z = symbols('x, z')
+    half = Rational(1, 2)
+    A = OperatorSymbol('A', hs=0)
+    bra = KetSymbol('a', hs=0).dag()
+    p = bra * KetSymbol('b', hs=0)
+    q = bra * KetSymbol('c', hs=0)
+    p_tex = r'\left\langle a \middle\vert b \right\rangle'
+    q_tex = r'\left\langle a \middle\vert c \right\rangle^{(0)}'
+    p_parenths = r'\left(' + p_tex + r'^{(0)}\right)'
+    assert latex(p**2) == p_parenths + '^{2}'
+    assert latex(p**2, show_hs_label=False) == p_tex + '^{2}'
+    assert latex(p**2, show_hs_label='subscript') == p_tex + '_{(0)}^{2}'
+    assert latex(1 / p) == p_parenths + '^{-1}'
+    assert latex(p**-half) == p_parenths + r'^{- \frac{1}{2}}'
+    assert latex(p ** (z + 1)) == p_parenths + '^{z + 1}'
+    assert latex(p**q) == p_parenths + '^{' + q_tex + '}'
+    assert latex(p**half) == r'\sqrt{' + p_tex + '^{(0)}}'
+    assert latex((1 + q) ** 2) == r'\left(1 + ' + q_tex + r'\right)^{2}'
+    assert latex(x * p**2 * A) == ('x ' + p_parenths + r'^{2} \hat{A}^{(0)}')
+
+
 def test_tex_hilbert_operations():
     """Test the tex representation of Hilbert space algebra operations"""
     H1 = LocalSpace(1)

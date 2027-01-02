@@ -2,6 +2,8 @@
 
 import re
 
+from sympy import S
+
 from ..core.exceptions import BasisNotSetError
 from ..utils.singleton import Singleton
 from ._precedence import PRECEDENCE, precedence
@@ -387,6 +389,41 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
             else:
                 return "-" + term_str
         return self._print_QuantumTimes(expr, **kwargs)
+
+    def _print_ScalarPower(self, expr, adjoint=False):
+        if adjoint:
+            return self.doprint(expr.adjoint())
+        if expr.exp == S.Half:
+            return self._render_sqrt(expr.base)
+        return self._render_power(expr.base, expr.exp)
+
+    def _render_sqrt(self, base):
+        return "sqrt(%s)" % self.doprint(base)
+
+    def _render_power(self, base, exp):
+        return "%s**%s" % (
+            self._parenthesize_in_power(base),
+            self._parenthesize_in_power(exp),
+        )
+
+    def _parenthesize_in_power(self, expr):
+        """Render the base or exponent of a power.
+
+        This encloses everything but numbers and symbols in parentheses. In
+        particular, an exponent must not be confused with the label of a
+        Hilbert space in the superscript of a {class}`.BraKet`.
+        """
+        if (
+            self._isinstance(expr, 'BraKet')
+            and hasattr(expr.bra, 'label')
+            and hasattr(expr.ket, 'label')
+            and self._settings['show_hs_label'] in (False, 'subscript')
+        ):
+            return self.doprint(expr)
+        res = self.parenthesize(expr, PRECEDENCE['Pow'], strict=True)
+        if res.startswith('-'):  # negative number
+            res = self._parenth_left + res + self._parenth_right
+        return res
 
     def _print_Commutator(self, expr, adjoint=False):
         res = "[" + self.doprint(expr.A) + ", " + self.doprint(expr.B) + "]"

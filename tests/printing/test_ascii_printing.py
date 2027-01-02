@@ -2,7 +2,7 @@ from functools import partial
 
 import pytest
 from symbolic_equation import Eq
-from sympy import I, IndexedBase, exp, sqrt, symbols
+from sympy import I, IndexedBase, Rational, exp, sqrt, symbols
 
 from qalgebra import (
     Adjoint,
@@ -38,6 +38,7 @@ from qalgebra import (
     QuantumDerivative,
     Scalar,
     ScalarExpression,
+    ScalarPower,
     ScalarValue,
     SpaceTooLargeError,
     SpinSpace,
@@ -58,6 +59,7 @@ from qalgebra import (
     ascii,
     tr,
 )
+from qalgebra.printing.asciiprinter import QalgebraAsciiPrinter
 
 
 def test_ascii_scalar():
@@ -97,6 +99,43 @@ def test_ascii_scalar_operations():
     assert ascii(-a * A) == '-<Psi|a>^(0) * A^(0)'
     assert ascii(A - a * A) == '(1 - <Psi|a>^(0)) * A^(0)'
     assert ascii(Sum(i, 1, 2)(-c)) == 'Sum_{i=1}^{2} (-<Psi|i>^(0))'
+
+
+def test_ascii_scalar_power():
+    """Test rendering of powers of scalar expressions"""
+    x, z = symbols('x, z')
+    half = Rational(1, 2)
+    A = OperatorSymbol('A', hs=0)
+    bra = KetSymbol('a', hs=0).dag()
+    p = bra * KetSymbol('b', hs=0)
+    q = bra * KetSymbol('c', hs=0)
+    assert ascii(p**2) == '(<a|b>^(0))**2'
+    assert ascii(p**2, show_hs_label=False) == '<a|b>**2'
+    assert ascii(p**2, show_hs_label='subscript') == '<a|b>_(0)**2'
+    assert ascii(1 / p) == '(<a|b>^(0))**(-1)'
+    assert ascii(p**0.5) == '(<a|b>^(0))**0.5'
+    assert ascii(p**-0.5) == '(<a|b>^(0))**(-0.5)'
+    assert ascii(p**-half) == '(<a|b>^(0))**(-1/2)'
+    assert ascii(p**z) == '(<a|b>^(0))**z'
+    assert ascii(p ** (z + 1)) == '(<a|b>^(0))**(z + 1)'
+    assert ascii(p**q) == '(<a|b>^(0))**(<a|c>^(0))'
+    assert ascii((p**z) ** z) == '((<a|b>^(0))**z)**z'
+    assert ascii(ScalarPower.create(-2, p)) == '(-2)**(<a|b>^(0))'
+
+    assert ascii(p**half) == 'sqrt(<a|b>^(0))'
+    assert ascii((-p) ** half) == 'sqrt(-<a|b>^(0))'
+    assert ascii((p * q) ** half) == 'sqrt(<a|b>^(0) * <a|c>^(0))'
+    assert ascii((p * q) ** z) == '(<a|b>^(0) * <a|c>^(0))**z'
+    assert ascii((1 + p) ** -2) == '(1 + <a|b>^(0))**(-2)'
+    assert ascii((bra * (A * p.ket)) ** 2) == ('(<a|^(0) * A^(0) |b>^(0))**2')
+
+    assert ascii(-2 * p * q**2) == '-2 * <a|b>^(0) * (<a|c>^(0))**2'
+    assert ascii(q - p**2) == '<a|c>^(0) - (<a|b>^(0))**2'
+    assert ascii(x * p**2 * A) == 'x * (<a|b>^(0))**2 * A^(0)'
+    assert ascii((p**z).diff(z)) == 'D_z (<a|b>^(0))**z'
+    assert QalgebraAsciiPrinter().doprint(p**z * q, adjoint=True) == (
+        '<c|a>^(0) * (<b|a>^(0))**conjugate(z)'
+    )
 
 
 def test_ascii_hilbert_elements():
