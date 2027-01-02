@@ -188,6 +188,52 @@ def test_indexed_sum_over_kronecker_undetermined():
     assert Sum(i, (n, 1))(KroneckerDelta(i, 5)) == 1
 
 
+@pytest.mark.parametrize('with_piecewise', [True, False])
+def test_indexed_sum_over_kronecker_no_solution(monkeypatch, with_piecewise):
+    """Test a delta that is zero for every value of the index"""
+    monkeypatch.setattr(
+        'qalgebra.core.algebraic_properties._RESOLVE_KRONECKER_WITH_PIECEWISE',
+        with_piecewise,
+    )
+    i, j, k = symbols('i, j, k', cls=IdxSym)
+    n = symbols('n', integer=True)
+    A_i = OperatorSymbol('A', i, hs=0)
+    ket_i = BasisKet(FockIndex(i), hs=0)
+    assert Sum(i, 0, 2)(KroneckerDelta(3 * i, 1)) == 0
+    assert Sum(i, 0, 2)(KroneckerDelta(3 * i, 1) * A_i) is ZeroOperator
+    assert Sum(i, (1, n))(KroneckerDelta(3 * i, 1) * A_i) is ZeroOperator
+    assert Sum(i)(KroneckerDelta(3 * i, 1) * ket_i) is ZeroKet
+    assert Sum(j, 0, 2)(KroneckerDelta(3 * j, 3 * k + 1)) == 0
+    expr = Sum(k, 0, 2)(Sum(j, 0, 2)(KroneckerDelta(3 * j, 3 * k + 1)))
+    assert expr == 0
+    assert Sum(i, 0, 2)(KroneckerDelta(2 * n * i, 1) * A_i) is ZeroOperator
+    term = (KroneckerDelta(3 * i, 1) + 1) * A_i
+    assert Sum(i, 0, 2)(term) == Sum(i, 0, 2)(A_i)
+
+    # An index that is not an integer
+    i = IdxSym('i', integer=None)
+    values = (Rational(1, 3), 2)
+    assert Sum(i, values)(KroneckerDelta(3 * i, 1)) == 1
+
+
+def test_indexed_sum_over_kronecker_uncertain_solution():
+    """Test that the sum remains if the delta may be one for some index"""
+    i = IdxSym('i')
+    m, n = symbols('m, n', integer=True)
+    A_i = OperatorSymbol('A', i, hs=0)
+    # The delta is one for every `i` if `m * n` is zero
+    delta = KroneckerDelta(2 * i * m * n, m * n)
+    expr = Sum(i, 0, 2)(delta * A_i)
+    assert isinstance(expr, IndexedSum)
+    assert expr.term == delta * A_i
+    assert expr.substitute({n: 0}) == Sum(i, 0, 2)(A_i)
+    assert expr.substitute({m: 1, n: 1}) is ZeroOperator
+    # There may be a rounding error
+    expr = Sum(i, 0, 2)(KroneckerDelta(3.0 * i, 1) * A_i)
+    assert isinstance(expr, IndexedSum)
+    assert expr.doit() is ZeroOperator
+
+
 def _indexed_symbol(cls, name, *indices, hs=0):
     return cls(StrLabel(IndexedBase(name)[indices]), hs=hs)
 

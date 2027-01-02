@@ -4,13 +4,10 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 ## Wrong results
 
-- The argument `indices=['i']` of `doit` has no effect if the index is not an integer, i.e., `IdxSym('i', integer=None)`.
-- A partial `doit` of a sum over several indices can confuse an index with the same symbol in the values of an `IndexOverList`.
 
 ## Exceptions
 
 - Substituting the Hilbert space of `BasisKet(0, hs=LocalSpace('1'))` with a `SpinSpace` raises a `TypeError` about the type of a label.
-- For a `KroneckerDelta` that is zero for every integer, `Sum(i, 0, 2)(KroneckerDelta(3*i, 1))` raises an `AssertionError`.
 - For `numpy` numbers, `ScalarValue(numpy.int64(6)).doit()` raises a `RecursionError`.
 - Expressions with a coefficient such as `3 * A` cannot be copied with `copy.deepcopy` or `pickle`, which raise a `RecursionError`.
 - The root of a negative `numpy.float64` raises a `ValueError`, e.g. in `ScalarValue.create(numpy.float64(-4))**0.5`.
@@ -26,7 +23,7 @@ In `convert_to_qutip`:
 
 - With a `numpy` array on the left, `array == matrix` compares each element of the array with the entire `Matrix`, and `array + matrix` returns an array instead of a `Matrix`.
 - The complex conjugate of `p**a` for a `BraKet` `p` is always `conjugate(p)**conjugate(a)`, which is wrong for a negative real value of `p` if `a` is not an integer. This is documented in `ScalarPower`. A solution would require a class for the unevaluated conjugate of a scalar.
-- A sum over a `KroneckerDelta` ignores the range of the index if the index is replaced by a symbol: `Sum(i, 0, 2)(KroneckerDelta(i, j))` is 1 for any `j`. This is a documented trade-off, see `_RESOLVE_KRONECKER_WITH_PIECEWISE` in `algebraic_properties.py`.
+- A sum over a `KroneckerDelta` ignores the range of the index if the index is replaced by a symbol: `Sum(i, 0, 2)(KroneckerDelta(i, j))` is 1 for any `j`, and `Sum(i, 0, 6)(Sum(j, 0, 6)(KroneckerDelta(i, j + 5)))` is 7 instead of 2. This is a documented trade-off, see `_RESOLVE_KRONECKER_WITH_PIECEWISE` in `algebraic_properties.py`.
 - `convert_to_sympy_matrix` is very slow for `Displace` and `Squeeze` with a numerical amplitude in larger Hilbert spaces: dimension 3 takes 0.04 seconds, and dimension 6 more than 4 seconds.
 - Some equal expressions have different forms, and are not equal when compared:
   - For a sum `P`, the products `(-P) * Q` and `-(P * Q)` are not equal, and `2 * P - P` is not simplified to `P`. Call `expand` to compare them. For a sum of scalars, `(-P) / P` is not simplified to -1, even with `expand`.

@@ -1485,14 +1485,10 @@ class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
         - {exc}`ValueError`: if the sum cannot be written out, e.g. because the
           index is part of a label.
         """
-        # The remaining index symbols must not be confused with the same
-        # symbols in the values
-        idx_syms = [s for s in self.free_symbols if isinstance(s, IdxSym)]
-        sum = self.make_disjunct_indices(*idx_syms)
-        return sum._doit_over_indices(
+        return self._doit_over_indices(
             [
                 r.index_symbol
-                for r in sum.ranges
+                for r in self.ranges
                 if isinstance(r, IndexOverList) and sym in r.free_symbols
             ]
         )

@@ -196,6 +196,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `series_expand` in an element of an `IndexedBase` raises a `ValueError` if the expression depends on another element that may be the same, or contains an indexed sum over the elements, instead of ignoring it
 * Fixed: the derivative of a scalar that depends on an element of an `IndexedBase` with respect to the index raises a `ValueError` that explains the problem, instead of "Invalid value nan"
 * Changed: an index of a sum can no longer take a value that is known to contradict its assumptions, such as `1j` or `1/2` for the default `IdxSym`, which is an integer. This gave wrong results, e.g. for the adjoint, and now raises an `IndexValueError` (a `ValueError`). Declare the index as `IdxSym('i', integer=None)` for such values
+* Fixed: writing out a sum only for some of its indices, with `doit(indices=...)`, no longer confuses a remaining index with the same symbol in the values of an `IndexOverList`
+* Fixed: a string in the `indices` argument of `doit` selects an index by its name, also if the index was declared with other assumptions, e.g. `IdxSym('i', integer=None)`. Prime marks are part of the name
+* Fixed: a sum over a `KroneckerDelta` that is zero for every value of the index, such as `Sum(i, 0, 2)(KroneckerDelta(3*i, 1))`, is zero instead of raising an `AssertionError`
 
 ## [v0.2.0] - 2020-12-30
 
