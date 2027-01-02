@@ -1320,7 +1320,13 @@ class QuantumDerivative(SingleQuantumOperation):
 
 
 class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
-    """Base class for indexed sums of quantum expressions."""
+    """Base class for indexed sums of quantum expressions.
+
+    The derivative and the series expansion with respect to a symbol in the
+    values of an {class}`.IndexOverList` write out the sum for that index. If
+    this is not possible because the index is part of a label, the derivative
+    remains unevaluated.
+    """
 
     @property
     def space(self):
@@ -1334,11 +1340,49 @@ class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
         return self.__class__.create(self.term.adjoint(), ranges=self.ranges)
 
     def _diff(self, sym):
+        if self._has_values_with(sym):
+            try:
+                return self._write_out_values_with(sym).diff(sym)
+            except ValueError:  # the sum cannot be written out
+                return self.__class__._derivative_cls(self, derivs={sym: 1})
         return self.__class__.create(self.term.diff(sym), ranges=self.ranges)
 
     def _diff_via_adjoint(self, sym):
+        if self._has_values_with(sym):
+            try:
+                expr = self._write_out_values_with(sym)
+            except ValueError:
+                return self.diff(sym)
+            return expr._diff_via_adjoint(sym)
         return self.__class__.create(
             self.term._diff_via_adjoint(sym), ranges=self.ranges
+        )
+
+    def _has_values_with(self, sym):
+        """Whether the sum runs over a list of values that depend on `sym`."""
+        return any(
+            isinstance(r, IndexOverList) and sym in r.free_symbols
+            for r in self.ranges
+        )
+
+    def _write_out_values_with(self, sym):
+        """Write out the sum for every index with values that depend on `sym`.
+
+        Raises:
+
+        - {exc}`ValueError`: if the sum cannot be written out, e.g. because the
+          index is part of a label.
+        """
+        # The remaining index symbols must not be confused with the same
+        # symbols in the values
+        idx_syms = [s for s in self.free_symbols if isinstance(s, IdxSym)]
+        sum = self.make_disjunct_indices(*idx_syms)
+        return sum._doit_over_indices(
+            [
+                r.index_symbol
+                for r in sum.ranges
+                if isinstance(r, IndexOverList) and sym in r.free_symbols
+            ]
         )
 
     def _series_expand(self, param, about, order):
@@ -1347,6 +1391,14 @@ class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
         syms = {param} | getattr(about, 'free_symbols', set())
         idx_syms = [s for s in syms if isinstance(s, IdxSym)]
         sum = self.make_disjunct_indices(*idx_syms)
+        if sum._has_values_with(param):
+            try:
+                expr = sum._write_out_values_with(param)
+            except ValueError:  # the sum cannot be written out
+                return QuantumExpression._series_expand(
+                    sum, param, about, order
+                )
+            return expr._series_expand(param, about, order)
         return super(QuantumIndexedSum, sum)._series_expand(
             param, about, order
         )

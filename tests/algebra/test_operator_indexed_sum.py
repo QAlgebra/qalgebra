@@ -10,9 +10,11 @@ from qalgebra import (
     IdxSym,
     IndexOverFockSpace,
     IndexOverList,
+    IndexOverRange,
     KroneckerDelta,
     LocalSigma,
     LocalSpace,
+    OperatorDerivative,
     OperatorIndexedSum,
     OperatorPlus,
     OperatorSymbol,
@@ -272,3 +274,62 @@ def test_doit_symbolic_values_in_label():
     expr = Sum(j, (n, 2))(B * Sum(i, 0, 1)(_indexed_op('A', i)))
     expected = (B.substitute({j: n}) + B.substitute({j: 2})) * (A0 + A1)
     assert expr.doit().expand() == expected.expand()
+
+
+def test_indexed_sum_diff_symbolic_values():
+    """Test the derivative and the series expansion of a sum with respect to a
+    symbol in the list of values for an index"""
+    i, j = symbols('i, j', cls=IdxSym)
+    x, y = symbols('x, y')
+
+    def A(*args):
+        return OperatorSymbol('A', *args, hs=0)
+
+    def expand(expr):
+        return expr.expand().simplify_scalar()
+
+    assert Sum(i, (x, 2))(i).diff(x) == 1
+    assert Sum(i, (x, 2))(i * A()).diff(x) == A()
+    ranges = (IndexOverRange(i, 1, 2), IndexOverList(j, (x**2, y, 2)))
+    nested = Sum(i, 1, 2)(Sum(j, (i * x, 2))(j**2 * A(i)))
+    for expr in (
+        Sum(i, (x, x**2, 2))(x * i**2 * A(y)),
+        OperatorIndexedSum(j * A(x * j, i), ranges=ranges),
+        nested,
+        x * nested,
+    ):
+        explicit = expand(expr.doit())
+        for sym in (x, y):
+            assert expand(expr.diff(sym).doit()) == explicit.diff(sym)
+            assert expand(expr._diff_via_adjoint(sym).doit()) == expand(
+                explicit._diff_via_adjoint(sym)
+            )
+        series = expr.series_expand(x, 1, 2)
+        assert [expand(c.doit()) for c in series] == [
+            expand(c) for c in explicit.series_expand(x, 1, 2)
+        ]
+
+    # Only the sum over the index with symbolic values is written out
+    expr = nested.diff(x)
+    assert expr == Sum(i, 1, 2)(2 * i**2 * x * A(i))
+
+    # The values are not in the scope of any index
+    ranges = (IndexOverRange(i, 1, 2), IndexOverList(j, (i * x, 2)))
+    expr = OperatorIndexedSum(i * j * A(), ranges=ranges)
+    assert expr.diff(x).doit() == 3 * i * A()
+
+
+def test_indexed_sum_diff_symbolic_values_in_label():
+    """Test that the derivative of a sum that cannot be written out is
+    unevaluated"""
+    j = symbols('j', cls=IdxSym)
+    n = symbols('n')
+    expr = Sum(j, (n, 2))(_indexed_op('A', j))
+    deriv = OperatorDerivative(expr, derivs={n: 1})
+    assert expr.diff(n) == deriv
+    assert expr._diff_via_adjoint(n) == deriv
+    assert (n * expr).diff(n) == expr + n * deriv
+    assert expr.series_expand(n, 1, 1) == (
+        Sum(j, (1, 2))(_indexed_op('A', j)),
+        deriv.evaluate_at({n: 1}),
+    )
