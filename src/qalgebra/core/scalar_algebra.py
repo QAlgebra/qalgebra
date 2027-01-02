@@ -1424,8 +1424,8 @@ def _is_array(obj):
     """Check if `obj` is a {class}`.Matrix` or a numpy array.
 
     In an operation with a scalar on the left, these must be handled by their
-    own reflected methods, which act elementwise. In particular, they must not
-    be compared to a number, as the comparison is elementwise, too.
+    own reflected methods, which act elementwise. In particular, a numpy array
+    must not be compared to a number, as the comparison is elementwise, too.
     """
     from .matrix_algebra import Matrix
 

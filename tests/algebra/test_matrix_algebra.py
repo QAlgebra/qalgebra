@@ -1,6 +1,8 @@
+from fractions import Fraction
+
 import numpy as np
 import pytest
-from sympy import I, im, re, symbols
+from sympy import Array, I, ImmutableMatrix, im, re, symbols
 
 from qalgebra import (
     IdentityOperator,
@@ -170,3 +172,61 @@ def test_matrix_equality():
         assert (row != other) is True
         assert (row == other.matrix) is False
     assert (row == np.array([[1, 1]])) is True
+
+
+@pytest.mark.parametrize(
+    'element',
+    [
+        1,
+        1.0,
+        True,
+        Fraction(1),
+        np.int64(1),
+        np.float64(1),
+        One,
+        One.val,
+        symbols('alpha'),
+        IdentityOperator,
+        OperatorSymbol("A", hs=0),
+        None,
+        'a',
+    ],
+)
+def test_matrix_not_equal_to_element(element):
+    """Test that a matrix is never equal to a single element"""
+    row = np.empty((1, 2), dtype=object)
+    row[:] = element
+    for array in (row, row[:, :1], row[:, :0]):
+        matrix = Matrix(array)
+        assert matrix == Matrix(array.copy())
+        assert not (matrix == element)
+        assert not (element == matrix)
+        assert matrix != element
+        assert element != matrix
+        assert matrix not in [element]
+        zero_dim = np.array(element)
+        assert (matrix == zero_dim) is False
+        assert not (zero_dim == matrix)
+
+
+def test_matrix_list_equality():
+    """Test the comparison of a matrix with nested lists"""
+    row = Matrix([[1, 1]])
+    for other in ([[1, 1]], [[One, 1.0]], [(1, 1)]):
+        assert (row == other) is True
+        assert (other == row) is True
+        assert (row != other) is False
+    for other in ([], [1], [1, 1], [[1]], [[1], [1]], [[1, 2]], [[1, 2], [3]]):
+        assert (row == other) is False
+        assert (other == row) is False
+        assert (row != other) is True
+
+
+def test_matrix_not_equal_to_hashable_array():
+    """Test that a matrix is unequal to objects with a different hash"""
+    row = Matrix([[1, 1]])
+    rows = ((1, 1),)
+    for other in (rows, Array(rows), ImmutableMatrix(rows)):
+        assert hash(row) != hash(other)
+        assert (row == other) is False
+        assert (other == row) is False

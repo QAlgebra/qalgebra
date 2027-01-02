@@ -33,6 +33,11 @@ class Matrix:
       nested list, or another {class}`.Matrix`. One-dimensional data is
       converted to a matrix with a single column.
 
+    Two matrices are equal if they have the same shape and equal elements. A
+    matrix can also be compared with a two-dimensional numpy array or a nested
+    list. It is never equal to a single element, such as a number or an
+    operator.
+
     Raises:
 
     - {exc}`ValueError`: if `m` has more than two dimensions.
@@ -147,7 +152,12 @@ class Matrix:
     def __eq__(self, other):
         if isinstance(other, Matrix):
             other = other.matrix
-        if isinstance(other, np.ndarray) and other.shape != self.shape:
+        elif isinstance(other, list):
+            other = np.array(other, dtype=object)
+        if not isinstance(other, np.ndarray):
+            # numpy would compare all elements with `other`
+            return NotImplemented
+        if other.shape != self.shape:
             # numpy would broadcast the elements, or raise an exception
             return False
         return bool(np.all(self.matrix == other))

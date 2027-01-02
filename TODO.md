@@ -9,7 +9,6 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 - Replacing a compound expression in a derivative with a value that contains a symbol of the derivative mixes up the two: with a SymPy function `f`, `A(x, f(y)).diff(x).substitute({f(y): x})` gives the derivative of `A(x, x)`.
 - The `free_symbols` of an evaluated derivative don't include any `sympy.Dummy`.
 - A plain SymPy symbol in the values of an `IndexOverList` becomes a fixed part of a label in `doit`, so that a later substitution of the symbol has no effect.
-- Comparing a `Matrix` with a number compares all elements, so that `Matrix([[1, 1]]) == 1` is true.
 - An `IndexOverFockSpace` ignores substitutions for a symbol in the label of its Hilbert space, and its `free_symbols` don't include that symbol.
 
 
@@ -29,6 +28,7 @@ In `convert_to_qutip`:
 
 ## Limitations
 
+- With a `numpy` array on the left, `array == matrix` compares each element of the array with the entire `Matrix`, and `array + matrix` returns an array instead of a `Matrix`.
 - A sum over a `KroneckerDelta` ignores the range of the index if the index is replaced by a symbol: `Sum(i, 0, 2)(KroneckerDelta(i, j))` is 1 for any `j`. This is a documented trade-off, see `_RESOLVE_KRONECKER_WITH_PIECEWISE` in `algebraic_properties.py`.
 - `FullSpace.isdisjoint(TrivialSpace)` is false, as documented, although the two have no common local factor. Therefore, operators in these two spaces are not recognized as commuting.
 - `convert_to_sympy_matrix` is very slow for `Displace` and `Squeeze` with a numerical amplitude in larger Hilbert spaces: dimension 3 takes 0.04 seconds, and dimension 6 more than 4 seconds.
