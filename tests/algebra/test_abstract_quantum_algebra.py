@@ -271,6 +271,32 @@ def test_sum_instantiator():
     # TODO: sum over A_i
 
 
+@pytest.mark.parametrize('expand_simplify', [True, False])
+@pytest.mark.parametrize(
+    'cls', [OperatorSymbol, SuperOperatorSymbol, KetSymbol]
+)
+def test_higher_diff_vanishes(cls, expand_simplify):
+    """Test that a higher derivative is zero if a lower derivative no longer
+    depends on the symbol"""
+    x, y = symbols('x, y')
+    A = cls.create('A', hs=LocalSpace(0))
+    zero = A.__class__._zero
+
+    def diff(expr, sym, n):
+        return expr.diff(sym, n, expand_simplify=expand_simplify)
+
+    assert diff(x * A, x, 1) == A
+    assert diff(x * A, x, 2) == zero
+    assert diff(x * A, x, 3) == zero
+    assert diff(x**2 * A, x, 2) == 2 * A
+    assert diff(x**2 * A, x, 3) == zero
+    B = cls('B', x, hs=LocalSpace(0))
+    assert diff(y * B, y, 2) == zero
+    deriv_cls = B.diff(x).__class__
+    assert deriv_cls.create(y * B, derivs={x: 1, y: 2}) == zero
+    assert deriv_cls.create(y * B, derivs={y: 1, x: 1}) == B.diff(x)
+
+
 def test_diff_invalid_symbol():
     """Test that the derivative with respect to something other than a symbol
     raises an exception instead of being zero"""

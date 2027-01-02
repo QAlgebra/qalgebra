@@ -191,6 +191,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Changed: creating a `CoherentStateKet` in a `SpinSpace` raises a `TypeError`, because it is defined in terms of Fock states. Previously, the state could be created, but failed later with an unrelated error, e.g. when multiplying it with `Displace`
 * Fixed: the result of a calculation no longer depends on earlier calculations with equal numbers of a different type. For example, `(3 * A) / 2` had the coefficient `1.5` instead of `3/2` if `3.0 * A` was calculated before
 * Fixed: the printed form of an expression no longer depends on whether an equal expression with a different type of number was printed before, e.g. `(3+0j) * A` and `3 * A`
+* Fixed: higher derivatives are zero if a lower derivative no longer depends on the symbol. Previously, the second derivative of `x * A` with respect to `x` could be a symbolic derivative of `A`
+* Fixed: the derivative with respect to an element of an `IndexedBase` takes into account any other element in the expression that may be the same, with a `KroneckerDelta` of the indices, instead of being zero
+* Fixed: `series_expand` in an element of an `IndexedBase` raises a `ValueError` if the expression depends on another element that may be the same, or contains an indexed sum over the elements, instead of ignoring it
+* Fixed: the derivative of a scalar that depends on an element of an `IndexedBase` with respect to the index raises a `ValueError` that explains the problem, instead of "Invalid value nan"
 
 ## [v0.2.0] - 2020-12-30
 

@@ -1584,11 +1584,11 @@ def derivative_via_diff(cls, ops, kwargs):
     # both `derivs` and `vals` are guaranteed to be tuples, via the conversion
     # that's happening in `QuantumDerivative.create`
     for sym, n in derivs:
-        if sym.free_symbols.issubset(op.free_symbols):
-            for _ in range(n):
-                op = op._diff(sym)
-        else:
-            return op.__class__._zero
+        for _ in range(n):
+            # `_diff` assumes that the derivative is not trivially zero
+            if not sym.free_symbols.issubset(op.free_symbols):
+                return op.__class__._zero
+            op = op._diff(sym)
     if vals:
         return _evaluate_at(op, dict(vals))
     else:

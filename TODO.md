@@ -5,13 +5,11 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 ## Wrong results
 
 - The adjoint of an indexed sum such as `Sum(i, (x, 2))(i * A)` doesn't conjugate a complex value `x`, because an `IdxSym` is always an integer. Thus, `doit` before and after the adjoint gives different results.
-- The derivative `A(t[i]).diff(t[j])` for an `IndexedBase` `t` is zero, although `i` and `j` can have the same value.
 - The complex conjugate of `p**a` for a `BraKet` `p` is always `conjugate(p)**conjugate(a)`, which is wrong for a negative real value of `p` if `a` is not an integer.
 - A partial `doit` of a sum over several indices can confuse an index with the same symbol in the values of an `IndexOverList`.
 
 ## Exceptions
 
-- The derivative `(t[i] * A).diff(i)` for an `IndexedBase` `t` raises a `ValueError` ("Invalid value nan").
 - Substituting the Hilbert space of `BasisKet(0, hs=LocalSpace('1'))` with a `SpinSpace` raises a `TypeError` about the type of a label.
 - For `numpy` numbers, `ScalarValue(numpy.int64(6)).doit()` raises a `RecursionError`.
 - Expressions with a coefficient such as `3 * A` cannot be copied with `copy.deepcopy` or `pickle`, which raise a `RecursionError`.
@@ -38,5 +36,6 @@ In `convert_to_qutip`:
   - Products of superoperators that combine symbols with `SPre` and `SPost` can depend on the grouping of the factors, because the product of `SPre(A)` and `SPre(B)` is always combined to `SPre(A * B)`, even if `A` and `B` are in different Hilbert spaces.
   - A derivative that is evaluated at a symbol can be written with different bound symbols: `A(x).diff(x).substitute({x: y})` is the derivative of `A(y)`, and is not equal to `A(x).diff(x).evaluate_at({x: y})`.
   - For `F` in `FullSpace` and `B` in `h2`, the trace of `F * B` over `h1` is not equal to the trace of `F` times `B`.
+- An expression that depends on an element `t[i]` of an `IndexedBase` cannot be expanded in another element `t[j]` with `series_expand`.
 - There are no indexed sums of superoperators.
 - Creating a `TensorKet` of basis states builds the labels of all basis states of the product space. This takes 0.13 seconds for six factors of dimension 10, and ten times longer for each additional factor.
