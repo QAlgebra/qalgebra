@@ -38,6 +38,10 @@ class Matrix:
     list. It is never equal to a single element, such as a number or an
     operator.
 
+    The `*` operator is the matrix product for two matrices. An operation of a
+    matrix with a numpy array is elementwise, with broadcasting. It results in
+    a {class}`.Matrix`, no matter on which side of the operator the array is.
+
     Raises:
 
     - {exc}`ValueError`: if `m` has more than two dimensions.
@@ -49,6 +53,13 @@ class Matrix:
 
     matrix = None
     _hash = None
+
+    # For an array on the left, numpy must call the reflected methods of the
+    # matrix (`__radd__`, ..., `__eq__`), instead of treating the matrix as a
+    # scalar. The value must be larger than that of any numpy class.
+    # Setting `__array_ufunc__ = None` would do the same, but would also make
+    # functions such as `numpy.conjugate` fail for a matrix.
+    __array_priority__ = 1000
 
     def __init__(self, m):
         if isinstance(m, np.ndarray):

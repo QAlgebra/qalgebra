@@ -1,6 +1,7 @@
 import pytest
 from sympy import Rational, symbols
 
+from qalgebra.core import hilbert_space_algebra
 from qalgebra.core.exceptions import BasisNotSetError
 from qalgebra.core.hilbert_space_algebra import (
     FullSpace,
@@ -8,7 +9,12 @@ from qalgebra.core.hilbert_space_algebra import (
     ProductSpace,
     TrivialSpace,
 )
-from qalgebra.core.state_algebra import BasisKet, KetSymbol, TrivialKet
+from qalgebra.core.state_algebra import (
+    BasisKet,
+    KetSymbol,
+    TensorKet,
+    TrivialKet,
+)
 from qalgebra.library.fock_operators import Destroy
 from qalgebra.library.spin_algebra import SpinBasisKet, SpinSpace
 from qalgebra.utils.indices import FockIndex, IdxSym, StrLabel
@@ -343,6 +349,46 @@ def test_product_space_label_with_comma():
     with pytest.raises(KeyError, match="ambiguous"):
         hs.basis_state('x,y,z')
     assert hs.basis_state('x,z') == hs.basis_state(4)
+
+
+def test_product_space_basis_state_order():
+    """Test that the index of a basis state of a product space is the position
+    in `basis_labels` and `basis_states`"""
+    hs = (
+        LocalSpace('1', basis=('g', 'e'))
+        * LocalSpace('2', dimension=3)
+        * SpinSpace('3', spin='3/2')
+    )
+    states = list(hs.basis_states)
+    assert len(states) == len(hs.basis_labels) == hs.dimension == 24
+    for index, label in enumerate(hs.basis_labels):
+        assert hs.basis_state(index) == states[index]
+        assert hs.basis_state(label) == states[index]
+
+
+def test_product_space_large_dimension(monkeypatch):
+    """Test that the states of a product space are available if the dimension
+    is too large to enumerate all basis states"""
+
+    def _enumerate(*args):
+        # without this, the test would run out of memory instead of failing
+        raise AssertionError("must not enumerate all basis states")
+
+    monkeypatch.setattr(hilbert_space_algebra, 'cartesian_product', _enumerate)
+    n = 30
+    spaces = [LocalSpace(i, dimension=10) for i in range(10, 10 + n)]
+    ket = TensorKet(*[BasisKet(3, hs=hs) for hs in spaces])
+    hs = ket.space
+    assert hs == ProductSpace(*spaces)
+    assert hs.has_basis
+    assert hs.dimension == 10**n
+    assert hs.basis_state(int('3' * n)) == ket
+    assert hs.basis_state(','.join('3' * n)) == ket
+    assert ket.dag() * ket == 1
+    last = hs.basis_state(10**n - 1)
+    assert all(op.label == '9' for op in last.operands)
+    with pytest.raises(IndexError):
+        hs.basis_state(10**n)
 
 
 def test_next_basis_index():
