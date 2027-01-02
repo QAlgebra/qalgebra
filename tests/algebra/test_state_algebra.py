@@ -26,6 +26,7 @@ from qalgebra.core.operator_algebra import (
     IdentityOperator,
     LocalProjector,
     LocalSigma,
+    OperatorIndexedSum,
     OperatorPlus,
     OperatorSymbol,
     ZeroOperator,
@@ -659,6 +660,67 @@ def test_coherent_state_deriv_phase():
     assert ket.diff(t) == I * exp(I * t) * Create(hs=1) * ket
 
 
+def test_unevaluated_local_operator_products():
+    """Test products of operators and a local ket, where the right-most
+    operator cannot be applied to the ket"""
+    hs = LocalSpace(1)
+    x, y = symbols('x, y')
+    a, a_dag = Destroy(hs=hs), Create(hs=hs)
+    A = OperatorSymbol('A', hs=hs)
+    sig = LocalSigma(2, 1, hs=hs)
+    D = Displace(x, hs=hs)
+    alpha = CoherentStateKet(y, hs=hs)
+    psi = KetSymbol('Psi', hs=hs)
+
+    for op1, op2, ket in [
+        (A, sig, alpha),
+        (A, a_dag, alpha),
+        (a_dag, a_dag, alpha),
+        (D, D.dag() + a_dag, alpha),
+        (A, a, psi),
+        (a_dag, a, psi),
+        (A, D, BasisKet(1, hs=hs)),
+    ]:
+        expr = (op1 * op2) * ket
+        assert expr == OperatorTimesKet(op1 * op2, ket)
+        assert expr == op1 * (op2 * ket)
+        assert (A * op1) * (op2 * ket) == (A * op1 * op2) * ket
+    # operators that can be applied
+    assert (a_dag * a) * alpha == y * a_dag * alpha
+    assert (A * a) * alpha == A * (a * alpha) == y * A * alpha
+    assert (A * a_dag * a) * alpha == y * (A * a_dag) * alpha
+    assert (a_dag * sig) * BasisKet(1, hs=hs) == sqrt(3) * BasisKet(3, hs=hs)
+
+
+@pytest.mark.parametrize(
+    'ampl',
+    [lambda t: t, lambda t: (1 + I) * t + 2, lambda t: t * exp(I * t**2)],
+)
+def test_coherent_state_higher_orders(ampl):
+    """Test the higher derivatives and the series expansion of a coherent
+    state against those of its expansion in Fock states"""
+    t = symbols('t', real=True)
+    n_max = 2
+    hs = LocalSpace(1, dimension=n_max + 4)
+
+    def fock(ket):
+        return ket.to_fock_representation(max_terms=n_max + 1).doit()
+
+    ket = CoherentStateKet(ampl(t), hs=hs)
+    ket0 = CoherentStateKet(ampl(0), hs=hs)
+    diffs = [
+        ket.diff(t, 2).substitute({ket: fock(ket)}) - fock(ket).diff(t, 2)
+    ]
+    for coeff, expected in zip(
+        ket.series_expand(t, 0, 3), fock(ket).series_expand(t, 0, 3)
+    ):
+        diffs.append(coeff.substitute({ket0: fock(ket0)}) - expected)
+    for diff in diffs:
+        for n in range(n_max + 1):
+            overlap = BasisKet(n, hs=hs).dag() * diff.expand()
+            assert overlap.expand().simplify_scalar() == 0
+
+
 def test_coherent_state_series_expand():
     """Test that the series expansion of a coherent state assumes a real
     distance from the expansion point"""
@@ -1052,3 +1114,83 @@ def test_products_in_different_spaces():
                 ket1.dag() * ket2
             with pytest.raises(UnequalSpaces):
                 ket1 * ket2.dag()
+
+
+def test_operator_times_ket_symbolic_space_labels():
+    """Test that the product of an operator and a ket is unevaluated if it
+    depends on a symbolic label whether the operator acts on the ket"""
+    i, j = symbols('i, j', cls=IdxSym)
+    h1, h2, h3 = LocalSpace(1), LocalSpace(2), LocalSpace(3)
+    h_i, h_j = LocalSpace(StrLabel(i)), LocalSpace(StrLabel(j))
+    A1, A2, A_i = (OperatorSymbol('A', hs=hs) for hs in (h1, h2, h_i))
+    sig1, sig2, sig_i = (LocalSigma(0, 1, hs=hs) for hs in (h1, h2, h_i))
+    k1, k2, k3, k_i, k_j = (
+        BasisKet(1, hs=hs) for hs in (h1, h2, h3, h_i, h_j)
+    )
+
+    for op, ket, matching, excluded in [
+        (sig1, k_i, {i: 1}, {i: 2}),
+        (A1, k_i, {i: 1}, {i: 2}),
+        (sig1, k_i * k_j, {i: 1, j: 2}, {i: 2, j: 3}),
+        (sig1, k_i * k_j, {i: 2, j: 1}, {i: 2, j: 3}),
+        (A1, k_i * k_j, {i: 1, j: 2}, {i: 2, j: 3}),
+        (sig1, k_i * k2, {i: 1}, {i: 3}),
+        (sig1 * sig2, k_i * k_j, {i: 1, j: 2}, {i: 1, j: 3}),
+        (sig_i, k1, {i: 1}, {i: 2}),
+        (A_i, k1, {i: 1}, {i: 2}),
+        (sig_i, k1 * k2, {i: 2}, {i: 3}),
+        (sig_i, k_j, {i: 1, j: 1}, {i: 1, j: 2}),
+        (sig1 * A_i, k1 * k2, {i: 2}, {i: 3}),
+    ]:
+        expr = op * ket
+        assert expr == OperatorTimesKet(op, ket)
+        assert expr.space == ket.space
+        assert expr.substitute(matching) == (
+            op.substitute(matching) * ket.substitute(matching)
+        )
+        with pytest.raises(SpaceTooLargeError):
+            expr.substitute(excluded)
+
+    expr = sig1 * (k_i * k_j)
+    assert expr.substitute({i: 1}) == BasisKet(0, hs=h1) * k_j
+    assert expr.substitute({i: 1, j: 2}) == BasisKet(0, hs=h1) * k2
+    # the factors of a ket are in different spaces
+    assert sig1 * (k_i * k1) == k_i * BasisKet(0, hs=h1)
+    assert sig_i * (k_i * k1) == BasisKet(0, hs=h_i) * k1
+
+    # a collective operator
+    op_sum = OperatorIndexedSum(sig_i, ranges=(IndexOverRange(i, 1, 2),))
+    assert (op_sum * (k1 * k2)).doit() == (
+        BasisKet(0, hs=h1) * k2 + k1 * BasisKet(0, hs=h2)
+    )
+
+    # not possible for any value of the labels
+    for op, ket in [
+        (sig1, k2),
+        (sig1, k2 * k3),
+        (sig1 * A_i, k2 * k3),
+        (OperatorSymbol('A', hs=FullSpace), k_i),
+        (sig_i, TrivialKet),
+    ]:
+        with pytest.raises(SpaceTooLargeError):
+            op * ket
+
+
+@pytest.mark.parametrize('hs', [FullSpace, LocalSpace(1)])
+def test_tensor_products_with_trivial_space(hs):
+    """Test the products of a `TensorKet` with one factor in the
+    `TrivialSpace` and one factor in the `FullSpace` or a local space"""
+    t1, t2 = (KetSymbol(s, hs=TrivialSpace) for s in ('t_1', 't_2'))
+    f1, f2 = (KetSymbol(s, hs=hs) for s in ('f_1', 'f_2'))
+    T = OperatorSymbol('T', hs=TrivialSpace)
+    F = OperatorSymbol('F', hs=hs)
+    ket1, ket2 = t1 * f1, t2 * f2
+
+    assert ket1.dag() * ket2 == BraKet(ket1, ket2)
+    assert (ket1.dag() * ket2).adjoint() == ket2.dag() * ket1
+    assert ket1 * ket2.dag() == KetBra(ket1, ket2)
+    assert (ket1 * ket2.dag()).space == hs
+    assert (ket1 * ket2.dag()).dag() == ket2 * ket1.dag()
+    assert (T * F) * ket1 == OperatorTimesKet(T * F, ket1)
+    assert (T * F) * ket1 == T * (F * ket1) == F * (T * ket1)
+    assert ket1.dag() * (F * ket2) == (ket1.dag() * F) * ket2

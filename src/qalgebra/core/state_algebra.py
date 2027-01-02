@@ -15,6 +15,7 @@ from ..utils.indices import (
     IdxSym,
     IndexOverFockSpace,
     IndexOverRange,
+    StrLabel,
     SymbolicLabelBase,
 )
 from ..utils.ordering import FullCommutativeHSOrder
@@ -680,6 +681,25 @@ class OperatorTimesKet(State, Operation):
 
     - {exc}`.SpaceTooLargeError`: if the Hilbert space of the `operator` is not
       contained in the Hilbert space of the `ket`.
+
+    If the Hilbert spaces have symbolic labels, the exception is raised only if
+    the Hilbert space of the `operator` is not contained in that of the `ket`
+    for any value of the labels. Otherwise, the product remains unevaluated
+    until the labels are substituted:
+
+    ```python
+    >>> i, j = symbols('i, j', cls=IdxSym)
+    >>> hs_i, hs_j = LocalSpace(StrLabel(i)), LocalSpace(StrLabel(j))
+    >>> ket = BasisKet(1, hs=hs_i) * BasisKet(1, hs=hs_j)
+    >>> expr = LocalSigma(0, 1, hs=2) * ket
+    >>> print(ascii(expr))
+    |0><1|^(2) |1,1>^(i*j)
+    >>> print(ascii(expr.substitute({i: 1, j: 2})))
+    |1,0>^(1*2)
+    >>> print(ascii(expr.substitute({i: 2, j: 3})))
+    |0,1>^(2*3)
+
+    ```
     """
 
     _rules = OrderedDict()
@@ -687,7 +707,7 @@ class OperatorTimesKet(State, Operation):
 
     def __init__(self, operator, ket):
         _check_kets(ket)
-        if not operator.space <= ket.space:
+        if not _may_contain(ket.space, operator.space):
             raise SpaceTooLargeError(
                 str(operator.space) + " <!= " + str(ket.space)
             )
@@ -983,6 +1003,22 @@ def _check_kets(*ops, same_space=False, disjunct_space=False):
             if o.space & spc > TrivialSpace:
                 raise OverlappingSpaces(str(ops))
             spc *= o.space
+
+
+def _may_contain(space, other):
+    """Check whether the Hilbert space `space` contains `other`.
+
+    Also return True if this depends on the value of a symbolic label.
+    """
+    if other <= space:
+        return True
+    if other is FullSpace or space is TrivialSpace:
+        return False
+    if space._known_factors is None:
+        return True
+    # every other factor must be able to match one of the known factors
+    missing = (other / space).local_factors
+    return all(isinstance(ls.label, StrLabel) for ls in missing)
 
 
 State._zero = ZeroKet

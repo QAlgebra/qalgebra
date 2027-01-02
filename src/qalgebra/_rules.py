@@ -3,6 +3,7 @@ from sympy import I, exp, sqrt
 
 from .core.exceptions import CannotSimplify
 from .core.hilbert_space_algebra import (
+    FullSpace,
     HilbertSpace,
     LocalSpace,
     ProductSpace,
@@ -895,6 +896,10 @@ def _algebraic_rules_superop():
             'R009',
             (pattern_head(pattern(SPost, A), B), lambda A, B: B * A),
         ),
+        (
+            'R010',
+            (pattern_head(sA, ZeroOperator), lambda sA: ZeroOperator),
+        ),
     ]
     SuperOperatorTimesOperator._rules.update(check_rules_dict(_rules))
 
@@ -904,13 +909,13 @@ def _algebraic_rules_superop():
 
 def act_locally(op, ket):
     ket_on, ket_off = ket.factor_for_space(op.space)
-    if ket_off != TrivialKet:
+    if TrivialKet not in (ket_on, ket_off):
         return (op * ket_on) * ket_off
     raise CannotSimplify()
 
 
 def act_locally_times_tensor(op, ket):
-    if not op.space <= ket.space:
+    if op.space is FullSpace or not op.space <= ket.space:
         # no factorization exists, and the loop below would not terminate
         raise CannotSimplify()
     local_spaces = op.space.local_factors
@@ -940,7 +945,7 @@ def act_locally_times_tensor(op, ket):
 
 
 def tensor_decompose_kets(a, b, operation):
-    if a.space != b.space:
+    if a.space is FullSpace or a.space != b.space:
         # no factorization exists, and the loop below would not terminate
         raise CannotSimplify()
     full_space = a.space
@@ -1019,7 +1024,11 @@ def _algebraic_rules_state():
         raise CannotSimplify()
 
     def local_rule(A, B, Psi):
-        return OperatorTimes.create(*A) * (B * Psi)
+        B_Psi = B * Psi
+        if B_Psi == OperatorTimesKet(B, Psi):
+            # the rule for nested products (R014) would undo the factorization
+            raise CannotSimplify()
+        return OperatorTimes.create(*A) * B_Psi
 
     _rules = [
         (

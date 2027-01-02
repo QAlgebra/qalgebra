@@ -24,15 +24,11 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 - `ScalarValue(x**2.0).series_expand(x, 0, 2)` raises a `TypeError`, and the expansion of `(1 + x)**2.0` never returns, because of an infinite loop in SymPy. A solution is to convert exponents with an integer value to integers.
 - A `CoherentStateKet` can be created in a `SpinSpace`, although it is defined in terms of Fock states. Multiplying it with `Displace` then raises a `TypeError` about the type of a label.
 - Substituting a `BraKet` for a symbol raises a `SympifyError` if the expression contains any SymPy scalar, e.g. in `(x * A).substitute({y: k.dag() * k})`.
-- The inner and outer products of a `TensorKet` with one factor in `TrivialSpace` and one in `FullSpace` raise an `AlgebraError`.
 - Dividing a `Matrix` of operators by zero, and `Zero ** sympy.Integer(-1)`, raise a `ValueError` instead of a `ZeroDivisionError`. Dividing a `Matrix` of numbers by zero gives infinite elements.
-
-- The product `(A * LocalSigma(2, 1, hs=h)) * CoherentStateKet(0.5, hs=h)` raises a `RecursionError` for an operator symbol `A`, and so does applying `Create` twice to a `CoherentStateKet`. Therefore, second derivatives of a coherent state fail.
+- The `simplify_scalar` method of a `BasisKet` raises a `BasisNotSetError` if its Hilbert space has no basis. Differentiating the product of such a ket with another state fails for this reason.
+- Printing a `Bra` raises a `TypeError` if the ket contains a sum of operators with the `IdentityOperator`.
 - A product such as `Displace(2 * p, hs=h) * CoherentStateKet(0.9, hs=h)` for a `BraKet` `p` raises a `SympifyError`. The same is true for `Phase`.
 - The function `convert_to_sympy_matrix` cannot convert scalars, or an operator with a `BraKet` in its coefficient.
-
-- Applying a local operator to a product of kets that all have symbolic labels raises a `SpaceTooLargeError`, e.g. for `LocalSigma(0, 1, hs=h1) * (BasisKet(1, hs=h_i) * BasisKet(1, hs=h_j))`.
-- The `space` of an `OperatorTrace` raises an `AlgebraError` if the operand is in `FullSpace`, so that such a trace cannot be multiplied with anything.
 
 In `convert_to_qutip`:
 
@@ -51,5 +47,6 @@ In `convert_to_qutip`:
   - `KroneckerDelta(i, 2*j).substitute({i: n})` is not equal to `KroneckerDelta(n, 2*j)`.
   - Products of superoperators that combine symbols with `SPre` and `SPost` can depend on the grouping of the factors, because the product of `SPre(A)` and `SPre(B)` is always combined to `SPre(A * B)`, even if `A` and `B` are in different Hilbert spaces.
   - A derivative that is evaluated at a symbol can be written with different bound symbols: `A(x).diff(x).substitute({x: y})` is the derivative of `A(y)`, and is not equal to `A(x).diff(x).evaluate_at({x: y})`.
+  - For `F` in `FullSpace` and `B` in `h2`, the trace of `F * B` over `h1` is not equal to the trace of `F` times `B`.
 - There are no indexed sums of superoperators.
 - Creating a `TensorKet` of basis states builds the labels of all basis states of the product space. This takes 0.13 seconds for six factors of dimension 10, and ten times longer for each additional factor.

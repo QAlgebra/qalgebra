@@ -152,6 +152,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: the derivative of the adjoint of an `OperatorTrace` or a `SuperOperatorTimesOperator` with respect to a symbol that is not known to be real no longer depends on whether the expression was expanded
 * Fixed: the derivative and the series expansion of a `CoherentStateKet` are correct for an amplitude with a phase that depends on the symbol
 * Fixed: the series expansion of a `CoherentStateKet` takes the distance from the expansion point as real, as documented, for a symbol that is not known to be real, or about a complex point
+* Fixed: applying a product of operators to a local state no longer raises a `RecursionError`, e.g. for `Create` applied twice to a `CoherentStateKet`. Higher derivatives and series expansions of coherent states now work
+* Fixed: any superoperator applied to `ZeroOperator` is simplified to `ZeroOperator`
+* Changed: the product of an operator and a ket remains unevaluated if it depends on the value of a symbolic Hilbert space label whether the operator acts on the ket. Previously, this raised a `SpaceTooLargeError`
+* Fixed: products with a `TensorKet` that has factors in both `TrivialSpace` and `FullSpace` no longer raise an `AlgebraError`
+* Fixed: the partial trace of an operator in `FullSpace` can be added to and multiplied with other operators
 
 ## [v0.2.0] - 2020-12-30
 

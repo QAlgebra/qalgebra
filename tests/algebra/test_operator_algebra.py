@@ -23,6 +23,7 @@ from qalgebra import (
     Jminus,
     Jplus,
     Jz,
+    KetSymbol,
     LocalProjector,
     LocalSigma,
     LocalSpace,
@@ -34,6 +35,7 @@ from qalgebra import (
     OperatorPlus,
     OperatorSymbol,
     OperatorTimes,
+    OperatorTimesKet,
     OperatorTrace,
     PauliX,
     PauliY,
@@ -907,6 +909,44 @@ def test_trace_full_space():
     h1, h2 = LocalSpace(1), LocalSpace(2)
     op = OperatorSymbol("A", hs=FullSpace) * OperatorSymbol("B", hs=h2)
     assert tr(op, over_space=h1) == OperatorTrace(op, over_space=h1)
+
+
+def test_trace_full_space_products():
+    """Test that the trace of an operator on the `FullSpace` can be used in
+    other expressions, and does not commute with other operators.
+    """
+    h1, h2 = (LocalSpace(i, dimension=2) for i in (1, 2))
+    A, B = OperatorSymbol("A", hs=h1), OperatorSymbol("B", hs=h2)
+    F = OperatorSymbol("F", hs=FullSpace)
+    C = OperatorSymbol("C", hs=h1 * h2)
+    psi = KetSymbol("Psi", hs=FullSpace)
+    tr_F = tr(F, over_space=h1)
+
+    assert tr_F == OperatorTrace(F, over_space=h1)
+    assert tr_F.space is FullSpace
+    assert tr(tr_F, over_space=h2).space is FullSpace
+    assert tr(F, over_space=h1 * h2) == tr(tr(F, over_space=h2), over_space=h1)
+    for op in (A, B, C, F):
+        assert op * tr_F == OperatorTimes(op, tr_F)
+        assert tr_F * op == OperatorTimes(tr_F, op)
+        assert (tr_F * op).space is FullSpace
+        assert (tr_F * op).dag() == op.dag() * tr_F.dag()
+        assert op + tr_F == tr_F + op
+    assert tr_F * psi == OperatorTimesKet(tr_F, psi)
+    for func in [
+        lambda op: tr(op, over_space=h1) * B,
+        lambda op: B * tr(op, over_space=h1),
+        lambda op: A * tr(op, over_space=h1) * B + B,
+        lambda op: tr(tr(op, over_space=h1) * B, over_space=h2),
+        lambda op: tr(op, over_space=h1 * h2) * A,
+    ]:
+        for op in (A, B, C, A * B):
+            assert func(F).substitute({F: op}) == func(op)
+
+    # nothing remains
+    tr_all = tr(F, over_space=FullSpace)
+    assert tr_all.space is TrivialSpace
+    assert A * tr_all == tr_all * A
 
 
 def test_opmatrix_construction():
