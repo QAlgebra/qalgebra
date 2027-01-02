@@ -157,6 +157,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Changed: the product of an operator and a ket remains unevaluated if it depends on the value of a symbolic Hilbert space label whether the operator acts on the ket. Previously, this raised a `SpaceTooLargeError`
 * Fixed: products with a `TensorKet` that has factors in both `TrivialSpace` and `FullSpace` no longer raise an `AlgebraError`
 * Fixed: the partial trace of an operator in `FullSpace` can be added to and multiplied with other operators
+* Changed: a factor of -1 is distributed over sums of scalars, states, and superoperators, as for operators. Thus, `P - P` is zero for any sum `P`, and `(a + b) - a` is `b`. In return, comparisons such as `(-P) * Q == -(P * Q)` and `2 * P - P == P` require calling `expand` first
 
 ## [v0.2.0] - 2020-12-30
 

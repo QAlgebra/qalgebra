@@ -26,6 +26,7 @@ from .algebraic_properties import (
     assoc_indexed,
     collect_scalar_summands,
     convert_to_scalars,
+    distribute_minus_sign,
     filter_neutral,
     indexed_sum_over_const,
     indexed_sum_over_kronecker,
@@ -1031,7 +1032,13 @@ class ScalarTimes(QuantumTimes, Scalar):
 
     _neutral_element = One
     _binary_rules = OrderedDict()
-    simplifications = [assoc, orderby, filter_neutral, match_replace_binary]
+    simplifications = [
+        assoc,
+        orderby,
+        filter_neutral,
+        match_replace_binary,
+        distribute_minus_sign,
+    ]
 
     @classmethod
     def create(cls, *operands, **kwargs):

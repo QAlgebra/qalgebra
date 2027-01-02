@@ -731,6 +731,15 @@ def _algebraic_rules_superop():
                 lambda u, v, sA: (u * v) * sA,
             ),
         ),
+        (
+            'R005',
+            (
+                pattern_head(-1, sA_plus),
+                lambda sA: SuperOperatorPlus.create(
+                    *[-1 * op for op in sA.args]
+                ),
+            ),
+        ),
     ]
     ScalarTimesSuperOperator._rules.update(check_rules_dict(_rules))
 
@@ -986,6 +995,7 @@ def _algebraic_rules_state():
     Psi = wc("Psi", head=State)
     Phi = wc("Phi", head=State)
     Psi_local = wc("Psi", head=LocalKet)
+    Psi_plus = wc("Psi", head=KetPlus)
     Psi_tensor = wc("Psi", head=TensorKet)
     Phi_tensor = wc("Phi", head=TensorKet)
 
@@ -1012,6 +1022,13 @@ def _algebraic_rules_state():
             (
                 pattern_head(u, pattern(ScalarTimesKet, v, Psi)),
                 lambda u, v, Psi: (u * v) * Psi,
+            ),
+        ),
+        (
+            'R005',
+            (
+                pattern_head(-1, Psi_plus),
+                lambda Psi: KetPlus.create(*[-1 * op for op in Psi.args]),
             ),
         ),
     ]

@@ -86,6 +86,8 @@ def test_ascii_scalar_operations():
     c = BraKet(Psi, KetSymbol(StrLabel(i), hs=0))
     assert ascii(-a) == '-<Psi|a>^(0)'
     assert ascii(a - b) == '<Psi|a>^(0) - <Psi|b>^(0)'
+    assert ascii(-(a + b)) == '-<Psi|a>^(0) - <Psi|b>^(0)'
+    assert ascii(-(a + 1)) == '-1 - <Psi|a>^(0)'
     assert ascii(-(a * b)) == '-<Psi|a>^(0) * <Psi|b>^(0)'
     assert ascii(-2 * a) == '-2 * <Psi|a>^(0)'
     assert (
