@@ -12,6 +12,7 @@ See {ref}`abstract_algebra` for design details and usage.
 
 import inspect
 import logging
+import math
 import textwrap
 from abc import ABCMeta, abstractmethod
 from collections import OrderedDict
@@ -31,7 +32,8 @@ from .exceptions import CannotSimplify
 
 __all__ = ['Expression', 'Operation', 'substitute']
 
-__private__ = []  # anything not in __all__ must be in __private__
+# anything not in __all__ must be in __private__
+__private__ = ['type_signature']
 
 LEVEL = 0  # for debugging create method
 
@@ -100,6 +102,8 @@ class Expression(metaclass=ABCMeta):
 
     # At this point, match_replace_binary does not yet guarantee this
 
+    _type_signature = None  # set by the `type_signature` function
+
     def __init__(self, *args, **kwargs):
         self._hash = None
         self._free_symbols = None
@@ -139,7 +143,7 @@ class Expression(metaclass=ABCMeta):
                 kwargs,
             )
             LEVEL += 1
-        key = cls._get_instance_key(args, kwargs)
+        key = cls._get_cache_key(args, kwargs)
         try:
             if cls.instance_caching:
                 instance = cls._instances[key]
@@ -173,12 +177,14 @@ class Expression(metaclass=ABCMeta):
                     cls._instances[key] = simplified
                 if cls._create_idempotent and cls.instance_caching:
                     try:
-                        key2 = simplified._instance_key
+                        key2 = simplified._get_cache_key(
+                            simplified.args, simplified.kwargs
+                        )
                         if key2 != key:
                             cls._instances[key2] = simplified  # simplified key
                     except AttributeError:
                         #  simplified might e.g. be a scalar and not have
-                        #  _instance_key
+                        #  _get_cache_key
                         pass
                 if LOG:
                     LEVEL -= 1
@@ -192,7 +198,7 @@ class Expression(metaclass=ABCMeta):
         if cls.instance_caching:
             cls._instances[key] = instance
         if cls._create_idempotent and cls.instance_caching:
-            key2 = cls._get_instance_key(args, kwargs)
+            key2 = cls._get_cache_key(args, kwargs)
             if key2 != key:
                 cls._instances[key2] = instance  # instantiated key
         if LOG:
@@ -204,15 +210,26 @@ class Expression(metaclass=ABCMeta):
     def _get_instance_key(cls, args, kwargs):
         """Calculate a unique "key" (as a tuple) for the given args and kwargs.
 
-        The key is the basis of the hash of an expression, and is used for the
-        internal caching of instances. Every expression stores this key in the
-        `_instance_key` attribute.
+        The key is the basis of the hash of an expression. Every expression
+        stores this key in the `_instance_key` attribute.
 
-        Two expressions for which `expr._instance_key` is the same are
-        identical by definition (although `expr1 is expr2` generally only holds
-        for explicit Singleton instances).
+        Two expressions for which `expr._instance_key` is the same are equal by
+        definition. They may still contain different types of numbers, see
+        `_get_cache_key`.
         """
         return (cls,) + nested_tuple(args) + nested_tuple(kwargs)
+
+    @classmethod
+    def _get_cache_key(cls, args, kwargs):
+        """Calculate the key for the internal caching of instances.
+
+        Numbers of different types may be equal (`3 == 3.0`), but still give
+        different results in a calculation (`Integer(3) / 2 != 3.0 / 2`). Thus,
+        this combines the key from `_get_instance_key` with the types of
+        everything that it contains.
+        """
+        key = cls._get_instance_key(args, kwargs)
+        return key, type_signature(key[1:])
 
     @classmethod
     def _rules_attr(cls):
@@ -744,6 +761,52 @@ class Expression(metaclass=ABCMeta):
         if type(eq) is bool:
             return not eq
         return NotImplemented
+
+
+# Maps the signature of the args and kwargs to the signature of an expression
+_TYPE_SIGNATURES = {}
+
+
+def type_signature(obj):
+    """Return a hashable object that identifies the types contained in `obj`.
+
+    If two objects are equal and have the same type signature, they are
+    interchangeable: they contain numbers of the same types at any depth, and
+    the same signs for any floating point zeros.
+
+    For an {class}`.Expression`, the signature is a unique token, so that the
+    cost of hashing it does not depend on the size of the expression.
+    """
+    cls = type(obj)
+    if hasattr(cls, '_type_signature'):  # faster than `isinstance`
+        signature = obj._type_signature
+        if signature is None:
+            signature = _TYPE_SIGNATURES.setdefault(
+                (cls, type_signature(obj._instance_key[1:])), object()
+            )
+            obj._type_signature = signature
+        return signature
+    if cls is str or cls is int:
+        return cls
+    if isinstance(obj, (tuple, list)):
+        return tuple(map(type_signature, obj))
+    if isinstance(obj, float):
+        return (cls, math.copysign(1, obj))
+    if isinstance(obj, complex):
+        return (
+            cls,
+            math.copysign(1, obj.real),
+            math.copysign(1, obj.imag),
+        )
+    if hasattr(cls, '__attrs_attrs__'):  # symbolic labels and index ranges
+        return (
+            cls,
+            *[
+                type_signature(getattr(obj, field.name))
+                for field in cls.__attrs_attrs__
+            ],
+        )
+    return cls
 
 
 def substitute(expr, var_map):

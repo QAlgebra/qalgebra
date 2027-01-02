@@ -3,6 +3,7 @@
 from sympy.core.basic import Basic as SympyBasic
 from sympy.printing.printer import Printer as SympyPrinter
 
+from ..core.abstract_algebra import type_signature
 from ..core.scalar_algebra import One, Scalar, ScalarValue, Zero
 from ..utils.indices import StrLabel
 from ._render_head_repr import render_head_repr
@@ -10,6 +11,12 @@ from .sympy import SympyStrPrinter
 
 __all__ = []
 __private__ = ['QalgebraBasePrinter']
+
+
+class _CachedStr(str):
+    """A string that the printer itself stored in the cache."""
+
+    signature = None  # the `type_signature` of the printed expression
 
 
 class QalgebraBasePrinter(SympyPrinter):
@@ -41,7 +48,9 @@ class QalgebraBasePrinter(SympyPrinter):
       the result from the cache is returned. Numbers and other scalar values
       are stored with a key that includes their type, as they may be printed
       differently even if they are equal (e.g., `1` and {obj}`.One` in
-      {func}`.srepr`).
+      {func}`.srepr`). For any other expression, a result that was stored by a
+      printer is used only if the numbers in the expression have the same types
+      as in the expression that was printed.
     - `_sympy_printer`: The {class}`sympy.printing.printer.Printer` instance
       that will be used to print any SymPy expression
     - `_print_level`: The recursion depth of `doprint` (>= 1 inside any of the
@@ -145,7 +154,11 @@ class QalgebraBasePrinter(SympyPrinter):
             # A cache given by the user has the expressions themselves as keys
             for key in (expr, self._cache_key(expr)):
                 if key in self.cache:
-                    return True, self.cache[key]
+                    res = self.cache[key]
+                    if not isinstance(res, _CachedStr):
+                        return True, res
+                    if res.signature == type_signature(expr):
+                        return True, str(res)
         except TypeError:
             # expr is unhashable
             pass
@@ -155,6 +168,8 @@ class QalgebraBasePrinter(SympyPrinter):
         """Store the result of `doprint` in the internal cache."""
         # Will be overwritten by printers that use indentation, see
         # _get_from_cache
+        res = _CachedStr(res)
+        res.signature = type_signature(expr)
         try:
             self.cache[self._cache_key(expr)] = res
         except TypeError:
