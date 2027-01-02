@@ -15,6 +15,7 @@ from itertools import product as cartesian_product
 
 import sympy
 from sympy import Symbol, sympify
+from sympy.core.symbol import uniquely_named_symbol
 from sympy.core.sympify import CantSympify
 
 from ..utils.indices import (
@@ -1137,8 +1138,24 @@ class QuantumDerivative(SingleQuantumOperation):
 
         ```
 
-        The exception is an entry for a compound expression. This replaces the
-        expression inside of the operand, before the derivative is taken:
+        This also applies to an entry for a compound SymPy expression. If its
+        value contains a symbol of the derivative, a new symbol takes the place
+        of the expression:
+
+        ```python
+        >>> f = sympy.Function('f')
+        >>> expr = OperatorSymbol('A', x, f(y), hs=0).diff(x)
+        >>> print(ascii(expr.substitute({f(y): 2})))
+        D_x A^(0)(x, 2)
+        >>> print(ascii(expr.substitute({f(y): x})))
+        D_x A^(0)(x, xi) |_(xi=x)
+
+        ```
+
+        The exception is an entry for a compound quantum expression, or for a
+        SymPy expression that contains a symbol of the derivative. This
+        replaces the expression inside of the operand, before the derivative is
+        taken:
 
         ```python
         >>> A = OperatorSymbol('A', x, y, hs=0)
@@ -1190,12 +1207,15 @@ class QuantumDerivative(SingleQuantumOperation):
         # ones. Entries in `op_map` that map a symbol to itself protect symbols
         # like `t[j]` from a substitution of `j`.
         bound = set(self._syms)
+        new_syms = self._symbols_for_compound_keys(op_map)
+        operand = self.operand.substitute(new_syms)
+        op_map = {substitute(k, new_syms): v for (k, v) in op_map.items()}
         compound = set().union(
             *[_free_symbols(k) for k in op_map if not _is_symbol(k)]
         )
         while True:
             names = {s: _substitute_symbol(s, op_map) for s in bound}
-            free = self.operand.substitute(
+            free = operand.substitute(
                 {s: _placeholder(s) for s in bound}
             ).free_symbols
             # The free symbols of an indexed sum over `i` may include `t[i]`
@@ -1247,7 +1267,7 @@ class QuantumDerivative(SingleQuantumOperation):
                 vals.setdefault(s, val)
                 op_map[s] = s
                 bound.add(s)
-        operand = self.operand.substitute(op_map)
+        operand = operand.substitute(op_map)
         derivs = {names[s]: n for (s, n) in self._derivs.items()}
         vals = {
             names[s]: val
@@ -1255,6 +1275,37 @@ class QuantumDerivative(SingleQuantumOperation):
             if names[s] in derivs or names[s] in operand.free_symbols
         }
         return operand, {'derivs': derivs, 'vals': vals or None}
+
+    def _symbols_for_compound_keys(self, op_map):
+        """Return a dict that maps compound SymPy expressions to new symbols.
+
+        The derivative can only be evaluated for a symbol. Thus, if the value
+        for any compound expression in `op_map` might contain a symbol of the
+        derivative, that expression must be replaced with a new symbol. This
+        excludes expressions that depend on a symbol of the derivative, or on
+        an evaluated symbol.
+        """
+        bound = self._syms | self._vals.keys()
+        keys = [
+            key
+            for key in op_map
+            if isinstance(key, sympy.Expr)
+            and not (_is_symbol(key) or key.is_Matrix)
+            and key.free_symbols.isdisjoint(bound)
+        ]
+        symbols = self.operand.free_symbols.union(
+            *[_free_symbols(_substitute_symbol(s, op_map)) for s in bound]
+        )
+        if all(symbols.isdisjoint(_free_symbols(op_map[k])) for k in keys):
+            return {}
+        used = symbols | self.operand.bound_symbols
+        for key, val in op_map.items():
+            used |= _free_symbols(key) | _free_symbols(val)
+        new_syms = {}
+        for key in sorted(keys, key=sympy.default_sort_key):
+            new_syms[key] = uniquely_named_symbol('xi', list(used))
+            used.add(new_syms[key])
+        return new_syms
 
     def _series_expand(self, param, about, order):
         # The derivative does not commute with the expansion if it is with

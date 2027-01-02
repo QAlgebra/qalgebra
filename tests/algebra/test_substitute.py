@@ -583,6 +583,51 @@ def test_substitute_derivative_explicit():
             assert result == expected, (expr, var_map)
 
 
+def test_substitute_derivative_compound_sympy():
+    """Test substituting a compound SymPy expression in a derivative"""
+    x, y, z, w, xi = symbols('x, y, z, w, xi')
+    f, g = symbols('f, g', cls=Function)
+    D = OperatorDerivative
+
+    def A(*args):
+        return OperatorSymbol('A', *args, hs=0)
+
+    dA = A(x, f(y)).diff(x)
+    result = dA.substitute({f(y): x})
+    assert result == D(A(x, xi), derivs={x: 1}, vals={xi: x})
+    assert result.free_symbols == {x}
+    assert result.substitute({x: 3}) == D(A(x, 3), derivs={x: 1}, vals={x: 3})
+    # a new symbol is only used if necessary, and must be unique
+    assert dA.substitute({f(y): z}) == A(x, z).diff(x)
+    assert dA.substitute({f(z): x}) == dA
+    result = A(x, xi, 2).diff(x).substitute({Integer(2): x})
+    xi0 = symbols('xi0')
+    assert result == D(A(x, xi, xi0), derivs={x: 1}, vals={xi0: x})
+    # the documented exceptions
+    assert A(x, x**2).diff(x).substitute({x**2: x}) == A(x, x).diff(x)
+    assert dA.substitute({A(x, f(y)): A(x, x)}) == A(x, x).diff(x)
+
+    # the result must be the same before and after writing out the derivative
+    def make_explicit(expr):
+        P = OperatorSymbol('P', hs=0)
+        args = [wc(name) for name in 'abcd']
+        return expr.apply_rule(
+            pattern(OperatorSymbol, 'A', *args, hs=LocalSpace(0)),
+            lambda a, b, c, d: (a**3 * b**2 * d + a * b * c**2 + d * b) * P,
+        ).expand()
+
+    values = (x, y, 2, x + w)
+    expr = A(x, f(y), y, g(y, w)).diff(x)
+    explicit = make_explicit(expr)
+    assert not isinstance(explicit, D)
+    for vals in itertools.product(values, repeat=4):
+        var_map = dict(zip((x, y, f(y), g(y, w)), vals))
+        result = make_explicit(expr.substitute(var_map))
+        expected = explicit.substitute(var_map)
+        diff = (result - expected).expand().simplify_scalar()
+        assert diff == ZeroOperator, var_map
+
+
 def test_substitute_scalar_expression():
     """Test substituting a scalar expression for a symbol in a SymPy scalar"""
     x, y, z = symbols('x, y, z')
