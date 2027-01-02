@@ -1,5 +1,6 @@
 """Base class for printers."""
 
+from numpy import complex128
 from sympy.core.basic import Basic as SympyBasic
 from sympy.printing.printer import Printer as SympyPrinter
 
@@ -185,6 +186,13 @@ class QalgebraBasePrinter(SympyPrinter):
             self._sympy_printer._print_level = self._print_level + 1
             res = self._sympy_printer.doprint(expr)
         else:  # numeric type
+            if isinstance(expr, complex128):
+                # Conversion to `int` would ignore the imaginary part. An
+                # integer in an array of complex numbers prints as an integer
+                if expr.imag == 0 and expr.real.is_integer():
+                    expr = expr.real
+                else:
+                    expr = complex(expr)
             try:
                 if int(expr) == expr:
                     # In Python, objects that evaluate equal (e.g. 2.0 == 2)

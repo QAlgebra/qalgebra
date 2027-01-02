@@ -11,10 +11,14 @@ from qalgebra import (
     KetSymbol,
     LocalSigma,
     LocalSpace,
+    Matrix,
     OperatorSymbol,
     ascii,
     convert_to_qutip,
+    latex,
     sqrt,
+    srepr,
+    unicode,
 )
 from qalgebra.core.scalar_algebra import One, ScalarPower, ScalarValue, Zero
 
@@ -175,3 +179,22 @@ def test_numpy_coefficients_to_qutip():
         expected, res = [convert_to_qutip(op).full() for op in ops]
         assert (res == expected).all()
         assert res[0, 1] == number
+
+
+@pytest.mark.parametrize('print_func', [ascii, unicode, latex, srepr])
+def test_print_numpy_numbers(print_func):
+    """Test printing numbers that are not part of a ScalarValue"""
+    numbers = [2, 2.5, 2.0, 1 + 2j, -0.5j, 2.5 + 0j]
+    with warnings.catch_warnings():
+        warnings.simplefilter('error')
+        for number in numbers:
+            res = print_func(_to_numpy(number))
+            assert res == print_func(number)
+            matrix = Matrix([[_to_numpy(number)]])
+            assert res in print_func(matrix)
+        # Integers in a matrix of complex numbers
+        matrix = Matrix([[1, 1 + 2j], [1.5, 0]])
+        assert print_func(matrix[0, 0]) == '1'
+        assert print_func(matrix[0, 1]) == print_func(1 + 2j)
+        assert print_func(matrix[1, 0]) == print_func(1.5 + 0j)
+        assert ascii(matrix) == '[[1, (1+2j)], [(1.5+0j), 0]]'
