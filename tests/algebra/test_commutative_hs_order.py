@@ -8,7 +8,12 @@ from qalgebra.core.hilbert_space_algebra import (
     LocalSpace,
     TrivialSpace,
 )
-from qalgebra.core.operator_algebra import OperatorSymbol, OperatorTimes, tr
+from qalgebra.core.operator_algebra import (
+    IdentityOperator,
+    OperatorSymbol,
+    OperatorTimes,
+    tr,
+)
 from qalgebra.core.scalar_algebra import One, ScalarValue, Zero
 from qalgebra.core.state_algebra import BasisKet, BraKet, KetBra
 from qalgebra.core.super_operator_algebra import (
@@ -291,3 +296,27 @@ def test_sort_commuting_custom_key():
     assert sort_commuting(ops, key=ReverseOrder) == [B2, A1, C12, B2, A1]
     key = lambda op: ReverseOrder(op)
     assert sort_commuting(ops, key=key) == [B2, A1, C12, B2, A1]
+
+
+def test_reorder_after_cancellation():
+    """Test that the order is canonical after some of the factors cancel."""
+    hs2 = LocalSpace(2)
+    A = OperatorSymbol('A', hs=1)
+    B = OperatorSymbol('B', hs=LocalSpace(0) * hs2)
+    U, V = Phase(1, hs=hs2), Phase(-1, hs=hs2)
+    assert U * V == IdentityOperator
+    assert (A * B).operands == (B, A)
+    for prod in [A * U * V * B, (A * U) * (V * B), U * (A * (V * B))]:
+        assert prod == B * A
+    assert OperatorTimes.create(A, U, V, B) == B * A
+
+    for S in (SPre, SPost):
+        factors = (S(A), SuperOperatorSymbol('S', hs=0), S(U), S(V))
+        assert SuperOperatorTimes.create(*factors) == S(A) * factors[1]
+
+    # Re-ordering may result in new neighbors that can be combined
+    U3, V3 = Phase(1, hs=3), Phase(-1, hs=3)
+    C, D = OperatorSymbol('C', hs=3), OperatorSymbol('D', hs=3)
+    S = SuperOperatorSymbol('S', hs=LocalSpace(1) * hs2)
+    factors = (SPre(C), SPre(U * U3), SPre(V * V3), S, SPre(D))
+    assert SuperOperatorTimes.create(*factors) == S * SPre(C * D)

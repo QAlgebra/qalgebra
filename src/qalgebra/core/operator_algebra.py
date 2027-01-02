@@ -47,6 +47,7 @@ from .algebraic_properties import (
     match_replace,
     match_replace_binary,
     orderby,
+    reorder,
     scalars_to_op,
 )
 from .exceptions import CannotSimplify
@@ -611,7 +612,13 @@ class OperatorTimes(QuantumTimes, Operator):
 
     _neutral_element = IdentityOperator
     _binary_rules = OrderedDict()
-    simplifications = [assoc, orderby, filter_neutral, match_replace_binary]
+    simplifications = [
+        assoc,
+        orderby,
+        filter_neutral,
+        match_replace_binary,
+        reorder,
+    ]
 
     def _pseudo_inverse(self):
         return self.__class__.create(

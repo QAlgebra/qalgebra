@@ -35,6 +35,7 @@ from .algebraic_properties import (
     match_replace,
     match_replace_binary,
     orderby,
+    reorder,
 )
 from .exceptions import CannotSymbolicallyDiagonalize
 from .hilbert_space_algebra import TrivialSpace
@@ -196,7 +197,13 @@ class SuperOperatorTimes(QuantumTimes, SuperOperator):
 
     _neutral_element = IdentitySuperOperator
     _binary_rules = OrderedDict()  # see end of module
-    simplifications = [assoc, orderby, filter_neutral, match_replace_binary]
+    simplifications = [
+        assoc,
+        orderby,
+        filter_neutral,
+        match_replace_binary,
+        reorder,
+    ]
 
     order_key = SuperCommutativeHSOrder
 
