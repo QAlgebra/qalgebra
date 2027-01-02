@@ -4,6 +4,7 @@ For small Hilbert spaces, this facilitates some analytic treatments, such as
 decomposition into a basis.
 """
 
+import mpmath
 import sympy
 from sympy.physics.quantum import TensorProduct as tensor
 
@@ -83,6 +84,24 @@ def _convert_explicit(expr, full_space):
     return convert_to_sympy_matrix(expr, full_space)
 
 
+def _matrix_exp(matrix):
+    """The exponential of a `sympy.Matrix`.
+
+    This is an analytic calculation via the Jordan normal form, unless the
+    entries of `matrix` are numbers that include a floating point number.
+    """
+    floats = matrix.atoms(sympy.Float)
+    if not floats or not all(entry.is_number for entry in matrix):
+        return matrix.exp()
+    with mpmath.workprec(max(number._prec for number in floats)):
+        result = mpmath.expm(sympy.lambdify((), matrix, 'mpmath')())
+        return sympy.Matrix(
+            matrix.rows,
+            matrix.cols,
+            [sympy.sympify(x) if x else sympy.S.Zero for x in result],
+        )
+
+
 def convert_to_sympy_matrix(expr, full_space=None):
     r"""Convert a QAlgebra expression to an explicit SymPy matrix.
 
@@ -100,6 +119,15 @@ def convert_to_sympy_matrix(expr, full_space=None):
     space. For a {class}`.SpinSpace` with spin $s$, this is the order from the
     lowest to the highest level: the diagonal of {class}`.Jz` runs from $-s$ to
     $+s$.
+
+    The matrices of {class}`.Displace` and {class}`.Squeeze` are the matrix
+    exponentials of their truncated generators. For a numerical amplitude that
+    includes a floating point number, the entries are floating point numbers
+    with the precision of the amplitude. For any other amplitude, e.g., an
+    integer, a `sympy.Rational`, or a symbol, the entries are analytic
+    expressions. Calculating these is only feasible for small Hilbert spaces:
+    for {class}`.Displace` with an integer amplitude, it takes several seconds
+    for dimension 5, and more than a minute for dimension 6.
 
     Arguments:
 
@@ -179,13 +207,13 @@ def convert_to_sympy_matrix(expr, full_space=None):
         elif isinstance(expr, Displace):
             alpha = _convert_scalar(expr.displacement)
             a = SympyCreate(n)
-            return (alpha * a - alpha.conjugate() * a.H).exp()
+            return _matrix_exp(alpha * a - alpha.conjugate() * a.H)
         elif isinstance(expr, Squeeze):
             eta = _convert_scalar(expr.squeezing_factor)
             a = SympyCreate(n)
-            return (
+            return _matrix_exp(
                 (eta / 2) * a**2 - (eta.conjugate() / 2) * (a.H) ** 2
-            ).exp()
+            )
         elif isinstance(expr, LocalSigma):
             ket = basis_state(expr.index_j, n)
             bra = basis_state(expr.index_k, n).H
