@@ -22,6 +22,7 @@ from qalgebra import (
     KetIndexedSum,
     KetPlus,
     KetSymbol,
+    KroneckerDelta,
     LocalSigma,
     LocalSpace,
     One,
@@ -310,6 +311,136 @@ def test_diff_invalid_symbol():
     assert expr.doit().diff(t[1]) == A(1)
     assert expr.diff(x) == ZeroOperator
     assert (x * expr).diff(x) == expr
+    with pytest.raises(ValueError, match='Cannot differentiate'):
+        # the elements `t[i]` inside and outside of the sum are different
+        (t[j] * expr).diff(t[1])
+    # an index that is the same in the values and inside of a list of values
+    expr = Sum(i, (t[j], 2))(i * Sum(i, 0, 2)(t[i] * A(i)))
+    with pytest.raises(ValueError, match='Cannot differentiate'):
+        expr.diff(t[j])
+
+
+def test_diff_indexed():
+    """Test that the derivative with respect to an element of an array takes
+    into account that other elements might be the same"""
+    x = symbols('x')
+    s, t = IndexedBase('s'), IndexedBase('t')
+    i, j, k = symbols('i, j, k', cls=IdxSym)
+    delta = KroneckerDelta
+    D = OperatorDerivative
+    B = OperatorSymbol('B', hs=0)
+
+    def A(*args):
+        return OperatorSymbol('A', *args, hs=0)
+
+    def D_i(expr):
+        return D(expr, derivs={t[i]: 1})
+
+    def D_j(expr):
+        return D(expr, derivs={t[j]: 1})
+
+    for expr, sym, expected in [
+        (t[i] * B, t[j], delta(i, j) * B),
+        (sympy.conjugate(t[i]) * B, t[j], delta(i, j) * B),
+        (ScalarValue(t[i]), t[j], delta(i, j)),
+        (A(t[i]), t[j], delta(i, j) * D_i(A(t[i]))),
+        (A(t[i]), t[1], delta(i, 1) * D_i(A(t[i]))),
+        (A(t[1]), t[2], ZeroOperator),
+        (A(t[i], s[j]), s[i], delta(i, j) * A(t[i], s[j]).diff(s[j])),
+        (A(s[i]), t[i], ZeroOperator),
+        # several terms
+        (
+            A(t[i], t[j]),
+            t[i],
+            D_i(A(t[i], t[j])) + delta(i, j) * D_j(A(t[i], t[j])),
+        ),
+        (t[i] * t[j] * B, t[j], (t[i] + delta(i, j) * t[j]) * B),
+        (t[i] * A(t[j]), t[j], delta(i, j) * A(t[j]) + t[i] * D_j(A(t[j]))),
+        (A(t[i]) * B, t[j], delta(i, j) * D_i(A(t[i])) * B),
+        # several indices, and compound indices
+        (t[i, k] * B, t[j, 1], delta(i, j) * delta(k, 1) * B),
+        (t[i, k] * B, t[j], ZeroOperator),
+        (t[i + 1] * B, t[j], delta(i + 1, j) * B),
+        (t[i + 1] * B, t[i], ZeroOperator),
+        # elements outside of a sum, and in the values of its index
+        (Sum(i, 0, 2)(t[j] * A(i)), t[k], delta(j, k) * Sum(i, 0, 2)(A(i))),
+        (Sum(i, (t[j], 2))(i * B), t[1], delta(j, 1) * B),
+    ]:
+        assert expr.diff(sym) == expected
+        assert expr.dag().diff(sym) == expected.dag()
+
+    # higher derivatives
+    expr = x * t[i] * t[j] * B
+    assert expr.diff(t[j], n=2) == 2 * x * delta(i, j) * B
+    assert expr.diff(t[j], n=3) == ZeroOperator
+    d2A = D(A(t[i]), derivs={t[i]: 2})
+    assert A(t[i]).diff(t[j], n=2) == delta(i, j) * d2A
+
+    # a substitution after the derivative is taken
+    expr = A(t[i]).diff(t[j])
+    assert expr.substitute({i: 1, j: 2}) == ZeroOperator
+    for var_map in ({i: 1, j: 1}, {i: j}, {j: i}):
+        sym = t[j].subs(var_map)
+        assert expr.substitute(var_map) == A(sym).diff(sym)
+
+
+@pytest.mark.parametrize('n', [1, 2])
+def test_diff_indexed_substitute(n):
+    """Test that inserting numbers for the indices gives the same result before
+    and after taking the derivative"""
+    t = IndexedBase('t')
+    i, j, k = symbols('i, j, k', cls=IdxSym)
+    hs = LocalSpace(0)
+    P, Q = OperatorSymbol('P', hs=hs), OperatorSymbol('Q', hs=hs)
+    K = KetSymbol('K', hs=hs)
+
+    def A(*args):
+        return OperatorSymbol('A', *args, hs=hs)
+
+    def make_explicit(expr):
+        return expr.apply_rule(
+            pattern(OperatorSymbol, 'A', wc('a'), wc('b'), hs=hs),
+            lambda a, b: (a**2 * b**2 + sympy.conjugate(a)) * P + a * b * Q,
+        )
+
+    for expr in (
+        A(t[i], t[j]),
+        t[i] ** 2 * A(t[j], t[k]),
+        A(t[i], t[k]) * A(t[j], t[i + 1]),
+        t[2 * k] * A(t[i] * t[j], t[1]).dag() + t[i] * P,
+        A(t[i], t[j]) * (t[k] * K),
+    ):
+        for sym in (t[j], t[1]):
+            deriv = expr.diff(sym, n=n)
+            assert not deriv.is_zero
+            for vals in ((1, 1, 1), (1, 1, 2), (1, 2, 1), (2, 1, 1)):
+                var_map = dict(zip((i, j, k), vals))
+                expected = make_explicit(expr).substitute(var_map)
+                for _ in range(n):
+                    expected = expected.diff(sym.subs(var_map))
+                for res in (
+                    make_explicit(deriv).substitute(var_map),
+                    make_explicit(deriv.substitute(var_map)),
+                ):
+                    diff = (res - expected).expand()
+                    assert diff.simplify_scalar().expand().is_zero
+
+
+def test_series_expand_indexed():
+    """Test the series expansion in an element of an array"""
+    t = IndexedBase('t')
+    i, j = symbols('i, j', cls=IdxSym)
+    B = OperatorSymbol('B', hs=0)
+    expr = (t[1] + t[2] ** 2) * B
+    assert expr.series_expand(t[2], 0, 2) == (t[1] * B, ZeroOperator, B)
+    A = OperatorSymbol('A', t[i], hs=0)
+    for expr in (t[i] * B, A, t[j] * A, t[i] * B + t[j] * B):
+        for order in (0, 1):
+            with pytest.raises(ValueError, match='may be the same symbol'):
+                expr.series_expand(t[j], 0, order)
+    for sym in (t[1], t[i], t[j]):
+        with pytest.raises(ValueError, match='contains a sum'):
+            Sum(i, 0, 2)(t[i] * B).series_expand(sym, 0, 1)
 
 
 @pytest.mark.parametrize('n', [1, 2])
@@ -889,8 +1020,8 @@ def test_quantum_symbols_with_symargs():
         "A", t[i], alpha**2 + 2 * alpha + 1, hs=0
     )
     assert A.diff(beta) == ZeroOperator
-    assert A.diff(t[j]) == ZeroOperator
-    assert OperatorSymbol("A", t[i], i, j, hs=0).diff(t[j]) == ZeroOperator
+    for A_t in (A, OperatorSymbol("A", t[i], i, j, hs=0)):
+        assert A_t.diff(t[j]) == KroneckerDelta(i, j) * A_t.diff(t[i])
     assert A.diff(alpha) == OperatorDerivative(A, derivs=((alpha, 1),))
     assert A.expand() == A
     series = A.series_expand(t[i], about=beta, order=2)

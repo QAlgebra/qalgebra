@@ -183,7 +183,8 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
           scalar coefficients.
 
         Returns the `n`-th derivative. The derivative is trivially zero if
-        `sym` is not in {attr}`.Expression.free_symbols`.
+        `sym` is not in {attr}`.Expression.free_symbols`, unless these include
+        another element of the same array, see below.
 
         Raises:
 
@@ -237,9 +238,53 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         The exception is a symbol $y$ that was declared as imaginary. SymPy
         replaces $y^*$ with $-y$, so that its derivative is $-1$, and the
         derivative of an adjoint is minus the adjoint of the derivative.
+
+        The elements $t_i$ and $t_j$ of an
+        {class}`~sympy.tensor.indexed.IndexedBase` are the same symbol if
+        $i = j$. Thus, the derivative with respect to $t_j$ includes the
+        derivatives with respect to all elements of $t$ in the expression:
+
+        $$
+        \frac{\mathrm{d} A}{\mathrm{d} t_j}
+            = \sum_i \delta_{ij} \frac{\partial A}{\partial t_i}
+        $$
+
+        ```python
+        >>> i, j = symbols('i, j', cls=IdxSym)
+        >>> t = sympy.IndexedBase('t')
+        >>> print(ascii((t[i] * A).diff(t[j])))
+        KroneckerDelta(i, j) * A^(0)
+        >>> A_t = OperatorSymbol('A', t[i], hs=0)
+        >>> print(ascii(A_t.diff(t[1])))
+        KroneckerDelta(1, i) * (D_t_i A^(0)(t_i))
+
+        ```
         """
         # Note: subclasses must not override the diff method, only _diff
         _check_diff_symbol(sym)
+        if not isinstance(sym, sympy.Indexed):
+            return self._partial_diff(sym, n, expand_simplify)
+        if self._elements_matching(sym).keys() <= {sym}:
+            return self._partial_diff(sym, n, expand_simplify)
+        deriv = self
+        for _ in range(n):
+            deriv = sum(
+                [
+                    delta * deriv._partial_diff(s, 1, expand_simplify)
+                    for (s, delta) in deriv._elements_matching(sym).items()
+                ],
+                self.__class__._zero,
+            )
+        if not deriv.is_zero and expand_simplify:
+            deriv = deriv.expand().simplify_scalar()
+        return deriv
+
+    def _partial_diff(self, sym, n=1, expand_simplify=True):
+        """Derivative for which an element `t[j]` of an `IndexedBase` is
+        independent of any other element `t[i]`.
+
+        For any other `sym`, this is the same as {meth}`diff`.
+        """
         # The free symbols of an indexed sum over `i` may include `t[i]`
         if sym in self.free_symbols and sym.free_symbols <= self.free_symbols:
             # QuantumDerivative.create delegates internally to _diff (the
@@ -249,36 +294,52 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
             if not deriv.is_zero and expand_simplify:
                 deriv = deriv.expand().simplify_scalar()
             return deriv
-        elif self._may_contain(sym):
-            raise ValueError(
-                "Cannot differentiate %s with respect to %s" % (self, sym)
-            )
-        else:
-            return self.__class__._zero
-
-    def _may_contain(self, sym):
-        """Whether the expression might contain a `sym` that is not one of its
-        free symbols.
-
-        This applies to a `sym` that is not a symbol, such as `f(x)`, and to an
-        element such as `t[1]` if the expression is a sum over `t[i]`.
-        """
         if sym not in sym.free_symbols:
-            return self.substitute({sym: sympy.Dummy()}) != self
-        return isinstance(sym, sympy.Indexed) and any(
-            isinstance(s, sympy.Indexed)
-            and not self.bound_symbols.isdisjoint(
-                set().union(*[index.free_symbols for index in s.indices])
-            )
-            and s.diff(sym) != 0
-            for s in self.free_symbols
-        )
+            # Something other than a symbol, such as `f(x)`, is never in
+            # `free_symbols`
+            if self.substitute({sym: sympy.Dummy()}) != self:
+                raise ValueError(
+                    "Cannot differentiate %s with respect to %s" % (self, sym)
+                )
+        elif isinstance(sym, sympy.Indexed):
+            self._elements_matching(sym)  # side-effect: raise ValueError
+        return self.__class__._zero
+
+    def _elements_matching(self, sym):
+        """All elements of an `IndexedBase` in the expression that might be the
+        same as the element `sym`.
+
+        Returns a dict that maps each element, e.g. `t[i]`, to the Kronecker
+        delta that is one if the element is `sym`.
+
+        Raises:
+
+        - {exc}`ValueError`: if the expression contains an indexed sum over
+          such an element.
+        """
+        res = {}
+        free_symbols = self.free_symbols
+        for s in sorted(free_symbols, key=sympy.default_sort_key):
+            delta = _delta_for_elements(s, sym)
+            if delta == 0:
+                continue
+            # The free symbols of an indexed sum over `i` may include `t[i]`
+            if not s.free_symbols <= free_symbols:
+                raise ValueError(
+                    "Cannot differentiate %s with respect to %s: it contains "
+                    "a sum over %s. Call `doit` to write out the sum"
+                    % (self, sym, s)
+                )
+            res[s] = delta
+        return res
 
     @abstractmethod
     def _diff(self, sym):
         # Note: the "trivial" derivative (sym is not in free_symbols) is
         # handled in the main diff method. Any implementation of _diff can
-        # assume a non-trivial derivative.
+        # assume a non-trivial derivative. For the derivatives of its operands,
+        # it must call _partial_diff, as the main diff method already applies
+        # the chain rule for the elements of an IndexedBase.
         raise NotImplementedError()
 
     def series_expand(self, param: Symbol, about, order: int) -> tuple:
@@ -310,6 +371,12 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
           `doit` before the expansion. This also applies to a coefficient that
           has different expansions for $x < x_0$ and $x > x_0$, such as $|x|$
           about zero, or if SymPy cannot find the expansion.
+        - {exc}`ValueError`: if `param` is an element $t_j$ of an
+          {class}`~sympy.tensor.indexed.IndexedBase`, and the expression
+          depends on another element $t_i$ that is the same symbol if $i = j$.
+          Substitute numbers for the indices before the expansion. This also
+          applies to an indexed sum over $t_i$. Call `doit` to write out the
+          sum.
 
         The expansion coefficients are "type-stable", in that they share a
         common base class with the original expression. In particular, this
@@ -348,6 +415,13 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
 
         ```
         """
+        if isinstance(param, sympy.Indexed):
+            for s in self._elements_matching(param):
+                if s != param:
+                    raise ValueError(
+                        "Cannot expand %s in %s, because it depends on %s, "
+                        "which may be the same symbol" % (self, param, s)
+                    )
         expansion = self._series_expand(param, about, order)
         # _series_expand is generally not "type-stable", so we continue to
         # ensure the type-stability
@@ -626,7 +700,9 @@ class SingleQuantumOperation(QuantumOperation, metaclass=ABCMeta):
     def _diff(self, sym):
         # most single-quantum-operations are linear, i.e. they commute with the
         # derivative. Those that are not must override _diff
-        return self.__class__.create(self.operand.diff(sym), **self.kwargs)
+        return self.__class__.create(
+            self.operand._partial_diff(sym), **self.kwargs
+        )
 
     def _series_expand(self, param, about, order):
         ope = self.operand.series_expand(param, about, order)
@@ -683,7 +759,9 @@ class QuantumPlus(QuantumOperation, metaclass=ABCMeta):
         return res
 
     def _diff(self, sym):
-        return sum([o.diff(sym) for o in self.operands], self.__class__._zero)
+        return sum(
+            [o._partial_diff(sym) for o in self.operands], self.__class__._zero
+        )
 
     def _adjoint(self):
         return self.__class__._plus_cls.create(
@@ -758,7 +836,8 @@ class QuantumTimes(QuantumOperation, metaclass=ABCMeta):
         assert len(self.operands) > 1
         first = self.operands[0]
         rest = self.__class__._times_cls.create(*self.operands[1:])
-        return first.diff(sym) * rest + first * rest.diff(sym)
+        d_first, d_rest = (o._partial_diff(sym) for o in (first, rest))
+        return d_first * rest + first * d_rest
 
     def _adjoint(self):
         return self.__class__._times_cls.create(
@@ -846,7 +925,7 @@ class ScalarTimesQuantumExpression(
 
     def _diff(self, sym):
         c, t = self.operands
-        return c.diff(sym) * t + c * t.diff(sym)
+        return c._partial_diff(sym) * t + c * t._partial_diff(sym)
 
     def _simplify_scalar(self, func):
         coeff, term = self.operands
@@ -913,7 +992,10 @@ class QuantumDerivative(SingleQuantumOperation):
     - {exc}`TypeError`: if a symbol in `derivs` is not a SymPy object.
 
     For a symbol that is not known to be real, the derivative is defined for a
-    real change of the symbol, see {meth}`.QuantumExpression.diff`.
+    real change of the symbol, see {meth}`.QuantumExpression.diff`. Unlike in
+    that method, the elements $t_i$ and $t_j$ of an array are independent, so
+    that the derivative of $A(t_i, t_j)$ with respect to $t_j$ is only with
+    respect to the second argument, even if $i = j$.
 
     A {class}`.QuantumDerivative` is intended to be instantiated only inside
     the `_diff` method to which {meth}`.QuantumExpression.diff` delegates, for
@@ -1375,10 +1457,13 @@ class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
     def _diff(self, sym):
         if self._has_values_with(sym):
             try:
-                return self._write_out_values_with(sym).diff(sym)
+                expr = self._write_out_values_with(sym)
             except ValueError:  # the sum cannot be written out
                 return self.__class__._derivative_cls(self, derivs={sym: 1})
-        return self.__class__.create(self.term.diff(sym), ranges=self.ranges)
+            return expr._partial_diff(sym)
+        return self.__class__.create(
+            self.term._partial_diff(sym), ranges=self.ranges
+        )
 
     def _has_values_with(self, sym):
         """Whether the sum runs over a list of values that depend on `sym`."""
@@ -1715,6 +1800,22 @@ def _check_diff_symbol(sym):
             "Cannot differentiate with respect to %s, which is not a scalar "
             "symbol" % sym
         )
+
+
+def _delta_for_elements(s1, s2):
+    """Kronecker delta for two symbols that is one if both are the same element
+    of an `IndexedBase`.
+    """
+    from qalgebra.core.scalar_algebra import KroneckerDelta, One, Zero
+
+    if not (isinstance(s1, sympy.Indexed) and isinstance(s2, sympy.Indexed)):
+        return Zero
+    if s1.base != s2.base or s1.rank != s2.rank:
+        return Zero
+    delta = One
+    for i1, i2 in zip(s1.indices, s2.indices):
+        delta *= KroneckerDelta(i1, i2)
+    return delta
 
 
 def _is_symbol(expr):

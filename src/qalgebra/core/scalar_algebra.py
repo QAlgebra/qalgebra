@@ -1534,7 +1534,15 @@ def _diff_sympy(expr, sym):
 
     SymPy only knows the derivative of the complex conjugate, of the real and
     imaginary part, and of the sign if `sym` was declared as real or imaginary.
+
+    An element `t[j]` of an `IndexedBase` is independent of any other element
+    `t[i]`, unlike in SymPy.
     """
+    if isinstance(sym, sympy.Indexed):
+        elements = {s for s in expr.atoms(sympy.Indexed) if s != sym}
+        if any(s.base == sym.base for s in elements):
+            x = sympy.Dummy('x', **sym.assumptions0)
+            return _diff_sympy(expr.subs(sym, x), x).subs(x, sym)
     if sym.is_extended_real or sym.is_imaginary:
         return expr.diff(sym)
 

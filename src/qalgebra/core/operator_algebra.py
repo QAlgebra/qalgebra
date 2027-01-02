@@ -751,9 +751,8 @@ class Commutator(QuantumOperation, Operator):
         return tuple(res)
 
     def _diff(self, sym):
-        return self.__class__(self.A.diff(sym), self.B) + self.__class__(
-            self.A, self.B.diff(sym)
-        )
+        d_A, d_B = (o._partial_diff(sym) for o in (self.A, self.B))
+        return self.__class__(d_A, self.B) + self.__class__(self.A, d_B)
 
     def _adjoint(self):
         return Commutator(self.B.adjoint(), self.A.adjoint())
@@ -898,8 +897,8 @@ class OperatorPlusMinusCC(SingleQuantumOperation, Operator):
         if sym.is_imaginary:
             # The derivative does not commute with the complex conjugation, so
             # both summands must be differentiated
-            return self._doit().diff(sym)
-        return self.create(self.operand.diff(sym), sign=self._sign)
+            return self._doit()._partial_diff(sym)
+        return self.create(self.operand._partial_diff(sym), sign=self._sign)
 
     def _series_expand(self, param, about, order):
         about_scalar = ScalarValue.create(about)
@@ -962,7 +961,7 @@ class PseudoInverse(SingleQuantumOperation, Operator):
         return self
 
     def _diff(self, sym):
-        if self.operand.diff(sym).is_zero:
+        if self.operand._partial_diff(sym).is_zero:
             return ZeroOperator
         return OperatorDerivative(self, derivs={sym: 1})
 
@@ -1008,7 +1007,7 @@ class NullSpaceProjector(SingleQuantumOperation, Operator):
         return self
 
     def _diff(self, sym):
-        if self.operand.diff(sym).is_zero:
+        if self.operand._partial_diff(sym).is_zero:
             return ZeroOperator
         return OperatorDerivative(self, derivs={sym: 1})
 

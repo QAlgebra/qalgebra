@@ -524,12 +524,12 @@ def test_substitute_derivative_indexed():
     def A(*args):
         return OperatorSymbol('A', *args, hs=0)
 
-    dA = A(t[i], t[j]).diff(t[i])
-    assert dA.substitute({i: k}) == A(t[k], t[j]).diff(t[k])
-    assert dA.substitute({i: 1, j: 2}) == A(t[1], t[2]).diff(t[1])
-    assert dA.substitute({i: j, j: i}) == A(t[j], t[i]).diff(t[j])
-    # the symbols must remain distinct
     derivs = {t[i]: 1}
+    dA = D(A(t[i], t[j]), derivs=derivs)
+    assert dA.substitute({i: k}) == D(A(t[k], t[j]), derivs={t[k]: 1})
+    assert dA.substitute({i: 1, j: 2}) == A(t[1], t[2]).diff(t[1])
+    assert dA.substitute({i: j, j: i}) == D(A(t[j], t[i]), derivs={t[j]: 1})
+    # the symbols must remain distinct
     expected = D(A(t[i], t[j]), derivs=derivs, vals={t[i]: t[j]})
     assert dA.substitute({i: j}) == expected
     expected = D(A(t[i], t[j]), derivs=derivs, vals={t[j]: t[i]})
