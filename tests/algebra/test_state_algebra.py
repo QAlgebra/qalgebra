@@ -622,6 +622,32 @@ def test_coherent_state_deriv():
     assert not expr.diff(t).is_zero
 
 
+@pytest.mark.parametrize(
+    'ampl', [lambda t: t, lambda t: t + I, lambda t: t * exp(I * t**2)]
+)
+def test_coherent_state_deriv_fock_representation(ampl):
+    """Test that the derivative of a coherent state is the derivative of its
+    expansion in Fock states, also if the phase of the amplitude varies"""
+    t = symbols('t', real=True)
+    n_max = 3
+    hs = LocalSpace(1, dimension=n_max + 2)
+    ket = CoherentStateKet(ampl(t), hs=hs)
+    fock = ket.to_fock_representation(max_terms=n_max + 1).doit()
+    deriv = ket.diff(t)
+    assert ket.dag().diff(t) == deriv.dag()
+    diff = (deriv.substitute({ket: fock}) - fock.diff(t)).expand()
+    for n in range(n_max + 1):
+        bra = BasisKet(n, hs=hs).dag()
+        assert (bra * diff).expand().simplify_scalar() == 0
+
+
+def test_coherent_state_deriv_phase():
+    """Test the derivative of a coherent state with a rotating amplitude"""
+    t = symbols('t', real=True)
+    ket = CoherentStateKet(exp(I * t), hs=1)
+    assert ket.diff(t) == I * exp(I * t) * Create(hs=1) * ket
+
+
 def test_scalar_times_bra():
     """Test that multiplication of a scalar with a bra is handled correctly"""
     alpha_sym = symbols('alpha')

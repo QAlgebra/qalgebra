@@ -48,7 +48,7 @@ from .algebraic_properties import (
 from .exceptions import OverlappingSpaces, SpaceTooLargeError, UnequalSpaces
 from .hilbert_space_algebra import FullSpace, TrivialSpace
 from .operator_algebra import Operator, OperatorPlus, PseudoInverse
-from .scalar_algebra import ScalarExpression, is_scalar
+from .scalar_algebra import ScalarExpression, ScalarValue, is_scalar
 
 __all__ = [
     'BasisKet',
@@ -494,16 +494,27 @@ class CoherentStateKet(LocalKet):
         return self._ampl
 
     def _diff(self, sym):
-        from qalgebra.library.fock_operators import Create, Destroy
+        ampl = ScalarValue.create(self._ampl)
+        return self._diff_ampl(sym, ampl.diff(sym), ampl.conjugate().diff(sym))
+
+    def _diff_ampl(self, sym, d_ampl, d_ampl_cc):
+        """Derivative for the given derivatives of the amplitude and of its
+        complex conjugate.
+        """
+        from qalgebra.library.fock_operators import Create
 
         hs = self.space
         if sym in hs.free_symbols:
             return StateDerivative(self, derivs={sym: 1})
-        else:
-            return (
-                self._ampl * Create(hs=hs)
-                - self._ampl.conjugate() * Destroy(hs=hs)
-            ).diff(sym) * self
+        # The exponent of the displacement operator does not commute with its
+        # derivative, so this differentiates the normal-ordered form
+        # `exp(-|ampl|^2 / 2) * exp(ampl * Create) * |0>`
+        ampl = ScalarValue.create(self._ampl)
+        d_exponent = (
+            d_ampl * Create(hs=hs)
+            - (d_ampl * ampl.conjugate() + ampl * d_ampl_cc) / 2
+        )
+        return d_exponent * self
 
     def to_fock_representation(self, index_symbol='n', max_terms=None):
         """Return the coherent state written out as an indexed sum over Fock
