@@ -43,6 +43,7 @@ __private__ = [
     'implied_local_space',
     'delegate_to_method',
     'scalars_to_op',
+    'zero_operand',
     'convert_to_scalars',
     'disjunct_hs_zero',
     'commutator_order',
@@ -980,6 +981,15 @@ def scalars_to_op(cls, ops, kwargs):
     return op_ops, kwargs
 
 
+def zero_operand(cls, ops, kwargs):
+    """Simplify to zero if the single operand in `ops` is zero."""
+    assert len(ops) == 1
+    if ops[0].is_zero:
+        return cls._zero
+    else:
+        return ops, kwargs
+
+
 def convert_to_scalars(cls, ops, kwargs):
     """Convert all `ops` to {class}`.Scalar` instances.
 
@@ -1383,7 +1393,11 @@ def _puts_symbol_in_label(expr, idx, value):
     `value` in `expr` results in any symbolic label that contains a symbol (or
     an undefined function) from `value`, other than an {class}`.IdxSym`. The
     value of such a symbol must be known to render the label.
+
+    This is always False if `value` is not a SymPy expression.
     """
+    if not isinstance(value, sympy.Basic):
+        return False
     symbols = {s for s in value.free_symbols if not isinstance(s, IdxSym)}
     symbols |= value.atoms(AppliedUndef)
     if len(symbols) == 0:

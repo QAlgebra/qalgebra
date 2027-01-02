@@ -152,7 +152,7 @@ def test_srepr_local_space():
     assert srepr(LocalSpace(1, dimension=2)) == r"LocalSpace('1', dimension=2)"
     assert (
         srepr(LocalSpace(1, dimension=2, basis=('g', 'e')))
-        == r"LocalSpace('1', basis=('g', 'e'), dimension=2)"
+        == r"LocalSpace('1', basis=('g', 'e'))"
     )
     assert (
         srepr(LocalSpace(1, basis=('g', 'e')))
@@ -166,6 +166,39 @@ def test_srepr_local_space():
         srepr(LocalSpace(1, local_identifiers={'Destroy': 'b'}))
         == r"LocalSpace('1', local_identifiers=(('Destroy', 'b'),))"
     )
+
+
+@pytest.mark.parametrize(
+    'kwargs, minimal_kwargs, expected',
+    [
+        ({}, {}, "LocalSpace('1')"),
+        ({'dimension': 2}, {'dimension': 2}, "LocalSpace('1', dimension=2)"),
+        (
+            {'basis': ('0', '1')},
+            {'dimension': 2},
+            "LocalSpace('1', dimension=2)",
+        ),
+        (
+            {'basis': ('g', 'e'), 'dimension': 2},
+            {'basis': ('g', 'e')},
+            "LocalSpace('1', basis=('g', 'e'))",
+        ),
+    ],
+)
+def test_srepr_equal_local_space(kwargs, minimal_kwargs, expected):
+    """Test that equal Hilbert spaces have the same `srepr`, no matter how they
+    were instantiated"""
+    hs = LocalSpace(1, **kwargs)
+    explicit_defaults = {'local_identifiers': (), 'order_index': float('inf')}
+    for equal_hs in (
+        hs,
+        LocalSpace(1, **kwargs, **explicit_defaults),
+        LocalSpace(1, **hs.kwargs),
+        LocalSpace(1, **minimal_kwargs),
+    ):
+        assert equal_hs == hs
+        assert equal_hs.minimal_kwargs == minimal_kwargs
+        assert srepr(equal_hs) == render_head_repr(equal_hs) == expected
 
 
 def test_srepr_idx_sym():

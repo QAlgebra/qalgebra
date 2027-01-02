@@ -50,6 +50,7 @@ from ..core.state_algebra import (
     ScalarTimesKet,
     State,
     TensorKet,
+    ZeroKet,
 )
 from ..core.super_operator_algebra import (
     IdentitySuperOperator,
@@ -115,6 +116,9 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
     $+s$. Note that this is the reverse of the order in QuTiP's own functions
     for spin systems, such as `qutip.jmat` and `qutip.spin_state`.
 
+    The {obj}`.ZeroKet` is converted to a state with only zeros in
+    `full_space`, which must be given.
+
     A {class}`.CoherentStateKet` is converted by applying the matrix of
     {class}`.Displace` in the truncated Hilbert space to the vacuum state. The
     result is normalized, but its coefficients differ from those of
@@ -140,7 +144,9 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
     """
     if full_space is None:
         full_space = expr.space
-    if not expr.space.is_tensor_factor_of(full_space):
+    # The zero state is in any Hilbert space
+    ket = expr.ket if isinstance(expr, Bra) else expr
+    if ket is not ZeroKet and not expr.space.is_tensor_factor_of(full_space):
         raise ValueError(
             "expr '%s' must be in full_space %s" % (expr, full_space)
         )
@@ -512,6 +518,8 @@ def _convert_ket_to_qutip(expr, full_space, mapping):
     n = full_space.dimension
     if isinstance(expr, Bra):
         return convert_to_qutip(expr.ket, full_space, mapping=mapping).dag()
+    if expr is ZeroKet:
+        return qutip.zero_ket([s.dimension for s in full_space.local_factors])
     if full_space != expr.space and len(expr.space) == 1:
         all_spaces = full_space.local_factors
         own_space_index = all_spaces.index(expr.space)

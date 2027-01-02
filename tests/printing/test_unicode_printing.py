@@ -28,7 +28,9 @@ from qalgebra import (
     LocalSpace,
     Matrix,
     NullSpaceProjector,
+    OperatorPlusMinusCC,
     OperatorSymbol,
+    OperatorTimesKet,
     PseudoInverse,
     QuantumDerivative,
     Scalar,
@@ -39,6 +41,7 @@ from qalgebra import (
     Squeeze,
     StrLabel,
     SuperAdjoint,
+    SuperOperatorPlus,
     SuperOperatorSymbol,
     SuperOperatorTimesOperator,
     TrivialKet,
@@ -50,6 +53,7 @@ from qalgebra import (
     tr,
     unicode,
 )
+from qalgebra.printing.unicodeprinter import QalgebraUnicodePrinter
 
 
 def test_unicode_scalar():
@@ -717,3 +721,53 @@ def test_unicode_derivative(MyScalarFunc):
         .diff(t0)
     )
     assert unicode(expr) == '∂_t₀ (∂ₛ² ∂ₜ f(s, t) |_t=t₀)'
+
+
+def test_unicode_bra_with_operator():
+    """Test rendering the adjoint of any operator inside of a Bra"""
+    A = OperatorSymbol('A', hs=1)
+    S = SuperOperatorSymbol('S', hs=1)
+    ket = KetSymbol('k', hs=1)
+    one = IdentityOperator
+    for op, expected in [
+        (one, '⟨k| 𝟙'),
+        (ZeroOperator, '⟨k| 0'),
+        (one + Create(hs=1), '⟨k| (𝟙 + a\u0302)'),
+        (OperatorPlusMinusCC(A), '⟨k| (A\u0302^† + c.c.)'),
+        (OperatorPlusMinusCC(A, sign=-1), '⟨k| (A\u0302^† - c.c.)'),
+        (PseudoInverse(A), '⟨k| ((A\u0302)^+)^†'),
+        (SuperOperatorTimesOperator(S, A), '⟨k| (S[A\u0302])^†'),
+    ]:
+        bra = Bra(OperatorTimesKet(op, ket))
+        assert unicode(bra, show_hs_label=False) == expected
+        rendered_adjoint = unicode(op.adjoint(), show_hs_label=False)
+        assert rendered_adjoint in expected
+
+
+def test_unicode_sop_operations_operands():
+    """Test rendering sums and products with any super-operator"""
+    x = symbols('x')
+    A = OperatorSymbol('A', hs=1)
+    S = SuperOperatorSymbol('S', hs=1)
+    printer = QalgebraUnicodePrinter(settings={'show_hs_label': False})
+    for sop, expected, expected_adjoint in [
+        (SuperOperatorPlus(IdentitySuperOperator, S), '𝟙 + S', '𝟙 + S^†'),
+        (SuperOperatorPlus(ZeroSuperOperator, S), '0 + S', '0 + S^†'),
+        (
+            SuperOperatorPlus(SPre(A), S),
+            'SPre(A\u0302) + S',
+            '(SPre(A\u0302))^† + S^†',
+        ),
+        (
+            SuperOperatorPlus(SPost(A), S),
+            'SPost(A\u0302) + S',
+            '(SPost(A\u0302))^† + S^†',
+        ),
+        (
+            SuperOperatorPlus(SuperOperatorSymbol('S', x, hs=1).diff(x), S),
+            '∂ₓ S(x) + S',
+            '(∂ₓ S(x))^† + S^†',
+        ),
+    ]:
+        assert printer.doprint(sop) == expected
+        assert printer.doprint(sop, adjoint=True) == expected_adjoint

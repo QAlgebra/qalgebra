@@ -5,6 +5,7 @@ import re
 from sympy import S
 
 from ..core.exceptions import BasisNotSetError
+from ..core.scalar_algebra import ScalarValue
 from ..utils.singleton import Singleton
 from ._precedence import PRECEDENCE, precedence
 from .base import QalgebraBasePrinter
@@ -295,11 +296,19 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
             # the adjoint only exchanges the labels, without a dagger
             return self._render_op(identifier, expr._hs)
 
-    def _print_IdentityOperator(self, expr):
+    def _print_IdentityOperator(self, expr, adjoint=False):
         return "1"
 
-    def _print_ZeroOperator(self, expr):
+    def _print_ZeroOperator(self, expr, adjoint=False):
         return "0"
+
+    def _print(self, expr, *args, **kwargs):
+        if isinstance(expr, ScalarValue):
+            # A ScalarValue forwards unknown attributes to the wrapped value.
+            # This includes methods such as `_latex`, which are only for the
+            # SymPy printer
+            return self._print_ScalarValue(expr, **kwargs)
+        return super()._print(expr, *args, **kwargs)
 
     def _print_ScalarValue(self, expr, **kwargs):
         return self.doprint(expr.val, **kwargs)
@@ -371,8 +380,14 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
 
     def _print_QuantumTimes(self, expr, **kwargs):
         prec = precedence(expr)
+        operands = expr.operands
+        if kwargs.get('adjoint', False) and (
+            self._isinstance(expr, 'OperatorTimes')
+            or self._isinstance(expr, 'SuperOperatorTimes')
+        ):
+            operands = operands[::-1]  # these factors do not commute
         return self._spaced_product_sym.join(
-            [self.parenthesize(op, prec, **kwargs) for op in expr.operands]
+            [self.parenthesize(op, prec, **kwargs) for op in operands]
         )
 
     def _print_ScalarTimes(self, expr, **kwargs):
@@ -439,6 +454,16 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
         o = self.doprint(expr.operand, **kwargs)
         return r'tr_({space})[{operand}]'.format(space=s, operand=o)
 
+    def _render_adjoint(self, rendered):
+        """Render the adjoint of an already rendered expression."""
+        return (
+            self._parenth_left
+            + rendered
+            + self._parenth_right
+            + "^"
+            + self._dagger_sym
+        )
+
     def _print_Adjoint(self, expr, adjoint=False):
         o = expr.operand
         if adjoint:
@@ -448,25 +473,23 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
         ):
             return self.doprint(o, adjoint=True)
         else:
-            return (
-                self._parenth_left
-                + self.doprint(o)
-                + self._parenth_right
-                + "^"
-                + self._dagger_sym
-            )
+            return self._render_adjoint(self.doprint(o))
 
-    def _print_OperatorPlusMinusCC(self, expr):
+    def _print_OperatorPlusMinusCC(self, expr, adjoint=False):
         prec = precedence(expr)
         o = expr.operand
+        kwargs = {}
+        if adjoint:
+            kwargs['adjoint'] = adjoint
         sign_str = ' + '
         if expr._sign < 0:
             sign_str = ' - '
-        return self.parenthesize(o, prec) + sign_str + "c.c."
+        return self.parenthesize(o, prec, **kwargs) + sign_str + "c.c."
 
-    def _print_PseudoInverse(self, expr):
+    def _print_PseudoInverse(self, expr, adjoint=False):
         prec = precedence(expr)
-        return self.parenthesize(expr.operand, prec) + "^+"
+        res = self.parenthesize(expr.operand, prec) + "^+"
+        return self._render_adjoint(res) if adjoint else res
 
     def _print_NullSpaceProjector(self, expr, adjoint=False):
         null_space_proj_sym = 'P_Ker'
@@ -768,10 +791,10 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
             )
         return res
 
-    def _print_IdentitySuperOperator(self, expr, superop=True):
+    def _print_IdentitySuperOperator(self, expr, adjoint=False, superop=True):
         return "1"
 
-    def _print_ZeroSuperOperator(self, expr, superop=True):
+    def _print_ZeroSuperOperator(self, expr, adjoint=False, superop=True):
         return "0"
 
     def _print_SuperOperatorPlus(self, expr, adjoint=False, superop=True):
@@ -790,38 +813,35 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
         elif self._isinstance(o, 'SuperOperatorSymbol'):
             return self.doprint(o, adjoint=True)
         else:
-            return (
-                self._parenth_left
-                + self.doprint(o)
-                + self._parenth_right
-                + "^"
-                + self._dagger_sym
-            )
+            return self._render_adjoint(self.doprint(o))
 
-    def _print_SPre(self, expr, superop=True):
-        return (
+    def _print_SPre(self, expr, adjoint=False, superop=True):
+        res = (
             "SPre"
             + self._parenth_left
             + self.doprint(expr.operands[0])
             + self._parenth_right
         )
+        return self._render_adjoint(res) if adjoint else res
 
-    def _print_SPost(self, expr, superop=True):
-        return (
+    def _print_SPost(self, expr, adjoint=False, superop=True):
+        res = (
             "SPost"
             + self._parenth_left
             + self.doprint(expr.operands[0])
             + self._parenth_right
         )
+        return self._render_adjoint(res) if adjoint else res
 
-    def _print_SuperOperatorTimesOperator(self, expr):
+    def _print_SuperOperatorTimesOperator(self, expr, adjoint=False):
         prec = precedence(expr)
         sop, op = expr.sop, expr.op
         cs = self.parenthesize(sop, prec)
         ct = self.doprint(op)
-        return "%s[%s]" % (cs, ct)
+        res = "%s[%s]" % (cs, ct)
+        return self._render_adjoint(res) if adjoint else res
 
-    def _print_QuantumDerivative(self, expr, adjoint=False):
+    def _print_QuantumDerivative(self, expr, adjoint=False, superop=False):
         res = ""
         for sym, n in expr.derivs.items():
             sym_str = self.doprint(sym)

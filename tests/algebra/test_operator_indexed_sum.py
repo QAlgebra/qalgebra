@@ -10,9 +10,11 @@ from qalgebra import (
     IdxSym,
     IndexOverFockSpace,
     IndexOverList,
+    IndexOverRange,
     KroneckerDelta,
     LocalSigma,
     LocalSpace,
+    OperatorDerivative,
     OperatorIndexedSum,
     OperatorPlus,
     OperatorSymbol,
@@ -246,3 +248,119 @@ def test_indexed_sum_over_symbolic_values():
     expr = Sum(j, 1, 2)(j * Sum(i, (j, 2 * j))(A(i)))
     assert expr.free_symbols == set()
     assert expr.doit() == (A(1) + A(2)) + 2 * (A(2) + A(4))
+
+
+def test_doit_symbolic_values_in_label():
+    """Test that a sum cannot be written out if this would put a symbol into a
+    label"""
+    i, j = symbols('i, j', cls=IdxSym)
+    n = symbols('n')
+    A_j = _indexed_op('A', j)
+    A0, A1, A2 = (OperatorSymbol(f'A_{i}', hs=0) for i in range(3))
+    hs = LocalSpace(1, dimension=3)
+
+    expr = Sum(j, (n, 2))(A_j)
+    for kwargs in ({}, {'indices': [j]}, {'max_terms': 2}):
+        with pytest.raises(ValueError, match="the value n of the index j"):
+            expr.doit(**kwargs)
+    assert expr.substitute({n: 1}).doit() == A1 + A2
+    with pytest.raises(ValueError, match="the value n of the index j"):
+        Sum(j, (n, 2))(BasisKet(FockIndex(j), hs=hs)).doit()
+
+    # An index symbol may be part of a label
+    assert expr.substitute({n: i}).doit() == _indexed_op('A', i) + A2
+    # A symbol may be part of anything but a label
+    B = OperatorSymbol('B', j, hs=0)
+    expr = Sum(j, (n, 2))(B * Sum(i, 0, 1)(_indexed_op('A', i)))
+    expected = (B.substitute({j: n}) + B.substitute({j: 2})) * (A0 + A1)
+    assert expr.doit().expand() == expected.expand()
+
+
+def test_indexed_sum_diff_symbolic_values():
+    """Test the derivative and the series expansion of a sum with respect to a
+    symbol in the list of values for an index"""
+    i, j = symbols('i, j', cls=IdxSym)
+    x, y = symbols('x, y')
+
+    def A(*args):
+        return OperatorSymbol('A', *args, hs=0)
+
+    def expand(expr):
+        return expr.expand().simplify_scalar()
+
+    assert Sum(i, (x, 2))(i).diff(x) == 1
+    assert Sum(i, (x, 2))(i * A()).diff(x) == A()
+    ranges = (IndexOverRange(i, 1, 2), IndexOverList(j, (x**2, y, 2)))
+    nested = Sum(i, 1, 2)(Sum(j, (i * x, 2))(j**2 * A(i)))
+    for expr in (
+        Sum(i, (x, x**2, 2))(x * i**2 * A(y)),
+        OperatorIndexedSum(j * A(x * j, i), ranges=ranges),
+        nested,
+        x * nested,
+    ):
+        explicit = expand(expr.doit())
+        for sym in (x, y):
+            assert expand(expr.diff(sym).doit()) == explicit.diff(sym)
+            assert expand(expr._diff_via_adjoint(sym).doit()) == expand(
+                explicit._diff_via_adjoint(sym)
+            )
+        series = expr.series_expand(x, 1, 2)
+        assert [expand(c.doit()) for c in series] == [
+            expand(c) for c in explicit.series_expand(x, 1, 2)
+        ]
+
+    # Only the sum over the index with symbolic values is written out
+    expr = nested.diff(x)
+    assert expr == Sum(i, 1, 2)(2 * i**2 * x * A(i))
+
+    # The values are not in the scope of any index
+    ranges = (IndexOverRange(i, 1, 2), IndexOverList(j, (i * x, 2)))
+    expr = OperatorIndexedSum(i * j * A(), ranges=ranges)
+    assert expr.diff(x).doit() == 3 * i * A()
+
+
+def test_indexed_sum_diff_symbolic_values_in_label():
+    """Test that the derivative of a sum that cannot be written out is
+    unevaluated"""
+    j = symbols('j', cls=IdxSym)
+    n = symbols('n')
+    expr = Sum(j, (n, 2))(_indexed_op('A', j))
+    deriv = OperatorDerivative(expr, derivs={n: 1})
+    assert expr.diff(n) == deriv
+    assert expr._diff_via_adjoint(n) == deriv
+    assert (n * expr).diff(n) == expr + n * deriv
+    assert expr.series_expand(n, 1, 1) == (
+        Sum(j, (1, 2))(_indexed_op('A', j)),
+        deriv.evaluate_at({n: 1}),
+    )
+
+
+def test_indexed_sum_over_fock_space_symbolic_label():
+    """Test that a symbol in the label of a Hilbert space is also replaced in
+    the index range of a sum"""
+    i, j, k = symbols('i, j, k', cls=IdxSym)
+    q = IndexedBase('q')
+
+    def proj_sum(j, label):
+        hs = LocalSpace(label, dimension=2)
+        return Sum(j, hs)(LocalSigma(FockIndex(j), FockIndex(j), hs=hs))
+
+    hs = LocalSpace(StrLabel(q[i]), dimension=2)
+    index_range = IndexOverFockSpace(j, hs=hs)
+    assert index_range.free_symbols == {q.args[0], q[i], i}
+    assert index_range.substitute({i: 1}) == IndexOverFockSpace(
+        j, hs=LocalSpace('q_1', dimension=2)
+    )
+    assert index_range.substitute({hs: LocalSpace(0)}) == IndexOverFockSpace(
+        j, hs=LocalSpace(0)
+    )
+
+    expr = proj_sum(j, StrLabel(q[i]))
+    assert expr.substitute({i: 1}) == proj_sum(j, 'q_1')
+    assert expr.substitute({i: k}) == proj_sum(j, StrLabel(q[k]))
+    assert expr.substitute({i: j}) == proj_sum(j.prime, StrLabel(q[j]))
+
+    # the range depends on the index of another sum
+    expr = Sum(i, 1, 2)(expr)
+    assert expr.free_symbols == {q.args[0], q[i]}
+    assert expr.doit(indices=[i]) == proj_sum(j, 'q_1') + proj_sum(j, 'q_2')

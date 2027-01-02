@@ -35,7 +35,6 @@ class QalgebraLatexPrinter(QalgebraAsciiPrinter):
         'tex_identity_sym': r'\mathbb{1}',
         'tex_use_braket': False,  # use the braket package?
         'tex_frac_for_spin_labels': False,
-        'imaginary_unit_latex': 'i',
     }
 
     _parenth_left = r'\left('
@@ -262,44 +261,47 @@ class QalgebraLatexPrinter(QalgebraAsciiPrinter):
             label=self._render_hs_label(expr)
         )
 
-    def _print_IdentityOperator(self, expr):
+    def _print_IdentityOperator(self, expr, adjoint=False):
         return self._settings['tex_identity_sym']
 
-    def _print_ZeroOperator(self, expr):
+    def _print_ZeroOperator(self, expr, adjoint=False):
         return r'\mathbb{0}'
 
-    def _print_ZeroSuperOperator(self, expr):
+    def _print_ZeroSuperOperator(self, expr, adjoint=False, superop=True):
         return r'\mathbb{0}'
 
-    def _print_IdentitySuperOperator(self, expr):
+    def _print_IdentitySuperOperator(self, expr, adjoint=False, superop=True):
         return self._settings['tex_identity_sym']
 
-    def _print_SPre(self, expr, superop=True):
+    def _print_SPre(self, expr, adjoint=False, superop=True):
         name = self._settings['tex_textsop_macro'].format(name='SPre')
-        return (
+        res = (
             name
             + self._parenth_left
             + self.doprint(expr.operands[0])
             + self._parenth_right
         )
+        return self._render_adjoint(res) if adjoint else res
 
-    def _print_SPost(self, expr, superop=True):
+    def _print_SPost(self, expr, adjoint=False, superop=True):
         name = self._settings['tex_textsop_macro'].format(name='SPost')
-        return (
+        res = (
             name
             + self._parenth_left
             + self.doprint(expr.operands[0])
             + self._parenth_right
         )
+        return self._render_adjoint(res) if adjoint else res
 
-    def _print_SuperOperatorTimesOperator(self, expr):
+    def _print_SuperOperatorTimesOperator(self, expr, adjoint=False):
         prec = precedence(expr)
         sop, op = expr.sop, expr.op
         cs = self.parenthesize(sop, prec)
         ct = self.doprint(op)
-        return r'%s\left[%s\right]' % (cs, ct)
+        res = r'%s\left[%s\right]' % (cs, ct)
+        return self._render_adjoint(res) if adjoint else res
 
-    def _print_QuantumDerivative(self, expr, adjoint=False):
+    def _print_QuantumDerivative(self, expr, adjoint=False, superop=False):
         res = ""
         numerator = r'\partial'
         if expr.n > 1:

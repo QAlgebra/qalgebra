@@ -32,6 +32,7 @@ from qalgebra import (
     OperatorPlusMinusCC,
     OperatorSymbol,
     OperatorTimes,
+    OperatorTimesKet,
     OverlappingSpaces,
     Phase,
     PseudoInverse,
@@ -48,6 +49,7 @@ from qalgebra import (
     StrLabel,
     Sum,
     SuperAdjoint,
+    SuperOperatorPlus,
     SuperOperatorSymbol,
     SuperOperatorTimesOperator,
     TrivialKet,
@@ -675,3 +677,57 @@ def test_ascii_derivative(MyScalarFunc):
         .diff(t0)
     )
     assert ascii(expr) == 'D_t_0 (D_s^2 D_t f(s, t) |_(t=t_0))'
+
+
+def test_ascii_bra_with_operator():
+    """Test rendering the adjoint of any operator inside of a Bra"""
+    A = OperatorSymbol('A', hs=1)
+    S = SuperOperatorSymbol('S', hs=1)
+    ket = KetSymbol('k', hs=1)
+    one = IdentityOperator
+    for op, expected in [
+        (one, '<k| 1'),
+        (ZeroOperator, '<k| 0'),
+        (one + Create(hs=1), '<k| (1 + a)'),
+        (OperatorPlusMinusCC(A), '<k| (A^H + c.c.)'),
+        (OperatorPlusMinusCC(A, sign=-1), '<k| (A^H - c.c.)'),
+        (PseudoInverse(A), '<k| ((A)^+)^H'),
+        (SuperOperatorTimesOperator(S, A), '<k| (S[A])^H'),
+    ]:
+        bra = Bra(OperatorTimesKet(op, ket))
+        assert ascii(bra, show_hs_label=False) == expected
+        rendered_adjoint = ascii(op.adjoint(), show_hs_label=False)
+        assert rendered_adjoint in expected
+
+
+def test_ascii_sop_operations_operands():
+    """Test rendering sums and products with any super-operator"""
+    x = symbols('x')
+    A = OperatorSymbol('A', hs=1)
+    S = SuperOperatorSymbol('S', hs=1)
+    printer = QalgebraAsciiPrinter(settings={'show_hs_label': False})
+    for sop, expected, expected_adjoint in [
+        (SuperOperatorPlus(IdentitySuperOperator, S), '1 + S', '1 + S^H'),
+        (SuperOperatorPlus(ZeroSuperOperator, S), '0 + S', '0 + S^H'),
+        (SuperOperatorPlus(SPre(A), S), 'SPre(A) + S', '(SPre(A))^H + S^H'),
+        (SuperOperatorPlus(SPost(A), S), 'SPost(A) + S', '(SPost(A))^H + S^H'),
+        (
+            SuperOperatorPlus(SuperOperatorSymbol('S', x, hs=1).diff(x), S),
+            'D_x S(x) + S',
+            '(D_x S(x))^H + S^H',
+        ),
+    ]:
+        assert printer.doprint(sop) == expected
+        assert printer.doprint(sop, adjoint=True) == expected_adjoint
+
+
+def test_ascii_adjoint_product_order():
+    """Test that the adjoint of a product is printed with reversed factors"""
+    A, B = OperatorSymbol('A', hs=1), OperatorSymbol('B', hs=1)
+    k, l = KetSymbol('k', hs=1), KetSymbol('l', hs=1)
+    assert ascii((A * B * k).dag()) == '<k|^(1) B^(1)H * A^(1)H'
+    assert ascii(BraKet(A * B * k, l)) == '<k|^(1) B^(1)H * A^(1)H * |l>^(1)'
+    assert (
+        ascii(KetBra(l, (A + B) * A * k))
+        == '|l>^(1)<k|^(1) A^(1)H * (A^(1)H + B^(1)H)'
+    )

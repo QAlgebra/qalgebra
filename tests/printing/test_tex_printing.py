@@ -29,19 +29,24 @@ from qalgebra import (
     LocalSpace,
     Matrix,
     NullSpaceProjector,
+    OperatorPlusMinusCC,
     OperatorSymbol,
+    OperatorTimesKet,
     Phase,
     PseudoInverse,
     QuantumDerivative,
     Scalar,
     ScalarExpression,
+    ScalarValue,
     SpinBasisKet,
     SpinSpace,
     SPost,
     SPre,
     Squeeze,
     StrLabel,
+    Sum,
     SuperAdjoint,
+    SuperOperatorPlus,
     SuperOperatorSymbol,
     SuperOperatorTimesOperator,
     TensorKet,
@@ -1136,3 +1141,96 @@ def test_tex_derivative(MyScalarFunc):
         r'\frac{\partial^{3}}{\partial s^{2} \partial t} f(s, t) '
         r'\right\vert_{t=t_{0}}\right)'
     )
+
+
+def test_tex_bare_sympy_scalar():
+    """Test rendering of a scalar or an argument that wraps an object with its
+    own `_latex` method for the SymPy printer"""
+    i = IdxSym('i')
+    k = KetSymbol('k', i.prime, hs=0)
+    primed = r'{i^{\prime}}'
+    assert latex(i) == latex(ScalarValue(i)) == 'i'
+    assert latex(i.prime) == latex(ScalarValue(i.prime)) == primed
+    assert latex(ScalarValue(i), cache={i: 'j'}) == 'j'
+    assert (
+        latex(Sum(i, 1, 2)(OperatorSymbol('C', i, hs=1)))
+        == r'\sum_{i=1}^{2} \hat{C}^{(1)}\left(i\right)'
+    )
+    assert latex(Bra(I * k), show_hs_label=False) == (
+        r'- i \left\langle k\left(%s\right) \right\rvert' % primed
+    )
+    for expr in (I, ScalarValue(I)):
+        assert latex(expr, imaginary_unit='j') == 'j'
+
+
+def test_tex_bra_with_operator():
+    """Test rendering the adjoint of any operator inside of a Bra"""
+    A = OperatorSymbol('A', hs=1)
+    S = SuperOperatorSymbol('S', hs=1)
+    ket = KetSymbol('k', hs=1)
+    one = IdentityOperator
+    for op, expected in [
+        (one, r'\left\langle k \right\rvert \mathbb{1}'),
+        (ZeroOperator, r'\left\langle k \right\rvert \mathbb{0}'),
+        (
+            one + Create(hs=1),
+            r'\left\langle k \right\rvert \left(\mathbb{1} + \hat{a}\right)',
+        ),
+        (
+            OperatorPlusMinusCC(A),
+            r'\left\langle k \right\rvert \left(\hat{A}^{\dagger} + c.c.\right)',
+        ),
+        (
+            OperatorPlusMinusCC(A, sign=-1),
+            r'\left\langle k \right\rvert \left(\hat{A}^{\dagger} - c.c.\right)',
+        ),
+        (
+            PseudoInverse(A),
+            r'\left\langle k \right\rvert \left(\left(\hat{A}\right)^+\right)^\dagger',
+        ),
+        (
+            SuperOperatorTimesOperator(S, A),
+            r'\left\langle k \right\rvert \left(\mathrm{S}\left[\hat{A}\right]\right)^\dagger',
+        ),
+    ]:
+        bra = Bra(OperatorTimesKet(op, ket))
+        assert latex(bra, show_hs_label=False) == expected
+        rendered_adjoint = latex(op.adjoint(), show_hs_label=False)
+        assert rendered_adjoint in expected
+
+
+def test_tex_sop_operations_operands():
+    """Test rendering sums and products with any super-operator"""
+    x = symbols('x')
+    A = OperatorSymbol('A', hs=1)
+    S = SuperOperatorSymbol('S', hs=1)
+    printer = QalgebraLatexPrinter(settings={'show_hs_label': False})
+    for sop, expected, expected_adjoint in [
+        (
+            SuperOperatorPlus(IdentitySuperOperator, S),
+            r'\mathbb{1} + \mathrm{S}',
+            r'\mathbb{1} + \mathrm{S}^{\dagger}',
+        ),
+        (
+            SuperOperatorPlus(ZeroSuperOperator, S),
+            r'\mathbb{0} + \mathrm{S}',
+            r'\mathbb{0} + \mathrm{S}^{\dagger}',
+        ),
+        (
+            SuperOperatorPlus(SPre(A), S),
+            r'\mathrm{SPre}\left(\hat{A}\right) + \mathrm{S}',
+            r'\left(\mathrm{SPre}\left(\hat{A}\right)\right)^\dagger + \mathrm{S}^{\dagger}',
+        ),
+        (
+            SuperOperatorPlus(SPost(A), S),
+            r'\mathrm{SPost}\left(\hat{A}\right) + \mathrm{S}',
+            r'\left(\mathrm{SPost}\left(\hat{A}\right)\right)^\dagger + \mathrm{S}^{\dagger}',
+        ),
+        (
+            SuperOperatorPlus(SuperOperatorSymbol('S', x, hs=1).diff(x), S),
+            r'\frac{\partial}{\partial x} \mathrm{S}\left(x\right) + \mathrm{S}',
+            r'\left(\frac{\partial}{\partial x} \mathrm{S}\left(x\right)\right)^{\dagger} + \mathrm{S}^{\dagger}',
+        ),
+    ]:
+        assert printer.doprint(sop) == expected
+        assert printer.doprint(sop, adjoint=True) == expected_adjoint

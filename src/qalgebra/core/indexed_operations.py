@@ -12,6 +12,7 @@ from ..utils.indices import (
     yield_from_ranges,
 )
 from .abstract_algebra import Expression, Operation, _free_symbols, substitute
+from .algebraic_properties import _puts_symbol_in_label
 from .exceptions import InfiniteSumError
 
 __all__ = ["IndexedSum"]
@@ -116,8 +117,10 @@ class IndexedSum(Operation, metaclass=ABCMeta):
     def free_symbols(self):
         """Set of all free symbols, excluding the index symbols of the sum.
 
-        This includes any symbols in the values of an {class}`.IndexOverList`.
-        These are free even if they are the same as an index symbol.
+        This includes any symbols in the values of an {class}`.IndexOverList`,
+        and in the label of the Hilbert space of an
+        {class}`.IndexOverFockSpace`. These are free even if they are the same
+        as an index symbol.
         """
         return (self.term.free_symbols - self.bound_symbols).union(
             *[r.free_symbols for r in self.ranges]
@@ -130,6 +133,11 @@ class IndexedSum(Operation, metaclass=ABCMeta):
         Yield from the (possibly infinite) list of terms of the indexed sum, as
         if the sum was written out explicitly. Each yielded term is an instance
         of {class}`.Expression`.
+
+        Raises:
+
+        - {exc}`ValueError`: if an index in a symbolic label takes a value with
+          a symbol that is not an {class}`.IdxSym`.
         """
         from qalgebra.core.scalar_algebra import ScalarValue
 
@@ -137,6 +145,13 @@ class IndexedSum(Operation, metaclass=ABCMeta):
             # Iterating over an infinite range would never yield a term
             return
         for mapping in yield_from_ranges(self.ranges):
+            for idx, val in mapping.items():
+                if _puts_symbol_in_label(self.term, idx, val):
+                    raise ValueError(
+                        "Cannot write out the terms of %s: the value %s of "
+                        "the index %s in a label must be known"
+                        % (self, val, idx)
+                    )
             term = self.term.substitute(mapping)
             if isinstance(term, ScalarValue._val_types):
                 term = ScalarValue.create(term)
@@ -203,7 +218,10 @@ class IndexedSum(Operation, metaclass=ABCMeta):
         - {exc}`.InfiniteSumError`: if the sum has infinitely many terms, or
           too many terms to write out.
         - {exc}`ValueError`: if both `indices` and `max_terms` are given, or if
-          `max_terms` is too large.
+          `max_terms` is too large. Also, if an index in a symbolic label takes
+          a value with a symbol that is not an {class}`.IdxSym`, such as `n`
+          in `Sum(j, (n, 2))(A_j)`. The value of that symbol must be known to
+          render the label.
         """
         return super().doit(
             classes, recursive, indices=indices, max_terms=max_terms, **kwargs

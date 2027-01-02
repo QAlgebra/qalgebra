@@ -206,10 +206,9 @@ class Scalar(QuantumExpression, metaclass=ABCMeta):
             return Zero
         elif other == 1:
             return One
-        try:
-            # noinspection PyUnresolvedReferences
-            return super().__rpow__(other)
-        except AttributeError:
+        elif is_scalar(other):
+            return ScalarPower.create(other, self)
+        else:
             return NotImplemented
 
 
@@ -1418,6 +1417,9 @@ def sqrt(scalar):
     >>> sqrt(2.0)
     1.414213...
 
+    >>> sqrt(-4.0)
+    2j
+
     ```
 
     For a {class}`.ScalarExpression` argument, it returns a
@@ -1463,6 +1465,9 @@ def sqrt(scalar):
         return One
     elif scalar == 0:
         return Zero
+    elif isinstance(scalar, (float, float64)) and scalar < 0:
+        # For a negative float, `numpy.sqrt` returns nan
+        return ScalarValue.create(cmath.sqrt(scalar))
     elif isinstance(scalar, (float, complex, complex128, float64)):
         return ScalarValue.create(numpy.sqrt(scalar))
     elif isinstance(scalar, (int, sympy.Basic, int64)):
