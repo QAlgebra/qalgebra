@@ -4,7 +4,6 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 ## Wrong results
 
-- The complex conjugate of `p**a` for a `BraKet` `p` is always `conjugate(p)**conjugate(a)`, which is wrong for a negative real value of `p` if `a` is not an integer.
 - The argument `indices=['i']` of `doit` has no effect if the index is not an integer, i.e., `IdxSym('i', integer=None)`.
 - A partial `doit` of a sum over several indices can confuse an index with the same symbol in the values of an `IndexOverList`.
 
@@ -26,6 +25,7 @@ In `convert_to_qutip`:
 ## Limitations
 
 - With a `numpy` array on the left, `array == matrix` compares each element of the array with the entire `Matrix`, and `array + matrix` returns an array instead of a `Matrix`.
+- The complex conjugate of `p**a` for a `BraKet` `p` is always `conjugate(p)**conjugate(a)`, which is wrong for a negative real value of `p` if `a` is not an integer. This is documented in `ScalarPower`. A solution would require a class for the unevaluated conjugate of a scalar.
 - A sum over a `KroneckerDelta` ignores the range of the index if the index is replaced by a symbol: `Sum(i, 0, 2)(KroneckerDelta(i, j))` is 1 for any `j`. This is a documented trade-off, see `_RESOLVE_KRONECKER_WITH_PIECEWISE` in `algebraic_properties.py`.
 - `convert_to_sympy_matrix` is very slow for `Displace` and `Squeeze` with a numerical amplitude in larger Hilbert spaces: dimension 3 takes 0.04 seconds, and dimension 6 more than 4 seconds.
 - Some equal expressions have different forms, and are not equal when compared:
