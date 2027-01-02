@@ -127,6 +127,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: equal sums could compare as unequal if they contained repeated terms, e.g. `B + 2*C + 2*B` and `3*B + 2*C`, or if one of them was the adjoint of a sum
 * Fixed: the order of the terms in a sum could depend on the order in which they were added if they contained both numbers and symbolic expressions
 * Fixed: a sum could contain a nested sum if the coefficients of that sum added up to 1, e.g. in `OperatorPlus.create(x * (A + B), (1 - x) * (A + B), C)`
+* Fixed: substituting a symbol in a symbolic derivative confused the symbols of the derivative with other symbols, e.g. when replacing `y` with `x`, or `x` with a number, in `A(x, y).diff(x)`. The result is now the derivative evaluated at that point. This also fixes the series expansion of a derivative about a point that contains a symbol of the derivative
+* Fixed: `OperatorDerivative.create` and its equivalents for states, superoperators, and scalars ignored `vals` if the derivative has an explicit form
+* Changed: the `vals` of a derivative and the method `evaluate_at` accept any symbol that the operand depends on, not only the symbols of the derivative
 
 ## [v0.2.0] - 2020-12-30
 

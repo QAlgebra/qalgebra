@@ -640,6 +640,9 @@ def test_unicode_derivative(MyScalarFunc):
     expr = f(s, t).diff(s, n=2).diff(t).evaluate_at({s: s0, t: t0})
     assert unicode(expr) == '∂ₛ² ∂ₜ f(s, t) |_(s=s₀, t=t₀)'
 
+    expr = f(s, t).diff(s).evaluate_at({t: s})
+    assert unicode(expr) == '∂ₛ f(s, t) |ₜ₌ₛ'
+
     D = expr.__class__
 
     expr = D(f(s, t) + g(s, t), derivs={s: 2, t: 1}, vals={s: s0, t: t0})

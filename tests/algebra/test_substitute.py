@@ -1,3 +1,5 @@
+import itertools
+
 import numpy as np
 import pytest
 from sympy import (
@@ -21,12 +23,15 @@ from qalgebra.core.operator_algebra import (
     II,
     Commutator,
     IdentityOperator,
+    OperatorDerivative,
     OperatorSymbol,
+    ZeroOperator,
 )
 from qalgebra.core.scalar_algebra import KroneckerDelta, ScalarValue
 from qalgebra.core.state_algebra import BasisKet
 from qalgebra.library.fock_operators import Destroy
 from qalgebra.library.spin_algebra import SpinSpace
+from qalgebra.pattern_matching import pattern, wc
 from qalgebra.utils.indices import (
     FockIndex,
     FockLabel,
@@ -429,3 +434,134 @@ def test_substitute_simultaneous_sympy():
         (SympyMatrix([[x, y]]), swap, SympyMatrix([[y, x]])),
     ]:
         assert substitute(expr, var_map) == expected
+
+
+def test_substitute_derivative():
+    """Test the form of a derivative after a substitution"""
+    x, y, z, w = symbols('x, y, z, w')
+    D = OperatorDerivative
+
+    def A(*args):
+        return OperatorSymbol('A', *args, hs=0)
+
+    def B(*args):
+        return OperatorSymbol('B', *args, hs=0)
+
+    def at(vals, *args, sym=x):
+        return D(A(*args), derivs={sym: 1}, vals=vals)
+
+    dA = A(x, y).diff(x)
+    dA_sq = at({x: y**2}, x, y)
+    for expr, var_map, expected in [
+        # values for the symbol of the derivative
+        (dA, {x: 3}, at({x: 3}, x, y)),
+        (dA, {x: y}, at({x: y}, x, y)),
+        (dA, {x: 2 * x}, at({x: 2 * x}, x, y)),
+        (dA, {x: 3, y: 2}, at({x: 3}, x, 2)),
+        # values for the other symbol
+        (dA, {y: 2}, A(x, 2).diff(x)),
+        (dA, {y: x}, at({y: x}, x, y)),
+        (dA, {y: x + z}, at({y: x + z}, x, y)),
+        (dA, {x: 3, y: x}, at({x: 3, y: x}, x, y)),
+        (A(x * y).diff(x), {y: 1 / x}, at({y: 1 / x}, x * y)),
+        (A(x * y).diff(x), {y: 0}, ZeroOperator),
+        # new symbols
+        (dA, {x: z}, A(z, y).diff(z)),
+        (dA, {x: ScalarValue(z)}, A(z, y).diff(z)),
+        (dA, {x: y, y: x}, A(y, x).diff(y)),
+        (dA, {x: y, y: 2}, A(y, 2).diff(y)),
+        (dA, {x: z, y: x}, A(z, x).diff(z)),
+        (dA, {x: z, y: z}, at({x: z}, x, z)),
+        # a value in `vals` conflicts with yet another value
+        (
+            A(x, y, z).diff(x),
+            {y: x, z: y},
+            at({y: x, z: y}, x, y, z),
+        ),
+        # derivatives that are already evaluated
+        (dA_sq, {x: 5}, dA_sq),
+        (dA_sq, {y: 3}, at({x: 9}, x, 3)),
+        (dA_sq, {y: x}, at({x: x**2, y: x}, x, y)),
+        (at({y: x}, x, y), {y: 5}, at({y: x}, x, y)),
+        (at({y: x}, x, y), {x: 3}, at({x: 3}, x, 3)),
+        (at({y: x}, x, y), {x: z}, at({y: z}, z, y, sym=z)),
+        # nested derivatives
+        (dA_sq.diff(y), {y: 3}, D(dA_sq, derivs={y: 1}, vals={y: 3})),
+        # compound expressions
+        (dA, {A(x, y): B(x, y)}, B(x, y).diff(x)),
+        (dA, {A(x, y): B(x, y), x: z}, D(B(x, y), derivs={x: 1}, vals={x: z})),
+        (dA, {A(x, y): x * B(y)}, B(y)),
+        (dA, {A(x, y): B(y), x: 3}, ZeroOperator),
+        (dA, {dA: B(y), x: 3}, B(y)),
+    ]:
+        assert expr.substitute(var_map) == expected
+        if isinstance(expected, D) and dA not in var_map:
+            assert expr._substitute(var_map, safe=True) == expected
+
+
+def test_substitute_derivative_indexed():
+    """Test substitutions for the index in the symbol of a derivative"""
+    t = IndexedBase('t')
+    i, j, k = symbols('i, j, k', cls=IdxSym)
+    D = OperatorDerivative
+
+    def A(*args):
+        return OperatorSymbol('A', *args, hs=0)
+
+    dA = A(t[i], t[j]).diff(t[i])
+    assert dA.substitute({i: k}) == A(t[k], t[j]).diff(t[k])
+    assert dA.substitute({i: 1, j: 2}) == A(t[1], t[2]).diff(t[1])
+    assert dA.substitute({i: j, j: i}) == A(t[j], t[i]).diff(t[j])
+    # the symbols must remain distinct
+    derivs = {t[i]: 1}
+    expected = D(A(t[i], t[j]), derivs=derivs, vals={t[i]: t[j]})
+    assert dA.substitute({i: j}) == expected
+    expected = D(A(t[i], t[j]), derivs=derivs, vals={t[j]: t[i]})
+    assert dA.substitute({j: i}) == expected
+    expected = D(A(t[i], t[1]), derivs=derivs, vals={t[i]: t[1]})
+    assert dA.substitute({i: 1, j: 1}) == expected
+    # renaming a symbol can be undone
+    dA_i = dA.substitute({j: i})
+    dA_k = D(A(t[k], t[j]), derivs={t[k]: 1}, vals={t[j]: t[k]})
+    assert dA_i.substitute({i: k}) == dA_k
+    assert dA_k.substitute({k: i}) == dA_i
+    dA = A(t[i], i).diff(t[i])
+    assert dA.substitute({i: 1}) == A(t[1], 1).diff(t[1])
+
+
+def test_substitute_derivative_explicit():
+    """Test that a substitution gives the same result before and after
+    replacing a symbolic function with an explicit one"""
+    x, y, z, w = symbols('x, y, z, w')
+    A = OperatorSymbol('A', x, y, z, hs=0)
+    D = OperatorDerivative
+
+    def make_explicit(expr):
+        P = OperatorSymbol('P', hs=0)
+        args = [wc(name) for name in 'abc']
+        expr = expr.apply_rule(
+            pattern(OperatorSymbol, 'A', *args, hs=LocalSpace(0)),
+            lambda a, b, c: (a**3 * b**2 + a * b * c + b**3 * c**2 + a) * P,
+        )
+        return expr.expand().simplify_scalar(
+            lambda c: c.val.expand() if hasattr(c, 'val') else c
+        )
+
+    evaluated = D(A, derivs={x: 1, y: 1}, vals={x: y * z, z: x})
+    values = (x, y, w, 2, x + y)
+    for expr in (
+        A.diff(x),
+        A.diff(x).diff(y),
+        A.diff(x).evaluate_at({x: y + z}),
+        evaluated,
+        evaluated.diff(y),
+        evaluated.diff(x).evaluate_at({y: x}),
+        x * A.diff(x).diff(y) + evaluated,
+    ):
+        assert len(expr.free_symbols) > 1
+        explicit = make_explicit(expr)
+        for vals in itertools.product(values, repeat=3):
+            var_map = dict(zip((x, y, z), vals))
+            result = make_explicit(expr.substitute(var_map))
+            expected = make_explicit(explicit.substitute(var_map))
+            assert result == expected, (expr, var_map)

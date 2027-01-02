@@ -587,6 +587,9 @@ def test_ascii_derivative(MyScalarFunc):
     expr = f(s, t).diff(s, n=2).diff(t).evaluate_at({s: s0, t: t0})
     assert ascii(expr) == 'D_s^2 D_t f(s, t) |_(s=s_0, t=t_0)'
 
+    expr = f(s, t).diff(s).evaluate_at({t: s})
+    assert ascii(expr) == 'D_s f(s, t) |_(t=s)'
+
     D = expr.__class__
 
     expr = D(f(s, t) + g(s, t), derivs={s: 2, t: 1}, vals={s: s0, t: t0})

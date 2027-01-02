@@ -156,3 +156,9 @@ def test_derivative_tree(MyScalarFunc):
           └─ MyScalarDerivative(..., derivs=..., vals=((t, t₀)))
              └─ ScalarFunc(f, s, t)
         ''').strip()
+
+    expr = MyScalarFunc("f", s, t).diff(s).evaluate_at({t: s})
+    assert tree_str(expr) == dedent(r'''
+        . MyScalarDerivative(..., derivs=((s, 1)), vals=((t, s)))
+          └─ ScalarFunc(f, s, t)
+        ''').strip()

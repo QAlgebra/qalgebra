@@ -40,6 +40,7 @@ from qalgebra import (
     StrLabel,
     Sum,
     SuperOperatorPlus,
+    SuperOperatorSymbol,
     SuperOperatorTimes,
     TensorKet,
     TrivialKet,
@@ -48,6 +49,8 @@ from qalgebra import (
     ZeroKet,
     ZeroOperator,
     ZeroSuperOperator,
+    pattern,
+    wc,
 )
 
 
@@ -325,6 +328,62 @@ def test_quantum_derivative_evaluated_at_expression():
     )
 
 
+def test_quantum_derivative_evaluated_at_other_symbol(MyScalarFunc):
+    """Test evaluating a derivative for a symbol of the operand that is not a
+    symbol of the derivative"""
+    x, y, z, x0 = symbols('x, y, z, x_0')
+    for f in (
+        lambda *args: OperatorSymbol("A", *args, hs=0),
+        lambda *args: KetSymbol("Psi", *args, hs=0),
+        lambda *args: SuperOperatorSymbol("S", *args, hs=0),
+        lambda *args: MyScalarFunc("f", *args),
+    ):
+        df = f(x, y).diff(x)
+        D = df.__class__
+
+        # a value without `x` can be inserted
+        assert df.evaluate_at({y: 3}) == f(x, 3).diff(x)
+        assert df.evaluate_at({x: 2, y: x0}) == D(
+            f(x, x0), derivs={x: 1}, vals={x: 2}
+        )
+
+        # a value with `x` can not
+        expr = df.evaluate_at({y: 2 * x})
+        assert expr == D(f(x, y), derivs={x: 1}, vals={y: 2 * x})
+        assert expr == D.create(f(x, y), derivs={x: 1}, vals={y: 2 * x})
+        assert expr == df.substitute({y: 2 * x})
+        assert expr.vals == {y: 2 * x}
+        assert expr.syms == {x}
+        assert expr.free_symbols == {x}
+        assert expr.bound_symbols == {y}
+        assert expr.diff(y).is_zero
+        assert expr.diff(x) == D(expr, derivs={x: 1})
+        assert expr.rebuild() == expr
+        assert expr.doit() == expr
+        expr = df.evaluate_at({x: x0, y: x})
+        assert expr == D(f(x, y), derivs={x: 1}, vals={x: x0, y: x})
+        assert expr.free_symbols == {x, x0}
+
+        for cls_or_method in (D, D.create):
+            with pytest.raises(ValueError):
+                cls_or_method(f(x, y), derivs={x: 1}, vals={z: 3})
+        with pytest.raises(ValueError):
+            df.evaluate_at({z: 3})
+
+
+def test_quantum_derivative_rebuild_without_symbol():
+    """Test that a rule may remove an evaluated symbol from the operand"""
+    x, y = symbols('x, y')
+    hs = LocalSpace(0)
+    A = OperatorSymbol("A", x, y, hs=hs)
+    expr = A.diff(x).evaluate_at({y: x})
+    result = expr.apply_rule(
+        pattern(OperatorSymbol, 'A', wc('a'), wc('b'), hs=hs),
+        lambda a, b: OperatorSymbol("B", a, hs=hs),
+    )
+    assert result == OperatorSymbol("B", x, hs=hs).diff(x)
+
+
 def test_create_derivative_explicit_vals():
     """Test that `vals` is respected if the derivative is explicit"""
     x, y = symbols('x, y')
@@ -417,6 +476,14 @@ def test_series_expand_derivative():
         D(OperatorSymbol("A", x, x0, hs=0), derivs={x: 1}),
         D(A, derivs={x: 1, y: 1}, vals={y: x0}),
         D(A, derivs={x: 1, y: 2}, vals={y: x0}) / 2,
+    )
+
+    # about a point that contains the symbol of the derivative
+    series = dA.series_expand(y, about=x, order=2)
+    assert series == (
+        D(A, derivs={x: 1}, vals={y: x}),
+        D(A, derivs={x: 1, y: 1}, vals={y: x}),
+        D(A, derivs={x: 1, y: 2}, vals={y: x}) / 2,
     )
 
     # no dependency on the expansion parameter

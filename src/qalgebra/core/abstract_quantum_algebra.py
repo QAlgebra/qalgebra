@@ -23,6 +23,7 @@ from ..utils.indices import (
     IndexOverList,
     IndexOverRange,
     SymbolicLabelBase,
+    _placeholder,
 )
 from ..utils.ordering import (
     DisjunctCommutativeHSOrder,
@@ -257,12 +258,12 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
 
     def _series_expand(self, param, about, order):
         expr = self
-        result = [_evaluate_at(expr, param, about)]
+        result = [_evaluate_at(expr, {param: about})]
         for n in range(1, order + 1):
             if not expr.is_zero:
                 expr = expr.diff(param)
                 result.append(
-                    _evaluate_at(expr, param, about) / sympy.factorial(n)
+                    _evaluate_at(expr, {param: about}) / sympy.factorial(n)
                 )
             else:
                 result.append(expr)
@@ -760,6 +761,11 @@ class QuantumDerivative(SingleQuantumOperation):
         A(x_1, \dots, x_N) \right\vert_{x_1=v_1, \dots}
     $$
 
+    The derivative is taken before the evaluation, so a value $v_i$ may contain
+    any of the symbols $x_1, \dots, x_N$. The expression $A$ may also depend on
+    symbols other than those of the derivative, and these can be evaluated as
+    well.
+
     Arguments:
 
     - `op`: The {class}`.QuantumExpression` $A(x_1, \dots, x_N)$ of which to
@@ -767,7 +773,16 @@ class QuantumDerivative(SingleQuantumOperation):
     - `derivs`: A dictionary that maps symbols $x_i$ to the order $n_i$ of the
       derivative with respect to that symbol.
     - `vals`: If not None, a dictionary that maps symbols $x_i$ to values $v_i$
-      for the point at which the derivative should be evaluated.
+      for the point at which the derivative should be evaluated. The symbols
+      may be any symbols of the derivative, and any symbols that `op` depends
+      on.
+
+    Raises:
+
+    - {exc}`ValueError`: if `vals` contains a symbol that `op` does not depend
+      on, or if the order of the derivative with respect to a symbol is not
+      positive.
+    - {exc}`TypeError`: if a symbol in `derivs` is not a SymPy object.
 
     A {class}`.QuantumDerivative` is intended to be instantiated only inside
     the `_diff` method to which {meth}`.QuantumExpression.diff` delegates, for
@@ -790,6 +805,9 @@ class QuantumDerivative(SingleQuantumOperation):
         {class}`.QuantumExpression` `op` and evaluating the result at the given
         `vals`. The arguments are the same as for the direct instantiation of
         {class}`.QuantumDerivative`.
+
+        Any value for a symbol that is not a symbol of the derivative is
+        inserted in `op`, unless the value contains a symbol of the derivative.
         """
         # To ensure stable ordering in Expression._get_instance_key, we
         # explicitly convert `derivs` and `vals` to a tuple structure with a
@@ -797,7 +815,12 @@ class QuantumDerivative(SingleQuantumOperation):
         if not isinstance(derivs, tuple):
             derivs = cls._dict_to_ordered_tuple(dict(derivs))
         if not (isinstance(vals, tuple) or vals is None):
-            vals = cls._dict_to_ordered_tuple(dict(vals))
+            vals = dict(vals)
+            # The tuple structure comes from the `kwargs` of an existing
+            # derivative, e.g. in `doit` or `apply_rules`. There, `op` may have
+            # lost a symbol in `vals`, which is then irrelevant
+            cls._check_vals(op, dict(derivs), vals)
+            vals = cls._dict_to_ordered_tuple(vals)
         return super().create(op, derivs=derivs, vals=vals)
 
     def __init__(self, op, *, derivs, vals=None):
@@ -820,14 +843,8 @@ class QuantumDerivative(SingleQuantumOperation):
         self._syms = set(syms)
         self._vals = {}
         if vals is not None:
-            for sym, val in dict(vals).items():
-                if sym not in self._syms:
-                    raise ValueError(
-                        "Derivative can only be evaluated for a symbol if "
-                        "the derivative is with respect to that symbol; "
-                        "not %s" % sym
-                    )
-                self._vals[sym] = val
+            self._vals.update(vals)
+            self._check_vals(op, self._syms, self._vals)
 
         self._ordered_derivs = self._dict_to_ordered_tuple(self._derivs)
         self._ordered_vals = self._dict_to_ordered_tuple(self._vals)
@@ -865,19 +882,58 @@ class QuantumDerivative(SingleQuantumOperation):
         )  # arbitrary, but stable
         return tuple([(s, d[s]) for s in sorted(d.keys(), key=sort_key)])
 
+    @staticmethod
+    def _check_vals(op, syms, vals):
+        """Check that the derivative of `op` with respect to `syms` can be
+        evaluated for all symbols in `vals`.
+        """
+        for sym in vals:
+            if sym not in syms and sym not in op.free_symbols:
+                raise ValueError(
+                    "Derivative can only be evaluated for a symbol that it "
+                    "depends on; not %s" % sym
+                )
+
     def evaluate_at(self, vals):
         """Evaluate the derivative at a specific point.
 
         Arguments:
 
-        - `vals`: A dictionary that maps symbols to values. These are combined
-          with any values at which the derivative is already evaluated.
+        - `vals`: A dictionary that maps symbols to values. The symbols may be
+          any symbols of the derivative, and any symbols that the operand
+          depends on. The values are combined with any values at which the
+          derivative is already evaluated, but not inserted in them.
 
-        Returns a new {class}`.QuantumDerivative`.
+        Returns the evaluated derivative. Any value for a symbol that is not a
+        symbol of the derivative is inserted in the operand, unless the value
+        contains a symbol of the derivative:
+
+        ```python
+        >>> x, y = symbols('x, y')
+        >>> dA = OperatorSymbol('A', x, y, hs=0).diff(x)
+        >>> print(ascii(dA.evaluate_at({x: 1})))
+        D_x A^(0)(x, y) |_(x=1)
+        >>> print(ascii(dA.evaluate_at({y: 1})))
+        D_x A^(0)(x, 1)
+        >>> print(ascii(dA.evaluate_at({y: x})))
+        D_x A^(0)(x, y) |_(y=x)
+
+        ```
+
+        Raises:
+
+        - {exc}`ValueError`: if the derivative does not depend on one of the
+          symbols in `vals`.
         """
-        new_vals = self._vals.copy()
-        new_vals.update(vals)
-        return self.__class__(self.operand, derivs=self._derivs, vals=new_vals)
+        new_vals = {**self._vals, **vals}
+        self._check_vals(self.operand, self._syms, new_vals)
+        operand, kwargs = self._insert(
+            {s: v for (s, v) in new_vals.items() if s not in self._syms},
+            {s: v for (s, v) in new_vals.items() if s in self._syms},
+        )
+        if operand == self.operand:
+            return self.__class__(operand, **kwargs)
+        return self.__class__.create(operand, **kwargs)
 
     @property
     def derivs(self):
@@ -956,6 +1012,151 @@ class QuantumDerivative(SingleQuantumOperation):
         derivs = self._derivs.copy()
         derivs[sym] += 1
         return self.__class__(self.operand, derivs=derivs, vals=self._vals)
+
+    def substitute(self, var_map):
+        """Substitute sub-expressions.
+
+        Arguments:
+
+        - `var_map`: Dictionary with entries of the form `{expr:
+          substitution}`.
+
+        The result is the same as for a substitution after the derivative was
+        taken. Replacing a symbol of the derivative with a value evaluates the
+        derivative at that value, and so does replacing any other symbol with a
+        value that contains a symbol of the derivative. A new symbol replaces a
+        symbol of the derivative throughout:
+
+        ```python
+        >>> x, y, z = symbols('x, y, z')
+        >>> dA = OperatorSymbol('A', x, y, hs=0).diff(x)
+        >>> print(ascii(dA.substitute({x: 1, y: 2})))
+        D_x A^(0)(x, 2) |_(x=1)
+        >>> print(ascii(dA.substitute({y: x})))
+        D_x A^(0)(x, y) |_(y=x)
+        >>> print(ascii(dA.substitute({x: z})))
+        D_z A^(0)(z, y)
+
+        ```
+
+        The exception is an entry for a compound expression. This replaces the
+        expression inside of the operand, before the derivative is taken:
+
+        ```python
+        >>> A = OperatorSymbol('A', x, y, hs=0)
+        >>> B = OperatorSymbol('B', x, hs=0)
+        >>> print(ascii(dA.substitute({A: x * B})))
+        B^(0)(x) + x * (D_x B^(0)(x))
+
+        ```
+
+        Returns the expression that results from the substitution.
+        """
+        return super().substitute(var_map)
+
+    def _substitute(self, var_map, safe=False):
+        if self in var_map:
+            if not safe or (type(var_map[self]) == type(self)):
+                return var_map[self]
+        vals = {s: substitute(v, var_map) for (s, v) in self._vals.items()}
+        # The symbols in `vals` are bound, so the entries in `var_map` don't
+        # apply to them
+        operand, kwargs = self._insert(
+            {
+                **var_map,
+                **{s: v for (s, v) in vals.items() if s not in self._syms},
+            },
+            {s: v for (s, v) in vals.items() if s in self._syms},
+        )
+        if safe:
+            return self.__class__(operand, **kwargs)
+        return self.__class__.create(operand, **kwargs)
+
+    def _insert(self, var_map, vals):
+        """Insert values in the operand, without confusing any symbols.
+
+        Arguments:
+
+        - `var_map`: The substitutions to apply to the operand. An entry that
+          would give a symbol of the derivative an additional meaning is not
+          applied, but added to `vals`. The same is true for an entry that
+          replaces a symbol of the derivative with anything but a new symbol.
+        - `vals`: The values for symbols of the derivative.
+
+        Returns the new operand, and a dict with the new `derivs` and `vals`.
+        """
+        op_map = {k: v for (k, v) in var_map.items() if k not in vals}
+        vals = dict(vals)
+        # `bound` are the symbols that must remain distinct from any other
+        # symbol in the operand: those of the derivative, and the evaluated
+        # ones. Entries in `op_map` that map a symbol to itself protect symbols
+        # like `t[j]` from a substitution of `j`.
+        bound = set(self._syms)
+        compound = set().union(
+            *[_free_symbols(k) for k in op_map if not _is_symbol(k)]
+        )
+        while True:
+            names = {s: _substitute_symbol(s, op_map) for s in bound}
+            free = self.operand.substitute(
+                {s: _placeholder(s) for s in bound}
+            ).free_symbols
+            # The free symbols of an indexed sum over `i` may include `t[i]`
+            inserted = {
+                s: _substitute_symbol(s, op_map)
+                for s in free
+                if s.free_symbols <= free
+            }
+            # Symbols that were already evaluated remain so if their value
+            # still contains a symbol of the derivative, e.g. a renamed one
+            new_names = set(names.values()) - free
+            evaluated = {
+                s: val
+                for (s, val) in inserted.items()
+                if s in self._vals
+                and not new_names.isdisjoint(_free_symbols(val))
+            }
+            used = set().union(*[_free_symbols(v) for v in inserted.values()])
+            if len(evaluated) == 0:
+                # A symbol can only be renamed if the new name has no other
+                # meaning
+                evaluated = {
+                    s: name
+                    for (s, name) in names.items()
+                    if name != s
+                    and (
+                        not _is_symbol(name)
+                        or name in used
+                        or any(
+                            name in other.free_symbols
+                            or other in name.free_symbols
+                            for (o, other) in names.items()
+                            if o != s and _is_symbol(other)
+                        )
+                        or s in compound
+                    )
+                }
+            if len(evaluated) == 0:
+                # None of the inserted values may contain a symbol in `bound`
+                conflicts = used.intersection(names.values())
+                evaluated = {
+                    s: val
+                    for (s, val) in inserted.items()
+                    if not conflicts.isdisjoint(_free_symbols(val))
+                }
+            if len(evaluated) == 0:
+                break
+            for s, val in evaluated.items():
+                vals.setdefault(s, val)
+                op_map[s] = s
+                bound.add(s)
+        operand = self.operand.substitute(op_map)
+        derivs = {names[s]: n for (s, n) in self._derivs.items()}
+        vals = {
+            names[s]: val
+            for (s, val) in vals.items()
+            if names[s] in derivs or names[s] in operand.free_symbols
+        }
+        return operand, {'derivs': derivs, 'vals': vals or None}
 
     def _series_expand(self, param, about, order):
         # The derivative does not commute with the expansion if it is with
@@ -1259,14 +1460,40 @@ def _series_expand_combine_prod(c1, c2, order):
     return tuple(res)
 
 
-def _evaluate_at(expr, sym, val):
+def _evaluate_at(expr, vals):
+    """Insert the values in the dict `vals` for the symbols in `expr`.
+
+    Unlike {meth}`.Expression.substitute`, this does not rename the symbols of
+    a derivative.
+    """
     if isinstance(expr, QuantumDerivative):
-        if sym in expr.derivs:
-            # If `sym` is already evaluated, `expr` can only depend on it
-            # through the values
-            vals = {s: substitute(v, {sym: val}) for s, v in expr.vals.items()}
-            return expr.evaluate_at({sym: val, **vals})
-    return expr.substitute({sym: val})
+        syms = expr.syms | expr.operand.free_symbols
+        new_vals = {s: v for (s, v) in vals.items() if s in syms}
+        # For a symbol that is already evaluated, `expr` can only depend on it
+        # through the values
+        new_vals.update(
+            {s: substitute(v, vals) for (s, v) in expr.vals.items()}
+        )
+        return expr.evaluate_at(new_vals)
+    return expr.substitute(vals)
+
+
+def _is_symbol(expr):
+    return getattr(expr, 'is_symbol', False)
+
+
+def _substitute_symbol(sym, var_map):
+    """Apply `var_map` to a symbol, without converting the value to SymPy,
+    except for a {class}`.ScalarValue` that wraps a symbol.
+    """
+    from qalgebra.core.scalar_algebra import ScalarValue
+
+    if sym not in var_map:
+        return substitute(sym, var_map)
+    val = var_map[sym]
+    if isinstance(val, ScalarValue) and _is_symbol(val.val):
+        return val.val
+    return val
 
 
 def _expand_product(factors):

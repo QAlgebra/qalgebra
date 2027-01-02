@@ -475,6 +475,7 @@ def operator_exprs():
         OperatorSymbol("A_1", symbols('alpha'), symbols('beta'), hs=hs1 * hs2),
         A_ab.diff(a, n=2).diff(b),
         A_ab.diff(a, n=2).diff(b).evaluate_at({a: 0}),
+        A_ab.diff(a).evaluate_at({b: a}),
         OperatorSymbol("Xi_2", hs=(r'q1', 'q2')),
         OperatorSymbol("Xi_full", hs=1),
         IdentityOperator,
