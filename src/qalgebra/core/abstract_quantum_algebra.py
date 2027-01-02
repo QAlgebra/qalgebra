@@ -173,7 +173,7 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         return self
 
     def diff(self, sym: Symbol, n: int = 1, expand_simplify: bool = True):
-        """Differentiate by the scalar parameter `sym`.
+        r"""Differentiate by the scalar parameter `sym`.
 
         Arguments:
 
@@ -188,25 +188,60 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         Raises:
 
         - {exc}`TypeError`: if `sym` is not a SymPy object.
+        - {exc}`ValueError`: if `sym` is not a symbol, such as the complex
+          conjugate $z^*$ of a symbol, or a function $f(t)$ that the expression
+          depends on. This also applies to an element $t_1$ if the expression
+          contains an indexed sum over $t_i$. Call `doit` to write out the sum
+          before taking the derivative.
 
-        Unless `sym` was declared as real (or imaginary), the derivative of its
-        complex conjugate remains unevaluated. This also applies to the
-        conjugated coefficients of an adjoint expression:
+        The derivative is defined for a real change of the symbol, even if the
+        symbol $z$ may have complex values:
+
+        $$
+        \frac{\mathrm{d} A}{\mathrm{d} z}
+            \equiv \lim_{\delta \to 0} \frac{A(z + \delta) - A(z)}{\delta};
+        \qquad \delta \in \mathbb{R}
+        $$
+
+        Thus, the derivatives of $z^*$ and of the real part of $z$ are one, the
+        derivative of the imaginary part is zero, and the derivative commutes
+        with the adjoint:
 
         ```python
         >>> z = sympy.symbols('z')
-        >>> ket = KetSymbol('Psi', hs=0)
-        >>> print(ascii((z * ket).dag().diff(z)))
-        Derivative(conjugate(z), z) * <Psi|^(0)
-        >>> print(ascii((sympy.conjugate(z) * ket).dag().diff(z)))
-        <Psi|^(0)
+        >>> A = OperatorSymbol('A', hs=0)
+        >>> print(ascii((sympy.conjugate(z) * A).diff(z)))
+        A^(0)
+        >>> print(ascii((z**2 * A).dag().diff(z)))
+        2*conjugate(z) * A^(0)H
+        >>> assert (z**2 * A).dag().diff(z) == (z**2 * A).diff(z).dag()
 
         ```
+
+        For an expression that depends only on $z$, but not on $z^*$, this is
+        the usual complex derivative. For the derivatives with respect to the
+        real and imaginary part, substitute $z = a + i b$ with two real symbols
+        $a$ and $b$:
+
+        ```python
+        >>> a, b = sympy.symbols('a, b', real=True)
+        >>> expr = z * sympy.conjugate(z) * A
+        >>> expr = expr.substitute({z: a + sympy.I * b})
+        >>> print(ascii(expr.diff(a)))
+        2*a * A^(0)
+        >>> print(ascii(expr.diff(b)))
+        2*b * A^(0)
+
+        ```
+
+        The exception is a symbol $y$ that was declared as imaginary. SymPy
+        replaces $y^*$ with $-y$, so that its derivative is $-1$, and the
+        derivative of an adjoint is minus the adjoint of the derivative.
         """
         # Note: subclasses must not override the diff method, only _diff
-        if not isinstance(sym, sympy.Basic):
-            raise TypeError("%s needs to be a Sympy symbol" % sym)
-        if sym in self.free_symbols:
+        _check_diff_symbol(sym)
+        # The free symbols of an indexed sum over `i` may include `t[i]`
+        if sym in self.free_symbols and sym.free_symbols <= self.free_symbols:
             # QuantumDerivative.create delegates internally to _diff (the
             # explicit non-trivial derivative). Using `create` gives us free
             # caching
@@ -214,8 +249,30 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
             if not deriv.is_zero and expand_simplify:
                 deriv = deriv.expand().simplify_scalar()
             return deriv
+        elif self._may_contain(sym):
+            raise ValueError(
+                "Cannot differentiate %s with respect to %s" % (self, sym)
+            )
         else:
             return self.__class__._zero
+
+    def _may_contain(self, sym):
+        """Whether the expression might contain a `sym` that is not one of its
+        free symbols.
+
+        This applies to a `sym` that is not a symbol, such as `f(x)`, and to an
+        element such as `t[1]` if the expression is a sum over `t[i]`.
+        """
+        if sym not in sym.free_symbols:
+            return self.substitute({sym: sympy.Dummy()}) != self
+        return isinstance(sym, sympy.Indexed) and any(
+            isinstance(s, sympy.Indexed)
+            and not self.bound_symbols.isdisjoint(
+                set().union(*[index.free_symbols for index in s.indices])
+            )
+            and s.diff(sym) != 0
+            for s in self.free_symbols
+        )
 
     @abstractmethod
     def _diff(self, sym):
@@ -223,23 +280,6 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         # handled in the main diff method. Any implementation of _diff can
         # assume a non-trivial derivative.
         raise NotImplementedError()
-
-    def _diff_via_adjoint(self, sym):
-        """Differentiate the adjoint, and return the adjoint of the result.
-
-        For a real `sym`, this would be the same as `self.diff(sym)`. Otherwise
-        the derivative of the adjoint differentiates the complex conjugate of
-        every scalar coefficient in `self`.
-
-        A subclass must override this if its adjoint is an unevaluated
-        {class}`.QuantumAdjoint`, but its derivative is calculated explicitly.
-        """
-        adjoint = self.adjoint()
-        if isinstance(adjoint, QuantumAdjoint):
-            # A symbolic derivative commutes with the adjoint, see
-            # QuantumDerivative._adjoint
-            return self.diff(sym)
-        return adjoint.diff(sym).adjoint()
 
     def series_expand(self, param: Symbol, about, order: int) -> tuple:
         r"""Expand the expression as a truncated power series in a scalar
@@ -282,28 +322,23 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
 
         ```
 
-        For a symbol $x$ without assumptions, or declared only as
-        `complex=True`, the expansion of a scalar coefficient assumes that
-        $x - x_0$ is real. This matters if the coefficient contains $x^*$, or
-        the real or imaginary part of $x$, and also for the conjugate in an
-        {class}`.OperatorPlusMinusCC`. If $x$ was declared as `real=False`,
-        such a coefficient cannot be expanded. In contrast,
-        {meth}`.QuantumExpression.diff` leaves the derivative of $x^*$ in an
-        expression such as $x^* \Op{A}$ unevaluated, unless $x$ was declared as
-        real:
+        As in {meth}`.QuantumExpression.diff`, the distance $x - x_0$ is real
+        for a symbol $x$ that may have complex values, so that $c_1$ is the
+        derivative at $x_0$. This matters if a scalar coefficient contains
+        $x^*$, or the real or imaginary part of $x$, and for any adjoint. If
+        $x$ was declared as `real=False`, such a coefficient cannot be
+        expanded:
 
         ```python
         >>> x = sympy.symbols("x")
         >>> A = OperatorSymbol("A", hs=0)
         >>> expr = sympy.conjugate(x) * A
         >>> assert expr.series_expand(x, 0, 1) == (ZeroOperator, A)
-        >>> print(ascii(expr.diff(x)))
-        Derivative(conjugate(x), x) * A^(0)
 
         ```
 
-        For a complex parameter, substitute $x = a + i b$ with two real symbols
-        $a$ and $b$, and expand in each of them:
+        To expand in the real and imaginary part, substitute $x = a + i b$ with
+        two real symbols $a$ and $b$:
 
         ```python
         >>> a, b = sympy.symbols("a, b", real=True)
@@ -611,11 +646,15 @@ class QuantumAdjoint(SingleQuantumOperation, metaclass=ABCMeta):
         return eo.adjoint()
 
     def _diff(self, sym):
-        if sym.is_extended_real:
-            return super()._diff(sym)
-        # The derivative does not commute with the complex conjugation of the
-        # coefficients in the operand
-        return self.__class__.create(self.operand._diff_via_adjoint(sym))
+        deriv = super()._diff(sym)
+        # The conjugate of an imaginary symbol is `-sym`
+        return -deriv if sym.is_imaginary else deriv
+
+    def _series_expand(self, param, about, order):
+        coeffs = super()._series_expand(param, about, order)
+        if param.is_imaginary:  # see _diff
+            return tuple((-1) ** n * c for (n, c) in enumerate(coeffs))
+        return coeffs
 
     def _adjoint(self):
         return self.operand
@@ -645,12 +684,6 @@ class QuantumPlus(QuantumOperation, metaclass=ABCMeta):
 
     def _diff(self, sym):
         return sum([o.diff(sym) for o in self.operands], self.__class__._zero)
-
-    def _diff_via_adjoint(self, sym):
-        return sum(
-            [o._diff_via_adjoint(sym) for o in self.operands],
-            self.__class__._zero,
-        )
 
     def _adjoint(self):
         return self.__class__._plus_cls.create(
@@ -726,13 +759,6 @@ class QuantumTimes(QuantumOperation, metaclass=ABCMeta):
         first = self.operands[0]
         rest = self.__class__._times_cls.create(*self.operands[1:])
         return first.diff(sym) * rest + first * rest.diff(sym)
-
-    def _diff_via_adjoint(self, sym):
-        first = self.operands[0]
-        rest = self.__class__._times_cls.create(*self.operands[1:])
-        t1 = first._diff_via_adjoint(sym) * rest
-        t2 = first * rest._diff_via_adjoint(sym)
-        return t1 + t2
 
     def _adjoint(self):
         return self.__class__._times_cls.create(
@@ -822,10 +848,6 @@ class ScalarTimesQuantumExpression(
         c, t = self.operands
         return c.diff(sym) * t + c * t.diff(sym)
 
-    def _diff_via_adjoint(self, sym):
-        c, t = self.operands
-        return c._diff_via_adjoint(sym) * t + c * t._diff_via_adjoint(sym)
-
     def _simplify_scalar(self, func):
         coeff, term = self.operands
         try:
@@ -885,9 +907,13 @@ class QuantumDerivative(SingleQuantumOperation):
     Raises:
 
     - {exc}`ValueError`: if `vals` contains a symbol that `op` does not depend
-      on, or if the order of the derivative with respect to a symbol is not
-      positive.
+      on, if the order of the derivative with respect to a symbol is not
+      positive, or if a symbol in `derivs` is a SymPy expression by which one
+      cannot differentiate, such as $x^*$.
     - {exc}`TypeError`: if a symbol in `derivs` is not a SymPy object.
+
+    For a symbol that is not known to be real, the derivative is defined for a
+    real change of the symbol, see {meth}`.QuantumExpression.diff`.
 
     A {class}`.QuantumDerivative` is intended to be instantiated only inside
     the `_diff` method to which {meth}`.QuantumExpression.diff` delegates, for
@@ -933,8 +959,7 @@ class QuantumDerivative(SingleQuantumOperation):
         self._n = 0
         syms = []
         for sym, n in dict(derivs).items():
-            if not isinstance(sym, sympy.Basic):
-                raise TypeError("%s needs to be a Sympy symbol" % sym)
+            _check_diff_symbol(sym)
             syms.append(sym)
             n = int(n)
             if n <= 0:
@@ -1319,9 +1344,12 @@ class QuantumDerivative(SingleQuantumOperation):
         return QuantumExpression._series_expand(self, param, about, order)
 
     def _adjoint(self):
-        return self.__class__(
+        adjoint = self.__class__(
             self.operand.adjoint(), derivs=self._derivs, vals=self._vals
         )
+        # See QuantumAdjoint._diff
+        n = sum(n for (s, n) in self._derivs.items() if s.is_imaginary)
+        return adjoint if n % 2 == 0 else -adjoint
 
 
 class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
@@ -1351,17 +1379,6 @@ class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
             except ValueError:  # the sum cannot be written out
                 return self.__class__._derivative_cls(self, derivs={sym: 1})
         return self.__class__.create(self.term.diff(sym), ranges=self.ranges)
-
-    def _diff_via_adjoint(self, sym):
-        if self._has_values_with(sym):
-            try:
-                expr = self._write_out_values_with(sym)
-            except ValueError:
-                return self.diff(sym)
-            return expr._diff_via_adjoint(sym)
-        return self.__class__.create(
-            self.term._diff_via_adjoint(sym), ranges=self.ranges
-        )
 
     def _has_values_with(self, sym):
         """Whether the sum runs over a list of values that depend on `sym`."""
@@ -1687,6 +1704,17 @@ def _evaluate_at(expr, vals):
         )
         return expr.evaluate_at(new_vals)
     return expr.substitute(vals)
+
+
+def _check_diff_symbol(sym):
+    """Check that `sym` is an object by which SymPy can differentiate."""
+    if not isinstance(sym, sympy.Basic):
+        raise TypeError("%s needs to be a Sympy symbol" % sym)
+    if not sym._diff_wrt:
+        raise ValueError(
+            "Cannot differentiate with respect to %s, which is not a scalar "
+            "symbol" % sym
+        )
 
 
 def _is_symbol(expr):

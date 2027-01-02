@@ -270,6 +270,78 @@ def test_sum_instantiator():
     # TODO: sum over A_i
 
 
+def test_diff_invalid_symbol():
+    """Test that the derivative with respect to something other than a symbol
+    raises an exception instead of being zero"""
+    x, z = symbols('x, z')
+    t = IndexedBase('t')
+    i, j = symbols('i, j', cls=IdxSym)
+    f = sympy.Function('f')
+    M = sympy.MatrixSymbol('M', 2, 2)
+    z_cc = sympy.conjugate(z)
+
+    def A(*args):
+        return OperatorSymbol('A', *args, hs=0)
+
+    for sym in (z_cc, sympy.re(z), x + z, x**2, sympy.Integer(1), t):
+        for expr in (A(), A(z), A(z, z_cc), z_cc * A(), ScalarValue(z * z_cc)):
+            with pytest.raises(ValueError, match='not a scalar symbol'):
+                expr.diff(sym)
+        with pytest.raises(ValueError, match='not a scalar symbol'):
+            OperatorDerivative(A(x, z), derivs={sym: 1})
+
+    for sym in (f(x), f(x).diff(x), M[0, 1]):
+        for expr in (A(sym), sym * A(x), sym * A(x, sym), ScalarValue(sym)):
+            with pytest.raises(ValueError, match='Cannot differentiate'):
+                expr.diff(sym)
+        assert (
+            A().diff(sym) == A(x).diff(sym) == A(z).diff(sym) == ZeroOperator
+        )
+    assert (f(x) * A()).series_expand(f(x), 0, 1) == (ZeroOperator, A())
+
+    # array elements
+    assert (t[i] * A()).diff(t[i]) == (t[1] * A()).diff(t[1]) == A()
+    assert A(t[i]).diff(t[i]) == OperatorDerivative(A(t[i]), derivs={t[i]: 1})
+    expr = Sum(i, 0, 2)(t[i] * A(i))
+    for sym in (t[1], t[i], t[j]):
+        for e in (expr, t[i] * expr, A(i) + expr):
+            with pytest.raises(ValueError, match='Cannot differentiate'):
+                e.diff(sym)
+    assert expr.doit().diff(t[1]) == A(1)
+    assert expr.diff(x) == ZeroOperator
+    assert (x * expr).diff(x) == expr
+
+
+@pytest.mark.parametrize('n', [1, 2])
+@pytest.mark.parametrize(
+    'z', [symbols('z'), symbols('z', real=True), symbols('z', imaginary=True)]
+)
+def test_quantum_derivative_adjoint(z, n):
+    """Test that the adjoint of a symbolic derivative is consistent with that
+    of an explicit derivative"""
+    x = symbols('x')
+    z0 = 2 * sympy.I if z.is_imaginary else 2
+    sgn = (-1) ** n if z.is_imaginary else 1
+    for cls in (OperatorSymbol, SuperOperatorSymbol, KetSymbol):
+        A_z, B = cls('A', z, x, hs=0), cls('B', hs=0)
+        explicit = (z**3 + x * z) * B
+        deriv = A_z.diff(z, n)
+        assert A_z.dag().diff(z, n) == sgn * deriv.dag()
+        assert deriv.dag().dag() == deriv
+        assert deriv.diff(x).dag() == deriv.dag().diff(x)
+        for expr, expected in (
+            (deriv.dag(), explicit.diff(z, n).dag()),
+            (A_z.dag().diff(z, n), explicit.dag().diff(z, n)),
+        ):
+            diff = expr.substitute({A_z: explicit}) - expected
+            assert diff.expand().is_zero
+            # first evaluate the symbolic derivative
+            diff = expr.substitute({z: z0}).substitute(
+                {A_z: explicit}
+            ) - expected.substitute({z: z0})
+            assert diff.expand().is_zero
+
+
 @pytest.fixture
 def MyScalarFunc():
     class MyScalarDerivative(QuantumDerivative, Scalar):

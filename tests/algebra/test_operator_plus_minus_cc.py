@@ -196,14 +196,14 @@ def test_diff_zero(sign):
 
 @pytest.mark.parametrize('sign', [+1, -1])
 def test_diff_non_real_symbol(sign):
-    """Test that the derivative for a symbol that is not real accounts for the
-    conjugate of the symbol in the complex conjugate summand"""
+    """Test the derivative for a symbol that is not known to be real, which is
+    defined for a real change of the symbol, and for an imaginary symbol"""
     A = OperatorSymbol('A', hs=0)
 
-    z = Symbol('z')
-    expr = OperatorPlusMinusCC(z * A, sign=sign)
-    assert expr.diff(z) == A + sign * conjugate(z).diff(z) * A.dag()
-    assert expr.diff(z) == expr.doit().diff(z)
+    for z in (Symbol('z'), Symbol('z', complex=True), Symbol('z', real=False)):
+        expr = OperatorPlusMinusCC(z**2 * A, sign=sign)
+        assert expr.diff(z) == OperatorPlusMinusCC(2 * z * A, sign=sign)
+        assert expr.diff(z).doit() == expr.doit().diff(z)
 
     y = Symbol('y', imaginary=True)
     expr = OperatorPlusMinusCC(y * A, sign=sign)
@@ -241,6 +241,20 @@ def test_series_expand_non_real(sign):
     coeffs = (A + sign * A.dag(), A - sign * A.dag())
     assert expr.series_expand(y, 0, 1) == coeffs
     assert expr.doit().series_expand(y, 0, 1) == coeffs
+
+    # The distance from the expansion point is real
+    z, z0 = Symbol('z'), Symbol('z_0')
+    expr = OperatorPlusMinusCC(z**2 * A, sign=sign)
+    for about in (0, I, z0):
+        coeffs = expr.series_expand(z, about, 2)
+        assert coeffs == tuple(
+            OperatorPlusMinusCC.create(c * A, sign=sign)
+            for c in (about**2, 2 * about, 1)
+        )
+        assert coeffs[1] == expr.diff(z).substitute({z: about})
+        assert [c.doit() for c in coeffs] == list(
+            expr.doit().series_expand(z, about, 2)
+        )
 
     # The expansion point is not conjugated: the expansion for a real `x` is
     # I * (A ± A^†) + (A ± A^†) * (x - I)

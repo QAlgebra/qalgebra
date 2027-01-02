@@ -659,9 +659,6 @@ class ScalarTimesOperator(Operator, ScalarTimesQuantumExpression):
         # TODO: review, and add this to ScalarTimesQuantumExpression
         return super().__hash__()
 
-    def _adjoint(self):
-        return ScalarTimesOperator(self.coeff.conjugate(), self.term.adjoint())
-
 
 class OperatorDerivative(QuantumDerivative, Operator):
     """Symbolic partial derivative of an operator.
@@ -838,11 +835,6 @@ class OperatorTrace(SingleQuantumOperation, Operator):
         o = self.operand
         return OperatorTrace.create(o._diff(sym), over_space=s)
 
-    def _diff_via_adjoint(self, sym):
-        s = self._over_space
-        o = self.operand
-        return OperatorTrace.create(o._diff_via_adjoint(sym), over_space=s)
-
     def _adjoint(self):
         # there is a rule Tr[A^\dagger] -> Tr[A]^\dagger, which we don't want
         # to counteract here with an inverse rule
@@ -903,18 +895,21 @@ class OperatorPlusMinusCC(SingleQuantumOperation, Operator):
         return self
 
     def _diff(self, sym):
-        if not sym.is_extended_real:
-            # The derivative commutes with the complex conjugation only for a
-            # real symbol. Otherwise, both summands must be differentiated.
+        if sym.is_imaginary:
+            # The derivative does not commute with the complex conjugation, so
+            # both summands must be differentiated
             return self._doit().diff(sym)
         return self.create(self.operand.diff(sym), sign=self._sign)
 
     def _series_expand(self, param, about, order):
         about_scalar = ScalarValue.create(about)
         about_is_real = about_scalar.conjugate() == about_scalar
-        if not (param.is_extended_real and about_is_real):
-            # As in `_diff`, the expansion commutes with the complex
-            # conjugation only for real values.
+        if param.is_imaginary or (
+            param.is_extended_real and not about_is_real
+        ):
+            # The expansion commutes with the complex conjugation only for a
+            # real distance from `about`. For a symbol that is not known to be
+            # real or imaginary, the distance is real by definition.
             return self._doit().series_expand(param, about, order)
         return tuple(
             self.create(c, sign=self._sign)

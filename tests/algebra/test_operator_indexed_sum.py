@@ -301,9 +301,9 @@ def test_indexed_sum_diff_symbolic_values():
         explicit = expand(expr.doit())
         for sym in (x, y):
             assert expand(expr.diff(sym).doit()) == explicit.diff(sym)
-            assert expand(expr._diff_via_adjoint(sym).doit()) == expand(
-                explicit._diff_via_adjoint(sym)
-            )
+            adj = expr.dag()
+            diff = adj.diff(sym).doit() - adj.doit().diff(sym)
+            assert expand(diff) == ZeroOperator
         series = expr.series_expand(x, 1, 2)
         assert [expand(c.doit()) for c in series] == [
             expand(c) for c in explicit.series_expand(x, 1, 2)
@@ -327,7 +327,7 @@ def test_indexed_sum_diff_symbolic_values_in_label():
     expr = Sum(j, (n, 2))(_indexed_op('A', j))
     deriv = OperatorDerivative(expr, derivs={n: 1})
     assert expr.diff(n) == deriv
-    assert expr._diff_via_adjoint(n) == deriv
+    assert expr.dag().diff(n) == deriv.dag()
     assert (n * expr).diff(n) == expr + n * deriv
     assert expr.series_expand(n, 1, 1) == (
         Sum(j, (1, 2))(_indexed_op('A', j)),

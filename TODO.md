@@ -4,12 +4,15 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 ## Wrong results
 
-- For a symbol `z` that is not known to be real, the adjoint of a symbolic derivative is the derivative of the adjoint, which is only correct for a real symbol: `A(z).diff(z).dag()` is equal to `A(z).dag().diff(z)`, for operators and states. A complete solution requires derivatives with respect to `conjugate(z)`.
+- The adjoint of an indexed sum such as `Sum(i, (x, 2))(i * A)` doesn't conjugate a complex value `x`, because an `IdxSym` is always an integer. Thus, `doit` before and after the adjoint gives different results.
+- The derivative `A(t[i]).diff(t[j])` for an `IndexedBase` `t` is zero, although `i` and `j` can have the same value.
 - The complex conjugate of `p**a` for a `BraKet` `p` is always `conjugate(p)**conjugate(a)`, which is wrong for a negative real value of `p` if `a` is not an integer.
 - A partial `doit` of a sum over several indices can confuse an index with the same symbol in the values of an `IndexOverList`.
 
 ## Exceptions
 
+- The derivative `(t[i] * A).diff(i)` for an `IndexedBase` `t` raises a `ValueError` ("Invalid value nan").
+- Substituting the Hilbert space of `BasisKet(0, hs=LocalSpace('1'))` with a `SpinSpace` raises a `TypeError` about the type of a label.
 - The root of a negative `numpy.float64` raises a `ValueError`, e.g. in `ScalarValue.create(numpy.float64(-4))**0.5`.
 - The `to_fock_representation` of a `CoherentStateKet` with a `BraKet` as the amplitude raises a `SympifyError`.
 - The function `convert_to_sympy_matrix` cannot convert scalars, or an operator with a `BraKet` in its coefficient.

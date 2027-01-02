@@ -2,7 +2,6 @@ import unittest
 
 import pytest
 from sympy import (
-    Derivative,
     Function,
     I,
     IndexedBase,
@@ -1026,12 +1025,13 @@ def test_state_derivative_adjoint():
     ],
 )
 def test_bra_deriv(z):
-    """Test that the derivative of a bra differentiates the coefficients of the
-    bra, not those of the associated ket, as for the adjoint of an operator"""
+    """Test that the derivative of a bra is the same as for the adjoint of an
+    operator, and that it commutes with the adjoint unless the symbol is
+    imaginary"""
     i = IdxSym('i')
     hs = LocalSpace(0)
     z_cc = conjugate(z)
-    d = z_cc.diff(z)  # unevaluated unless `z` is real or imaginary
+    d = -1 if z.is_imaginary else 1  # derivative of `z_cc`
     k = KetSymbol('k', hs=hs)
     phi = KetSymbol('phi', hs=hs)
     m = KetSymbol('m', hs=1)
@@ -1061,6 +1061,8 @@ def test_bra_deriv(z):
                 assert isinstance(deriv, Bra)
                 diff = (deriv - expected).expand().simplify_scalar()
                 assert diff == Bra(ZeroKet)
+                diff = (deriv - d * ket.diff(z).dag()).expand()
+                assert diff.simplify_scalar() == Bra(ZeroKet)
 
         braket = BraKet.create(phi + c * k, phi)
         assert braket.diff(z) == (dc * (bra * phi)).simplify_scalar()
@@ -1078,13 +1080,20 @@ def test_bra_deriv(z):
     assert (deriv - expected).expand().simplify_scalar() == Bra(ZeroKet)
 
     # a symbolic derivative
-    assert psi.dag().diff(z) == Bra(psi.diff(z))
+    assert psi.dag().diff(z) == d * Bra(psi.diff(z))
+
+    bra = (z**2 * k).dag()
+    for about in (0, 1 if z.is_real else I):
+        coeffs = bra.series_expand(z, about, 2)
+        assert coeffs[0] == bra.substitute({z: about})
+        assert coeffs[1] == bra.diff(z).substitute({z: about})
+        assert coeffs[2] == bra.diff(z, 2) / 2
 
 
 def test_coherent_state_bra_deriv():
     """Test the derivative of a coherent bra for a symbol that is not real"""
     for z, d in (
-        (symbols('z'), Derivative(conjugate(symbols('z')), symbols('z'))),
+        (symbols('z'), 1),
         (symbols('z', imaginary=True), -1),
     ):
         ket = CoherentStateKet(z, hs=1)
@@ -1096,6 +1105,11 @@ def test_coherent_state_bra_deriv():
         ):
             diff = (deriv - expected).expand().simplify_scalar()
             assert diff.is_zero
+        for expr in (ket, bra):
+            for about in (0, I):
+                coeff = expr.series_expand(z, about, 1)[1]
+                diff = coeff - expr.diff(z).substitute({z: about})
+                assert diff.expand().simplify_scalar().is_zero
 
 
 def test_state_products_second_derivative():
