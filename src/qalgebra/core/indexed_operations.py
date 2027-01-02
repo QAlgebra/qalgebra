@@ -117,8 +117,10 @@ class IndexedSum(Operation, metaclass=ABCMeta):
     def free_symbols(self):
         """Set of all free symbols, excluding the index symbols of the sum.
 
-        This includes any symbols in the values of an {class}`.IndexOverList`.
-        These are free even if they are the same as an index symbol.
+        This includes any symbols in the values of an {class}`.IndexOverList`,
+        and in the label of the Hilbert space of an
+        {class}`.IndexOverFockSpace`. These are free even if they are the same
+        as an index symbol.
         """
         return (self.term.free_symbols - self.bound_symbols).union(
             *[r.free_symbols for r in self.ranges]

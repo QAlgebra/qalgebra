@@ -333,3 +333,34 @@ def test_indexed_sum_diff_symbolic_values_in_label():
         Sum(j, (1, 2))(_indexed_op('A', j)),
         deriv.evaluate_at({n: 1}),
     )
+
+
+def test_indexed_sum_over_fock_space_symbolic_label():
+    """Test that a symbol in the label of a Hilbert space is also replaced in
+    the index range of a sum"""
+    i, j, k = symbols('i, j, k', cls=IdxSym)
+    q = IndexedBase('q')
+
+    def proj_sum(j, label):
+        hs = LocalSpace(label, dimension=2)
+        return Sum(j, hs)(LocalSigma(FockIndex(j), FockIndex(j), hs=hs))
+
+    hs = LocalSpace(StrLabel(q[i]), dimension=2)
+    index_range = IndexOverFockSpace(j, hs=hs)
+    assert index_range.free_symbols == {q.args[0], q[i], i}
+    assert index_range.substitute({i: 1}) == IndexOverFockSpace(
+        j, hs=LocalSpace('q_1', dimension=2)
+    )
+    assert index_range.substitute({hs: LocalSpace(0)}) == IndexOverFockSpace(
+        j, hs=LocalSpace(0)
+    )
+
+    expr = proj_sum(j, StrLabel(q[i]))
+    assert expr.substitute({i: 1}) == proj_sum(j, 'q_1')
+    assert expr.substitute({i: k}) == proj_sum(j, StrLabel(q[k]))
+    assert expr.substitute({i: j}) == proj_sum(j.prime, StrLabel(q[j]))
+
+    # the range depends on the index of another sum
+    expr = Sum(i, 1, 2)(expr)
+    assert expr.free_symbols == {q.args[0], q[i]}
+    assert expr.doit(indices=[i]) == proj_sum(j, 'q_1') + proj_sum(j, 'q_2')

@@ -597,7 +597,7 @@ class IndexRangeBase(metaclass=ABCMeta):
 
     @property
     def free_symbols(self):
-        """Set of all free symbols in the values for the index."""
+        """Set of all free symbols in the specification of the range."""
         return set()
 
     def _substitute_index_symbol(self, var_map):
@@ -754,6 +754,11 @@ class IndexOverFockSpace(IndexRangeBase):
     hs = attr.ib()
     # TODO: assert that hs is indeed a LocalSpace
 
+    @property
+    def free_symbols(self):
+        """Set of all free symbols in the label of the Hilbert space."""
+        return set(getattr(self.hs, 'free_symbols', set()))
+
     def iter(self):
         """Iterate over dicts that map the index symbol to each basis index."""
         if self.hs._dimension is None:
@@ -781,12 +786,15 @@ class IndexOverFockSpace(IndexRangeBase):
         return bool(in_bounds and val % 1 == 0)
 
     def substitute(self, var_map):
-        """Substitute the index symbol and the Hilbert space.
+        """Substitute the index symbol, and the Hilbert space or any symbols in
+        its label.
 
         Returns a new {class}`.IndexOverFockSpace`.
         """
+        from qalgebra.core.abstract_algebra import substitute
+
         new_index_symbol = self._substitute_index_symbol(var_map)
-        new_hs = var_map.get(self.hs, self.hs)
+        new_hs = substitute(self.hs, var_map)
         return self.__class__(index_symbol=new_index_symbol, hs=new_hs)
 
     def piecewise_one(self, expr):
