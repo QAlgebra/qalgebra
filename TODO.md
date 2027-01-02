@@ -11,19 +11,14 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 - Substituting a `BraKet` for a symbol `x` raises a `SympifyError` if the expression contains a symbolic label such as `FockIndex(i)`, even if `x` is not in the label.
 - The series expansion of a scalar about a product such as `2 * p` for a `BraKet` `p` raises a `SympifyError`.
 - The power `p**float('inf')` for a `BraKet` `p` raises an `OverflowError` instead of a `ValueError`.
-- The function `convert_to_sympy_matrix` cannot convert scalars, or an operator with a `BraKet` in its coefficient.
-
-In `convert_to_qutip`:
-
-- The `TrivialKet` cannot be converted.
-- An `OperatorDerivative`, `StateDerivative`, or `ScalarDerivative` cannot be converted.
 
 ## Limitations
 
 - With a `numpy` array on the left, `array == matrix` compares each element of the array with the entire `Matrix`, and `array + matrix` returns an array instead of a `Matrix`.
 - The complex conjugate of `p**a` for a `BraKet` `p` is always `conjugate(p)**conjugate(a)`, which is wrong for a negative real value of `p` if `a` is not an integer. This is documented in `ScalarPower`. A solution would require a class for the unevaluated conjugate of a scalar.
 - A sum over a `KroneckerDelta` ignores the range of the index if the index is replaced by a symbol: `Sum(i, 0, 2)(KroneckerDelta(i, j))` is 1 for any `j`, and `Sum(i, 0, 6)(Sum(j, 0, 6)(KroneckerDelta(i, j + 5)))` is 7 instead of 2. This is a documented trade-off, see `_RESOLVE_KRONECKER_WITH_PIECEWISE` in `algebraic_properties.py`.
-- `convert_to_sympy_matrix` is very slow for `Displace` and `Squeeze` with a numerical amplitude in larger Hilbert spaces: dimension 3 takes 0.04 seconds, and dimension 6 more than 4 seconds.
+- `convert_to_sympy_matrix` is slow for `Displace` and `Squeeze` with an exact amplitude: for `Displace(1)`, dimension 5 takes 5 seconds, and dimension 6 more than a minute.
+- `convert_to_sympy_matrix` cannot convert states, and therefore no `BraKet`.
 - Some equal expressions have different forms, and are not equal when compared:
   - For a sum `P`, the products `(-P) * Q` and `-(P * Q)` are not equal, and `2 * P - P` is not simplified to `P`. Call `expand` to compare them. For a sum of scalars, `(-P) / P` is not simplified to -1, even with `expand`.
   - The sum of `Sum(i, 0, 2)(P)` and `Sum(i, 0, 2)(-P)` for a sum `P` of operators or states that depends on `i` is zero only after calling `doit`.

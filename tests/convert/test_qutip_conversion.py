@@ -1333,3 +1333,15 @@ def test_zero_ket():
     with pytest.raises(BasisNotSetError):
         # The Hilbert space must be given
         convert_to_qutip(ZeroKet)
+
+
+def test_product_with_sum_of_identities():
+    """Test the conversion of a product with an indexed sum of multiples of the
+    identity, which is in the trivial space"""
+    hs = LocalSpace('1', dimension=3)
+    i = IdxSym('i')
+    a = Destroy(hs=hs)
+    id_sum = Sum(i, 1, 2)(i * IdentityOperator)
+    for expr, expected in (((1 + a) * id_sum, 3 + 3 * a), (a * id_sum, 3 * a)):
+        res = convert_to_qutip(expr, hs)
+        assert (res - convert_to_qutip(expected, hs)).norm() < 1e-12

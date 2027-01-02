@@ -472,7 +472,9 @@ def _convert_operator_operation_to_qutip(expr, full_space, mapping):
         )
     elif isinstance(expr, OperatorTimes):
         # if any factor acts non-locally, we need to expand distributively.
-        if any(len(op.space) > 1 for op in expr.operands):
+        # An indexed sum of multiples of the identity is not in any local space
+        # either.
+        if any(len(op.space) != 1 for op in expr.operands):
             if not _contains_mapped_operation(expr, mapping):
                 se = expr.expand()
                 if se != expr:

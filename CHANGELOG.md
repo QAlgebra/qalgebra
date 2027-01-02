@@ -210,6 +210,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: a product that contains a power of an indexed sum of scalars with a symbolic integer exponent, such as `2 * s**n`, no longer raises a `TypeError`
 * Fixed: `CoherentStateKet.to_fock_representation` works for any scalar as the amplitude, such as a `BraKet`, instead of raising a `SympifyError`
 * Fixed: the order of an `IdxSym` and the same symbol with prime marks in SymPy expressions is well-defined: `i` comes before `i'`. Previously, the order of terms in the output could change each time Python was started
+* Fixed: `convert_to_sympy_matrix` converts scalars, indexed sums, and operators with an indexed sum in a coefficient or amplitude, and raises a `ValueError` that gives the reason for a scalar that contains a `BraKet`
+* Fixed: `convert_to_qutip` converts the `TrivialKet` to the identity in the `full_space`
+* Fixed: `convert_to_qutip` converts the adjoint of a derivative that is in the `mapping`, and the exception for any other derivative refers to the `mapping`
+* Fixed: `convert_to_qutip` converts a product with an indexed sum of multiples of the `IdentityOperator`, instead of raising an `AssertionError`
+* Changed: `convert_to_sympy_matrix` evaluates `Displace` and `Squeeze` numerically for a floating point amplitude, which is much faster in larger Hilbert spaces, and keeps the precision of the amplitude
 
 ## [v0.2.0] - 2020-12-30
 
