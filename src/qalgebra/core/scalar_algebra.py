@@ -1285,6 +1285,10 @@ class ScalarPower(QuantumOperation, Scalar):
         return res
 
     def _diff(self, sym):
+        if sym in self.exp.free_symbols:
+            # The explicit derivative would contain the logarithm of the base,
+            # which is not part of the algebra
+            return self.__class__._derivative_cls(self, derivs={sym: 1})
         inner = self.base._diff(sym)
         if inner != 0:
             return (
@@ -1294,22 +1298,39 @@ class ScalarPower(QuantumOperation, Scalar):
             return Zero
 
     def _series_expand(self, param, about, order):
-        try:
-            if int(self.exp) == self.exp and int(self.exp) > 0:
-                # delegate to the _series_expand for ScalarTimes
-                prod_ops = [self.base for _ in range(int(self.exp))]
-                self_as_product = ScalarTimes(*prod_ops)
-                return self_as_product.series_expand(param, about, order)
-            else:
-                raise ValueError("self.exp is not a positive integer")
-        except ValueError:
-            # We don't know for sure if self is singular. One way to find out
-            # is to substitute symbols for every ScalarExpression (assuming
-            # they don't depend on param), let sympy do the series expansion,
-            # and then substitute back. We'll keep this option for a later day
+        if param not in self.free_symbols:
+            return (self,) + (Zero,) * order
+        if param in self.exp.free_symbols:
+            b = self.base.series_expand(param, about, 0)
+            self._check_nonzero_base(b[0], param, about)
+            return super()._series_expand(param, about, order)
+        if _has_integer_value(self.exp) and _is_positive_number(self.exp):
+            # delegate to the _series_expand for ScalarTimes
+            prod_ops = [self.base for _ in range(int(self.exp))]
+            self_as_product = ScalarTimes(*prod_ops)
+            return self_as_product.series_expand(param, about, order)
+        # The derivative fulfills base * self' = exp * base' * self. Inserting
+        # the series for `base` and `self` gives a recursive relation for the
+        # coefficients of `self`.
+        b = self.base.series_expand(param, about, order)
+        self._check_nonzero_base(b[0], param, about)
+        res = [b[0] ** self.exp]
+        for n in range(1, order + 1):
+            summands = [
+                (k * self.exp - (n - k)) * b[k] * res[n - k]
+                for k in range(1, n + 1)
+            ]
+            res.append(ScalarPlus.create(Zero, *summands) / (n * b[0]))
+        return tuple(res)
+
+    def _check_nonzero_base(self, base, param, about):
+        """Raise a {exc}`ValueError` if `base`, the value of the base at the
+        expansion point, is zero.
+        """
+        if base.is_zero:
             raise ValueError(
-                "%s MAY be singular at expansion point %s=%s. Report this "
-                "as a bug." % (self, param, about)
+                "%s is singular at expansion point %s=%s."
+                % (self, param, about)
             )
 
 
@@ -1319,7 +1340,8 @@ class ScalarDerivative(QuantumDerivative, Scalar):
     See {class}`.QuantumDerivative`.
     """
 
-    pass
+    def __pow__(self, other):
+        return ScalarPower.create(self, other)
 
 
 def KroneckerDelta(i, j, simplify=True):
@@ -1475,6 +1497,17 @@ def _has_integer_value(scalar):
         return False
     # SymPy floats do not compare equal to integers
     return bool(remainder == 0 or remainder == 0.0)
+
+
+def _is_positive_number(scalar):
+    """Check if `scalar` is a positive number (not symbolic)."""
+    val = scalar.val if hasattr(scalar, 'val') else scalar
+    if isinstance(val, sympy.Basic) and not val.is_number:
+        return False
+    try:
+        return bool(val > 0)
+    except TypeError:
+        return False
 
 
 def _is_real_fraction(scalar):

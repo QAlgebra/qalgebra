@@ -34,6 +34,7 @@ from qalgebra import (
 from qalgebra.core.scalar_algebra import (
     One,
     Scalar,
+    ScalarDerivative,
     ScalarExpression,
     ScalarIndexedSum,
     ScalarPlus,
@@ -1377,9 +1378,69 @@ def test_series_expand(braket):
     expr = (1 + t * braket) ** 2
     assert expr.series_expand(t, 0, 2) == (One, 2 * braket, braket**2)
 
-    expr = (1 + t * braket) ** (sympify(1) / 2)
-    with pytest.raises(ValueError):
-        expr.series_expand(t, 0, 2)
+
+def test_series_expand_scalar_power(braket):
+    """Test the series expansion of a power of a scalar expression"""
+    t, z = symbols('t, z')
+    half = sympify(1) / 2
+    p = braket
+    q = BraKet.create(KetSymbol("Psi", hs=0), KetSymbol("Chi", hs=0))
+
+    for exp in (half, -1, -half, z, q):
+        expr = (1 + t * p) ** exp
+        assert expr.series_expand(t, 0, 2) == (
+            One,
+            exp * p,
+            (ScalarValue.create(half) * exp * (exp - 1) * p**2),
+        )
+        # no dependency on the expansion parameter
+        assert (p**exp).series_expand(t, 0, 2) == (p**exp, Zero, Zero)
+    assert sqrt(p + t).series_expand(t, 0, 2) == (
+        sqrt(p),
+        half / sqrt(p),
+        -(half**3) * p ** (-3 * half),
+    )
+    assert (1 / (p + t**2)).series_expand(t, 0, 4) == (
+        1 / p,
+        Zero,
+        -1 / p**2,
+        Zero,
+        1 / p**3,
+    )
+    # A zero of the base
+    assert ((t * p) ** 3).series_expand(t, 0, 3) == (Zero, Zero, Zero, p**3)
+    assert (t * p + t**2 * q) ** 2.0 == (t * p + t**2 * q) ** 2
+    for exp in (half, -1, z, t):
+        with pytest.raises(ValueError, match='singular'):
+            ((t * p + t**2) ** exp).series_expand(t, 0, 2)
+    with pytest.raises(ValueError, match='singular'):
+        (sqrt(t * p) ** t).series_expand(t, 0, 2)
+
+
+def test_scalar_power_symbolic_exponent(braket):
+    """Test the derivative of a power with respect to a symbol in the
+    exponent"""
+    x, z = symbols('x, z')
+    expr = (1 + x * braket) ** (2 * z)
+    assert expr.free_symbols == {x, z}
+    deriv = expr.diff(z)
+    assert deriv == ScalarDerivative(expr, derivs={z: 1})
+    assert deriv.diff(z) == ScalarDerivative(expr, derivs={z: 2})
+    assert deriv.substitute({x: 0}) is Zero
+    assert expr.diff(x) == 2 * z * braket * (1 + x * braket) ** (2 * z - 1)
+    assert (braket**z).diff(z).diff(x) is Zero
+    assert (x * braket**z).diff(z) == x * (braket**z).diff(z)
+
+    c0, c1, c2 = (braket**z).series_expand(z, 0, 2)
+    deriv = (braket**z).diff(z)
+    assert c0 is One
+    assert c1 == deriv.evaluate_at({z: 0})
+    assert c2 == deriv.diff(z).evaluate_at({z: 0}) / 2
+
+    # The derivative is a scalar like any other
+    assert deriv * deriv == deriv**2 == ScalarPower(deriv, ScalarValue(2))
+    assert sqrt(deriv) ** 2 == deriv
+    assert deriv / deriv is One
 
 
 def test_forwarded_attributes():
