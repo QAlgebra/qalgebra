@@ -11,7 +11,11 @@ from qalgebra.convert.to_qutip import (
 )
 from qalgebra.convert.to_sympy_matrix import convert_to_sympy_matrix
 from qalgebra.core.abstract_quantum_algebra import Sum
-from qalgebra.core.exceptions import AlgebraError, InfiniteSumError
+from qalgebra.core.exceptions import (
+    AlgebraError,
+    BasisNotSetError,
+    InfiniteSumError,
+)
 from qalgebra.core.hilbert_space_algebra import LocalSpace
 from qalgebra.core.operator_algebra import (
     Adjoint,
@@ -32,6 +36,7 @@ from qalgebra.core.scalar_algebra import (
 from qalgebra.core.scalar_algebra import sqrt as scalar_sqrt
 from qalgebra.core.state_algebra import (
     BasisKet,
+    Bra,
     BraKet,
     CoherentStateKet,
     KetBra,
@@ -1149,3 +1154,23 @@ def test_scalar_exceptions():
     with pytest.raises(ValueError) as exc_info:
         convert_to_qutip(p, full_space=hs, mapping=mapping)
     assert "Cannot evaluate" in str(exc_info.value)
+
+
+def test_zero_ket():
+    """Test the conversion of states that are zero"""
+    hs1 = LocalSpace('1', dimension=2)
+    hs2 = LocalSpace('2', dimension=3)
+    hs = hs1 * hs2
+    i = IdxSym('i')
+    a = Destroy(hs=hs1)
+    assert convert_to_qutip(ZeroKet, hs1) == qutip.zero_ket([2])
+    empty_sum = Sum(i, 1, 0)(KetSymbol('Psi', i, hs=hs1))
+    product = (a * a * BasisKet(1, hs=hs1)) * BasisKet(2, hs=hs2)
+    for ket in (ZeroKet, empty_sum, product):
+        converted = convert_to_qutip(ket, hs)
+        assert converted.isket
+        assert converted == qutip.zero_ket([2, 3])
+        assert convert_to_qutip(Bra(ket), hs) == converted.dag()
+    with pytest.raises(BasisNotSetError):
+        # The Hilbert space must be given
+        convert_to_qutip(ZeroKet)
