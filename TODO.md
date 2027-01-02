@@ -6,30 +6,20 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 - For a symbol `z` that is not known to be real, the adjoint of a symbolic derivative is the derivative of the adjoint, which is only correct for a real symbol: `A(z).diff(z).dag()` is equal to `A(z).dag().diff(z)`, for operators and states. A complete solution requires derivatives with respect to `conjugate(z)`.
 - The adjoint of a superoperator is inconsistent for complex coefficients: `SPre(z * B + A).dag()` is `SPost(A + z * B)`, but after calling `expand`, the coefficient is `conjugate(z)`.
-- Derivatives and series expansions ignore the symbols in the values of an `IndexOverList`: `Sum(i, (x, 2))(i).diff(x)` is zero, although the sum is `x + 2`.
-- Replacing a compound expression in a derivative with a value that contains a symbol of the derivative mixes up the two: with a SymPy function `f`, `A(x, f(y)).diff(x).substitute({f(y): x})` gives the derivative of `A(x, x)`.
-- The `free_symbols` of an evaluated derivative don't include any `sympy.Dummy`.
 - The complex conjugate of `p**a` for a `BraKet` `p` is always `conjugate(p)**conjugate(a)`, which is wrong for a negative real value of `p` if `a` is not an integer.
-- A plain SymPy symbol in the values of an `IndexOverList` becomes a fixed part of a label in `doit`, so that a later substitution of the symbol has no effect.
-- An `IndexOverFockSpace` ignores substitutions for a symbol in the label of its Hilbert space, and its `free_symbols` don't include that symbol.
-
+- A partial `doit` of a sum over several indices can confuse an index with the same symbol in the values of an `IndexOverList`.
 
 ## Exceptions
 
-- Printing the adjoint of a superoperator applied to an operator as a factor in a product raises a `TypeError`, e.g. in `ascii(((S * A) * B).dag())` for a superoperator `S`.
-- The function `latex` raises a `RecursionError` for an `IdxSym` that is a scalar or an argument, e.g. in `latex(ScalarValue(i))`.
+- The root of a negative `numpy.float64` raises a `ValueError`, e.g. in `ScalarValue.create(numpy.float64(-4))**0.5`.
 - A `CoherentStateKet` can be created in a `SpinSpace`, although it is defined in terms of Fock states. Multiplying it with `Displace` then raises a `TypeError` about the type of a label.
-- The `simplify_scalar` method of a `BasisKet` raises a `BasisNotSetError` if its Hilbert space has no basis. Differentiating the product of such a ket with another state fails for this reason.
-- Printing a `Bra` raises a `TypeError` if the ket contains a sum of operators with the `IdentityOperator`.
-- The powers `2**p` and `x**p` raise a `TypeError` for a `BraKet` `p`, although `ScalarPower.create(2, p)` works.
 - The `to_fock_representation` of a `CoherentStateKet` with a `BraKet` as the amplitude raises a `SympifyError`.
-- The function `sqrt` raises a `ValueError` for a negative `float`.
 - The function `convert_to_sympy_matrix` cannot convert scalars, or an operator with a `BraKet` in its coefficient.
 
 In `convert_to_qutip`:
 
+- The `TrivialKet` cannot be converted.
 - An `OperatorDerivative`, `StateDerivative`, or `ScalarDerivative` cannot be converted.
-- The `ZeroKet` cannot be converted.
 
 ## Limitations
 

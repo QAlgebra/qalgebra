@@ -380,8 +380,14 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
 
     def _print_QuantumTimes(self, expr, **kwargs):
         prec = precedence(expr)
+        operands = expr.operands
+        if kwargs.get('adjoint', False) and (
+            self._isinstance(expr, 'OperatorTimes')
+            or self._isinstance(expr, 'SuperOperatorTimes')
+        ):
+            operands = operands[::-1]  # these factors do not commute
         return self._spaced_product_sym.join(
-            [self.parenthesize(op, prec, **kwargs) for op in expr.operands]
+            [self.parenthesize(op, prec, **kwargs) for op in operands]
         )
 
     def _print_ScalarTimes(self, expr, **kwargs):

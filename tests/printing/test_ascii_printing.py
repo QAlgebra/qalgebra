@@ -719,3 +719,15 @@ def test_ascii_sop_operations_operands():
     ]:
         assert printer.doprint(sop) == expected
         assert printer.doprint(sop, adjoint=True) == expected_adjoint
+
+
+def test_ascii_adjoint_product_order():
+    """Test that the adjoint of a product is printed with reversed factors"""
+    A, B = OperatorSymbol('A', hs=1), OperatorSymbol('B', hs=1)
+    k, l = KetSymbol('k', hs=1), KetSymbol('l', hs=1)
+    assert ascii((A * B * k).dag()) == '<k|^(1) B^(1)H * A^(1)H'
+    assert ascii(BraKet(A * B * k, l)) == '<k|^(1) B^(1)H * A^(1)H * |l>^(1)'
+    assert (
+        ascii(KetBra(l, (A + B) * A * k))
+        == '|l>^(1)<k|^(1) A^(1)H * (A^(1)H + B^(1)H)'
+    )

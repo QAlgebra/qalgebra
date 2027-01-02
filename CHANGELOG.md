@@ -171,6 +171,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: negative powers of zero, and the division of a `Matrix` by zero, always raise a `ZeroDivisionError`
 * Fixed: any scalar, such as a `BraKet`, can be substituted for a symbol in a SymPy expression. This raises a `ValueError` if the result is not defined, e.g. for `exp(x)`
 * Fixed: products of `Displace` or `Phase` with an argument that contains a `BraKet` raised a `SympifyError`. They now remain unevaluated
+* Fixed: the `free_symbols` of an evaluated derivative include any `sympy.Dummy` of the user
+* Fixed: substituting a compound SymPy expression in a derivative with a value that contains a symbol of the derivative
+* Fixed: derivatives and series expansions take into account symbols in the values of an `IndexOverList`
+* Changed: writing out an indexed sum raises a `ValueError` if an unknown value would become part of a label
+* Fixed: `IndexOverFockSpace` applies substitutions to the label of its Hilbert space, and includes its symbols in `free_symbols`
+* Fixed: equal `LocalSpace` instances are always printed in the same way by `srepr`
+* Fixed: `RecursionError` in `latex` for an `IdxSym` that is a scalar or an argument
+* Removed: the undocumented `imaginary_unit_latex` setting of the LaTeX printer. Use `imaginary_unit` instead
+* Fixed: `TypeError` when printing the adjoint of states and operators that contain, e.g., the `IdentityOperator` or a superoperator applied to an operator, and when printing sums with the derivative of a superoperator
+* Fixed: the adjoint of a product of operators applied to a state is printed with the factors in the reversed order
+* Fixed: `simplify_scalar` for a `BasisKet` in a Hilbert space without a basis, and derivatives of products with such a state
+* Fixed: `convert_to_qutip` supports the `ZeroKet`
+* Fixed: powers of a number or symbol with a scalar expression such as a `BraKet` as the exponent
+* Fixed: `sqrt` of a negative `float`
+* Fixed: `OperatorPlusMinusCC.create` returns the `ZeroOperator` for a zero operand
 
 ## [v0.2.0] - 2020-12-30
 
