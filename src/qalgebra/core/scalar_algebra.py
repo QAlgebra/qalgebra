@@ -1252,6 +1252,26 @@ class ScalarPower(QuantumOperation, Scalar):
     False
 
     ```
+
+    The complex conjugate of a power is always written as
+
+    $$
+    (b^e)^* = (b^*)^{e^*}
+    $$
+
+    If $e$ is not an integer, this assumes that $b$ is not a negative real
+    number. There, the principal value is discontinuous: for $b = -4$ and
+    $e = 1/2$, the conjugate of $b^e = 2i$ is $-2i$, but the right-hand side is
+    $2i$. To avoid this, substitute the value of $b$ before taking the
+    conjugate:
+
+    ```python
+    >>> sqrt(braket).conjugate() == sqrt(braket.conjugate())
+    True
+    >>> print(ascii(sqrt(braket).substitute({braket: -4}).conjugate()))
+    -2*I
+
+    ```
     """
 
     _rules = OrderedDict()
