@@ -16,7 +16,7 @@ from sympy import sympify
 
 from ..pattern_matching import pattern, pattern_head, wc
 from ..utils.indices import FockIndex, IdxSym, SymbolicLabelBase
-from ..utils.ordering import FullCommutativeHSOrder
+from ..utils.ordering import FullCommutativeHSOrder, split_off_right
 from ..utils.properties_for_args import properties_for_args
 from ..utils.singleton import Singleton, singleton_object
 from .abstract_quantum_algebra import (
@@ -52,6 +52,7 @@ from .algebraic_properties import (
 )
 from .exceptions import CannotSimplify
 from .hilbert_space_algebra import (
+    FullSpace,
     HilbertSpace,
     LocalSpace,
     ProductSpace,
@@ -1051,13 +1052,32 @@ def factor_for_trace(ls: HilbertSpace, op: Operator) -> Operator:
     operator `op`, factor the trace such that operators acting on disjoint
     degrees of freedom are pulled out of the trace. If the operator acts
     trivially on `ls`, the trace yields only a prefactor equal to the dimension
-    of `ls`. If there are {class}`.LocalSigma` operators among a product, the
-    trace's cyclical property is used to sandwich the full product by
-    {class}`.LocalSigma` operators:
+    of `ls`.
+
+    An operator can be pulled out of a product only at the left or right end,
+    or if it commutes with all the factors between it and one of these ends.
+    For example, for $\Op{A}$ and $\Op{C}$ acting on
+    $\mathcal{H}_1 \otimes \mathcal{H}_2$, and $\Op{B}$ acting only on
+    $\mathcal{H}_2$,
+
+    $$
+    {\rm Tr}_1 \Op{A} \Op{B} = ({\rm Tr}_1 \Op{A}) \Op{B}\,,
+    \qquad
+    {\rm Tr}_1 \Op{B} \Op{A} = \Op{B} ({\rm Tr}_1 \Op{A})\,,
+    $$
+
+    but ${\rm Tr}_1 \Op{A} \Op{B} \Op{C}$ does not factor.
+
+    If operators are pulled out and there are {class}`.LocalSigma` operators on
+    `ls` among the remaining factors, the trace's cyclical property is used to
+    sandwich the remaining product by {class}`.LocalSigma` operators:
 
     $$
     {\rm Tr} A \sigma_{jk} B = {\rm Tr} \sigma_{jk} B A \sigma_{jj}
     $$
+
+    A partial trace has this property only if $A$ commutes with
+    $\sigma_{jk} B$ on the degrees of freedom that are not traced over.
 
     Arguments:
 
@@ -1081,27 +1101,52 @@ def factor_for_trace(ls: HilbertSpace, op: Operator) -> Operator:
         raise CannotSimplify()
     if ls & op.space == TrivialSpace:
         return ls.dimension * op
+    if op.space is FullSpace:
+        # the space of the remaining trace would be undefined
+        raise CannotSimplify()
     if ls < op.space and isinstance(op, OperatorTimes):
-        pull_out = [o for o in op.operands if (o.space & ls) == TrivialSpace]
 
-        rest = [o for o in op.operands if (o.space & ls) != TrivialSpace]
-        if not isinstance(rest[0], LocalSigma) or not isinstance(
-            rest[-1], LocalSigma
-        ):
-            for j, r in enumerate(rest):
-                if isinstance(r, LocalSigma):
-                    m = r.j
-                    rest = (
-                        rest[j:] + rest[:j] + [LocalSigma.create(m, m, hs=ls)]
-                    )
-                    break
-        if not rest:
-            rest = [IdentityOperator]
-        if len(pull_out):
-            return OperatorTimes.create(*pull_out) * OperatorTrace.create(
-                OperatorTimes.create(*rest), over_space=ls
+        def not_on_ls(o):
+            return (o.space & ls) == TrivialSpace
+
+        key = OperatorTimes.order_key
+        rest, right = split_off_right(op.operands, not_on_ls, key=key)
+        # splitting off at the left is the same for the reversed product
+        rest, left = split_off_right(rest[::-1], not_on_ls, key=key)
+        rest, left = rest[::-1], left[::-1]
+        if left or right:
+            trace = OperatorTrace.create(
+                OperatorTimes.create(*_sandwich_for_trace(ls, rest)),
+                over_space=ls,
             )
+            return OperatorTimes.create(*left, trace, *right)
     raise CannotSimplify()
+
+
+def _sandwich_for_trace(ls, ops):
+    """Cyclically permute `ops` under the trace over `ls`, so that the first
+    and the last operand are a `LocalSigma` on `ls`.
+
+    Returns the list of permuted operands, or `ops`, if there is no
+    `LocalSigma` for which this is possible.
+    """
+
+    def is_sigma(o):
+        return isinstance(o, LocalSigma) and o.space == ls
+
+    def remaining_space(ops):
+        return ProductSpace.create(*[o.space / ls for o in ops])
+
+    if is_sigma(ops[0]) and is_sigma(ops[-1]):
+        return ops
+    for i, o in enumerate(ops):
+        if is_sigma(o):
+            a, b = ops[:i], ops[i:]
+            # Tr[a * b] = Tr[b * a] requires that `a` and `b` commute on the
+            # space that is not traced over
+            if remaining_space(a).isdisjoint(remaining_space(b)):
+                return b + a + [LocalSigma.create(o.j, o.j, hs=ls)]
+    return ops
 
 
 def decompose_space(H, A):
