@@ -1675,6 +1675,27 @@ def test_series_expand_symbolic_exponent(assumptions):
     assert ScalarValue(x**n).series_expand(x, 1, 2) == expected
 
 
+def test_series_expand_float_exponent():
+    """Test the series expansion of a power with a floating point exponent"""
+    x, a = symbols('x, a')
+    for expr, about, expected in (
+        (x**2.0, 0, (0, 0, 1)),
+        ((1 + x) ** 2.0, 0, (1, 2, 1)),
+        (a * x + x**2.0, a, (2 * a**2, 3 * a, 1)),
+        (sympy_sqrt(1 + x**2.0), 0, (1, 0, Rational(1, 2))),
+        ((1 + x) ** -1.0, 0, (1, -1, 1)),
+        ((1 + x) ** 2.5, 0, (1, 2.5, 1.875)),
+    ):
+        coeffs = ScalarValue(expr).series_expand(x, about, 2)
+        assert len(coeffs) == 3
+        for coeff, val in zip(coeffs, expected):
+            assert sympy.expand(coeff.val - val) in (0, 0.0)
+    with pytest.raises(ValueError, match='singular'):
+        ScalarValue(x**-2.0).series_expand(x, 0, 2)
+    with pytest.raises(ValueError, match='singular'):
+        ScalarValue(x**2.5).series_expand(x, 0, 3)
+
+
 def test_series_expand_logarithm():
     """Test that a logarithmic singularity raises an exception"""
     x = symbols('x')

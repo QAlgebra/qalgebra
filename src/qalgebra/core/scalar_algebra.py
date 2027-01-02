@@ -347,6 +347,11 @@ class ScalarValue(Scalar):
                 c = self.val.subs({param: about + param})
             else:
                 c = self.val
+            # SymPy cannot expand a polynomial with floating point exponents
+            c = c.replace(
+                lambda e: e.is_Pow and e.exp.is_Float and e.exp % 1 == 0,
+                lambda e: e.base ** int(e.exp),
+            )
             for power in c.atoms(sympy.Pow):
                 # SymPy may not terminate for these powers
                 base, exponent = power.as_base_exp()
