@@ -15,6 +15,7 @@ from sympy.utilities.lambdify import lambdify
 from ..core.abstract_algebra import Operation
 from ..core.exceptions import AlgebraError
 from ..core.hilbert_space_algebra import TrivialSpace
+from ..core.indexed_operations import IndexedSum
 from ..core.operator_algebra import (
     Adjoint,
     IdentityOperator,
@@ -112,6 +113,8 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
     - {exc}`TypeError`: if `expr` contains an operator with a scalar
       coefficient that is not numerical
     - {exc}`.AlgebraError`: if `full_space` is the {obj}`.TrivialSpace`
+    - {exc}`.InfiniteSumError`: if `expr` contains an indexed sum with
+      infinitely many terms, or with too many terms to write out
     - {exc}`NotImplementedError`: if `expr` contains an
       {class}`.OperatorTrace`, or a {class}`.PseudoInverse` or
       {class}`.NullSpaceProjector` in a Hilbert space with a dimension larger
@@ -135,7 +138,10 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
                 assert callable(ret)
                 ret = ret(expr)
             return _extend_to_full_space(ret, expr.space, full_space)
-    if expr is IdentityOperator:
+    if isinstance(expr, IndexedSum):
+        explicit_sum = expr.doit(classes=[IndexedSum], recursive=False)
+        return convert_to_qutip(explicit_sum, full_space, mapping=mapping)
+    elif expr is IdentityOperator:
         local_spaces = full_space.local_factors
         if len(local_spaces) == 0:
             raise ValueError(

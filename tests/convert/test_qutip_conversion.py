@@ -10,7 +10,8 @@ from qalgebra.convert.to_qutip import (
     convert_to_qutip,
 )
 from qalgebra.convert.to_sympy_matrix import convert_to_sympy_matrix
-from qalgebra.core.exceptions import AlgebraError
+from qalgebra.core.abstract_quantum_algebra import Sum
+from qalgebra.core.exceptions import AlgebraError, InfiniteSumError
 from qalgebra.core.hilbert_space_algebra import LocalSpace
 from qalgebra.core.operator_algebra import (
     Adjoint,
@@ -44,6 +45,7 @@ from qalgebra.library.fock_operators import (
     Squeeze,
 )
 from qalgebra.library.spin_algebra import Jminus, Jplus, Jz, SpinSpace
+from qalgebra.utils.indices import FockIndex, IdxSym
 
 _hs_counter = 0
 
@@ -846,3 +848,28 @@ def test_superoperators_full_space():
     )
     expr = SuperOperatorTimesOperator(SPre(A) + SPost(C), B)
     assert convert_to_qutip(expr) == a * b + b * c
+
+
+def _assert_close(res, expected):
+    assert res.dims == expected.dims
+    assert np.allclose(res.full(), expected.full())
+
+
+def test_indexed_sum():
+    """Test indexed sums of operators and states"""
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    i = IdxSym('i')
+    ket = BasisKet(FockIndex(i), hs=hs1)
+    N = Sum(i, hs1)(i * ket * ket.dag())
+    _assert_close(
+        convert_to_qutip(N, full_space=hs1 * hs2),
+        qutip.tensor(qutip.num(3), qutip.qeye(2)),
+    )
+    psi = Sum(i, hs1)((i + 1) * ket)
+    psi_q = qutip.Qobj([[1], [2], [3]])
+    _assert_close(convert_to_qutip(psi), psi_q)
+    _assert_close(convert_to_qutip(psi.dag()), psi_q.dag())
+    infinite = Sum(i, LocalSpace('0'))(1 / (i + 1) * Destroy(hs=hs1))
+    with pytest.raises(InfiniteSumError):
+        convert_to_qutip(infinite)
