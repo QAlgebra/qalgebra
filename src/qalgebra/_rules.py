@@ -895,6 +895,10 @@ def _algebraic_rules_superop():
             'R009',
             (pattern_head(pattern(SPost, A), B), lambda A, B: B * A),
         ),
+        (
+            'R010',
+            (pattern_head(sA, ZeroOperator), lambda sA: ZeroOperator),
+        ),
     ]
     SuperOperatorTimesOperator._rules.update(check_rules_dict(_rules))
 

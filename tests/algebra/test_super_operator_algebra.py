@@ -451,3 +451,37 @@ def test_product_with_vanishing_factors():
             assert SuperOperatorTimes.create(*factors) is ZeroSuperOperator
     for factors in [(ZeroSuperOperator, S), (S, ZeroSuperOperator, SPre(A))]:
         assert SuperOperatorTimes.create(*factors) is ZeroSuperOperator
+
+
+def test_superoperator_times_zero():
+    """Test that any superoperator maps zero to zero."""
+    x = symbols('x')
+    S = SuperOperatorSymbol('S', hs=1)
+    S_x = SuperOperatorSymbol('S', x, hs=1)
+    A, B = (OperatorSymbol(name, hs=1) for name in ('A', 'B'))
+    for sop in [
+        S,
+        SPre(A),
+        SPost(A),
+        2 * S,
+        S + SPre(A),
+        S * S_x,
+        SPre(A) * S,
+        SPost(A) * S,
+        S * SPre(A),
+        S * SPost(A),
+        SPre(A) * S * SPost(B),
+        S.dag(),
+        S_x.diff(x),
+        IdentitySuperOperator,
+        ZeroSuperOperator,
+    ]:
+        assert sop * ZeroOperator is ZeroOperator
+    # operators that vanish only after a simplification
+    sig = LocalSigma(0, 1, hs=1)
+    assert S * (sig * sig) is ZeroOperator
+    assert (S * SPre(sig)) * sig is ZeroOperator
+    assert (S * SPost(sig)) * sig is ZeroOperator
+    assert (S * B).diff(x) is ZeroOperator
+    assert (S_x * B).diff(x) == S_x.diff(x) * B
+    assert (S * (x * A)).substitute({x: 0}) is ZeroOperator
