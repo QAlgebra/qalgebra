@@ -829,15 +829,9 @@ class ProductSpace(HilbertSpace, Operation):
             )
         except BasisNotSetError:
             self._dimension = None
-        # determine the basis labels automatically
-        try:
-            ls_bases = [ls.basis_labels for ls in local_spaces]
-            basis = []
-            for label_tuple in cartesian_product(*ls_bases):
-                basis.append(",".join([str(l) for l in label_tuple]))
-            self._basis = tuple(basis)
-        except BasisNotSetError:
-            self._basis = None
+        # The number of labels is the full dimension, which may be very large,
+        # so `basis_labels` determines them only when they are needed
+        self._basis_labels = None
         op_keys = [space._order_key for space in local_spaces]
         self._order_key = KeyTuple([v for op_key in op_keys for v in op_key])
         super().__init__(*local_spaces)  # Operation __init__
@@ -853,7 +847,7 @@ class ProductSpace(HilbertSpace, Operation):
         """True if all the local factors of the product space have a defined
         basis.
         """
-        return self._basis is not None
+        return all(ls.has_basis for ls in self.local_factors)
 
     @property
     def basis_states(self):
@@ -888,11 +882,17 @@ class ProductSpace(HilbertSpace, Operation):
 
         - {exc}`.BasisNotSetError`: if the Hilbert space has no defined basis.
         """
-        if self._basis is None:
+        if not self.has_basis:
             raise BasisNotSetError(
                 "Hilbert space %s has no defined basis" % str(self)
             )
-        return self._basis
+        if self._basis_labels is None:
+            ls_bases = [ls.basis_labels for ls in self.local_factors]
+            self._basis_labels = tuple(
+                ",".join(label_tuple)
+                for label_tuple in cartesian_product(*ls_bases)
+            )
+        return self._basis_labels
 
     def basis_state(self, index_or_label):
         """Return the basis state with the given index or label.
@@ -922,7 +922,12 @@ class ProductSpace(HilbertSpace, Operation):
                     "Index %d must be >= 0 and < the dimension %d of Hilbert "
                     "space %s" % (index_or_label, self.dimension, self)
                 )
-            label_tuple = list(cartesian_product(*ls_bases))[index_or_label]
+            # The index of the last factor varies fastest
+            label_tuple = ()
+            index = index_or_label
+            for basis in reversed(ls_bases):
+                index, ls_index = divmod(index, len(basis))
+                label_tuple = (basis[ls_index],) + label_tuple
             try:
                 return TensorKet(
                     *[
