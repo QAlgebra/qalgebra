@@ -722,6 +722,40 @@ def test_partial_expansion_index_in_values():
     assert expr.doit(indices=[j]).ranges == (expr.ranges[0], expr.ranges[2])
 
 
+def test_partial_expansion_index_by_name():
+    """Test selecting the indices of a sum by their name"""
+    i, j = symbols('i, j', cls=IdxSym)
+    i_any = IdxSym('i', integer=None)
+
+    def A(*args):
+        return OperatorSymbol('A', *args, hs=0)
+
+    expr = Sum(i_any, (1, 2))(A(i_any))
+    assert expr.doit(indices=['i']) == A(1) + A(2)
+    assert expr.doit(indices=[i_any]) == A(1) + A(2)
+    assert expr.doit(indices=[i]) == expr  # a different symbol
+    for name in ('j', "i'"):
+        assert expr.doit(indices=[name]) == expr
+
+    # Prime marks are part of the name
+    expr = Sum(i, 0, 1)(Sum(i.prime, 2, 3)(A(i, i.prime)))
+    assert expr.doit(indices=['i']) == expr.doit(indices=[i])
+    assert expr.doit(indices=["i'"]) == expr.doit(indices=[i.prime])
+    assert expr.doit(indices=['i']) != expr.doit(indices=["i'"])
+    assert expr.doit(indices=["i'", 'i']) == expr.doit()
+
+    # Different indices with the same name
+    expr = Sum(i, 0, 1)(Sum(i_any, 2, 3)(Sum(j, 4, 5)(A(i, i_any, j))))
+    assert expr.doit(indices=['i']) == expr.doit(indices=[i, i_any])
+    assert expr.doit(indices=['i']).variables == [j]
+    assert expr.doit(indices=[i]).variables == [i_any, j]
+
+    with pytest.raises(ValueError, match='does not match pattern'):
+        expr.doit(indices=['2x'])
+    with pytest.raises(TypeError, match='must be an IdxSym or a string'):
+        expr.doit(indices=[symbols('i')])
+
+
 def test_empty_range_in_infinite_sum():
     """Test a sum over an infinite range and an empty range"""
     i, j = symbols('i, j', cls=IdxSym)

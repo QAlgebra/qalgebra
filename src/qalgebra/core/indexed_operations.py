@@ -203,7 +203,11 @@ class IndexedSum(Operation, metaclass=ABCMeta):
         - `indices`: List of {class}`.IdxSym` indices for which the sum should
           be expanded. If `indices` is a subset of the indices over which the
           sum runs, the sum will be partially expanded. If not given, expand
-          the sum completely.
+          the sum completely. Instead of an {class}`.IdxSym`, you may also give
+          its name as a string, including any prime marks, e.g. `"i"` or
+          `"i'"`. This selects every index with that name, whatever its
+          assumptions. Any element of `indices` that is not an index of the sum
+          is ignored.
         - `max_terms`: Number of terms after which to truncate the sum. This is
           particularly useful for infinite sums. If not given, expand all terms
           of the sum. Cannot be combined with `indices`.
@@ -237,6 +241,10 @@ class IndexedSum(Operation, metaclass=ABCMeta):
           a value with a symbol that is not an {class}`.IdxSym`, such as `n`
           in `Sum(j, (n, 2))(A_j)`. The value of that symbol must be known to
           render the label.
+        - {exc}`ValueError`: if a string in `indices` is not a valid name for
+          an {class}`.IdxSym`.
+        - {exc}`TypeError`: if an element of `indices` is neither an
+          {class}`.IdxSym` nor a string.
         """
         return super().doit(
             classes, recursive, indices=indices, max_terms=max_terms, **kwargs
@@ -285,10 +293,8 @@ class IndexedSum(Operation, metaclass=ABCMeta):
     def _doit_over_indices(self, indices):
         selected = []  # positions in `ranges`, in the order of `indices`
         for index in indices:
-            if not isinstance(index, IdxSym):
-                index = IdxSym(index)
-            for pos, index_symbol in enumerate(self.variables):
-                if index_symbol == index and pos not in selected:
+            for pos in _find_index(index, self.variables):
+                if pos not in selected:
                     selected.append(pos)
         # The index symbols must not be confused with the same symbols in the
         # values that are inserted into the term
@@ -485,6 +491,27 @@ class IndexedSum(Operation, metaclass=ABCMeta):
             return super().__rmul__(other)
         except AttributeError:
             return NotImplemented
+
+
+def _find_index(index, index_symbols):
+    """List of the positions in `index_symbols` that `index` refers to.
+
+    The `index` is an `IdxSym`, or the name of one or more of the symbols.
+    """
+    if isinstance(index, IdxSym):
+        return [pos for (pos, s) in enumerate(index_symbols) if s == index]
+    if not isinstance(index, str):
+        raise TypeError(
+            "The index %r must be an IdxSym or a string" % (index,)
+        )
+    name = index.rstrip("'")
+    primed = len(index) - len(name)
+    IdxSym(name)  # side-effect: raise ValueError for an invalid name
+    return [
+        pos
+        for (pos, s) in enumerate(index_symbols)
+        if (s.name, s.primed) == (name, primed)
+    ]
 
 
 def _range_index_symbols(index_range):
