@@ -22,6 +22,7 @@ from qalgebra import (
     Scalar,
     ScalarIndexedSum,
     ScalarPlus,
+    ScalarPower,
     ScalarTimes,
     ScalarValue,
     SpinIndex,
@@ -38,6 +39,25 @@ from qalgebra import (
     symbols,
 )
 from qalgebra.core.algebraic_properties import indexed_sum_over_kronecker
+
+
+def test_symbolic_power_of_indexed_sum():
+    """Test products that contain the power of an indexed sum, where the
+    exponent is a symbol for an integer"""
+    i, n = IdxSym('i'), IdxSym('n')
+    m = symbols('m', integer=True)
+    braket = BraKet(KetSymbol('Psi', hs=0), KetSymbol('Phi', hs=0))
+    s = Sum(i, 1, 2)(i * braket)
+    for exponent in (n, m, 2 * m):
+        power = s**exponent
+        assert power == ScalarPower(s, ScalarValue(exponent))
+        assert 2 * power == ScalarTimes(ScalarValue(2), power)
+        assert (braket * power).operands == (power * braket).operands
+        assert power * s == s * power == s ** (exponent + 1)
+        assert power / power == One
+        for val in (0, 1, 2):
+            expr = (2 * power).substitute({exponent: val}).doit()
+            assert expr.expand() == (2 * s**val).doit().expand()
 
 
 def test_indexed_sum_over_kronecker_scalarvalue():
