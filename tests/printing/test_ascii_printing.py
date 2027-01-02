@@ -45,6 +45,7 @@ from qalgebra import (
     SPre,
     Squeeze,
     StrLabel,
+    Sum,
     SuperAdjoint,
     SuperOperatorSymbol,
     SuperOperatorTimesOperator,
@@ -73,6 +74,27 @@ def test_ascii_scalar():
     alpha = IndexedBase('alpha')
     assert ascii(i) == ascii(ScalarValue(i)) == 'i'
     assert ascii(alpha[i]) == ascii(ScalarValue(alpha[i])) == 'alpha_i'
+
+
+def test_ascii_scalar_operations():
+    """Test rendering of sums and products of scalar expressions"""
+    i = IdxSym('i')
+    Psi = KetSymbol('Psi', hs=0)
+    A = OperatorSymbol('A', hs=0)
+    a = BraKet(Psi, KetSymbol('a', hs=0))
+    b = BraKet(Psi, KetSymbol('b', hs=0))
+    c = BraKet(Psi, KetSymbol(StrLabel(i), hs=0))
+    assert ascii(-a) == '-<Psi|a>^(0)'
+    assert ascii(a - b) == '<Psi|a>^(0) - <Psi|b>^(0)'
+    assert ascii(-(a * b)) == '-<Psi|a>^(0) * <Psi|b>^(0)'
+    assert ascii(-2 * a) == '-2 * <Psi|a>^(0)'
+    assert (
+        ascii(-((a + 1) * (b + 1)))
+        == '- (1 + <Psi|a>^(0)) * (1 + <Psi|b>^(0))'
+    )
+    assert ascii(-a * A) == '-<Psi|a>^(0) * A^(0)'
+    assert ascii(A - a * A) == '(1 - <Psi|a>^(0)) * A^(0)'
+    assert ascii(Sum(i, 1, 2)(-c)) == 'Sum_{i=1}^{2} (-<Psi|i>^(0))'
 
 
 def test_ascii_hilbert_elements():

@@ -777,6 +777,24 @@ def test_scalar_power(braket):
     assert braket**1 == braket
 
 
+def test_expand_scalar_power(braket):
+    """Test that `expand` multiplies out the power of a sum"""
+    x = symbols('x')
+    braket2 = BraKet.create(KetSymbol("Psi", hs=0), KetSymbol("Chi", hs=0))
+    sum2 = braket + braket2
+
+    expr = (sum2 * sum2).expand()
+    assert expr == braket**2 + 2 * braket * braket2 + braket2**2
+    assert (sum2 * (braket - braket2)).expand() == braket**2 - braket2**2
+    assert ((braket + x) ** 2).expand() == braket**2 + 2 * x * braket + x**2
+    assert (sum2**3).expand() == (sum2 * sum2**2).expand()
+    assert (sum2**3).expand() == (sum2 * expr).expand()
+    assert ((braket * sum2 - braket * braket2) ** 2).expand() == braket**4
+
+    for expr in (braket**2, sqrt(sum2), 1 / sum2, sum2**x):
+        assert expr.expand() == expr
+
+
 def test_scalar_indexed_sum(braket):
     """Test instantiation and behavior of a ScalarIndexedSum"""
     i = IdxSym('i')

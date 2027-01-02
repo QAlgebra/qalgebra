@@ -3,6 +3,7 @@
 __all__ = []
 __private__ = [
     'PRECEDENCE_VALUES',
+    'precedence_ScalarTimes',
     'precedence_ScalarTimesX',
     'precedence_OperatorTimesKet',
     'precedence_Bra',
@@ -60,6 +61,12 @@ PRECEDENCE_VALUES.update(SYMPY_PRECEDENCE_VALUES)
 # Precedence functions
 
 
+def precedence_ScalarTimes(expr):
+    if expr.operands[0] == -1:
+        return PRECEDENCE["Add"]
+    return PRECEDENCE["Mul"]
+
+
 def precedence_ScalarTimesX(expr):
     # TODO: can we avoid rendering expr.coeff, cf.
     # from sympy.core.function import _coeff_isneg
@@ -89,6 +96,7 @@ def precedence_ScalarValue(expr):
 
 
 PRECEDENCE_FUNCTIONS = {
+    "ScalarTimes": precedence_ScalarTimes,
     "ScalarTimesOperator": precedence_ScalarTimesX,
     "ScalarTimesKet": precedence_ScalarTimesX,
     "OperatorTimesKet": precedence_OperatorTimesKet,

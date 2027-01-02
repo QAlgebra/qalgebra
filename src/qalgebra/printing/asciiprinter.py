@@ -373,6 +373,21 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
             [self.parenthesize(op, prec, **kwargs) for op in expr.operands]
         )
 
+    def _print_ScalarTimes(self, expr, **kwargs):
+        if expr.operands[0] == -1:
+            prec = PRECEDENCE['Mul']
+            term_str = self._spaced_product_sym.join(
+                [
+                    self.parenthesize(op, prec, **kwargs)
+                    for op in expr.operands[1:]
+                ]
+            )
+            if term_str.startswith(self._parenth_left):
+                return "- " + term_str
+            else:
+                return "-" + term_str
+        return self._print_QuantumTimes(expr, **kwargs)
+
     def _print_Commutator(self, expr, adjoint=False):
         res = "[" + self.doprint(expr.A) + ", " + self.doprint(expr.B) + "]"
         if adjoint:
