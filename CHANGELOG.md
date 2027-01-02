@@ -199,6 +199,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: writing out a sum only for some of its indices, with `doit(indices=...)`, no longer confuses a remaining index with the same symbol in the values of an `IndexOverList`
 * Fixed: a string in the `indices` argument of `doit` selects an index by its name, also if the index was declared with other assumptions, e.g. `IdxSym('i', integer=None)`. Prime marks are part of the name
 * Fixed: a sum over a `KroneckerDelta` that is zero for every value of the index, such as `Sum(i, 0, 2)(KroneckerDelta(3*i, 1))`, is zero instead of raising an `AssertionError`
+* Changed: `ScalarValue` converts a `numpy` number to the equal Python number, and comparing a scalar with a `numpy` number returns a `bool`
+* Fixed: powers and roots with `numpy` numbers, such as the root of a negative `numpy.float64` or a negative power of a `numpy.int64`, no longer raise a `ValueError`
+* Fixed: a large `numpy.int64` in a scalar no longer overflows
+* Fixed: `doit` no longer raises a `RecursionError` for `numpy` numbers, and two equal scalars with `numpy` numbers are no longer also unequal (`!=`)
+* Fixed: the order of summands no longer depends on whether a complex coefficient is a `numpy.complex128`, and there is no `ComplexWarning` when printing
+* Fixed: any expression can be copied with `copy.deepcopy` and pickled, and has the correct hash when unpickled in another process
+* Fixed: copying an `IdxSym` keeps its prime marks
 
 ## [v0.2.0] - 2020-12-30
 
