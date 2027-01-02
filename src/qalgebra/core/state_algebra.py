@@ -48,7 +48,7 @@ from .algebraic_properties import (
 from .exceptions import OverlappingSpaces, SpaceTooLargeError, UnequalSpaces
 from .hilbert_space_algebra import FullSpace, TrivialSpace
 from .operator_algebra import Operator, OperatorPlus, PseudoInverse
-from .scalar_algebra import ScalarExpression, is_scalar
+from .scalar_algebra import ScalarExpression, ScalarValue, is_scalar
 
 __all__ = [
     'BasisKet',
@@ -494,16 +494,48 @@ class CoherentStateKet(LocalKet):
         return self._ampl
 
     def _diff(self, sym):
-        from qalgebra.library.fock_operators import Create, Destroy
+        ampl = ScalarValue.create(self._ampl)
+        return self._diff_ampl(sym, ampl.diff(sym), ampl.conjugate().diff(sym))
+
+    def _diff_via_adjoint(self, sym):
+        ampl = ScalarValue.create(self._ampl)
+        return self._diff_ampl(
+            sym,
+            ampl.conjugate().diff(sym).conjugate(),
+            ampl.diff(sym).conjugate(),
+        )
+
+    def _diff_ampl(self, sym, d_ampl, d_ampl_cc):
+        """Derivative for the given derivatives of the amplitude and of its
+        complex conjugate.
+        """
+        from qalgebra.library.fock_operators import Create
 
         hs = self.space
         if sym in hs.free_symbols:
             return StateDerivative(self, derivs={sym: 1})
-        else:
-            return (
-                self._ampl * Create(hs=hs)
-                - self._ampl.conjugate() * Destroy(hs=hs)
-            ).diff(sym) * self
+        # The exponent of the displacement operator does not commute with its
+        # derivative, so this differentiates the normal-ordered form
+        # `exp(-|ampl|^2 / 2) * exp(ampl * Create) * |0>`
+        ampl = ScalarValue.create(self._ampl)
+        d_exponent = (
+            d_ampl * Create(hs=hs)
+            - (d_ampl * ampl.conjugate() + ampl * d_ampl_cc) / 2
+        )
+        return d_exponent * self
+
+    def _series_expand(self, param, about, order):
+        about_scalar = ScalarValue.create(about)
+        about_is_real = about_scalar.conjugate() == about_scalar
+        if param in self.space.free_symbols or (
+            param.is_extended_real and about_is_real
+        ):
+            return super()._series_expand(param, about, order)
+        # The derivative of the conjugate of the amplitude is only known for a
+        # real symbol, so we expand in the (real) distance from `about`
+        distance = sympy.Dummy(real=True)
+        shifted = self.substitute({param: about + distance})
+        return shifted._series_expand(distance, 0, order)
 
     def to_fock_representation(self, index_symbol='n', max_terms=None):
         """Return the coherent state written out as an indexed sum over Fock
@@ -696,6 +728,11 @@ class OperatorTimesKet(State, Operation):
         t2 = self.operator * self.ket.diff(sym)
         return t1 + t2
 
+    def _diff_via_adjoint(self, sym):
+        t1 = self.operator._diff_via_adjoint(sym) * self.ket
+        t2 = self.operator * self.ket._diff_via_adjoint(sym)
+        return t1 + t2
+
     def _series_expand(self, param, about, order):
         ce = self.operator.series_expand(param, about, order)
         te = self.ket.series_expand(param, about, order)
@@ -809,7 +846,7 @@ class BraKet(ScalarExpression, Operation):
 
     def _diff(self, sym):
         bra, ket = self.operands
-        t1 = self.__class__.create(bra.diff(sym), ket)
+        t1 = self.__class__.create(Bra(bra).diff(sym).ket, ket)
         t2 = self.__class__.create(bra, ket.diff(sym))
         return t1 + t2
 
@@ -876,7 +913,7 @@ class KetBra(Operator, Operation):
     def _diff(self, sym):
         ket, bra = self.operands
         t1 = self.__class__.create(ket.diff(sym), bra)
-        t2 = self.__class__.create(ket, bra.diff(sym))
+        t2 = self.__class__.create(ket, Bra(bra).diff(sym).ket)
         return t1 + t2
 
     def _expand(self):

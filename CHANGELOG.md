@@ -148,6 +148,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: a product of non-commuting operators applied to a `TensorKet` could incorrectly give zero, or lose some of the operators
 * Fixed: the two products returned by `factor_for_space` always multiply to the original product, also for operators that do not commute
 * Fixed: a product of superoperators is `ZeroSuperOperator` if some of its factors multiply to zero
+* Fixed: the derivatives of a `Bra`, `BraKet`, and `KetBra` with respect to a symbol that is not known to be real differentiate the conjugated coefficients of the bra, like the derivative of the adjoint of an operator
+* Fixed: the derivative of the adjoint of an `OperatorTrace` or a `SuperOperatorTimesOperator` with respect to a symbol that is not known to be real no longer depends on whether the expression was expanded
+* Fixed: the derivative and the series expansion of a `CoherentStateKet` are correct for an amplitude with a phase that depends on the symbol
+* Fixed: the series expansion of a `CoherentStateKet` takes the distance from the expansion point as real, as documented, for a symbol that is not known to be real, or about a complex point
 
 ## [v0.2.0] - 2020-12-30
 

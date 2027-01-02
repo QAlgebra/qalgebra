@@ -2,13 +2,15 @@ import unittest
 
 import pytest
 from sympy import S as sympy_S
-from sympy import symbols
+from sympy import conjugate, symbols
 
 from qalgebra.core.hilbert_space_algebra import LocalSpace, TrivialSpace
 from qalgebra.core.operator_algebra import (
     IdentityOperator,
     LocalSigma,
+    OperatorPlusMinusCC,
     OperatorSymbol,
+    OperatorTrace,
     ZeroOperator,
 )
 from qalgebra.core.scalar_algebra import One, ScalarValue, Zero
@@ -342,6 +344,43 @@ def test_diff_spre_spost(cls):
     assert cls(A_t).diff(t).substitute({A_t.diff(t): deriv_at_0}) == (
         cls(deriv_at_0)
     )
+
+
+@pytest.mark.parametrize(
+    'z', [symbols('z'), symbols('z', imaginary=True), symbols('z', real=True)]
+)
+def test_diff_unevaluated_adjoint(z):
+    """Test the derivative of adjoints that cannot be written out, if the
+    coefficients that depend on the symbol are inside of the adjoint"""
+    dz = conjugate(z).diff(z)  # unevaluated unless `z` is real or imaginary
+    hs = LocalSpace(0) * LocalSpace(1)
+    A, B, C = (OperatorSymbol(label, hs=hs) for label in 'ABC')
+    C_z = OperatorSymbol('C', z, hs=hs)
+    S = SuperOperatorSymbol('S', hs=hs)
+    T = SuperOperatorSymbol('T', hs=hs)
+
+    def tr(op):
+        return OperatorTrace.create(op, over_space=LocalSpace(1))
+
+    for coeff, d in ((z, dz), (conjugate(z), 1)):
+        op = B + coeff * A
+        for expr, expected in (
+            (tr(C * op), tr(C * A)),
+            (S * op, S * A),
+            (S * (T * op), S * (T * A)),
+            ((T + coeff * S) * C, S * C),
+        ):
+            deriv = expr.dag().diff(z)
+            assert deriv == d * expected.dag()
+            assert deriv == expr.expand().dag().diff(z)
+        for expr in ((SPre(op) * S) * C_z, (S * SPost(op) * T) * C_z):
+            assert expr.expand() != expr
+            assert expr.dag().diff(z) == expr.expand().dag().diff(z)
+
+    # both the operator and its adjoint depend on the symbol
+    expr = (S * OperatorPlusMinusCC(B + z * A)).dag()
+    expected = dz * (S * A).dag() + (S * A.dag()).dag()
+    assert expr.diff(z).doit().expand() == expected
 
 
 @pytest.mark.parametrize('cls', [SPre, SPost])

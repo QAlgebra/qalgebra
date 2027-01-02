@@ -183,6 +183,20 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         Raises:
 
         - {exc}`TypeError`: if `sym` is not a SymPy object.
+
+        Unless `sym` was declared as real (or imaginary), the derivative of its
+        complex conjugate remains unevaluated. This also applies to the
+        conjugated coefficients of an adjoint expression:
+
+        ```python
+        >>> z = sympy.symbols('z')
+        >>> ket = KetSymbol('Psi', hs=0)
+        >>> print(ascii((z * ket).dag().diff(z)))
+        Derivative(conjugate(z), z) * <Psi|^(0)
+        >>> print(ascii((sympy.conjugate(z) * ket).dag().diff(z)))
+        <Psi|^(0)
+
+        ```
         """
         # Note: subclasses must not override the diff method, only _diff
         if not isinstance(sym, sympy.Basic):
@@ -204,6 +218,23 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         # handled in the main diff method. Any implementation of _diff can
         # assume a non-trivial derivative.
         raise NotImplementedError()
+
+    def _diff_via_adjoint(self, sym):
+        """Differentiate the adjoint, and return the adjoint of the result.
+
+        For a real `sym`, this would be the same as `self.diff(sym)`. Otherwise
+        the derivative of the adjoint differentiates the complex conjugate of
+        every scalar coefficient in `self`.
+
+        A subclass must override this if its adjoint is an unevaluated
+        {class}`.QuantumAdjoint`, but its derivative is calculated explicitly.
+        """
+        adjoint = self.adjoint()
+        if isinstance(adjoint, QuantumAdjoint):
+            # A symbolic derivative commutes with the adjoint, see
+            # QuantumDerivative._adjoint
+            return self.diff(sym)
+        return adjoint.diff(sym).adjoint()
 
     def series_expand(self, param: Symbol, about, order: int) -> tuple:
         r"""Expand the expression as a truncated power series in a scalar
@@ -571,6 +602,13 @@ class QuantumAdjoint(SingleQuantumOperation, metaclass=ABCMeta):
             return self.__class__._plus_cls.create(*summands)
         return eo.adjoint()
 
+    def _diff(self, sym):
+        if sym.is_extended_real:
+            return super()._diff(sym)
+        # The derivative does not commute with the complex conjugation of the
+        # coefficients in the operand
+        return self.__class__.create(self.operand._diff_via_adjoint(sym))
+
     def _adjoint(self):
         return self.operand
 
@@ -599,6 +637,12 @@ class QuantumPlus(QuantumOperation, metaclass=ABCMeta):
 
     def _diff(self, sym):
         return sum([o.diff(sym) for o in self.operands], self.__class__._zero)
+
+    def _diff_via_adjoint(self, sym):
+        return sum(
+            [o._diff_via_adjoint(sym) for o in self.operands],
+            self.__class__._zero,
+        )
 
     def _adjoint(self):
         return self.__class__._plus_cls.create(
@@ -674,6 +718,13 @@ class QuantumTimes(QuantumOperation, metaclass=ABCMeta):
         first = self.operands[0]
         rest = self.__class__._times_cls.create(*self.operands[1:])
         return first.diff(sym) * rest + first * rest.diff(sym)
+
+    def _diff_via_adjoint(self, sym):
+        first = self.operands[0]
+        rest = self.__class__._times_cls.create(*self.operands[1:])
+        t1 = first._diff_via_adjoint(sym) * rest
+        t2 = first * rest._diff_via_adjoint(sym)
+        return t1 + t2
 
     def _adjoint(self):
         return self.__class__._times_cls.create(
@@ -762,6 +813,10 @@ class ScalarTimesQuantumExpression(
     def _diff(self, sym):
         c, t = self.operands
         return c.diff(sym) * t + c * t.diff(sym)
+
+    def _diff_via_adjoint(self, sym):
+        c, t = self.operands
+        return c._diff_via_adjoint(sym) * t + c * t._diff_via_adjoint(sym)
 
     def _simplify_scalar(self, func):
         coeff, term = self.operands
@@ -1228,6 +1283,11 @@ class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
 
     def _diff(self, sym):
         return self.__class__.create(self.term.diff(sym), ranges=self.ranges)
+
+    def _diff_via_adjoint(self, sym):
+        return self.__class__.create(
+            self.term._diff_via_adjoint(sym), ranges=self.ranges
+        )
 
     def _series_expand(self, param, about, order):
         # The index symbols are bound, so they must not be confused with the
