@@ -1244,6 +1244,22 @@ class ScalarPower(QuantumOperation, Scalar):
             self._base.conjugate(), self._exp.conjugate()
         )
 
+    def _expand(self):
+        try:
+            n = int(self.exp)
+        except (TypeError, ValueError):
+            return self
+        if n != self.exp or n < 2:
+            return self
+        base = self.base.expand()
+        if not isinstance(base, ScalarPlus):
+            return base**n
+        res = base
+        for _ in range(n - 1):
+            # `ScalarTimes.create` would combine equal factors to a power
+            res = ScalarTimes(res, base).expand()
+        return res
+
     def _diff(self, sym):
         inner = self.base._diff(sym)
         if inner != 0:
