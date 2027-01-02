@@ -186,6 +186,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: powers of a number or symbol with a scalar expression such as a `BraKet` as the exponent
 * Fixed: `sqrt` of a negative `float`
 * Fixed: `OperatorPlusMinusCC.create` returns the `ZeroOperator` for a zero operand
+* Changed: the adjoint of a superoperator is the Hilbert-Schmidt adjoint, defined by `Tr(M^† L(N)) = Tr(L^†(M)^† N)`. Thus, `SPre(X).dag()` is now `SPre(X.dag())` instead of `SPost(X)`, and `SPost(X).dag()` is `SPost(X.dag())` instead of `SPre(X)`. The result is consistent with the complex conjugation of scalar coefficients, and with the adjoint in QuTiP. The previous definition without complex conjugation, `Tr(M L(N)) = Tr(L^*(M) N)`, can be obtained as `L^*(M) = (L.dag() * M.dag()).dag()`. Both are the same for any Liouvillian with a Hermitian Hamiltonian
+* Fixed: `convert_to_qutip` for the adjoint of a `SuperOperatorSymbol` in the `mapping`
 
 ## [v0.2.0] - 2020-12-30
 

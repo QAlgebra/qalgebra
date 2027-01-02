@@ -5,7 +5,6 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 ## Wrong results
 
 - For a symbol `z` that is not known to be real, the adjoint of a symbolic derivative is the derivative of the adjoint, which is only correct for a real symbol: `A(z).diff(z).dag()` is equal to `A(z).dag().diff(z)`, for operators and states. A complete solution requires derivatives with respect to `conjugate(z)`.
-- The adjoint of a superoperator is inconsistent for complex coefficients: `SPre(z * B + A).dag()` is `SPost(A + z * B)`, but after calling `expand`, the coefficient is `conjugate(z)`.
 - The complex conjugate of `p**a` for a `BraKet` `p` is always `conjugate(p)**conjugate(a)`, which is wrong for a negative real value of `p` if `a` is not an integer.
 - A partial `doit` of a sum over several indices can confuse an index with the same symbol in the values of an `IndexOverList`.
 
