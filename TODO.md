@@ -4,15 +4,12 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 ## Wrong results
 
-- The series expansion of `Abs(z)` about 0 gives `(0, 1)`, which is only correct for a positive `z`. About a negative or symbolic point, it never returns.
 - For a symbol `z` that is not known to be real, the adjoint of a symbolic derivative is the derivative of the adjoint, which is only correct for a real symbol: `A(z).diff(z).dag()` is equal to `A(z).dag().diff(z)`, for operators and states. A complete solution requires derivatives with respect to `conjugate(z)`.
 - The adjoint of a superoperator is inconsistent for complex coefficients: `SPre(z * B + A).dag()` is `SPost(A + z * B)`, but after calling `expand`, the coefficient is `conjugate(z)`.
-- The derivative of `p**z` with respect to `z` is zero for a `BraKet` `p`.
-- The square root of the square of a `BraKet` `p` is always `p`, which is wrong for, e.g., a negative value.
-- Products of scalars with a power can have two forms that are not equal: for two different `BraKet` instances `p` and `q`, `p * (p * q)` is not equal to `p**2 * q`.
 - Derivatives and series expansions ignore the symbols in the values of an `IndexOverList`: `Sum(i, (x, 2))(i).diff(x)` is zero, although the sum is `x + 2`.
 - Replacing a compound expression in a derivative with a value that contains a symbol of the derivative mixes up the two: with a SymPy function `f`, `A(x, f(y)).diff(x).substitute({f(y): x})` gives the derivative of `A(x, x)`.
 - The `free_symbols` of an evaluated derivative don't include any `sympy.Dummy`.
+- The complex conjugate of `p**a` for a `BraKet` `p` is always `conjugate(p)**conjugate(a)`, which is wrong for a negative real value of `p` if `a` is not an integer.
 - A plain SymPy symbol in the values of an `IndexOverList` becomes a fixed part of a label in `doit`, so that a later substitution of the symbol has no effect.
 - An `IndexOverFockSpace` ignores substitutions for a symbol in the label of its Hilbert space, and its `free_symbols` don't include that symbol.
 
@@ -21,13 +18,12 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 - Printing the adjoint of a superoperator applied to an operator as a factor in a product raises a `TypeError`, e.g. in `ascii(((S * A) * B).dag())` for a superoperator `S`.
 - The function `latex` raises a `RecursionError` for an `IdxSym` that is a scalar or an argument, e.g. in `latex(ScalarValue(i))`.
-- `ScalarValue(x**2.0).series_expand(x, 0, 2)` raises a `TypeError`, and the expansion of `(1 + x)**2.0` never returns, because of an infinite loop in SymPy. A solution is to convert exponents with an integer value to integers.
 - A `CoherentStateKet` can be created in a `SpinSpace`, although it is defined in terms of Fock states. Multiplying it with `Displace` then raises a `TypeError` about the type of a label.
-- Substituting a `BraKet` for a symbol raises a `SympifyError` if the expression contains any SymPy scalar, e.g. in `(x * A).substitute({y: k.dag() * k})`.
-- Dividing a `Matrix` of operators by zero, and `Zero ** sympy.Integer(-1)`, raise a `ValueError` instead of a `ZeroDivisionError`. Dividing a `Matrix` of numbers by zero gives infinite elements.
 - The `simplify_scalar` method of a `BasisKet` raises a `BasisNotSetError` if its Hilbert space has no basis. Differentiating the product of such a ket with another state fails for this reason.
 - Printing a `Bra` raises a `TypeError` if the ket contains a sum of operators with the `IdentityOperator`.
-- A product such as `Displace(2 * p, hs=h) * CoherentStateKet(0.9, hs=h)` for a `BraKet` `p` raises a `SympifyError`. The same is true for `Phase`.
+- The powers `2**p` and `x**p` raise a `TypeError` for a `BraKet` `p`, although `ScalarPower.create(2, p)` works.
+- The `to_fock_representation` of a `CoherentStateKet` with a `BraKet` as the amplitude raises a `SympifyError`.
+- The function `sqrt` raises a `ValueError` for a negative `float`.
 - The function `convert_to_sympy_matrix` cannot convert scalars, or an operator with a `BraKet` in its coefficient.
 
 In `convert_to_qutip`:

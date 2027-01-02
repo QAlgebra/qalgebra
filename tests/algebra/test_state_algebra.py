@@ -29,6 +29,7 @@ from qalgebra.core.operator_algebra import (
     OperatorIndexedSum,
     OperatorPlus,
     OperatorSymbol,
+    OperatorTimes,
     ZeroOperator,
 )
 from qalgebra.core.scalar_algebra import KroneckerDelta, One, ScalarValue, Zero
@@ -690,6 +691,46 @@ def test_unevaluated_local_operator_products():
     assert (A * a) * alpha == A * (a * alpha) == y * A * alpha
     assert (A * a_dag * a) * alpha == y * (A * a_dag) * alpha
     assert (a_dag * sig) * BasisKet(1, hs=hs) == sqrt(3) * BasisKet(3, hs=hs)
+
+
+def test_displace_phase_scalar_expression():
+    """Test displacement and phase operators with a scalar expression, which
+    has no exponential function"""
+    hs = LocalSpace(1)
+    x = symbols('x')
+    braket = KetSymbol('a', hs=0).dag() * KetSymbol('b', hs=0)
+    a, a_dag = Destroy(hs=hs), Create(hs=hs)
+    sig = LocalSigma(1, 2, hs=hs)
+    one = BasisKet(1, hs=hs)
+    alpha = CoherentStateKet(x, hs=hs)
+
+    for u in (braket, 2 * braket):
+        D, P = Displace(u, hs=hs), Phase(u, hs=hs)
+        for op1, op2 in (
+            (D, Displace(1, hs=hs)),
+            (Displace(1, hs=hs), D),
+            (a, P),
+            (P, a_dag),
+            (P, sig),
+            (sig, P),
+        ):
+            assert op1 * op2 == OperatorTimes(op1, op2)
+        for op, ket in ((D, alpha), (P, one), (P, alpha)):
+            assert op * ket == OperatorTimesKet(op, ket)
+
+        # products that do not require the exponential function
+        assert D * Displace(-u, hs=hs) == IdentityOperator
+        assert D * CoherentStateKet(-u, hs=hs) == BasisKet(0, hs=hs)
+        assert D * BasisKet(0, hs=hs) == CoherentStateKet(u, hs=hs)
+        assert P * BasisKet(0, hs=hs) == BasisKet(0, hs=hs)
+        assert P * P == Phase(2 * u, hs=hs)
+        assert a * D == D * (a + u)
+
+        # evaluation after a substitution
+        val = u.substitute({braket: x})
+        for op1, op2 in ((Displace, alpha), (Phase, alpha), (Phase, one)):
+            expr = op1(u, hs=hs) * op2
+            assert expr.substitute({braket: x}) == op1(val, hs=hs) * op2
 
 
 @pytest.mark.parametrize(

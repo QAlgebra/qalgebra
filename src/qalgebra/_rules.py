@@ -1,5 +1,5 @@
 from sympy import Basic as SympyBasic
-from sympy import I, exp, sqrt
+from sympy import I, SympifyError, exp, sqrt
 
 from .core.exceptions import CannotSimplify
 from .core.hilbert_space_algebra import (
@@ -88,6 +88,18 @@ SCALAR_VAL_TYPES = (ScalarValue,) + Scalar._val_types
 
 
 # Scalar Rules
+
+
+def _exp(x):
+    """The exponential function of a scalar, for use in a simplification.
+
+    A scalar expression like a {class}`.BraKet` has no exponential function, so
+    that the expression must remain unchanged.
+    """
+    try:
+        return exp(x)
+    except SympifyError:
+        raise CannotSimplify()
 
 
 def _algebraic_rules_scalar():
@@ -321,7 +333,7 @@ def _algebraic_rules_operator():
                     pattern(Displace, v, hs=ls),
                 ),
                 lambda ls, u, v: (
-                    exp((u * v.conjugate() - u.conjugate() * v) / 2)
+                    _exp((u * v.conjugate() - u.conjugate() * v) / 2)
                     * Displace.create(u + v, hs=ls)
                 ),
             ),
@@ -332,7 +344,7 @@ def _algebraic_rules_operator():
                 pattern_head(
                     pattern(Destroy, hs=ls), pattern(Phase, u, hs=ls)
                 ),
-                lambda ls, u: exp(I * u)
+                lambda ls, u: _exp(I * u)
                 * Phase.create(u, hs=ls)
                 * Destroy(hs=ls),
             ),
@@ -351,7 +363,7 @@ def _algebraic_rules_operator():
             'R018',
             (
                 pattern_head(pattern(Phase, u, hs=ls), pattern(Create, hs=ls)),
-                lambda ls, u: exp(I * u)
+                lambda ls, u: _exp(I * u)
                 * Create(hs=ls)
                 * Phase.create(u, hs=ls),
             ),
@@ -374,7 +386,7 @@ def _algebraic_rules_operator():
             'R020',
             (
                 pattern_head(pattern(Phase, u, hs=ls), localsigma),
-                lambda ls, u, localsigma: exp(
+                lambda ls, u, localsigma: _exp(
                     I * u * BasisKet(localsigma.j, hs=ls).index
                 )
                 * localsigma,
@@ -384,7 +396,7 @@ def _algebraic_rules_operator():
             'R021',
             (
                 pattern_head(localsigma, pattern(Phase, u, hs=ls)),
-                lambda ls, u, localsigma: exp(
+                lambda ls, u, localsigma: _exp(
                     I * u * BasisKet(localsigma.k, hs=ls).index
                 )
                 * localsigma,
@@ -1035,6 +1047,12 @@ def _algebraic_rules_state():
             return CoherentStateKet(u, hs=ls)
         raise CannotSimplify()
 
+    def displace_coherent_state(ls, u, v):
+        displace = Displace(u, hs=ls) * Displace(v, hs=ls)
+        if isinstance(displace, OperatorTimes):
+            raise CannotSimplify()  # no combined displacement
+        return displace * BasisKet(0, hs=ls)
+
     def local_rule(A, B, Psi):
         B_Psi = B * Psi
         if B_Psi == OperatorTimesKet(B, Psi):
@@ -1185,17 +1203,15 @@ def _algebraic_rules_state():
                     pattern(Displace, u, hs=ls),
                     pattern(CoherentStateKet, v, hs=ls),
                 ),
-                lambda ls, u, v: (
-                    (Displace(u, hs=ls) * Displace(v, hs=ls))
-                    * BasisKet(0, hs=ls)
-                ),
+                displace_coherent_state,
             ),
         ),
         (
             'R019',
             (
                 pattern_head(pattern(Phase, u, hs=ls), basisket),
-                lambda ls, u, basisket: exp(I * u * basisket.index) * basisket,
+                lambda ls, u, basisket: _exp(I * u * basisket.index)
+                * basisket,
             ),
         ),
         (
@@ -1205,7 +1221,7 @@ def _algebraic_rules_state():
                     pattern(Phase, u, hs=ls),
                     pattern(CoherentStateKet, v, hs=ls),
                 ),
-                lambda ls, u, v: CoherentStateKet(v * exp(I * u), hs=ls),
+                lambda ls, u, v: CoherentStateKet(v * _exp(I * u), hs=ls),
             ),
         ),
         (
