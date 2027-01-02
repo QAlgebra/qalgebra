@@ -30,6 +30,7 @@ __private__ = [
     'idem',
     'orderby',
     'filter_neutral',
+    'distribute_minus_sign',
     'match_replace',
     'match_replace_binary',
     'reorder',
@@ -344,6 +345,33 @@ def collect_scalar_summands(cls, ops, kwargs):
         return cls._plus_cls.create(*fops, **kwargs)
     else:
         return tuple(fops), kwargs
+
+
+def distribute_minus_sign(cls, ops, kwargs):
+    """Distribute a factor of -1 over a sum.
+
+    This only applies to a product of exactly two operands, -1 and the sum.
+    For example:
+
+    ```python
+    >>> Psi = KetSymbol("Psi", hs=0)
+    >>> Phi = KetSymbol("Phi", hs=0)
+    >>> braket = BraKet.create(Psi, Phi)
+
+    >>> distribute_minus_sign(ScalarTimes, (-1, braket + 1), {})
+    -1 - <Psi|Phi>^(0)
+    >>> distribute_minus_sign(ScalarTimes, (-2, braket + 1), {})
+    ((-2, 1 + <Psi|Phi>^(0)), {})
+
+    ```
+    """
+    # This is equivalent to the rule for -1 in the `_rules` of any
+    # `ScalarTimesQuantumExpression`. It is not in `ScalarTimes._binary_rules`,
+    # because in a product with more factors, -1 must remain a prefactor, so
+    # that `collect_scalar_summands` recognizes the product.
+    if len(ops) == 2 and ops[0] == -1 and isinstance(ops[1], cls._plus_cls):
+        return cls._plus_cls.create(*[-1 * op for op in ops[1].operands])
+    return ops, kwargs
 
 
 def match_replace(cls, ops, kwargs):

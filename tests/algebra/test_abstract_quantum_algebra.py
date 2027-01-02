@@ -7,6 +7,7 @@ from sympy import IndexedBase, symbols
 
 from qalgebra import (
     BasisKet,
+    BraKet,
     Create,
     Destroy,
     FockIndex,
@@ -106,6 +107,127 @@ def test_create_without_operands():
     assert SuperOperatorTimes.create() is IdentitySuperOperator
     assert KetPlus.create() is ZeroKet
     assert TensorKet.create() is TrivialKet
+
+
+def _symbols(algebra):
+    """Three symbols of the given algebra, each depending on `x`"""
+    x = symbols('x')
+    if algebra == 'scalar':
+        bra = KetSymbol('Psi', hs=0)
+        return [BraKet(bra, ket) for ket in _symbols('ket')]
+    elif algebra == 'bra':
+        return [ket.dag() for ket in _symbols('ket')]
+    cls = {
+        'operator': OperatorSymbol,
+        'ket': KetSymbol,
+        'superoperator': SuperOperatorSymbol,
+    }[algebra]
+    return [cls(label, x, hs=0) for label in ('A', 'B', 'C')]
+
+
+ALGEBRAS = ['operator', 'scalar', 'ket', 'bra', 'superoperator']
+
+
+def _is_zero(expr):
+    if getattr(expr, 'isbra', False):
+        expr = expr.ket  # the adjoint of `ZeroKet` is not a zero element
+    return expr.is_zero
+
+
+@pytest.mark.parametrize("algebra", ALGEBRAS)
+def test_difference_of_sums(algebra):
+    """Test that a factor of -1 is distributed over a sum"""
+    x = symbols('x')
+    a, b, c = _symbols(algebra)
+    expr = a + b
+
+    assert -expr == (-a) + (-b)
+    assert _is_zero(expr - expr)
+    assert _is_zero(-expr + expr)
+    assert -(-expr) == expr
+    assert expr - a == b
+    assert a - expr == -b
+    assert a - (b - c) == a - b + c
+    assert a - b == -(b - a)
+    assert (-expr).adjoint() == -(expr.adjoint())
+    assert _is_zero((2 * a - x * b) - (2 * a - x * b))
+    assert (a + b + c) - (a + b) == c
+    assert 2 * (-expr / 2) == -expr
+
+
+@pytest.mark.parametrize("algebra", ALGEBRAS)
+def test_distribute_only_minus_one(algebra):
+    """Test that only a factor of -1 is distributed over a sum"""
+    x = symbols('x')
+    a, b, _ = _symbols(algebra)
+    expr = a + b
+    for minus_one in (-1, -1.0, sympy.Integer(-1), ScalarValue(-1), -One):
+        assert minus_one * expr == -a - b
+        assert expr * minus_one == -a - b
+    for coeff in (2, -2, -x, x):
+        assert coeff * expr != coeff * a + coeff * b
+        assert (coeff * expr).expand() == coeff * a + coeff * b
+
+
+@pytest.mark.parametrize("algebra", ['operator', 'scalar', 'ket'])
+def test_difference_of_indexed_sums(algebra):
+    """Test the difference of sums with or over indexed sums"""
+    i = IdxSym('i')
+    a, b, _ = _symbols(algebra)
+    term = {
+        'operator': OperatorSymbol(StrLabel(i), hs=0),
+        'ket': KetSymbol(StrLabel(i), hs=0),
+        'scalar': BraKet(KetSymbol('Psi', hs=0), KetSymbol(StrLabel(i), hs=0)),
+    }[algebra]
+    sum1 = Sum(i, 1, 3)(term)
+    sum2 = Sum(i, 1, 3)(term + a)
+    assert (sum2 - sum2).is_zero
+    assert ((sum1 + a) - (sum1 + a)).is_zero
+    assert (sum1 + a) - sum1 == a
+    assert a - (sum1 + a) == -sum1
+
+
+def test_difference_of_scalar_sums():
+    """Test the difference of sums of scalar expressions and numbers"""
+    x = symbols('x')
+    a, b, c = _symbols('scalar')
+    expr = a + x + 1
+    assert expr - expr is Zero
+    assert -expr == ScalarPlus.create(-x - 1, -a)
+    assert 1 - (1 + a) == -a
+    assert x - (a + x) == -a
+    assert expr - a == x + 1
+    # the product with another scalar keeps the minus sign as a prefactor
+    assert (a + b) * c - (a + b) * c is Zero
+    assert -((a + b) * c) == ScalarTimes(ScalarValue(-1), c, a + b)
+    assert ((-(a + b)) * c).expand() == (-((a + b) * c)).expand()
+    expr = a + b
+    assert ((-expr) * expr + expr * expr).expand() is Zero
+
+
+@pytest.mark.parametrize("algebra", ['operator', 'ket', 'superoperator'])
+def test_difference_with_scalar_sum_as_coeff(algebra):
+    """Test the difference of terms with a sum of scalars as coefficient"""
+    coeff = _symbols('scalar')[0] + 1
+    a, b, _ = _symbols(algebra)
+    assert -(coeff * a) == (-coeff) * a == coeff * (-a)
+    assert (-(coeff * a)).coeff == -coeff
+    assert (coeff * a - coeff * a).is_zero
+    assert coeff * a - a == (coeff - 1) * a
+    assert (coeff * (a + b) - coeff * (a + b)).is_zero
+
+
+@pytest.mark.parametrize("algebra", ['operator', 'scalar', 'ket'])
+def test_derivative_of_difference(algebra):
+    """Test the derivative and the series expansion of a negated sum"""
+    x = symbols('x')
+    a, b, _ = _symbols(algebra)
+    expr = a + b
+    assert (-expr).diff(x) == -(expr.diff(x))
+    assert (expr.diff(x) - expr.diff(x)).is_zero
+    assert (x * a - expr).series_expand(x, 0, 1)[0] == -(
+        expr.substitute({x: 0})
+    )
 
 
 def test_sum_instantiator():
