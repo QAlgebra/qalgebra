@@ -1,3 +1,7 @@
+from itertools import permutations
+
+import pytest
+
 from qalgebra import (
     Commutator,
     Create,
@@ -7,6 +11,9 @@ from qalgebra import (
     LocalSpace,
     OperatorSymbol,
     StrLabel,
+    SuperOperatorSymbol,
+    TrivialSpace,
+    ZeroOperator,
     symbols,
 )
 
@@ -44,3 +51,28 @@ def test_full_space_not_disjoint():
     assert (A * B).operands == (A, B)
     assert (B * A).operands == (B, A)
     assert Commutator.create(B, A) == -Commutator(A, B)
+
+
+@pytest.mark.parametrize(
+    'hs', [FullSpace, LocalSpace(1), LocalSpace(StrLabel(IdxSym('i')))]
+)
+def test_trivial_space_commutes(hs):
+    """Test that operators in `TrivialSpace` commute with any others, without
+    affecting the order of the others, for any grouping of the factors"""
+    T = OperatorSymbol("T", hs=TrivialSpace)
+    A = OperatorSymbol("A", hs=hs)
+    B = OperatorSymbol("B", hs=FullSpace)
+    assert (A * T).operands == (T * A).operands == (T, A)
+    assert Commutator.create(T, A) == ZeroOperator
+    assert Commutator.create(A, T) == ZeroOperator
+    for a, b, c in permutations([T, A, B]):
+        expected = (T, *[op for op in (a, b, c) if op is not T])
+        assert ((a * b) * c).operands == expected
+        assert (a * (b * c)).operands == expected
+
+
+def test_trivial_space_super_operators_commute():
+    """Test that superoperators in `TrivialSpace` and `FullSpace` commute"""
+    S = SuperOperatorSymbol("S", hs=TrivialSpace)
+    R = SuperOperatorSymbol("R", hs=FullSpace)
+    assert (R * S).operands == (S * R).operands == (S, R)

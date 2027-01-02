@@ -181,8 +181,27 @@ def test_full_space_intersection():
     for hs in (TrivialSpace, h1, h1 * h2, FullSpace):
         assert hs & FullSpace == hs
         assert FullSpace & hs == hs
-        assert not hs.isdisjoint(FullSpace)
-        assert not FullSpace.isdisjoint(hs)
+
+
+def test_isdisjoint():
+    """Test `isdisjoint` for all pairs of spaces, in both orders"""
+    h1 = LocalSpace("h1")
+    h2 = LocalSpace("h2")
+    h3 = LocalSpace("h3")
+    h_sym = LocalSpace(StrLabel(IdxSym('i')))
+    spaces = (TrivialSpace, h1, h2, h1 * h2, h1 * h3, h_sym, FullSpace)
+    for hs in spaces:
+        assert hs.isdisjoint(TrivialSpace)
+        assert TrivialSpace.isdisjoint(hs)
+        if hs is not TrivialSpace:
+            assert not hs.isdisjoint(hs)
+            assert not hs.isdisjoint(FullSpace)
+            assert not FullSpace.isdisjoint(hs)
+    assert h1.isdisjoint(h2) and h2.isdisjoint(h1)
+    assert h2.isdisjoint(h1 * h3) and (h1 * h3).isdisjoint(h2)
+    assert not h1.isdisjoint(h1 * h2)
+    assert not (h1 * h2).isdisjoint(h1)
+    assert not (h1 * h2).isdisjoint(h1 * h3)
 
 
 def test_hs_basis_states():

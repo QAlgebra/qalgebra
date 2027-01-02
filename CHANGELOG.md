@@ -138,6 +138,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: `convert_to_qutip` converts scalars, including a `BraKet`, to their value times the identity in `full_space`, and evaluates a `BraKet` in the coefficient of an operator, state, or superoperator, or in the amplitude of, e.g., `Displace`
 * Changed: the `mapping` of `convert_to_qutip` can contain numbers for scalars and for SymPy symbols
 * Fixed: `convert_to_qutip` converts indexed sums of operators and states
+* Fixed: `TrivialSpace` is disjoint from every Hilbert space, including `FullSpace` and spaces with a symbolic label, so that operators in `TrivialSpace` commute with all other operators
 
 ## [v0.2.0] - 2020-12-30
 
