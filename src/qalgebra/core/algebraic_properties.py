@@ -392,12 +392,10 @@ def collect_scalar_powers(cls, ops, kwargs):
     from qalgebra.core.scalar_algebra import (
         One,
         Scalar,
-        ScalarIndexedSum,
         ScalarPower,
         ScalarTimes,
         ScalarValue,
         Zero,
-        _has_integer_value,
     )
 
     numbers = []
@@ -482,12 +480,6 @@ def collect_scalar_powers(cls, ops, kwargs):
             res.append(base)
         elif _is_nested_base(base):
             res.append(ScalarPower(base, exp))
-        elif (
-            isinstance(base, ScalarIndexedSum)
-            and _is_real_number(exp)
-            and _has_integer_value(exp)
-        ):
-            res.append(base ** int(exp))
         else:
             res.append(ScalarPower.create(base, exp))
     return tuple(res), kwargs
