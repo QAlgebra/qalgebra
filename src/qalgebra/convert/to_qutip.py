@@ -57,6 +57,7 @@ from ..core.super_operator_algebra import (
     ScalarTimesSuperOperator,
     SPost,
     SPre,
+    SuperAdjoint,
     SuperOperator,
     SuperOperatorPlus,
     SuperOperatorTimes,
@@ -628,6 +629,10 @@ def _convert_superoperator_to_qutip(expr, full_space, mapping):
         return qutip.spost(
             convert_to_qutip(expr.operands[0], full_space, mapping)
         )
+    elif isinstance(expr, SuperAdjoint):
+        return convert_to_qutip(
+            expr.operand, full_space, mapping=mapping
+        ).dag()
     else:
         raise ValueError(
             "Cannot convert '%s' of type %s" % (str(expr), type(expr))

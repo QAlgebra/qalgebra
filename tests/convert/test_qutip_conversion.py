@@ -841,6 +841,7 @@ def test_superoperator_adjoint():
     A, B = (OperatorSymbol(label, hs=hs1) for label in 'AB')
     C = OperatorSymbol('C', hs=hs2)
     H, M, N = (OperatorSymbol(label, hs=hs) for label in 'HMN')
+    S = SuperOperatorSymbol('S', hs=hs1)
     z = symbols('z')
     rng = np.random.default_rng(1)
 
@@ -851,6 +852,7 @@ def test_superoperator_adjoint():
 
     mapping = {A: rand_op(2), B: rand_op(2), C: rand_op(3), z: 0.3 - 0.7j}
     mapping.update({op: rand_op(2, 3) for op in (H, M, N)})
+    mapping[S] = qutip.sprepost(rand_op(2), rand_op(2))
 
     def convert(expr):
         return convert_to_qutip(expr, full_space=hs, mapping=mapping)
@@ -868,6 +870,8 @@ def test_superoperator_adjoint():
         (SPre(A) + z * SPost(C)) * (SPost(H) - 1j * SPre(H * B)),
         -1j * commutator(H),
         liouvillian(H, [A, z * B, A * C + z * H]),
+        S,
+        SPre(A) + z * S * SPost(H),
     ]:
         sop_dag = sop.dag()
         _assert_close(convert(sop_dag), convert(sop).dag())
