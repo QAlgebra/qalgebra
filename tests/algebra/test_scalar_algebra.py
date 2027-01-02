@@ -1067,6 +1067,9 @@ def test_sqrt(braket):
     v = sqrt(0.5)
     assert v == np.sqrt(0.5)
     assert isinstance(v, ScalarValue)
+    for v in (sqrt(-4.0), sqrt(np.float64(-4)), sqrt(ScalarValue(-4.0))):
+        assert isinstance(v, ScalarValue)
+        assert v == 2j
     assert sqrt(-1) == sqrt(-One) == sqrt(-sympify(1)) == ScalarValue(I)
     assert isinstance(sqrt(-1), ScalarValue)
     assert sqrt(One) is One
