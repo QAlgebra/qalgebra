@@ -34,7 +34,9 @@ from qalgebra import (
     QuantumDerivative,
     Scalar,
     ScalarExpression,
+    ScalarIndexedSum,
     ScalarPlus,
+    ScalarPower,
     ScalarTimes,
     ScalarValue,
     SPost,
@@ -229,6 +231,50 @@ def test_derivative_of_difference(algebra):
     assert (x * a - expr).series_expand(x, 0, 1)[0] == -(
         expr.substitute({x: 0})
     )
+
+
+@pytest.mark.parametrize(
+    'expr',
+    [
+        OperatorSymbol('A', hs=0),
+        OperatorSymbol('A', hs=0) + OperatorSymbol('B', hs=0),
+        SuperOperatorSymbol('S', hs=0),
+        ScalarIndexedSum(
+            IdxSym('i'), ranges=[IndexOverRange(IdxSym('i'), 1, 2)]
+        ),
+    ],
+)
+def test_power_with_integer_value(expr):
+    """Test that a power does not depend on the type of the number for an
+    exponent with an integer value"""
+    number_types = [
+        float,
+        np.int64,
+        np.float32,
+        np.float64,
+        sympy.Integer,
+        sympy.Float,
+        ScalarValue.create,
+    ]
+    expected = {0: expr**0, 1: expr, 2: expr * expr, 3: expr * expr * expr}
+    for cls in number_types:
+        for n in expected:
+            assert expr ** cls(n) == expected[n]
+    assert expr**0.0 is expr._one
+    assert expr**10.0 == expr**10
+    for exponent in (-1, -2):
+        for cls in number_types:
+            if isinstance(expr, Scalar):
+                assert expr ** cls(exponent) == 1 / expr ** (-exponent)
+            else:
+                with pytest.raises(TypeError, match="for /"):
+                    expr ** cls(exponent)
+    for exponent in (2.5, sympy.Float(2.5), np.float64(2.5), 3 + 1j):
+        if isinstance(expr, Scalar):
+            assert expr**exponent == ScalarPower(expr, ScalarValue(exponent))
+        else:
+            with pytest.raises(TypeError, match="for \\*\\*"):
+                expr**exponent
 
 
 def test_sum_instantiator():

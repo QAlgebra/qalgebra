@@ -26,7 +26,7 @@ from ..utils.indices import (
     SymbolicLabelBase,
     _placeholder,
 )
-from ..utils.numeric import to_python_number
+from ..utils.numeric import to_python_int
 from ..utils.ordering import (
     DisjunctCommutativeHSOrder,
     FullCommutativeHSOrder,
@@ -516,27 +516,20 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
                 return NotImplemented
 
     def __pow__(self, other):
+        other = to_python_int(other)
         if other == 0:
             return self._one
         elif other == 1:
             return self
-        else:
-            other = to_python_number(other)
-            try:
-                other_is_int = other == int(other)
-            except TypeError:
-                other_is_int = False
-            if other_is_int:
-                if other > 1:
-                    return self.__class__._times_cls.create(
-                        *[self for _ in range(other)]
-                    )
-                elif other < 1:
-                    return 1 / self ** (-other)
-                else:
-                    raise ValueError("Invalid exponent %r" % other)
+        elif isinstance(other, int):
+            if other > 1:
+                return self.__class__._times_cls.create(
+                    *[self for _ in range(other)]
+                )
             else:
-                return NotImplemented
+                return 1 / self ** (-other)
+        else:
+            return NotImplemented
 
 
 class QuantumSymbol(QuantumExpression, metaclass=ABCMeta):
