@@ -5,6 +5,7 @@ import re
 from sympy import S
 
 from ..core.exceptions import BasisNotSetError
+from ..core.scalar_algebra import ScalarValue
 from ..utils.singleton import Singleton
 from ._precedence import PRECEDENCE, precedence
 from .base import QalgebraBasePrinter
@@ -300,6 +301,14 @@ class QalgebraAsciiPrinter(QalgebraBasePrinter):
 
     def _print_ZeroOperator(self, expr):
         return "0"
+
+    def _print(self, expr, *args, **kwargs):
+        if isinstance(expr, ScalarValue):
+            # A ScalarValue forwards unknown attributes to the wrapped value.
+            # This includes methods such as `_latex`, which are only for the
+            # SymPy printer
+            return self._print_ScalarValue(expr, **kwargs)
+        return super()._print(expr, *args, **kwargs)
 
     def _print_ScalarValue(self, expr, **kwargs):
         return self.doprint(expr.val, **kwargs)

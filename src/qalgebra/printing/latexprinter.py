@@ -35,7 +35,6 @@ class QalgebraLatexPrinter(QalgebraAsciiPrinter):
         'tex_identity_sym': r'\mathbb{1}',
         'tex_use_braket': False,  # use the braket package?
         'tex_frac_for_spin_labels': False,
-        'imaginary_unit_latex': 'i',
     }
 
     _parenth_left = r'\left('

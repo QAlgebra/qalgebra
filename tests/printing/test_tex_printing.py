@@ -35,12 +35,14 @@ from qalgebra import (
     QuantumDerivative,
     Scalar,
     ScalarExpression,
+    ScalarValue,
     SpinBasisKet,
     SpinSpace,
     SPost,
     SPre,
     Squeeze,
     StrLabel,
+    Sum,
     SuperAdjoint,
     SuperOperatorSymbol,
     SuperOperatorTimesOperator,
@@ -1136,3 +1138,23 @@ def test_tex_derivative(MyScalarFunc):
         r'\frac{\partial^{3}}{\partial s^{2} \partial t} f(s, t) '
         r'\right\vert_{t=t_{0}}\right)'
     )
+
+
+def test_tex_bare_sympy_scalar():
+    """Test rendering of a scalar or an argument that wraps an object with its
+    own `_latex` method for the SymPy printer"""
+    i = IdxSym('i')
+    k = KetSymbol('k', i.prime, hs=0)
+    primed = r'{i^{\prime}}'
+    assert latex(i) == latex(ScalarValue(i)) == 'i'
+    assert latex(i.prime) == latex(ScalarValue(i.prime)) == primed
+    assert latex(ScalarValue(i), cache={i: 'j'}) == 'j'
+    assert (
+        latex(Sum(i, 1, 2)(OperatorSymbol('C', i, hs=1)))
+        == r'\sum_{i=1}^{2} \hat{C}^{(1)}\left(i\right)'
+    )
+    assert latex(Bra(I * k), show_hs_label=False) == (
+        r'- i \left\langle k\left(%s\right) \right\rvert' % primed
+    )
+    for expr in (I, ScalarValue(I)):
+        assert latex(expr, imaginary_unit='j') == 'j'
