@@ -1174,3 +1174,23 @@ def test_operator_times_ket_symbolic_space_labels():
     ]:
         with pytest.raises(SpaceTooLargeError):
             op * ket
+
+
+@pytest.mark.parametrize('hs', [FullSpace, LocalSpace(1)])
+def test_tensor_products_with_trivial_space(hs):
+    """Test the products of a `TensorKet` with one factor in the
+    `TrivialSpace` and one factor in the `FullSpace` or a local space"""
+    t1, t2 = (KetSymbol(s, hs=TrivialSpace) for s in ('t_1', 't_2'))
+    f1, f2 = (KetSymbol(s, hs=hs) for s in ('f_1', 'f_2'))
+    T = OperatorSymbol('T', hs=TrivialSpace)
+    F = OperatorSymbol('F', hs=hs)
+    ket1, ket2 = t1 * f1, t2 * f2
+
+    assert ket1.dag() * ket2 == BraKet(ket1, ket2)
+    assert (ket1.dag() * ket2).adjoint() == ket2.dag() * ket1
+    assert ket1 * ket2.dag() == KetBra(ket1, ket2)
+    assert (ket1 * ket2.dag()).space == hs
+    assert (ket1 * ket2.dag()).dag() == ket2 * ket1.dag()
+    assert (T * F) * ket1 == OperatorTimesKet(T * F, ket1)
+    assert (T * F) * ket1 == T * (F * ket1) == F * (T * ket1)
+    assert ket1.dag() * (F * ket2) == (ket1.dag() * F) * ket2

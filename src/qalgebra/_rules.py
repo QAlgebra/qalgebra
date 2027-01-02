@@ -3,6 +3,7 @@ from sympy import I, exp, sqrt
 
 from .core.exceptions import CannotSimplify
 from .core.hilbert_space_algebra import (
+    FullSpace,
     HilbertSpace,
     LocalSpace,
     ProductSpace,
@@ -914,7 +915,7 @@ def act_locally(op, ket):
 
 
 def act_locally_times_tensor(op, ket):
-    if not op.space <= ket.space:
+    if op.space is FullSpace or not op.space <= ket.space:
         # no factorization exists, and the loop below would not terminate
         raise CannotSimplify()
     local_spaces = op.space.local_factors
@@ -944,7 +945,7 @@ def act_locally_times_tensor(op, ket):
 
 
 def tensor_decompose_kets(a, b, operation):
-    if a.space != b.space:
+    if a.space is FullSpace or a.space != b.space:
         # no factorization exists, and the loop below would not terminate
         raise CannotSimplify()
     full_space = a.space
