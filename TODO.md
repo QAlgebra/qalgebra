@@ -11,7 +11,6 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 ## Exceptions
 
 - The root of a negative `numpy.float64` raises a `ValueError`, e.g. in `ScalarValue.create(numpy.float64(-4))**0.5`.
-- A `CoherentStateKet` can be created in a `SpinSpace`, although it is defined in terms of Fock states. Multiplying it with `Displace` then raises a `TypeError` about the type of a label.
 - The `to_fock_representation` of a `CoherentStateKet` with a `BraKet` as the amplitude raises a `SympifyError`.
 - The function `convert_to_sympy_matrix` cannot convert scalars, or an operator with a `BraKet` in its coefficient.
 
