@@ -726,3 +726,43 @@ def test_doit_empty_sum(term, zero):
     assert Sum(i, 0, 2)(term(i)).doit(max_terms=0) is zero
     term_3 = Sum(i, 3, 3)(term(i)).doit()
     assert (term_3 + Sum(i, 2, 1)(term(i))).doit() == term_3
+
+
+def test_factor_for_space_non_commuting():
+    """Test that the two parts of a product, multiplied with each other, are
+    always equal to the product.
+    """
+    i = symbols('i', cls=IdxSym)
+    h1, h2, h3 = LocalSpace(1), LocalSpace(2), LocalSpace(3)
+    A = OperatorSymbol('A', hs=h1 * h3)
+    B = OperatorSymbol('B', hs=h3)
+    C = OperatorSymbol('C', hs=h2)
+    D = OperatorSymbol('D', hs=h1)
+    E = OperatorSymbol('E', hs=LocalSpace(StrLabel(i)))
+    II = IdentityOperator
+    for factors, spc, expected in [
+        ((A, B), h1, (A, B)),
+        ((B, A), h1, (B * A, II)),
+        ((B, A, B, D), h1, (B * A * D, B)),
+        ((C, B, A), h1, (B * A, C)),
+        ((C, B, A), h2, (C, B * A)),
+        ((D, B, C), h1 * h2, (D * C, B)),
+        ((B, A), FullSpace, (B * A, II)),
+        ((B, A), TrivialSpace, (II, B * A)),
+        # `h1` could be the space of `E`
+        ((D, E), h1, (D, E)),
+        ((E, D), h1, (E * D, II)),
+    ]:
+        product = OperatorTimes.create(*factors)
+        on_spc, not_on_spc = product.factor_for_space(spc)
+        assert (on_spc, not_on_spc) == expected
+        assert on_spc * not_on_spc == product
+
+    # `SPre` and `SPost` always commute
+    product = SPost(B) * SPre(B) * SPre(A)
+    assert product.factor_for_space(h1) == (SPre(B * A), SPost(B))
+    S = SuperOperatorSymbol('S', hs=h3)
+    product = S * SPost(B) * SPre(A)
+    assert product.factor_for_space(h1) == (S * SPre(A), SPost(B))
+    product = SPost(B) * S * SPre(A)
+    assert product.factor_for_space(h1) == (product, IdentitySuperOperator)
