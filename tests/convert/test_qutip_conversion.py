@@ -3,7 +3,7 @@ import pytest
 import qutip
 from numpy import sqrt
 from scipy.linalg import expm
-from sympy import I, symbols
+from sympy import I, conjugate, exp, symbols
 
 from qalgebra.convert.to_qutip import (
     _time_dependent_to_qutip,
@@ -15,14 +15,24 @@ from qalgebra.core.exceptions import AlgebraError, InfiniteSumError
 from qalgebra.core.hilbert_space_algebra import LocalSpace
 from qalgebra.core.operator_algebra import (
     Adjoint,
+    IdentityOperator,
     LocalProjector,
     LocalSigma,
     OperatorSymbol,
     ScalarTimesOperator,
     ZeroOperator,
 )
+from qalgebra.core.scalar_algebra import (
+    One,
+    ScalarDerivative,
+    ScalarIndexedSum,
+    ScalarValue,
+    Zero,
+)
+from qalgebra.core.scalar_algebra import sqrt as scalar_sqrt
 from qalgebra.core.state_algebra import (
     BasisKet,
+    BraKet,
     CoherentStateKet,
     KetBra,
     KetSymbol,
@@ -45,7 +55,7 @@ from qalgebra.library.fock_operators import (
     Squeeze,
 )
 from qalgebra.library.spin_algebra import Jminus, Jplus, Jz, SpinSpace
-from qalgebra.utils.indices import FockIndex, IdxSym
+from qalgebra.utils.indices import FockIndex, IdxSym, IndexOverFockSpace
 
 _hs_counter = 0
 
@@ -855,6 +865,118 @@ def _assert_close(res, expected):
     assert np.allclose(res.full(), expected.full())
 
 
+@pytest.mark.parametrize(
+    "scalar, number",
+    [
+        (Zero, 0),
+        (One, 1),
+        (ScalarValue(2), 2),
+        (ScalarValue(0.5 - 2j), 0.5 - 2j),
+        (ScalarValue(I / 2), 0.5j),
+    ],
+)
+def test_scalar(scalar, number):
+    """Test that a number is converted to a multiple of the identity"""
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    for space, identity in [
+        (hs1, qutip.qeye(3)),
+        (hs1 * hs2, qutip.tensor(qutip.qeye(3), qutip.qeye(2))),
+    ]:
+        res = convert_to_qutip(scalar, full_space=space)
+        _assert_close(res, number * identity)
+        # a scalar must be equivalent to the scalar times `IdentityOperator`
+        _assert_close(
+            res, convert_to_qutip(scalar * IdentityOperator, full_space=space)
+        )
+    with pytest.raises(AlgebraError) as exc_info:
+        convert_to_qutip(scalar)
+    assert "Cannot convert object in TrivialSpace" in str(exc_info.value)
+
+
+def test_scalar_expressions():
+    """Test the conversion of scalars that contain a `BraKet`, both on their
+    own and as a coefficient.
+
+    The states are in different Hilbert spaces, which are all smaller than the
+    full space.
+    """
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    hs3 = LocalSpace('3', dimension=4)
+    i = IdxSym('i')
+    psi, phi = (KetSymbol(label, hs=hs1) for label in ('Psi', 'Phi'))
+    chi, xi = (KetSymbol(label, hs=hs1 * hs3) for label in ('Chi', 'Xi'))
+    ket_i = KetSymbol('Psi', i, hs=hs2)
+    psi_q, phi_q = (qutip.rand_ket(3, seed=n) for n in (1, 2))
+    chi_q, xi_q = (qutip.rand_ket([3, 4], seed=n) for n in (3, 4))
+    kets_q = [qutip.rand_ket(2, seed=n) for n in (5, 6, 7)]
+    a = Destroy(hs=hs1)
+    mapping = {psi: psi_q, phi: lambda expr: phi_q, chi: chi_q, xi: xi_q}
+    mapping.update(
+        {KetSymbol('Psi', n, hs=hs2): ket for n, ket in enumerate(kets_q)}
+    )
+
+    def inner(bra, ket):
+        return np.vdot(bra.full(), ket.full())
+
+    p, p_val = psi.dag() * phi, inner(psi_q, phi_q)
+    q, q_val = chi.dag() * xi, inner(chi_q, xi_q)
+    ket = (1 + 2j) * psi + 1j * a * phi
+    ket_q = (1 + 2j) * psi_q + 1j * qutip.destroy(3) * phi_q
+    overlap = BasisKet(1, hs=hs2).dag() * ket_i
+    for scalar, number in [
+        (p, p_val),
+        (p.dag(), np.conj(p_val)),
+        (q, q_val),
+        (ket.dag() * phi, inner(ket_q, phi_q)),
+        (phi.dag() * ket, inner(phi_q, ket_q)),
+        (ket.dag() * ket, inner(ket_q, ket_q)),
+        (p + q + 2j, p_val + q_val + 2j),
+        (3j * p * q, 3j * p_val * q_val),
+        (p**2 / q, p_val**2 / q_val),
+        (scalar_sqrt(p), np.sqrt(p_val)),
+        (
+            scalar_sqrt((psi.dag() * ket) ** 2 + q),
+            np.sqrt(inner(psi_q, ket_q) ** 2 + q_val),
+        ),
+        (p.real + 1j * p.imag, p_val),
+        (
+            Sum(i, 0, 2)((i + 1) * overlap),
+            sum((n + 1) * k.full()[1, 0] for n, k in enumerate(kets_q)),
+        ),
+    ]:
+        for space, dims in [
+            (hs2, [2]),
+            (hs1 * hs3, [3, 4]),
+            (hs1 * hs2 * hs3, [3, 2, 4]),
+        ]:
+            _assert_close(
+                convert_to_qutip(scalar, full_space=space, mapping=mapping),
+                number * qutip.qeye(dims),
+            )
+        a_q = qutip.destroy(3)
+        for expr, expected in [
+            (a * scalar, number * a_q),
+            (scalar * a, number * a_q),
+            (psi * scalar, number * psi_q),
+            (scalar * psi, number * psi_q),
+            ((psi * scalar).dag(), (number * psi_q).dag()),
+            (scalar * SPre(a), number * qutip.spre(a_q)),
+        ]:
+            res = convert_to_qutip(expr, mapping=mapping)
+            _assert_close(res, expected)
+        b = Destroy(hs=hs2)
+        _assert_close(
+            convert_to_qutip((a * scalar + b.dag()) * b, mapping=mapping),
+            (
+                number * qutip.tensor(a_q, qutip.qeye(2))
+                + qutip.tensor(qutip.qeye(3), qutip.create(2))
+            )
+            * qutip.tensor(qutip.qeye(3), qutip.destroy(2)),
+        )
+
+
 def test_indexed_sum():
     """Test indexed sums of operators and states"""
     hs1 = LocalSpace('1', dimension=3)
@@ -870,6 +992,146 @@ def test_indexed_sum():
     psi_q = qutip.Qobj([[1], [2], [3]])
     _assert_close(convert_to_qutip(psi), psi_q)
     _assert_close(convert_to_qutip(psi.dag()), psi_q.dag())
+    _assert_close(
+        convert_to_qutip(psi.dag() * N * psi, full_space=hs2),
+        (4 + 2 * 9) * qutip.qeye(2),
+    )
     infinite = Sum(i, LocalSpace('0'))(1 / (i + 1) * Destroy(hs=hs1))
     with pytest.raises(InfiniteSumError):
         convert_to_qutip(infinite)
+
+
+def test_braket_spin_and_coherent_states():
+    """Test a `BraKet` of states that are not symbols"""
+    hs = SpinSpace('s', spin=1)
+    psi = KetSymbol('Psi', hs=hs)
+    ket = (BasisKet('-1', hs=hs) + 1j * BasisKet('+1', hs=hs)) / 2
+    scalar = ket.dag() * Jz(hs=hs) * psi
+    res = convert_to_qutip(
+        scalar,
+        full_space=LocalSpace('1', dimension=2),
+        mapping={psi: qutip.Qobj([[1], [2], [3j]])},
+    )
+    _assert_close(res, (-1 / 2 + 3 / 2) * qutip.qeye(2))
+
+    # coherent states are evaluated in the truncated Hilbert space
+    for dimension in (3, 40):
+        hs = LocalSpace('1', dimension=dimension)
+        alpha, beta = 0.5 + 0.2j, -0.3j
+        ket1, ket2 = (CoherentStateKet(z, hs=hs) for z in (alpha, beta))
+        scalar = BraKet(ket1, ket2)
+        number = np.vdot(
+            convert_to_qutip(ket1).full(), convert_to_qutip(ket2).full()
+        )
+        res = convert_to_qutip(scalar * IdentityOperator, full_space=hs)
+        _assert_close(res, number * qutip.qeye(dimension))
+    exact = np.exp(
+        -(abs(alpha) ** 2) / 2 - abs(beta) ** 2 / 2 + np.conj(alpha) * beta
+    )
+    assert abs(number - exact) < 1e-12
+
+
+def test_braket_amplitude():
+    """Test operators and states with an amplitude that is not a number"""
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    x = symbols('x')
+    psi, phi = (KetSymbol(label, hs=hs2) for label in ('Psi', 'Phi'))
+    mapping = {psi: qutip.basis(2, 0), phi: qutip.Qobj([[0.3j], [1]])}
+    for cls in (Displace, Squeeze, Phase, CoherentStateKet):
+        expected = convert_to_qutip(cls(0.3j, hs=hs1))
+        res = convert_to_qutip(cls(psi.dag() * phi, hs=hs1), mapping=mapping)
+        _assert_close(res, expected)
+        res = convert_to_qutip(cls(3 * x, hs=hs1), mapping={x: 0.1j})
+        _assert_close(res, expected)
+
+
+def test_scalar_mapping():
+    """Test the conversion with a `mapping` for scalars and symbols"""
+    hs = LocalSpace('1', dimension=3)
+    a, a_q = Destroy(hs=hs), qutip.destroy(3)
+    x, y = symbols('x, y')
+    i = IdxSym('i')
+    psi, phi = (KetSymbol(label, hs=hs) for label in ('Psi', 'Phi'))
+    p = psi.dag() * phi
+    psi_q, phi_q = qutip.Qobj([[1], [2], [0]]), qutip.Qobj([[0], [1j], [1]])
+    mapping = {x: 0.5j, y: lambda expr: 2, p: 3}
+    for scalar, number in [
+        (ScalarValue(x), 0.5j),
+        (ScalarValue(x * y + 1), 1 + 1j),
+        (ScalarValue(conjugate(x) * exp(y)), -0.5j * np.exp(2)),
+        (p, 3),
+        (x * p + y, 2 + 1.5j),
+        # the index symbol is not affected by a `mapping`
+        (
+            ScalarIndexedSum(x**i, ranges=IndexOverFockSpace(i, hs)),
+            0.75 + 0.5j,
+        ),
+    ]:
+        for m in (mapping, {**mapping, i: 7}):
+            res = convert_to_qutip(scalar, full_space=hs, mapping=m)
+            _assert_close(res, number * qutip.qeye(3))
+            res = convert_to_qutip(a * scalar, mapping=m)
+            _assert_close(res, number * a_q)
+
+    # the scalar is not affected by expanding a product
+    b, b_q = Destroy(hs=LocalSpace('2', dimension=2)), qutip.destroy(2)
+    scalar = BraKet(psi + phi, psi)
+    _assert_close(
+        convert_to_qutip((scalar * a + b.dag()) * b, mapping={scalar: 3}),
+        3 * qutip.tensor(a_q, b_q)
+        + qutip.tensor(qutip.qeye(3), b_q.dag() * b_q),
+    )
+
+    # the `mapping` applies to the bra separately from the ket
+    res = convert_to_qutip(p * a, mapping={psi.dag(): psi_q.dag(), phi: phi_q})
+    _assert_close(res, 2j * a_q)
+
+    # principal value of the root of a negative number
+    for number in (-4, complex(-4, -0.0), np.float64(-4)):
+        res = convert_to_qutip(a * scalar_sqrt(p), mapping={p: number})
+        _assert_close(res, 2j * a_q)
+
+    # an object for a scalar on its own
+    res = convert_to_qutip(p, full_space=hs, mapping={p: a_q})
+    assert res == a_q
+    with pytest.raises(TypeError) as exc_info:
+        convert_to_qutip(p * a, mapping={p: a_q})
+    assert "must be mapped to a number" in str(exc_info.value)
+
+
+def test_scalar_exceptions():
+    """Test scalars that cannot be converted to a number"""
+    hs = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    a = Destroy(hs=hs)
+    x = symbols('x')
+    i = IdxSym('i')
+    psi, phi = (KetSymbol(label, hs=hs) for label in ('Psi', 'Phi'))
+    p = psi.dag() * phi
+    mapping = {psi: qutip.basis(3, 0), phi: qutip.basis(3, 1)}
+    derivative = ScalarDerivative(ScalarValue(x), derivs={x: 1})
+    overlap = BasisKet(FockIndex(i), hs=0).dag() * KetSymbol('Psi', hs=0)
+    infinite_sum = Sum(i, LocalSpace('0'))(overlap)
+    for scalar, exc, msg in [
+        (ScalarValue(x), TypeError, "Scalar 'x' is not numerical"),
+        (p + x, TypeError, "Scalar 'x' is not numerical"),
+        (p * KetSymbol('Chi', hs=hs).dag() * phi, ValueError, "Cannot conv"),
+        (derivative, ValueError, "Cannot convert"),
+        (infinite_sum, InfiniteSumError, "non-finite"),
+    ]:
+        for expr in (scalar, a * scalar, psi * scalar, scalar * SPre(a)):
+            with pytest.raises(exc) as exc_info:
+                convert_to_qutip(expr, full_space=hs, mapping=mapping)
+            assert msg in str(exc_info.value)
+
+    # the states have to be in their own space
+    one = qutip.qeye(2)
+    mapping = {k: qutip.tensor(v, one) for (k, v) in mapping.items()}
+    with pytest.raises(ValueError) as exc_info:
+        convert_to_qutip(p, full_space=hs * hs2, mapping=mapping)
+    assert "must be in space" in str(exc_info.value)
+    mapping = {psi: qutip.qeye(3), phi: qutip.qeye(3)}
+    with pytest.raises(ValueError) as exc_info:
+        convert_to_qutip(p, full_space=hs, mapping=mapping)
+    assert "Cannot evaluate" in str(exc_info.value)

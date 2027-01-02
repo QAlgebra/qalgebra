@@ -30,7 +30,15 @@ from ..core.operator_algebra import (
     ScalarTimesOperator,
     ZeroOperator,
 )
-from ..core.scalar_algebra import ScalarValue, is_scalar
+from ..core.scalar_algebra import (
+    Scalar,
+    ScalarIndexedSum,
+    ScalarPlus,
+    ScalarPower,
+    ScalarTimes,
+    ScalarValue,
+    is_scalar,
+)
 from ..core.state_algebra import (
     BasisKet,
     Bra,
@@ -90,8 +98,16 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
       with an identity for each additional factor. An object that is only
       used as a term in a sum may also have all the tensor factors of
       `full_space` already.
+      A {class}`.Scalar`, or a SymPy symbol in a scalar, is mapped to a number,
+      or to a callable that returns a number.
 
     Returns a `qutip.Qobj`.
+
+    A {class}`.Scalar` is converted to its numerical value times the identity
+    in `full_space`. Like for the {obj}`.IdentityOperator`, `full_space` must
+    be given. A {class}`.BraKet`, including one in the coefficient of an
+    operator, state, or superoperator, is evaluated as the inner product of the
+    converted states, in the Hilbert space of these states.
 
     The rows and columns follow the order of the basis states in the Hilbert
     space. For a {class}`.SpinSpace` with spin $s$, this is the order from the
@@ -103,15 +119,17 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
     {class}`.Displace` in the truncated Hilbert space to the vacuum state. The
     result is normalized, but its coefficients differ from those of
     {meth}`.CoherentStateKet.to_fock_representation` if the dimension is too
-    small for the amplitude.
+    small for the amplitude. The same truncation applies to a {class}`.BraKet`
+    of coherent states.
 
     Raises:
 
     - {exc}`ValueError`: if `expr` is not in `full_space`, if `expr` cannot be
       converted, or if an object from `mapping` has the wrong number of tensor
       factors
-    - {exc}`TypeError`: if `expr` contains an operator with a scalar
-      coefficient that is not numerical
+    - {exc}`TypeError`: if `expr` contains a scalar that is not numerical,
+      e.g., because of a symbol that is not in `mapping`, or if the `mapping`
+      for a scalar coefficient does not give a number
     - {exc}`.AlgebraError`: if `full_space` is the {obj}`.TrivialSpace`
     - {exc}`.InfiniteSumError`: if `expr` contains an indexed sum with
       infinitely many terms, or with too many terms to write out
@@ -133,12 +151,17 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
         )
     if mapping is not None:
         if expr in mapping:
-            ret = mapping[expr]
-            if not isinstance(ret, qutip.Qobj):
-                assert callable(ret)
-                ret = ret(expr)
-            return _extend_to_full_space(ret, expr.space, full_space)
-    if isinstance(expr, IndexedSum):
+            ret = _get_mapped_object(expr, mapping)
+            if isinstance(ret, qutip.Qobj) or not isinstance(expr, Scalar):
+                return _extend_to_full_space(ret, expr.space, full_space)
+            expr = ScalarValue.create(ret)
+    if isinstance(expr, Scalar):
+        return _convert_scalar(expr, mapping) * convert_to_qutip(
+            IdentityOperator, full_space
+        )
+    elif isinstance(expr, IndexedSum):
+        # The product of an indexed sum of scalars with an operator or state
+        # may be an indexed sum of operators or states
         explicit_sum = expr.doit(classes=[IndexedSum], recursive=False)
         return convert_to_qutip(explicit_sum, full_space, mapping=mapping)
     elif expr is IdentityOperator:
@@ -170,16 +193,87 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
         return _convert_ket_to_qutip(expr, full_space, mapping)
     elif isinstance(expr, SuperOperator):
         return _convert_superoperator_to_qutip(expr, full_space, mapping)
-    elif isinstance(expr, Operation):
-        # This is assumed to be an Operation on states, as we have handled all
-        # other Operations above. Eventually, a StateOperation should be
-        # defined as a common superclass for the Operations in the state
-        # algebra
-        return _convert_state_operation_to_qutip(expr, full_space, mapping)
     else:
         raise ValueError(
             "Cannot convert '%s' of type %s" % (str(expr), type(expr))
         )
+
+
+def _convert_scalar(expr, mapping):
+    """Evaluate a {class}`.Scalar` or scalar value to a complex number.
+
+    Any {class}`.BraKet` is evaluated from the converted states.
+    """
+    if mapping and expr in mapping:
+        expr = _get_mapped_number(expr, mapping)
+    if isinstance(expr, ScalarPlus):
+        return sum(_convert_scalar(o, mapping) for o in expr.operands)
+    elif isinstance(expr, ScalarTimes):
+        return reduce(
+            lambda a, b: a * b,
+            [_convert_scalar(o, mapping) for o in expr.operands],
+        )
+    elif isinstance(expr, ScalarPower):
+        # Adding zero turns an imaginary part of -0.0 into 0.0, which matters
+        # for the root of a negative number
+        base = _convert_scalar(expr.base, mapping) + 0j
+        return base ** _convert_scalar(expr.exp, mapping)
+    elif isinstance(expr, ScalarIndexedSum):
+        len(expr)  # side-effect: raise InfiniteSumError
+        return sum((_convert_scalar(o, mapping) for o in expr.terms), 0j)
+    elif isinstance(expr, BraKet):
+        # The states have to be in their own space: extending them to a larger
+        # space would multiply the result with the dimension of that space
+        bra = _convert_tensor_factor(expr.bra, expr.space, mapping).full()
+        ket = _convert_tensor_factor(expr.ket, expr.space, mapping).full()
+        if bra.shape[0] != 1 or bra.shape[::-1] != ket.shape:
+            raise ValueError(
+                "Cannot evaluate '%s' from objects with shapes %s and %s"
+                % (expr, bra.shape, ket.shape)
+            )
+        return complex((bra @ ket)[0, 0])
+    elif isinstance(expr, Operation):
+        raise ValueError(
+            "Cannot convert '%s' of type %s" % (str(expr), type(expr))
+        )
+    value = expr
+    if mapping and is_scalar(expr):
+        value = ScalarValue.create(expr)
+        value = value.substitute(
+            {
+                symbol: _get_mapped_number(symbol, mapping)
+                for symbol in value.free_symbols
+                if symbol in mapping
+            }
+        )
+    try:
+        return complex(value)
+    except TypeError:
+        raise TypeError("Scalar '%s' is not numerical" % expr)
+
+
+def _get_mapped_object(expr, mapping):
+    """The object for `expr` in the `mapping`.
+
+    This is a `qutip.Qobj`, or, for a scalar, possibly a number. A callable is
+    applied to `expr`.
+    """
+    obj = mapping[expr]
+    if isinstance(obj, qutip.Qobj) or (is_scalar(expr) and is_scalar(obj)):
+        return obj
+    assert callable(obj)
+    return obj(expr)
+
+
+def _get_mapped_number(expr, mapping):
+    """The number for a scalar or symbol `expr` in the `mapping`."""
+    number = _get_mapped_object(expr, mapping)
+    if not is_scalar(number) or isinstance(number, Operation):
+        raise TypeError(
+            "Scalar '%s' must be mapped to a number, not %s"
+            % (expr, type(number))
+        )
+    return number
 
 
 def _contains_mapped_operation(expr, mapping):
@@ -299,14 +393,16 @@ def _convert_local_operator_to_qutip(expr, full_space, mapping):
     elif isinstance(expr, Destroy):
         return qutip.destroy(n)
     elif isinstance(expr, Phase):
-        arg = complex(expr.phase) * arange(n)
+        arg = _convert_scalar(expr.phase, mapping) * arange(n)
         d = np_cos(arg) + 1j * np_sin(arg)
         return qutip.Qobj(np_diag(d))
     elif isinstance(expr, Displace):
-        return qutip.displace(n, complex(expr.displacement))
+        return qutip.displace(n, _convert_scalar(expr.displacement, mapping))
     elif isinstance(expr, Squeeze):
         # QuTiP defines the squeezing factor with the opposite sign
-        return qutip.squeeze(n, -complex(expr.squeezing_factor))
+        return qutip.squeeze(
+            n, -_convert_scalar(expr.squeezing_factor, mapping)
+        )
     elif isinstance(expr, LocalSigma):
         j = expr.j
         k = expr.k
@@ -371,13 +467,7 @@ def _convert_operator_operation_to_qutip(expr, full_space, mapping):
             expr.operand, full_space, mapping=mapping
         ).dag()
     elif isinstance(expr, ScalarTimesOperator):
-        try:
-            coeff = complex(expr.coeff)
-        except TypeError:
-            raise TypeError(
-                "Scalar coefficient '%s' is not numerical" % expr.coeff
-            )
-        return coeff * convert_to_qutip(
+        return _convert_scalar(expr.coeff, mapping) * convert_to_qutip(
             expr.term, full_space=full_space, mapping=mapping
         )
     elif isinstance(expr, KetBra):
@@ -412,30 +502,6 @@ def _convert_operator_operation_to_qutip(expr, full_space, mapping):
         raise NotImplementedError(
             "Only implemented for smaller state " "spaces"
         )
-    else:
-        raise ValueError(
-            "Cannot convert '%s' of type %s" % (str(expr), type(expr))
-        )
-
-
-def _convert_state_operation_to_qutip(expr, full_space, mapping):
-    if full_space != expr.space:
-        all_spaces = full_space.local_factors
-        own_space_index = all_spaces.index(expr.space)
-        return qutip.tensor(
-            *(
-                [qutip.qeye(s.dimension) for s in all_spaces[:own_space_index]]
-                + convert_to_qutip(expr, expr.space, mapping=mapping)
-                + [
-                    qutip.qeye(s.dimension)
-                    for s in all_spaces[own_space_index + 1 :]
-                ]
-            )
-        )
-    if isinstance(expr, BraKet):
-        bq = convert_to_qutip(expr.bra, full_space, mapping=mapping)
-        kq = convert_to_qutip(expr.ket, full_space, mapping=mapping)
-        return bq * kq
     else:
         raise ValueError(
             "Cannot convert '%s' of type %s" % (str(expr), type(expr))
@@ -496,7 +562,7 @@ def _convert_ket_to_qutip(expr, full_space, mapping):
             ]
         )
     elif isinstance(expr, ScalarTimesKet):
-        return complex(expr.coeff) * convert_to_qutip(
+        return _convert_scalar(expr.coeff, mapping) * convert_to_qutip(
             expr.term, full_space, mapping=mapping
         )
     elif isinstance(expr, OperatorTimesKet):
@@ -508,7 +574,9 @@ def _convert_ket_to_qutip(expr, full_space, mapping):
     elif isinstance(expr, CoherentStateKet):
         # The displacement operator applied to the vacuum, like the
         # conversion of `Displace`
-        return qutip.coherent(n, complex(expr.ampl), method='operator')
+        return qutip.coherent(
+            n, _convert_scalar(expr.ampl, mapping), method='operator'
+        )
     else:
         raise ValueError(
             "Cannot convert '%s' of type %s" % (str(expr), type(expr))
@@ -541,7 +609,7 @@ def _convert_superoperator_to_qutip(expr, full_space, mapping):
         ]
         return reduce(lambda a, b: a * b, ops_qutip, 1)
     elif isinstance(expr, ScalarTimesSuperOperator):
-        return complex(expr.coeff) * convert_to_qutip(
+        return _convert_scalar(expr.coeff, mapping) * convert_to_qutip(
             expr.term, full_space, mapping=mapping
         )
     elif isinstance(expr, SPre):

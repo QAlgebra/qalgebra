@@ -135,6 +135,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: comparing a `Matrix` with a list is true only for a nested list of the same shape with equal elements, instead of broadcasting the list or raising a `ValueError`. A `Matrix` is no longer equal to a nested tuple or a `sympy.Array`, which have a different hash
 * Fixed: `expand` multiplies out powers of sums of scalars, such as `(a + b)**2`
 * Fixed: the negative of a scalar expression is printed as `-a` instead of `-1 * a`, and a coefficient that is a sum of scalars is printed in parentheses
+* Fixed: `convert_to_qutip` converts scalars, including a `BraKet`, to their value times the identity in `full_space`, and evaluates a `BraKet` in the coefficient of an operator, state, or superoperator, or in the amplitude of, e.g., `Displace`
+* Changed: the `mapping` of `convert_to_qutip` can contain numbers for scalars and for SymPy symbols
+* Fixed: `convert_to_qutip` converts indexed sums of operators and states
 
 ## [v0.2.0] - 2020-12-30
 

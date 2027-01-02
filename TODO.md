@@ -4,6 +4,8 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 ## Wrong results
 
+- The factors in a product of operators can be sorted incorrectly: for `A` in `h1 * h3`, `B` in `h3`, and `C` in `h1`, `(A * B) * C` gives `C * A * B`, although `A` and `C` don't commute.
+- The square root of the square of a `BraKet` `p` is always `p`, which is wrong for, e.g., a negative value.
 - The factors in a product of superoperators can be sorted incorrectly: with a superoperator symbol `S`, `(S * SPost(B)) * SPre(A)` gives `SPre(A) * S * SPost(B)`, although `SPre(A)` and `S` don't commute.
 - Products of scalars with a power can have two forms that are not equal: for two different `BraKet` instances `p` and `q`, `p * (p * q)` is not equal to `p**2 * q`.
 - The series expansion of a scalar treats a parameter as real if it has no assumptions: `ScalarValue(conjugate(z)).series_expand(z, 0, 1)` gives `(0, 1)`, because SymPy expands `conjugate(z)` as `z`. This also affects `OperatorPlusMinusCC`.
@@ -24,10 +26,14 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 - The inner and outer products of a `TensorKet` with one factor in `TrivialSpace` and one in `FullSpace` raise an `AlgebraError`.
 - Dividing a `Matrix` of operators by zero, and `Zero ** sympy.Integer(-1)`, raise a `ValueError` instead of a `ZeroDivisionError`. Dividing a `Matrix` of numbers by zero gives infinite elements.
 
+- The product `(A * LocalSigma(2, 1, hs=h)) * CoherentStateKet(0.5, hs=h)` raises a `RecursionError` for an operator symbol `A`.
+- A product such as `Displace(2 * p, hs=h) * CoherentStateKet(0.9, hs=h)` for a `BraKet` `p` raises a `SympifyError`. The same is true for `Phase`.
+- The function `convert_to_sympy_matrix` cannot convert scalars, or an operator with a `BraKet` in its coefficient.
+
 In `convert_to_qutip`:
 
-- A `BraKet`, or any other scalar, cannot be converted, and a `BraKet` as the coefficient of an operator raises a `TypeError`. The function could return the number times the identity in `full_space`.
-- An `OperatorDerivative` cannot be converted.
+- An `OperatorDerivative`, `StateDerivative`, or `ScalarDerivative` cannot be converted.
+- The `ZeroKet` cannot be converted.
 
 ## Limitations
 
