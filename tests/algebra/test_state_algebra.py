@@ -567,6 +567,34 @@ def test_ket_symbolic_labels():
     ).dag() == LocalSigma(FockIndex(i), FockIndex(j), hs=hs0)
 
 
+def test_coherent_state_in_spin_space():
+    """Test that a coherent state cannot be in a `SpinSpace`"""
+    alpha, beta = symbols('alpha, beta')
+    hs = LocalSpace('1', dimension=3)
+    spin = SpinSpace('s', spin=1)
+    ket = CoherentStateKet(alpha, hs=hs)
+    for create in (
+        lambda: CoherentStateKet(alpha, hs=spin),
+        lambda: CoherentStateKet.create(alpha, hs=spin),
+        lambda: ket.substitute({hs: spin}),
+        lambda: ket.dag().substitute({hs: spin}),
+        lambda: (Create(hs=hs) * ket).substitute({hs: spin}),
+    ):
+        with pytest.raises(TypeError) as exc_info:
+            create()
+        assert "must not be an instance of SpinSpace" in str(exc_info.value)
+
+    # the rules for Fock operators do not create a coherent state
+    psi = SpinBasisKet(-1, hs=spin)
+    D = Displace(alpha, hs=spin)
+    D_psi = OperatorTimesKet(D, psi)
+    P = Phase(beta, hs=spin)
+    assert D * psi == D_psi
+    assert Displace(-alpha, hs=spin) * D_psi == psi
+    assert P * D_psi == OperatorTimesKet(P * D, psi)
+    assert D_psi * psi.dag() == D * (psi * psi.dag())
+
+
 def test_coherent_state_to_fock_representation():
     """Test the representation of a coherent state in the Fock basis"""
     alpha = symbols('alpha')

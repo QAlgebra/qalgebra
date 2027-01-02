@@ -477,13 +477,25 @@ class CoherentStateKet(LocalKet):
     - `ampl`: The coherent displacement amplitude $\alpha$.
     - `hs`: The {class}`.LocalSpace` degree of freedom, or an `int` or `str`
       label for an implicit Hilbert space.
+
+    Raises:
+
+    - {exc}`TypeError`: if `hs` is a {class}`.SpinSpace`, whose basis states
+      are not Fock states.
     """
 
     _rx_label = re.compile('^.*$')
 
     def __init__(self, ampl, *, hs):
+        from qalgebra.library.spin_algebra import SpinSpace
+
         self._ampl = ampl
         super().__init__(ampl, hs=hs)
+        if isinstance(self.space, SpinSpace):
+            raise TypeError(
+                "hs %s of a CoherentStateKet must not be an instance of "
+                "SpinSpace" % self.space
+            )
 
     @property
     def args(self):
