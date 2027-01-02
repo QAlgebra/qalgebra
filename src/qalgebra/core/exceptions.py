@@ -4,6 +4,7 @@ __all__ = [
     'AlgebraException',
     'AlgebraError',
     'InfiniteSumError',
+    'IndexValueError',
     'CannotSimplify',
     'BasisNotSetError',
     'UnequalSpaces',
@@ -29,6 +30,14 @@ class AlgebraError(ValueError):
 
 class InfiniteSumError(AlgebraError):
     """Raised when expanding a sum with infinitely many (or too many) terms."""
+
+
+class IndexValueError(AlgebraError):
+    """Raised when the value of an index contradicts its assumptions.
+
+    For example, {class}`.IndexOverList` raises this exception for an index
+    that is declared as an integer, if one of the values is 1/2.
+    """
 
 
 class CannotSimplify(AlgebraException):

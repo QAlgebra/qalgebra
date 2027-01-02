@@ -8,6 +8,7 @@ import sympy
 from sympy import Piecewise
 from sympy.core.cache import cacheit as sympy_cacheit
 
+from ..core.exceptions import IndexValueError
 from ._attrs import immutable_attribs
 
 __all__ = [
@@ -161,16 +162,33 @@ class IdxSym(sympy.Symbol):
 
     ```
 
-    By default, the symbol is assumed to represent an integer. If this is not
-    the case, you can instantiate explicitly as a non-integer:
+    By default, the symbol is assumed to represent an integer. For an index
+    that may also take other values, such as 1/2 or a complex number, remove
+    that assumption with `integer=None`:
 
     ```python
     >>> IdxSym('i').is_integer
     True
-    >>> IdxSym('i', integer=False).is_integer
-    False
+    >>> IdxSym('i', integer=None).is_integer is None
+    True
 
     ```
+
+    Expressions with the symbol are simplified according to its assumptions.
+    For example, the complex conjugate of an integer is the integer itself:
+
+    ```python
+    >>> sympy.conjugate(IdxSym('i'))
+    i
+    >>> sympy.conjugate(IdxSym('i', integer=None))
+    conjugate(i)
+
+    ```
+
+    Thus, all values of the index must be compatible with the assumptions, see
+    {class}`.IndexOverList`. In particular, `integer=False` declares that the
+    index is never an integer. It is wrong for an index that takes both integer
+    and other values.
 
     You may also declare the symbol as positive:
 
@@ -567,6 +585,44 @@ class SpinIndex(StrLabel):
 # Index Ranges
 
 
+def _check_index_value(index_symbol, val):
+    """Check that `val` does not contradict the assumptions of `index_symbol`.
+
+    Raises an `IndexValueError` if it does. Values that are not SymPy objects,
+    such as string labels, are not checked.
+    """
+    try:
+        num = sympy.sympify(val, strict=True)
+    except sympy.SympifyError:
+        return
+    assumptions = index_symbol._assumptions_orig
+    wrong = []
+    for name, expected in assumptions.items():
+        actual = getattr(num, 'is_' + name, None)
+        if name == 'integer' and isinstance(num, sympy.Float):
+            # as in `_int_value`, allow for a rounding error
+            actual = bool(abs(num - round(num)) <= 1e-10)
+        if None not in (expected, actual) and actual != expected:
+            wrong.append(name)
+    if len(wrong) > 0:
+
+        def _format(kwargs):
+            return ", ".join("%s=%s" % item for item in sorted(kwargs.items()))
+
+        msg = (
+            "The value %s of the index %s contradicts its declaration with "
+            "%s. Declare the index as IdxSym('%s', %s)"
+            % (
+                val,
+                index_symbol,
+                _format({name: assumptions[name] for name in wrong}),
+                index_symbol.name,
+                _format({**assumptions, **dict.fromkeys(wrong)}),
+            )
+        )
+        raise IndexValueError(msg)
+
+
 @immutable_attribs
 class IndexRangeBase(metaclass=ABCMeta):
     """Base class for index ranges.
@@ -606,6 +662,12 @@ class IndexRangeBase(metaclass=ABCMeta):
         new = var_map.get(self.index_symbol)
         return new if isinstance(new, IdxSym) else self.index_symbol
 
+    def _substitute_values(self, var_map):
+        """Like `substitute`, but always keep the index symbol."""
+        return attr.evolve(
+            self.substitute(var_map), index_symbol=self.index_symbol
+        )
+
     @abstractmethod
     def piecewise_one(self, expr):
         """Value of 1 for all index values in the range, 0 otherwise.
@@ -625,9 +687,36 @@ class IndexOverList(IndexRangeBase):
 
     - `index_symbol`: The {class}`.IdxSym` iterating over the values
     - `values`: List of values for the index
+
+    The values must be compatible with the assumptions of the index symbol. By
+    default, an {class}`.IdxSym` is an integer, and values such as 1/2 or the
+    imaginary unit raise an exception. For such values, declare the index with
+    `integer=None`:
+
+    ```python
+    >>> i = IdxSym('i', integer=None)
+    >>> r = IndexOverList(i, (sympy.Rational(1, 2), sympy.I, 2))
+
+    ```
+
+    A floating point number with an integer value, such as `2.0`, counts as an
+    integer. A symbol `x` without any assumptions is allowed for any index, and
+    is taken to fulfill the assumptions of the index. That is, `x` counts as an
+    integer if the index is an integer. Substituting `x` with a value that is
+    known not to be an integer raises the same exception.
+
+    Raises:
+
+    - {exc}`.IndexValueError`: if any of the `values` is known to contradict
+      the assumptions of `index_symbol`. This is a {exc}`ValueError`.
     """
 
     values = attr.ib(converter=tuple)
+
+    @values.validator
+    def _validate_values(self, attribute, values):
+        for val in values:
+            _check_index_value(self.index_symbol, val)
 
     @property
     def free_symbols(self):
@@ -658,6 +747,11 @@ class IndexOverList(IndexRangeBase):
         new_index_symbol = self._substitute_index_symbol(var_map)
         new_values = substitute(self.values, var_map)
         return self.__class__(index_symbol=new_index_symbol, values=new_values)
+
+    def _substitute_values(self, var_map):
+        from qalgebra.core.abstract_algebra import substitute
+
+        return attr.evolve(self, values=substitute(self.values, var_map))
 
     def piecewise_one(self, expr):
         """Value of 1 if `expr` is one of the values in the list, 0 otherwise.

@@ -34,6 +34,7 @@ from ..utils.ordering import (
 )
 from .abstract_algebra import Expression, Operation, _free_symbols, substitute
 from .algebraic_properties import derivative_via_diff
+from .exceptions import IndexValueError
 from .hilbert_space_algebra import LocalSpace, ProductSpace, TrivialSpace
 from .indexed_operations import IndexedSum
 
@@ -1460,6 +1461,8 @@ class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
         if self._has_values_with(sym):
             try:
                 expr = self._write_out_values_with(sym)
+            except IndexValueError:
+                raise
             except ValueError:  # the sum cannot be written out
                 return self.__class__._derivative_cls(self, derivs={sym: 1})
             return expr._partial_diff(sym)
@@ -1503,6 +1506,8 @@ class QuantumIndexedSum(IndexedSum, SingleQuantumOperation, metaclass=ABCMeta):
         if sum._has_values_with(param):
             try:
                 expr = sum._write_out_values_with(param)
+            except IndexValueError:
+                raise
             except ValueError:  # the sum cannot be written out
                 return QuantumExpression._series_expand(
                     sum, param, about, order
@@ -1596,6 +1601,10 @@ def Sum(idx, *args, **kwargs):
 
     - {exc}`TypeError`: if `args` does not match any of the supported
       specifications of an index range.
+    - {exc}`.IndexValueError`: if `args` is a tuple or list with a value that
+      contradicts the assumptions of `idx`, e.g. a value of 1/2 for an integer
+      index. This is a {exc}`ValueError`. It is raised by the instantiator
+      function.
 
     There is considerable flexibility to specify concise `args` for a variety
     of index ranges. Assume the following setup:
@@ -1672,6 +1681,33 @@ def Sum(idx, *args, **kwargs):
     '∑_{i ∈ {1,2,3}} |i⟩⁽⁰⁾'
 
     ```
+
+    The values may also be symbols, or any other SymPy expression. By default,
+    the index is an integer, so its values must be integers, too, and a symbol
+    without any assumptions counts as an integer. For example, the adjoint does
+    not conjugate the value `x`:
+
+    ```python
+    >>> x = symbols('x')
+    >>> A = OperatorSymbol('A', hs=0)
+    >>> ascii( Sum(i, (x, 2))(i * A).dag().doit() )
+    '(x + 2) * A^(0)H'
+
+    ```
+
+    If the values are not integers, or if a symbol may stand for something
+    other than an integer, declare the index with `integer=None`:
+
+    ```python
+    >>> i = IdxSym('i', integer=None)
+    >>> ascii( Sum(i, (x, 2))(i * A).dag().doit() )
+    '(conjugate(x) + 2) * A^(0)H'
+    >>> ascii( Sum(i, (sympy.I, 2))(i * A).dag().doit() )
+    '(2 - I) * A^(0)H'
+
+    ```
+
+    See {class}`.IndexOverList` for details.
     """
     from qalgebra.core.hilbert_space_algebra import LocalSpace
     from qalgebra.core.scalar_algebra import ScalarValue

@@ -4,13 +4,14 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 ## Wrong results
 
-- The adjoint of an indexed sum such as `Sum(i, (x, 2))(i * A)` doesn't conjugate a complex value `x`, because an `IdxSym` is always an integer. Thus, `doit` before and after the adjoint gives different results.
 - The complex conjugate of `p**a` for a `BraKet` `p` is always `conjugate(p)**conjugate(a)`, which is wrong for a negative real value of `p` if `a` is not an integer.
+- The argument `indices=['i']` of `doit` has no effect if the index is not an integer, i.e., `IdxSym('i', integer=None)`.
 - A partial `doit` of a sum over several indices can confuse an index with the same symbol in the values of an `IndexOverList`.
 
 ## Exceptions
 
 - Substituting the Hilbert space of `BasisKet(0, hs=LocalSpace('1'))` with a `SpinSpace` raises a `TypeError` about the type of a label.
+- For a `KroneckerDelta` that is zero for every integer, `Sum(i, 0, 2)(KroneckerDelta(3*i, 1))` raises an `AssertionError`.
 - For `numpy` numbers, `ScalarValue(numpy.int64(6)).doit()` raises a `RecursionError`.
 - Expressions with a coefficient such as `3 * A` cannot be copied with `copy.deepcopy` or `pickle`, which raise a `RecursionError`.
 - The root of a negative `numpy.float64` raises a `ValueError`, e.g. in `ScalarValue.create(numpy.float64(-4))**0.5`.
