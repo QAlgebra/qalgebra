@@ -659,6 +659,67 @@ def test_coherent_state_deriv_phase():
     assert ket.diff(t) == I * exp(I * t) * Create(hs=1) * ket
 
 
+def test_unevaluated_local_operator_products():
+    """Test products of operators and a local ket, where the right-most
+    operator cannot be applied to the ket"""
+    hs = LocalSpace(1)
+    x, y = symbols('x, y')
+    a, a_dag = Destroy(hs=hs), Create(hs=hs)
+    A = OperatorSymbol('A', hs=hs)
+    sig = LocalSigma(2, 1, hs=hs)
+    D = Displace(x, hs=hs)
+    alpha = CoherentStateKet(y, hs=hs)
+    psi = KetSymbol('Psi', hs=hs)
+
+    for op1, op2, ket in [
+        (A, sig, alpha),
+        (A, a_dag, alpha),
+        (a_dag, a_dag, alpha),
+        (D, D.dag() + a_dag, alpha),
+        (A, a, psi),
+        (a_dag, a, psi),
+        (A, D, BasisKet(1, hs=hs)),
+    ]:
+        expr = (op1 * op2) * ket
+        assert expr == OperatorTimesKet(op1 * op2, ket)
+        assert expr == op1 * (op2 * ket)
+        assert (A * op1) * (op2 * ket) == (A * op1 * op2) * ket
+    # operators that can be applied
+    assert (a_dag * a) * alpha == y * a_dag * alpha
+    assert (A * a) * alpha == A * (a * alpha) == y * A * alpha
+    assert (A * a_dag * a) * alpha == y * (A * a_dag) * alpha
+    assert (a_dag * sig) * BasisKet(1, hs=hs) == sqrt(3) * BasisKet(3, hs=hs)
+
+
+@pytest.mark.parametrize(
+    'ampl',
+    [lambda t: t, lambda t: (1 + I) * t + 2, lambda t: t * exp(I * t**2)],
+)
+def test_coherent_state_higher_orders(ampl):
+    """Test the higher derivatives and the series expansion of a coherent
+    state against those of its expansion in Fock states"""
+    t = symbols('t', real=True)
+    n_max = 2
+    hs = LocalSpace(1, dimension=n_max + 4)
+
+    def fock(ket):
+        return ket.to_fock_representation(max_terms=n_max + 1).doit()
+
+    ket = CoherentStateKet(ampl(t), hs=hs)
+    ket0 = CoherentStateKet(ampl(0), hs=hs)
+    diffs = [
+        ket.diff(t, 2).substitute({ket: fock(ket)}) - fock(ket).diff(t, 2)
+    ]
+    for coeff, expected in zip(
+        ket.series_expand(t, 0, 3), fock(ket).series_expand(t, 0, 3)
+    ):
+        diffs.append(coeff.substitute({ket0: fock(ket0)}) - expected)
+    for diff in diffs:
+        for n in range(n_max + 1):
+            overlap = BasisKet(n, hs=hs).dag() * diff.expand()
+            assert overlap.expand().simplify_scalar() == 0
+
+
 def test_coherent_state_series_expand():
     """Test that the series expansion of a coherent state assumes a real
     distance from the expansion point"""

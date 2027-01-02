@@ -1019,7 +1019,11 @@ def _algebraic_rules_state():
         raise CannotSimplify()
 
     def local_rule(A, B, Psi):
-        return OperatorTimes.create(*A) * (B * Psi)
+        B_Psi = B * Psi
+        if B_Psi == OperatorTimesKet(B, Psi):
+            # the rule for nested products (R014) would undo the factorization
+            raise CannotSimplify()
+        return OperatorTimes.create(*A) * B_Psi
 
     _rules = [
         (
