@@ -794,7 +794,6 @@ class OperatorTrace(SingleQuantumOperation, Operator):
         assert isinstance(over_space, HilbertSpace)
         self._over_space = over_space
         super().__init__(op, over_space=over_space)
-        self._space = None
 
     @property
     def kwargs(self):
@@ -806,9 +805,20 @@ class OperatorTrace(SingleQuantumOperation, Operator):
 
     @property
     def space(self):
-        if self._space is None:
-            return self.operands[0].space / self._over_space
-        return self._space
+        """The Hilbert space of the operand without the degrees of freedom that
+        are traced over.
+
+        If the operand is in the {obj}`.FullSpace`, this is also the
+        {obj}`.FullSpace`, unless the trace is over the {obj}`.FullSpace`. The
+        remaining degrees of freedom are not known in this case, so that the
+        trace is not assumed to commute even with an operator that acts only on
+        `over_space`.
+        """
+        if self._over_space is FullSpace:
+            return TrivialSpace
+        if self.operand.space is FullSpace:
+            return FullSpace
+        return self.operand.space / self._over_space
 
     def _expand(self):
         s = self._over_space
@@ -1110,7 +1120,7 @@ def factor_for_trace(ls: HilbertSpace, op: Operator) -> Operator:
     if ls.isdisjoint(op.space):
         return ls.dimension * op
     if op.space is FullSpace:
-        # the space of the remaining trace would be undefined
+        # the remaining degrees of freedom are not known
         raise CannotSimplify()
     if isinstance(op, OperatorTimes):
 
