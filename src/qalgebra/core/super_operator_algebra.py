@@ -207,18 +207,6 @@ class SuperOperatorTimes(QuantumTimes, SuperOperator):
 
     order_key = SuperCommutativeHSOrder
 
-    @classmethod
-    def create(cls, *ops):
-        """Instantiate the product while applying simplification rules.
-
-        The product is {obj}`.ZeroSuperOperator` if any of the operands is
-        {obj}`.ZeroSuperOperator`.
-        """
-        # TODO: Add this functionality to QuantumTimes
-        if any(o == ZeroSuperOperator for o in ops):
-            return ZeroSuperOperator
-        return super().create(*ops)
-
 
 class ScalarTimesSuperOperator(SuperOperator, ScalarTimesQuantumExpression):
     """Product of a {class}`.Scalar` and a {class}`.SuperOperator`."""

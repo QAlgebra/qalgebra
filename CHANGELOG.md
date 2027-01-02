@@ -143,6 +143,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: the order of the factors in a product of operators no longer depends on how the product was grouped, including when some of the factors cancel
 * Changed: in a product of superoperators, `SPost` goes after any other superoperator that it commutes with
 * Changed: a custom `order_key` for products in which only some factors commute must define a method `commutes_with`
+* Fixed: partial traces preserve the order of operators that do not commute. For `A` in `h1 * h3` and `B` in `h3`, the trace of `A * B` over `h1` is the trace of `A` times `B`, not `B` times the trace of `A`. Operators are also no longer permuted cyclically in a partial trace if they do not commute on the remaining space
+* Fixed: the partial trace of an operator in a Hilbert space with a symbolic label is not evaluated until the label has a value, instead of assuming that the label is different from that of the traced space
+* Fixed: a product of non-commuting operators applied to a `TensorKet` could incorrectly give zero, or lose some of the operators
+* Fixed: the two products returned by `factor_for_space` always multiply to the original product, also for operators that do not commute
+* Fixed: a product of superoperators is `ZeroSuperOperator` if some of its factors multiply to zero
 
 ## [v0.2.0] - 2020-12-30
 

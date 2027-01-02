@@ -29,6 +29,7 @@ from ..utils.ordering import (
     DisjunctCommutativeHSOrder,
     FullCommutativeHSOrder,
     KeyTuple,
+    split_off_right,
 )
 from .abstract_algebra import Expression, Operation, _free_symbols, substitute
 from .algebraic_properties import derivative_via_diff
@@ -621,22 +622,32 @@ class QuantumTimes(QuantumOperation, metaclass=ABCMeta):
     def factor_for_space(self, spc):
         """Factor the product with respect to the given Hilbert space `spc`.
 
-        Returns a tuple of two products, where the first product contains the
-        operands whose Hilbert space overlaps with `spc`, and the second
-        product contains the remaining operands, which are disjunct from it.
+        Returns a tuple of two products that, multiplied in this order, are
+        equal to the original product. The first product contains the operands
+        whose Hilbert space overlaps with `spc`, and the second product
+        contains the remaining operands, which are disjunct from it. However,
+        an operand also remains in the first product if it does not commute
+        with everything to its right in that product. For example:
+
+        ```python
+        >>> A = OperatorSymbol('A', hs=LocalSpace(1) * LocalSpace(2))
+        >>> B = OperatorSymbol('B', hs=2)
+        >>> (A * B).factor_for_space(LocalSpace(1)) == (A, B)
+        True
+        >>> (B * A).factor_for_space(LocalSpace(1)) == (B * A, II)
+        True
+
+        ```
         """
-        if spc == TrivialSpace:
-            ops_on_spc = [o for o in self.operands if o.space is TrivialSpace]
-            ops_not_on_spc = [
-                o for o in self.operands if o.space > TrivialSpace
-            ]
-        else:
-            ops_on_spc = [
-                o for o in self.operands if (o.space & spc) > TrivialSpace
-            ]
-            ops_not_on_spc = [
-                o for o in self.operands if (o.space & spc) is TrivialSpace
-            ]
+
+        def not_on_spc(o):
+            if spc == TrivialSpace:
+                return o.space > TrivialSpace
+            return (o.space & spc) is TrivialSpace
+
+        ops_on_spc, ops_not_on_spc = split_off_right(
+            self.operands, not_on_spc, key=self.__class__.order_key
+        )
         return (
             self.__class__._times_cls.create(*ops_on_spc),
             self.__class__._times_cls.create(*ops_not_on_spc),

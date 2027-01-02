@@ -16,8 +16,10 @@ from qalgebra import (
     Displace,
     FockIndex,
     FockLabel,
+    FullSpace,
     IdentityOperator,
     IdxSym,
+    IndexOverRange,
     Jminus,
     Jplus,
     Jz,
@@ -28,6 +30,7 @@ from qalgebra import (
     NoConjugateMatrix,
     NullSpaceProjector,
     OperatorDerivative,
+    OperatorIndexedSum,
     OperatorPlus,
     OperatorSymbol,
     OperatorTimes,
@@ -40,12 +43,14 @@ from qalgebra import (
     PseudoInverse,
     ScalarTimesOperator,
     SpinSpace,
+    StrLabel,
     TrivialSpace,
     ZeroKet,
     ZeroOperator,
     adjoint,
     ascii,
     identity_matrix,
+    tr,
 )
 
 
@@ -801,6 +806,107 @@ class TestOperatorTrace(unittest.TestCase):
         lhs = OperatorTrace.create(P, over_space=h1)
         rhs = 10 * P
         assert lhs == rhs
+
+
+def test_trace_order_of_remaining_factors():
+    """Test that factors pulled out of a partial trace keep their order."""
+    h1, h2, h3 = LocalSpace(1), LocalSpace(2), LocalSpace(3)
+    A = OperatorSymbol("A", hs=h1 * h3)
+    B = OperatorSymbol("B", hs=h3)
+    C = OperatorSymbol("C", hs=h1)
+    D = OperatorSymbol("D", hs=h1 * h2)
+    tr_A = OperatorTrace(A, over_space=h1)
+
+    assert tr(A * B, over_space=h1) == tr_A * B
+    assert tr(B * A, over_space=h1) == B * tr_A
+    assert tr(A * B, over_space=h1) != tr(B * A, over_space=h1)
+    assert tr(B.dag() * A * B, over_space=h1) == B.dag() * tr_A * B
+    # pulled out from the inside, to the left and to the right
+    assert tr(C * B * A, over_space=h1) == B * tr(C * A, over_space=h1)
+    assert tr(A * B * C, over_space=h1) == tr(A * C, over_space=h1) * B
+    # neither possible
+    op = A * B * A
+    assert tr(op, over_space=h1) == OperatorTrace(op, over_space=h1)
+    # iterated traces
+    assert tr(tr(A * B * D, over_space=h1), over_space=h2) == (
+        tr(tr(A * D, over_space=h1), over_space=h2) * B
+    )
+    # inside of other expressions
+    assert tr((A * B).dag(), over_space=h1) == B.dag() * tr_A.dag()
+    assert tr(A * B - B * A, over_space=h1) == tr_A * B - B * tr_A
+
+
+def test_trace_cyclic_permutation():
+    """Test that factors are only permuted in a trace if they commute on the
+    remaining degrees of freedom.
+    """
+    h1, h2, h3, h4 = (LocalSpace(i) for i in (1, 2, 3, 4))
+    A = OperatorSymbol("A", hs=h1 * h3)
+    B = OperatorSymbol("B", hs=h1 * h3)
+    C = OperatorSymbol("C", hs=h1)
+    D = OperatorSymbol("D", hs=h1 * h4)
+    E = OperatorSymbol("E", hs=h2)
+    sig = LocalSigma(0, 1, hs=h1)
+    P = LocalSigma(0, 0, hs=h1)
+
+    def tr_1(op):
+        return tr(op, over_space=h1)
+
+    for op in [A * sig * B, C * A * sig * B]:
+        assert tr_1(E * op) == E * OperatorTrace(op, over_space=h1)
+    for op, permuted in [
+        (C * sig * A, sig * A * C * P),
+        (A * sig * C, sig * C * A * P),
+        (A * sig * D, sig * D * A * P),
+        (A * B * sig, sig * A * B * P),
+        (sig * A * B, sig * A * B * P),
+        # only the permutation that starts with the second `sig` is valid
+        (A * sig * B * sig, sig * A * sig * B * P),
+    ]:
+        assert tr_1(E * op) == E * OperatorTrace(permuted, over_space=h1)
+
+
+def test_trace_symbolic_hilbert_space_labels():
+    """Test that Hilbert spaces with a symbolic label are not considered as
+    disjoint from the space that is traced over.
+    """
+    i = symbols('i', cls=IdxSym)
+    h1, h2, h3 = (LocalSpace(i, dimension=2) for i in (1, 2, 3))
+    h_i = LocalSpace(StrLabel(i), dimension=2)
+    A = OperatorSymbol("A", hs=h1)
+    A_i = OperatorSymbol("A", hs=h_i)
+    B = OperatorSymbol("B", hs=h1)
+    C = OperatorSymbol("C", hs=h3)
+
+    for op, over_space in [(A_i, h1), (A, h_i), (A_i * B, h1), (A_i * B, h_i)]:
+        expr = tr(op, over_space=over_space)
+        assert expr == OperatorTrace(op, over_space=over_space)
+        for val in (1, 2):
+            assert expr.substitute({i: val}) == tr(
+                op.substitute({i: val}),
+                over_space=over_space.substitute({i: val}),
+            )
+    assert tr(A_i, over_space=h1).substitute({i: 1}) == tr(A, over_space=h1)
+    assert tr(A_i, over_space=h1).substitute({i: 2}) == (
+        2 * OperatorSymbol("A", hs=h2)
+    )
+    assert tr(A_i, over_space=h_i).space is TrivialSpace
+    # the sum includes an operator on `h1`
+    op_sum = OperatorIndexedSum(A_i, ranges=(IndexOverRange(i, 1, 2),))
+    assert tr(op_sum, over_space=h1).doit() == (
+        tr(A, over_space=h1) + 2 * OperatorSymbol("A", hs=h2)
+    )
+    # factors on spaces that are known to be different are pulled out
+    assert tr(A_i * C, over_space=h1) == OperatorTrace(A_i, over_space=h1) * C
+
+
+def test_trace_full_space():
+    """Test that nothing is pulled out of the trace of an operator on the
+    `FullSpace`, for which the remaining space is undefined.
+    """
+    h1, h2 = LocalSpace(1), LocalSpace(2)
+    op = OperatorSymbol("A", hs=FullSpace) * OperatorSymbol("B", hs=h2)
+    assert tr(op, over_space=h1) == OperatorTrace(op, over_space=h1)
 
 
 def test_opmatrix_construction():

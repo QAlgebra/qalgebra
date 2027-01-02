@@ -43,6 +43,7 @@ __private__ = [  # anything not in __all__ must be in __private__
     'KeyTuple',
     'expr_order_key',
     'sort_commuting',
+    'split_off_right',
     'DisjunctCommutativeHSOrder',
     'FullCommutativeHSOrder',
 ]
@@ -169,6 +170,38 @@ def sort_commuting(ops, key):
             else:
                 blocked.setdefault(blocker, []).append(i)
     return result
+
+
+def split_off_right(ops, condition, key):
+    """Split off operands at the right end of a product.
+
+    Arguments:
+
+    - `ops`: The operands of the product.
+    - `condition`: A function that determines whether an operand should be
+      split off.
+    - `key`: The `order_key` of the product. As in `sort_commuting`, all
+      operands are assumed to commute if the key objects do not have a method
+      `commutes_with`.
+
+    Returns a tuple of two lists, `(rest, right)`, so that the product of all
+    operands in `rest` and `right` (in this order) is equal to the product of
+    `ops`. The list `right` contains all operands that fulfill the `condition`
+    and commute with every operand in `rest` that was to the right of them.
+    """
+    rest, right, rest_keys = [], [], []
+    for op in reversed(ops):
+        op_key = key(op)
+        if condition(op) and all(
+            k.commutes_with(op_key)
+            for k in rest_keys
+            if hasattr(k, 'commutes_with')
+        ):
+            right.append(op)
+        else:
+            rest.append(op)
+            rest_keys.append(op_key)
+    return rest[::-1], right[::-1]
 
 
 class DisjunctCommutativeHSOrder:
