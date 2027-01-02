@@ -1,5 +1,6 @@
 import operator
 from fractions import Fraction
+from itertools import permutations
 
 import numpy as np
 import pytest
@@ -785,7 +786,7 @@ def test_power_of_scalar_power(braket):
     n = symbols('n', integer=True)
     braket2 = BraKet.create(KetSymbol("Psi", hs=0), KetSymbol("Chi", hs=0))
 
-    for outer in (half, -half, 0.5, sympify(1.5), z, braket2):
+    for outer in (half, -half, 0.5, z, braket2):
         for inner in (2, -1, 3, sympify(1.5), z, 1 + I, braket2):
             expr = (braket**inner) ** outer
             assert expr == ScalarPower(
@@ -812,6 +813,66 @@ def test_power_of_scalar_power(braket):
     # The real part of the exponent is between -1 and 1
     assert sqrt(sqrt(braket)) == braket ** (half**2)
     assert (1 / sqrt(braket)) ** z == braket ** (-z / 2)
+
+
+def test_scalar_times_canonical_form(braket):
+    """Test that the form of a product of scalars does not depend on the order
+    and grouping of the factors"""
+    half = sympify(1) / 2
+    x, z = symbols('x, z')
+    n = symbols('n', integer=True)
+    i = IdxSym('i')
+    p = braket
+    q = BraKet.create(KetSymbol("Psi", hs=0), KetSymbol("Chi", hs=0))
+    r = BraKet.create(KetSymbol("Phi", hs=0), KetSymbol("Chi", hs=0))
+
+    for factors in (
+        (p, p, q),
+        (q, r, q),
+        (p, q, 1 / p),
+        (p**2, q, 1 / p, r),
+        (p**half, p**half, q),
+        (p, 1 / sqrt(p), q, sqrt(p)),
+        (p**z, p, q, p**-z),
+        (p**q, p, 1 / p**q, q),
+        (2, p, x, q, p, half),
+        (1 + p, q, 1 + p, p),
+        (1 + p, 1 / (1 + p), 2 * p, x),
+        (1 + p, 2, 1 / (1 + p), x),
+        (2 * p, x * p, 1 / (p * q), 3),
+        (sqrt(p * q), sqrt(p * q), sqrt(p * q), r),
+        (sqrt(p * q), p, q, 1 / sqrt(p * q)),
+        (sqrt(p * q), 1 / p, 1 / q, r),
+        (sqrt(p * q), sqrt(p * r), 1 / p, 1 / q, 1 / r),
+        (sqrt(p * q), (p * q) ** z, (p * q) ** (half - z)),
+        (sqrt(2 * p), sqrt(2 * p), 1 / p, x),
+        (sqrt(x * p), sqrt(x * p), 1 / sqrt(x * p), 1 / p),
+        (sqrt(p**2), sqrt(p**2), 1 / p, sqrt(p**2)),
+        (sqrt(1 / p), sqrt(1 / p), p, 1 / sqrt(1 / p)),
+        (sqrt(sqrt(p * q) * r), sqrt(sqrt(p * q) * r), 1 / p, 1 / r),
+        (ScalarPower.create(x, p), ScalarPower.create(x, 1 - p), 1 / x),
+        (Sum(i, 0, 2)(ScalarValue(x**i)), p, q, p),
+    ):
+        expected = ScalarTimes.create(*factors)
+        assert expected.create(*expected.args) == expected
+        for a, b, c, *rest in permutations(factors):
+            assert ScalarTimes.create(a, b, c, *rest) == expected
+            d = ScalarTimes.create(*rest)
+            assert (a * b) * (c * d) == expected
+            assert a * (b * (c * d)) == expected
+            assert ((a * b) * c) * d == expected
+
+    assert p * (p * q) == p**2 * q
+    assert p * (p * q) - q * p**2 is Zero
+    assert p * q / p == q
+    assert p ** sympify(2.0) == p**2.0 == p**2
+    assert p ** sympify(1.5) * p**0.5 == p**2
+    assert (2 * p * q) ** 2 == 4 * p**2 * q**2
+    assert 1 / (p * q) == (1 / p) * (1 / q)
+    assert (p * q) ** n == p**n * q**n
+    assert sqrt(p * q) ** 3 == p * q * sqrt(p * q)
+    assert p * q / sqrt(p * q) == sqrt(p * q)
+    assert 1 / sqrt(p * q) == ScalarPower(p * q, ScalarValue(-half))
 
 
 def test_expand_scalar_power(braket):

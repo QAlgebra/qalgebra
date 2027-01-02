@@ -24,6 +24,7 @@ from .abstract_quantum_algebra import (
 from .algebraic_properties import (
     assoc,
     assoc_indexed,
+    collect_scalar_powers,
     collect_scalar_summands,
     convert_to_scalars,
     distribute_minus_sign,
@@ -33,6 +34,7 @@ from .algebraic_properties import (
     match_replace,
     match_replace_binary,
     orderby,
+    split_scalar_power,
 )
 from .hilbert_space_algebra import TrivialSpace
 
@@ -1035,6 +1037,8 @@ class ScalarTimes(QuantumTimes, Scalar):
     simplifications = [
         assoc,
         orderby,
+        collect_scalar_powers,
+        orderby,  # a combined power is a different factor
         filter_neutral,
         match_replace_binary,
         distribute_minus_sign,
@@ -1239,7 +1243,7 @@ class ScalarPower(QuantumOperation, Scalar):
     """
 
     _rules = OrderedDict()
-    simplifications = [convert_to_scalars, match_replace]
+    simplifications = [convert_to_scalars, match_replace, split_scalar_power]
 
     def __init__(self, b, e):
         self._base = b

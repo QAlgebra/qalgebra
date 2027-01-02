@@ -102,26 +102,8 @@ def _algebraic_rules_scalar():
 
     _rules = [
         ('R001', (pattern_head(a, b), lambda a, b: a * b)),
-        ('R002', (pattern_head(x, x), lambda x: x**2)),
-        ('R003', (pattern_head(Zero, x), lambda x: Zero)),
-        ('R004', (pattern_head(x, Zero), lambda x: Zero)),
-        (
-            'R005',
-            (
-                pattern_head(
-                    pattern(ScalarPower, x, y),
-                    pattern(ScalarPower, x, z),
-                ),
-                lambda x, y, z: x ** (y + z),
-            ),
-        ),
-        (
-            'R006',
-            (
-                pattern_head(x, pattern(ScalarPower, x, -1)),
-                lambda x: One,
-            ),
-        ),
+        ('R002', (pattern_head(Zero, x), lambda x: Zero)),
+        ('R003', (pattern_head(x, Zero), lambda x: Zero)),
     ]
     ScalarTimes._binary_rules.update(check_rules_dict(_rules))
 
