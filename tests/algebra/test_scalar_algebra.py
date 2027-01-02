@@ -778,6 +778,24 @@ def test_scalar_power(braket):
     assert braket**1 == braket
 
 
+def test_scalar_power_of_zero_and_one(braket):
+    """Test that a power is evaluated if the base becomes zero or one"""
+    x, z = symbols('x, z')
+    half = sympify(1) / 2
+    for exp in (half, 3, -1, z, braket):
+        assert ((1 + x * braket) ** exp).substitute({x: 0}) is One
+        assert ScalarPower.create(1, exp) is One
+    for exp in (half, 3, 0.5):
+        assert ((x * braket) ** exp).substitute({x: 0}) is Zero
+        assert ScalarPower.create(0, exp) is Zero
+    assert ScalarPower.create(0, z) == 0**z
+    expr = ScalarPower.create(0, braket)
+    assert expr == ScalarPower(Zero, braket)
+    for exp in (-1, -2.5):
+        with pytest.raises(ZeroDivisionError):
+            ((x + x * braket) ** exp).substitute({x: 0})
+
+
 def test_power_of_scalar_power(braket):
     """Test that the exponents of nested powers are only multiplied if this is
     correct for any complex base"""

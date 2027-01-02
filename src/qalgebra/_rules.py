@@ -126,6 +126,9 @@ def _algebraic_rules_scalar():
                 lambda x, y, z: combine_exponents(x, y, z),
             ),
         ),
+        # Zero and One are not instances of ScalarValue
+        ('R005', (pattern_head(Zero, b), lambda b: Zero**b)),
+        ('R006', (pattern_head(One, x), lambda x: One)),
     ]
     ScalarPower._rules.update(check_rules_dict(_rules))
 
