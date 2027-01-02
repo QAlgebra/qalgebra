@@ -213,6 +213,21 @@ class IndexedSum(Operation, metaclass=ABCMeta):
         The result is the zero element of the algebra if there are no terms,
         e.g. for a sum over an empty range.
 
+        If the sum is partially expanded, and a value that is written out
+        contains the symbol of another index of the sum, that index is primed,
+        so that the two remain distinct:
+
+        ```python
+        >>> i, j = symbols('i, j', cls=IdxSym)
+        >>> s = OperatorIndexedSum(
+        ...     OperatorSymbol('A', i, j, hs=0),
+        ...     ranges=(IndexOverRange(i, 0, 2), IndexOverList(j, (i, 5))),
+        ... )
+        >>> print(ascii(s.doit(indices=[j])))
+        Sum_{i'=0}^{2} (A^(0)(i', 5) + A^(0)(i', i))
+
+        ```
+
         Raises:
 
         - {exc}`.InfiniteSumError`: if the sum has infinitely many terms, or
@@ -268,15 +283,27 @@ class IndexedSum(Operation, metaclass=ABCMeta):
         return res
 
     def _doit_over_indices(self, indices):
-        term = self.term
-        ranges = self.ranges
-        for ind_sym in indices:
-            if not isinstance(ind_sym, IdxSym):
-                ind_sym = IdxSym(ind_sym)
-            selected = tuple(r for r in ranges if r.index_symbol == ind_sym)
-            if len(selected) > 0:
-                ranges = tuple(r for r in ranges if r.index_symbol != ind_sym)
-                term = self.__class__(term, ranges=selected)._doit_full()
+        selected = []  # positions in `ranges`, in the order of `indices`
+        for index in indices:
+            if not isinstance(index, IdxSym):
+                index = IdxSym(index)
+            for pos, index_symbol in enumerate(self.variables):
+                if index_symbol == index and pos not in selected:
+                    selected.append(pos)
+        # The index symbols must not be confused with the same symbols in the
+        # values that are inserted into the term
+        value_syms = set().union(
+            *[self.ranges[pos].free_symbols for pos in selected]
+        )
+        sum = self.make_disjunct_indices(
+            *[s for s in value_syms if isinstance(s, IdxSym)]
+        )
+        term = sum.term
+        for pos in selected:
+            term = self.__class__(term, ranges=sum.ranges[pos])._doit_full()
+        ranges = tuple(
+            r for (pos, r) in enumerate(sum.ranges) if pos not in selected
+        )
         if term.is_zero or len(ranges) == 0:
             return term
         return self.__class__.create(term, ranges=ranges)

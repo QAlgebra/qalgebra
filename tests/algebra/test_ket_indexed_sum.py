@@ -1,3 +1,5 @@
+from itertools import permutations
+
 import pytest
 import sympy
 from sympy import I, Indexed, IndexedBase, symbols
@@ -670,6 +672,54 @@ def test_partial_expansion_unrelated_index():
     expr = Sum(i, 0, 1)(BasisKet(FockIndex(i), hs=0))
     assert expr.doit(indices=[j]) == expr
     assert expr.doit(indices=[j, i]) == expr.doit()
+
+
+def test_partial_expansion_index_in_values():
+    """Test that an index is distinct from the same symbol in the values of
+    another index
+    """
+    i, j, k = symbols('i, j, k', cls=IdxSym)
+
+    def A(*args):
+        return OperatorSymbol('A', *args, hs=0)
+
+    expr = OperatorIndexedSum(
+        A(i, j), ranges=(IndexOverRange(i, 0, 1), IndexOverList(j, (i, 5)))
+    )
+    explicit = A(0, i) + A(0, 5) + A(1, i) + A(1, 5)
+    assert expr.doit() == explicit
+    res = expr.doit(indices=[j])
+    assert res == Sum(i.prime, 0, 1)(A(i.prime, i) + A(i.prime, 5))
+    assert res.doit() == explicit
+    assert expr.doit(indices=[i]) == Sum(j, (i, 5))(A(0, j) + A(1, j))
+    for indices in [(i, j), (j, i), ('i', 'j'), ('j', 'i')]:
+        assert expr.doit(indices=indices) == explicit
+
+    # Each index occurs in the values of the previous one
+    expr = OperatorIndexedSum(
+        A(i, j, k),
+        ranges=(
+            IndexOverList(i, (j, 1)),
+            IndexOverList(j, (k, 2)),
+            IndexOverList(k, (i, 3)),
+        ),
+    )
+    explicit = expr.doit()
+    assert explicit.free_symbols == {i, j, k}
+    for n in (1, 2, 3):
+        for indices in permutations((i, j, k), n):
+            assert expr.doit(indices=indices).doit() == explicit
+
+    # No renaming without a conflict
+    expr = OperatorIndexedSum(
+        A(i, j, k),
+        ranges=(
+            IndexOverRange(i, 0, 1),
+            IndexOverList(j, (4, 5)),
+            IndexOverList(k, (i, 3)),
+        ),
+    )
+    assert expr.doit(indices=[j]).ranges == (expr.ranges[0], expr.ranges[2])
 
 
 def test_empty_range_in_infinite_sum():
