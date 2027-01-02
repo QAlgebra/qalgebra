@@ -1,13 +1,15 @@
 import operator
 from fractions import Fraction
+from itertools import permutations
 
 import numpy as np
 import pytest
 import sympy
+from sympy import Abs
 from sympy import Basic as SympyBasic
 from sympy import I, IndexedBase
 from sympy import KroneckerDelta as SympyKroneckerDelta
-from sympy import Rational, SympifyError
+from sympy import Rational, SympifyError, sign
 from sympy import sqrt as sympy_sqrt
 from sympy import symbols, sympify
 from sympy import zoo as sympy_infinity
@@ -33,6 +35,7 @@ from qalgebra import (
 from qalgebra.core.scalar_algebra import (
     One,
     Scalar,
+    ScalarDerivative,
     ScalarExpression,
     ScalarIndexedSum,
     ScalarPlus,
@@ -777,6 +780,121 @@ def test_scalar_power(braket):
     assert braket**1 == braket
 
 
+def test_scalar_power_of_zero_and_one(braket):
+    """Test that a power is evaluated if the base becomes zero or one"""
+    x, z = symbols('x, z')
+    half = sympify(1) / 2
+    for exp in (half, 3, -1, z, braket):
+        assert ((1 + x * braket) ** exp).substitute({x: 0}) is One
+        assert ScalarPower.create(1, exp) is One
+    for exp in (half, 3, 0.5):
+        assert ((x * braket) ** exp).substitute({x: 0}) is Zero
+        assert ScalarPower.create(0, exp) is Zero
+    assert ScalarPower.create(0, z) == 0**z
+    expr = ScalarPower.create(0, braket)
+    assert expr == ScalarPower(Zero, braket)
+    for exp in (-1, -2.5):
+        with pytest.raises(ZeroDivisionError):
+            ((x + x * braket) ** exp).substitute({x: 0})
+
+
+def test_power_of_scalar_power(braket):
+    """Test that the exponents of nested powers are only multiplied if this is
+    correct for any complex base"""
+    half = sympify(1) / 2
+    z = symbols('z')
+    n = symbols('n', integer=True)
+    braket2 = BraKet.create(KetSymbol("Psi", hs=0), KetSymbol("Chi", hs=0))
+
+    for outer in (half, -half, 0.5, z, braket2):
+        for inner in (2, -1, 3, sympify(1.5), z, 1 + I, braket2):
+            expr = (braket**inner) ** outer
+            assert expr == ScalarPower(
+                ScalarPower(braket, ScalarValue.create(inner)),
+                ScalarValue.create(outer),
+            )
+    assert sqrt(braket**2) != braket
+    assert ScalarPower.create(2, braket) ** 2 == ScalarPower.create(
+        2, 2 * braket
+    )
+    assert sqrt((braket * braket2) ** 2) != braket * braket2
+    assert sqrt(braket**2).substitute({braket: ScalarValue(-3)}) == 3
+    assert (1 / braket) ** half != 1 / sqrt(braket)
+
+    # The outer exponent is an integer
+    assert sqrt(braket**2) ** 2 == braket**2
+    assert sqrt(braket) ** 2 == braket
+    assert sqrt(braket) ** 2.0 == braket
+    assert sqrt(braket) ** sympify(2.0) == braket
+    assert (braket**z) ** -2 == braket ** (-2 * z)
+    assert (braket**z) ** n == braket ** (n * z)
+    assert 1 / (1 / braket) == braket
+
+    # The real part of the exponent is between -1 and 1
+    assert sqrt(sqrt(braket)) == braket ** (half**2)
+    assert (1 / sqrt(braket)) ** z == braket ** (-z / 2)
+
+
+def test_scalar_times_canonical_form(braket):
+    """Test that the form of a product of scalars does not depend on the order
+    and grouping of the factors"""
+    half = sympify(1) / 2
+    x, z = symbols('x, z')
+    n = symbols('n', integer=True)
+    i = IdxSym('i')
+    p = braket
+    q = BraKet.create(KetSymbol("Psi", hs=0), KetSymbol("Chi", hs=0))
+    r = BraKet.create(KetSymbol("Phi", hs=0), KetSymbol("Chi", hs=0))
+
+    for factors in (
+        (p, p, q),
+        (q, r, q),
+        (p, q, 1 / p),
+        (p**2, q, 1 / p, r),
+        (p**half, p**half, q),
+        (p, 1 / sqrt(p), q, sqrt(p)),
+        (p**z, p, q, p**-z),
+        (p**q, p, 1 / p**q, q),
+        (2, p, x, q, p, half),
+        (1 + p, q, 1 + p, p),
+        (1 + p, 1 / (1 + p), 2 * p, x),
+        (1 + p, 2, 1 / (1 + p), x),
+        (2 * p, x * p, 1 / (p * q), 3),
+        (sqrt(p * q), sqrt(p * q), sqrt(p * q), r),
+        (sqrt(p * q), p, q, 1 / sqrt(p * q)),
+        (sqrt(p * q), 1 / p, 1 / q, r),
+        (sqrt(p * q), sqrt(p * r), 1 / p, 1 / q, 1 / r),
+        (sqrt(p * q), (p * q) ** z, (p * q) ** (half - z)),
+        (sqrt(2 * p), sqrt(2 * p), 1 / p, x),
+        (sqrt(x * p), sqrt(x * p), 1 / sqrt(x * p), 1 / p),
+        (sqrt(p**2), sqrt(p**2), 1 / p, sqrt(p**2)),
+        (sqrt(1 / p), sqrt(1 / p), p, 1 / sqrt(1 / p)),
+        (sqrt(sqrt(p * q) * r), sqrt(sqrt(p * q) * r), 1 / p, 1 / r),
+        (ScalarPower.create(x, p), ScalarPower.create(x, 1 - p), 1 / x),
+        (Sum(i, 0, 2)(ScalarValue(x**i)), p, q, p),
+    ):
+        expected = ScalarTimes.create(*factors)
+        assert expected.create(*expected.args) == expected
+        for a, b, c, *rest in permutations(factors):
+            assert ScalarTimes.create(a, b, c, *rest) == expected
+            d = ScalarTimes.create(*rest)
+            assert (a * b) * (c * d) == expected
+            assert a * (b * (c * d)) == expected
+            assert ((a * b) * c) * d == expected
+
+    assert p * (p * q) == p**2 * q
+    assert p * (p * q) - q * p**2 is Zero
+    assert p * q / p == q
+    assert p ** sympify(2.0) == p**2.0 == p**2
+    assert p ** sympify(1.5) * p**0.5 == p**2
+    assert (2 * p * q) ** 2 == 4 * p**2 * q**2
+    assert 1 / (p * q) == (1 / p) * (1 / q)
+    assert (p * q) ** n == p**n * q**n
+    assert sqrt(p * q) ** 3 == p * q * sqrt(p * q)
+    assert p * q / sqrt(p * q) == sqrt(p * q)
+    assert 1 / sqrt(p * q) == ScalarPower(p * q, ScalarValue(-half))
+
+
 def test_expand_scalar_power(braket):
     """Test that `expand` multiplies out the power of a sum"""
     x = symbols('x')
@@ -1261,9 +1379,69 @@ def test_series_expand(braket):
     expr = (1 + t * braket) ** 2
     assert expr.series_expand(t, 0, 2) == (One, 2 * braket, braket**2)
 
-    expr = (1 + t * braket) ** (sympify(1) / 2)
-    with pytest.raises(ValueError):
-        expr.series_expand(t, 0, 2)
+
+def test_series_expand_scalar_power(braket):
+    """Test the series expansion of a power of a scalar expression"""
+    t, z = symbols('t, z')
+    half = sympify(1) / 2
+    p = braket
+    q = BraKet.create(KetSymbol("Psi", hs=0), KetSymbol("Chi", hs=0))
+
+    for exp in (half, -1, -half, z, q):
+        expr = (1 + t * p) ** exp
+        assert expr.series_expand(t, 0, 2) == (
+            One,
+            exp * p,
+            (ScalarValue.create(half) * exp * (exp - 1) * p**2),
+        )
+        # no dependency on the expansion parameter
+        assert (p**exp).series_expand(t, 0, 2) == (p**exp, Zero, Zero)
+    assert sqrt(p + t).series_expand(t, 0, 2) == (
+        sqrt(p),
+        half / sqrt(p),
+        -(half**3) * p ** (-3 * half),
+    )
+    assert (1 / (p + t**2)).series_expand(t, 0, 4) == (
+        1 / p,
+        Zero,
+        -1 / p**2,
+        Zero,
+        1 / p**3,
+    )
+    # A zero of the base
+    assert ((t * p) ** 3).series_expand(t, 0, 3) == (Zero, Zero, Zero, p**3)
+    assert (t * p + t**2 * q) ** 2.0 == (t * p + t**2 * q) ** 2
+    for exp in (half, -1, z, t):
+        with pytest.raises(ValueError, match='singular'):
+            ((t * p + t**2) ** exp).series_expand(t, 0, 2)
+    with pytest.raises(ValueError, match='singular'):
+        (sqrt(t * p) ** t).series_expand(t, 0, 2)
+
+
+def test_scalar_power_symbolic_exponent(braket):
+    """Test the derivative of a power with respect to a symbol in the
+    exponent"""
+    x, z = symbols('x, z')
+    expr = (1 + x * braket) ** (2 * z)
+    assert expr.free_symbols == {x, z}
+    deriv = expr.diff(z)
+    assert deriv == ScalarDerivative(expr, derivs={z: 1})
+    assert deriv.diff(z) == ScalarDerivative(expr, derivs={z: 2})
+    assert deriv.substitute({x: 0}) is Zero
+    assert expr.diff(x) == 2 * z * braket * (1 + x * braket) ** (2 * z - 1)
+    assert (braket**z).diff(z).diff(x) is Zero
+    assert (x * braket**z).diff(z) == x * (braket**z).diff(z)
+
+    c0, c1, c2 = (braket**z).series_expand(z, 0, 2)
+    deriv = (braket**z).diff(z)
+    assert c0 is One
+    assert c1 == deriv.evaluate_at({z: 0})
+    assert c2 == deriv.diff(z).evaluate_at({z: 0}) / 2
+
+    # The derivative is a scalar like any other
+    assert deriv * deriv == deriv**2 == ScalarPower(deriv, ScalarValue(2))
+    assert sqrt(deriv) ** 2 == deriv
+    assert deriv / deriv is One
 
 
 def test_forwarded_attributes():
@@ -1496,6 +1674,126 @@ def test_series_expand_symbolic_exponent(assumptions):
     expected = (1, n, n * (n - 1) / 2)
     assert ScalarValue((1 + x) ** n).series_expand(x, 0, 2) == expected
     assert ScalarValue(x**n).series_expand(x, 1, 2) == expected
+
+
+@pytest.mark.parametrize(
+    'exponent',
+    [
+        -1,
+        -1.0,
+        np.int64(-1),
+        sympify(-1),
+        sympify(-1.0),
+        Rational(-1, 2),
+        -1 + I,
+        ScalarValue(sympify(-1)),
+        symbols('n', negative=True),
+    ],
+)
+def test_negative_power_of_zero(exponent):
+    """Test that a negative power of zero is a division by zero"""
+    for zero in (Zero, ScalarValue(0), ScalarValue(sympify(0.0))):
+        with pytest.raises(ZeroDivisionError):
+            zero**exponent
+        with pytest.raises(ZeroDivisionError):
+            ScalarPower.create(zero, exponent)
+    with pytest.raises(ZeroDivisionError):
+        0 ** ScalarValue.create(exponent)
+
+
+def test_series_expand_float_exponent():
+    """Test the series expansion of a power with a floating point exponent"""
+    x, a = symbols('x, a')
+    for expr, about, expected in (
+        (x**2.0, 0, (0, 0, 1)),
+        ((1 + x) ** 2.0, 0, (1, 2, 1)),
+        (a * x + x**2.0, a, (2 * a**2, 3 * a, 1)),
+        (sympy_sqrt(1 + x**2.0), 0, (1, 0, Rational(1, 2))),
+        ((1 + x) ** -1.0, 0, (1, -1, 1)),
+        ((1 + x) ** 2.5, 0, (1, 2.5, 1.875)),
+    ):
+        coeffs = ScalarValue(expr).series_expand(x, about, 2)
+        assert len(coeffs) == 3
+        for coeff, val in zip(coeffs, expected):
+            assert sympy.expand(coeff.val - val) in (0, 0.0)
+    with pytest.raises(ValueError, match='singular'):
+        ScalarValue(x**-2.0).series_expand(x, 0, 2)
+    with pytest.raises(ValueError, match='singular'):
+        ScalarValue(x**2.5).series_expand(x, 0, 3)
+
+
+@pytest.mark.parametrize('assumptions', [{}, {'real': True}])
+def test_series_expand_abs(assumptions):
+    """Test the expansion of absolute values and discontinuous functions"""
+    x = symbols('x', **assumptions)
+    a = symbols('a', real=True)
+    b = symbols('b', positive=True)
+
+    def expand(expr, about, order=2):
+        return ScalarValue.create(expr).series_expand(x, about, order)
+
+    assert expand(Abs(x), 1) == (1, 1, 0)
+    assert expand(Abs(x), -1) == (1, -1, 0)
+    assert expand(Abs(x), a) == (Abs(a), sign(a), 0)
+    assert expand(Abs(x - 1), 0) == (1, -1, 0)
+    assert expand(sympy_sqrt(x**2), -1) == (1, -1, 0)
+    assert expand(sign(x), -1) == (-1, 0, 0)
+    assert expand(sympy.Heaviside(x), 1) == (1, 0, 0)
+    assert expand(sympy.Max(x, 0), -1) == (0, 0, 0)
+    assert expand(sympy.floor(x), Rational(1, 2)) == (0, 0, 0)
+
+    # An absolute value may be regular up to a limited order
+    assert expand(Abs(x) ** 2, 0) == (0, 0, 1)
+    assert expand(Abs(x) ** 3, 0) == (0, 0, 0)
+    assert expand(Abs(b + I * x), 0) == (b, 0, 1 / (2 * b))
+    assert expand(Abs(x), 0, order=0) == (0,)
+    for expr, about, order in (
+        (Abs(x), 0, 1),
+        (Abs(x) ** 3, 0, 3),
+        (Abs(x - 1), 1, 1),
+        (Abs(b * x), 0, 1),
+        (sympy_sqrt(x**2), 0, 1),
+        (x * Abs(x), 0, 2),
+        (sign(x), 0, 0),
+        (sympy.arg(x), 0, 0),
+        (sympy.Heaviside(x), 0, 0),
+        (sympy.DiracDelta(x), 0, 0),
+        (sympy.Max(x, 0), 0, 1),
+        (sympy.floor(x), 1, 0),
+        (sympy.cos(sympy.floor(x)), 0, 0),
+        (sympy.Piecewise((x**2, x > 0), (0, True)), 0, 2),
+    ):
+        with pytest.raises(ValueError, match='singular'):
+            expand(expr, about, order)
+
+
+@pytest.mark.parametrize(
+    'assumptions', [{'real': False}, {'real': False, 'finite': True}]
+)
+def test_series_expand_abs_not_real(assumptions):
+    """Test that the absolute value of a non-real parameter has no series"""
+    x = symbols('x', **assumptions)
+    for expr in (Abs(x), sympy.conjugate(x), sympy.re(x), sign(x)):
+        for about in (0, 1, I):
+            with pytest.raises(ValueError, match='not a real symbol'):
+                ScalarValue(expr).series_expand(x, about, 1)
+    assert ScalarValue(x**2).series_expand(x, 0, 2) == (0, 0, 1)
+
+
+def test_series_expand_removable_singularity():
+    """Test expressions that are undefined at the expansion point"""
+    x = symbols('x')
+    for expr, expected in (
+        (sympy.sin(x) / x, (1, 0, Rational(-1, 6))),
+        ((sympy.exp(x) - 1) / x, (1, Rational(1, 2), Rational(1, 6))),
+        (sympy.sin(Abs(x)) / Abs(x), (1, 0, Rational(-1, 6))),
+        (sign(x) ** 2, (1, 0, 0)),
+        (sympy.exp(-1 / x**2), (0, 0, 0)),
+    ):
+        assert ScalarValue(expr).series_expand(x, 0, 2) == expected
+    for expr in (1 / x, sympy.exp(1 / x), sympy.sin(1 / x)):
+        with pytest.raises(ValueError, match='singular'):
+            ScalarValue(expr).series_expand(x, 0, 2)
 
 
 def test_series_expand_logarithm():

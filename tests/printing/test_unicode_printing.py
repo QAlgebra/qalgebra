@@ -73,6 +73,29 @@ def test_unicode_scalar():
     assert unicode(alpha[1]) == 'α₁'
 
 
+def test_unicode_scalar_power():
+    """Test rendering of powers of scalar expressions"""
+    x, z = symbols('x, z')
+    half = Rational(1, 2)
+    bra = KetSymbol('a', hs=0).dag()
+    p = bra * KetSymbol('b', hs=0)
+    q = bra * KetSymbol('c', hs=0)
+    assert unicode(p**2) == '(⟨a|b⟩⁽⁰⁾)²'
+    assert unicode(p**2, show_hs_label=False) == '⟨a|b⟩²'
+    assert unicode(p**-2, unicode_sub_super=False) == '(⟨a|b⟩^(0))**(-2)'
+    assert unicode(1 / p) == '(⟨a|b⟩⁽⁰⁾)⁻¹'
+    assert unicode(p**-half) == '(⟨a|b⟩⁽⁰⁾)**(-1/2)'
+    assert unicode(p**0.5) == '(⟨a|b⟩⁽⁰⁾)**0.5'
+    assert unicode(p**z) == '(⟨a|b⟩⁽⁰⁾)ᶻ'
+    assert unicode(p ** (z + 1)) == '(⟨a|b⟩⁽⁰⁾)⁽ᶻ ⁺ ¹⁾'
+    assert unicode(p ** symbols('alpha')) == '(⟨a|b⟩⁽⁰⁾)**α'
+    assert unicode(p**half) == '√(⟨a|b⟩⁽⁰⁾)'
+    assert unicode(p**half, show_hs_label=False) == '√⟨a|b⟩'
+    assert unicode((p * q) ** half) == '√(⟨a|b⟩⁽⁰⁾ ⟨a|c⟩⁽⁰⁾)'
+    assert unicode((1 + p) ** 2) == '(1 + ⟨a|b⟩⁽⁰⁾)²'
+    assert unicode(x * p**2 * q) == 'x ⟨a|c⟩⁽⁰⁾ (⟨a|b⟩⁽⁰⁾)²'
+
+
 def test_unicode_hilbert_elements():
     """Test the unicode representation of "atomic" Hilbert space algebra
     elements"""

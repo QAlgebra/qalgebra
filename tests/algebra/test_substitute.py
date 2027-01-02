@@ -11,7 +11,19 @@ from sympy import (
     Integer,
 )
 from sympy import Matrix as SympyMatrix
-from sympy import MatrixSymbol, SparseMatrix, Subs, conjugate, sqrt, symbols
+from sympy import (
+    MatrixSymbol,
+    Rational,
+    SparseMatrix,
+    Subs,
+    conjugate,
+    exp,
+    im,
+    re,
+    sin,
+    sqrt,
+    symbols,
+)
 
 from qalgebra.core.abstract_algebra import substitute
 from qalgebra.core.abstract_quantum_algebra import Sum
@@ -27,8 +39,12 @@ from qalgebra.core.operator_algebra import (
     OperatorSymbol,
     ZeroOperator,
 )
-from qalgebra.core.scalar_algebra import KroneckerDelta, ScalarValue
-from qalgebra.core.state_algebra import BasisKet
+from qalgebra.core.scalar_algebra import (
+    KroneckerDelta,
+    ScalarPower,
+    ScalarValue,
+)
+from qalgebra.core.state_algebra import BasisKet, CoherentStateKet, KetSymbol
 from qalgebra.library.fock_operators import Destroy
 from qalgebra.library.spin_algebra import SpinSpace
 from qalgebra.pattern_matching import pattern, wc
@@ -565,3 +581,77 @@ def test_substitute_derivative_explicit():
             result = make_explicit(expr.substitute(var_map))
             expected = make_explicit(explicit.substitute(var_map))
             assert result == expected, (expr, var_map)
+
+
+def test_substitute_scalar_expression():
+    """Test substituting a scalar expression for a symbol in a SymPy scalar"""
+    x, y, z = symbols('x, y, z')
+    i = IdxSym('i')
+    A = OperatorSymbol('A', hs=0)
+    bra = KetSymbol('a', hs=0).dag()
+    p = bra * KetSymbol('b', hs=0)
+    q = bra * KetSymbol('c', hs=0)
+
+    # no occurrence of the symbol
+    for expr in (
+        x * A,
+        ScalarValue(exp(x)),
+        CoherentStateKet(x, hs=0),
+        Sum(i, 0, 2)(IndexedBase('alpha')[i] * A),
+        Matrix([[x, A]]),
+        exp(x),
+        SympyMatrix([[x]]),
+    ):
+        assert substitute(expr, {y: p}) == expr
+
+    assert (x * A).substitute({x: p}) == p * A
+    assert (x * A).substitute({x: p, y: q}) == p * A
+    assert (x * y * A).substitute({x: p, y: 3}) == 3 * p * A
+    assert (x * y * A).substitute({x: p, y: x}) == x * p * A
+    assert (x * y * A).substitute({x: y, y: p}) == y * p * A
+    for expr, expected in (
+        (2 * x**2 + 1, 2 * p**2 + 1),
+        (x - y, p - q),
+        (x / (1 + y), p / (1 + q)),
+        (sqrt(x * y), (p * q) ** Rational(1, 2)),
+        (x**z, p**z),
+        (x**y, p**q),
+        (2**x, ScalarPower.create(2, p)),
+        (sin(z) * x, sin(z) * p),
+        (x * conjugate(x), p * p.dag()),
+        (re(x), p.real),
+        (im(x), p.imag),
+    ):
+        vals = {x: p, y: q}
+        assert substitute(expr, vals) == expected
+        assert ScalarValue(expr).substitute(vals) == expected
+        assert (expr * A).substitute(vals) == expected * A
+    assert ScalarValue(x * y * z).substitute({x * y: p}) == z * p
+    assert ScalarValue(x + exp(x * y)).substitute({x: p, y: 0}) == p + 1
+    assert CoherentStateKet(2 * x, hs=0).substitute(
+        {x: p}
+    ) == CoherentStateKet(2 * p, hs=0)
+    assert Sum(i, 0, 2)(x * i * A).substitute({x: p}) == (
+        Sum(i, 0, 2)(i * p * A)
+    )
+
+    for expr in (exp(x), Function('f')(x), 1 + sin(x * y)):
+        with pytest.raises(ValueError, match='Cannot substitute'):
+            substitute(expr, {x: p})
+        with pytest.raises(ValueError, match='Cannot substitute'):
+            (expr * A).substitute({x: p})
+    with pytest.raises(ValueError, match='Cannot substitute'):
+        substitute(SympyMatrix([[x]]), {x: p})
+    with pytest.raises(ValueError, match='Cannot substitute'):
+        ScalarValue(1 + x).substitute({x: A})
+
+
+def test_series_expand_about_scalar_expression():
+    """Test the series expansion about a scalar expression"""
+    x, y = symbols('x, y')
+    A = OperatorSymbol('A', hs=0)
+    p = KetSymbol('a', hs=0).dag() * KetSymbol('b', hs=0)
+    assert (x**2 * A).series_expand(x, p, 2) == (p**2 * A, 2 * p * A, A)
+    assert ScalarValue(exp(y)).series_expand(x, p, 1) == (exp(y), 0)
+    with pytest.raises(ValueError, match='Cannot substitute'):
+        ScalarValue(exp(x)).series_expand(x, p, 1)

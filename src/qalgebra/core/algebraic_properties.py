@@ -10,6 +10,7 @@ expression that is being created. They return either modified `ops` and
 
 import itertools
 import logging
+import math
 from collections import OrderedDict
 from functools import partial
 
@@ -30,6 +31,8 @@ __private__ = [
     'idem',
     'orderby',
     'filter_neutral',
+    'collect_scalar_powers',
+    'split_scalar_power',
     'distribute_minus_sign',
     'match_replace',
     'match_replace_binary',
@@ -345,6 +348,225 @@ def collect_scalar_summands(cls, ops, kwargs):
         return cls._plus_cls.create(*fops, **kwargs)
     else:
         return tuple(fops), kwargs
+
+
+def collect_scalar_powers(cls, ops, kwargs):
+    """Combine the powers of equal factors in a product of scalars.
+
+    For example:
+
+    ```python
+    >>> Psi = KetSymbol("Psi", hs=0)
+    >>> Phi = KetSymbol("Phi", hs=0)
+    >>> p = BraKet.create(Psi, Phi)
+    >>> q = p.conjugate()
+
+    >>> collect_scalar_powers(ScalarTimes, (p, q, p), {}) == ((p**2, q), {})
+    True
+    >>> collect_scalar_powers(ScalarTimes, (p, q, 1 / p), {}) == ((q, ), {})
+    True
+
+    ```
+
+    If the base of a power is itself a product or a power, its factors may also
+    occur separately, e.g. in `p * q * sqrt(p * q) == (p * q)**(3/2)`. So that
+    the result does not depend on the order in which the factors were
+    multiplied, such a power always has an exponent between -1 and 1, and the
+    integer part of the exponent applies to the separate factors. The exponent
+    is negative only if this avoids a negative power of a separate factor for
+    every factor in the base:
+
+    ```python
+    >>> root = sqrt(p * q)
+    >>> (root**3).operands == (p * q * root).operands
+    True
+    >>> len((root**3).operands)
+    3
+    >>> (1 / root).exp
+    -1/2
+
+    ```
+    """
+    from qalgebra.core.scalar_algebra import (
+        One,
+        Scalar,
+        ScalarIndexedSum,
+        ScalarPower,
+        ScalarTimes,
+        ScalarValue,
+        Zero,
+        _has_integer_value,
+    )
+
+    numbers = []
+    coeffs = OrderedDict()  # number in the base of a power => exponent
+    powers = OrderedDict()  # base => exponent
+
+    def factors(base):
+        return base.operands if isinstance(base, ScalarTimes) else (base,)
+
+    def multiply(factor, n=1):
+        if _is_scalar_value(factor):
+            coeffs[factor] = coeffs.get(factor, 0) + n
+        else:
+            base, exp = factor, One
+            if isinstance(factor, ScalarPower):
+                base, exp = factor.base, factor.exp
+            powers[base] = powers.get(base, Zero) + n * exp
+
+    def split(base, n):
+        # Use `base**exp == base**n * base**(exp - n)` for an integer `n`
+        powers[base] = powers[base] - n
+        for factor in factors(base):
+            multiply(factor, n)
+
+    def nested_bases():
+        # A factor in the base of one power may be the base of another one, so
+        # the list must be updated after every `split`
+        bases = [base for base in powers if _is_nested_base(base)]
+        return sort_commuting(bases, key=cls.order_key) if bases else []
+
+    def cancels(factor):
+        """Whether `powers` contains a power that is the inverse of `factor`,
+        or an even smaller power.
+        """
+        base, exp = factor, One
+        if isinstance(factor, ScalarPower):
+            base, exp = factor.base, factor.exp
+        other = powers.get(base, Zero)
+        if _is_real_number(exp) and _is_real_number(other):
+            return other / exp <= -1
+        return other + exp == 0
+
+    for op in ops:
+        if not isinstance(op, Scalar):
+            op = ScalarValue.create(op)
+        if op == 0:
+            return Zero
+        if _is_scalar_value(op):
+            numbers.append(op)
+        else:
+            multiply(op)
+
+    todo = nested_bases()
+    while todo:
+        base = todo.pop()
+        n = _integer_part(powers[base])
+        if n != 0:
+            split(base, n)
+            todo = nested_bases()
+
+    todo = nested_bases()
+    while todo:
+        base = todo.pop()
+        others = [f for f in factors(base) if not _is_scalar_value(f)]
+        exp = powers[base]
+        if _is_real_number(exp) and exp > 0 and all(map(cancels, others)):
+            split(base, 1)
+            todo = nested_bases()
+
+    res = list(numbers)
+    for val, n in coeffs.items():
+        if n == 0:
+            continue
+        elif isinstance(n, int) and n < 0:
+            res.append(1 / val ** (-n))  # preserves rational numbers
+        else:
+            res.append(val**n)
+    for base, exp in powers.items():
+        if exp == 0:
+            continue
+        elif exp == 1:
+            res.append(base)
+        elif _is_nested_base(base):
+            res.append(ScalarPower(base, exp))
+        elif isinstance(base, ScalarIndexedSum) and _has_integer_value(exp):
+            res.append(base ** int(exp))
+        else:
+            res.append(ScalarPower.create(base, exp))
+    return tuple(res), kwargs
+
+
+def split_scalar_power(cls, ops, kwargs):
+    """Split up the power of a product of scalars, or of another power.
+
+    See `collect_scalar_powers`. In particular, this distributes an integer
+    exponent over the factors of a product:
+
+    ```python
+    >>> Psi = KetSymbol("Psi", hs=0)
+    >>> Phi = KetSymbol("Phi", hs=0)
+    >>> p = BraKet.create(Psi, Phi)
+    >>> expr = split_scalar_power(ScalarPower, (3 * p, ScalarValue(2)), {})
+    >>> expr.operands == (9, p**2)
+    True
+
+    ```
+    """
+    from qalgebra.core.scalar_algebra import ScalarValue
+
+    base, exp = ops
+    if isinstance(getattr(exp, 'val', None), sympy.Float) and exp.val % 1 == 0:
+        # Unlike other types of numbers, a SymPy float is not equal to the
+        # corresponding integer
+        return cls.create(base, ScalarValue.create(int(exp.val)))
+    if not _is_nested_base(base):
+        return ops, kwargs
+    times_cls = cls._times_cls
+    factors, _ = collect_scalar_powers(times_cls, (cls(*ops),), {})
+    if len(factors) == 1 and factors[0] == cls(*ops):
+        return ops, kwargs
+    return times_cls.create(*factors)
+
+
+def _is_scalar_value(scalar):
+    """Check if `scalar` is not zero, and wraps a number or SymPy object."""
+    from qalgebra.core.scalar_algebra import One, ScalarValue
+
+    return isinstance(scalar, ScalarValue) or scalar is One
+
+
+def _is_nested_base(base):
+    """Check if `base` is a product, a power, or a number.
+
+    The power of any of these may have factors in common with the remaining
+    factors in a product.
+    """
+    from qalgebra.core.scalar_algebra import ScalarPower, ScalarTimes
+
+    return _is_scalar_value(base) or isinstance(
+        base, (ScalarTimes, ScalarPower)
+    )
+
+
+def _is_real_number(scalar):
+    """Check if `scalar` is a number (not symbolic), and real."""
+    val = getattr(scalar, 'val', None)
+    if isinstance(val, sympy.Basic):
+        return bool(val.is_number and val.is_extended_real)
+    return val is not None and not isinstance(val, complex)
+
+
+def _integer_part(scalar):
+    """The sum of all integer terms in `scalar`.
+
+    This includes the integer part of a number, and any symbolic term that is
+    known to be an integer.
+    """
+    from qalgebra.core.scalar_algebra import ScalarPlus
+
+    if isinstance(scalar, ScalarPlus):
+        scalar = scalar.operands[0]
+    val = getattr(scalar, 'val', 0)
+    if not isinstance(val, sympy.Basic):
+        return math.floor(val.real)
+    res = 0
+    for term in sympy.Add.make_args(val):
+        if term.is_number and term.is_extended_real:
+            res += int(sympy.floor(term))
+        elif term.is_integer:
+            res += term
+    return res
 
 
 def distribute_minus_sign(cls, ops, kwargs):

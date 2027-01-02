@@ -226,6 +226,15 @@ class QalgebraLatexPrinter(QalgebraAsciiPrinter):
             else:
                 return label
 
+    def _render_sqrt(self, base):
+        return r'\sqrt{%s}' % self.doprint(base)
+
+    def _render_power(self, base, exp):
+        return "%s^{%s}" % (
+            self._parenthesize_in_power(base),
+            self.doprint(exp),
+        )
+
     def _print_Commutator(self, expr, adjoint=False):
         res = (
             r'\left['

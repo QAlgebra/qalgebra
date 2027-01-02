@@ -15,10 +15,13 @@ import logging
 import textwrap
 from abc import ABCMeta, abstractmethod
 from collections import OrderedDict
+from math import prod
 
 import numpy as np
 from sympy import Basic as SympyBasic
+from sympy import Dummy
 from sympy import MatrixBase as SympyMatrixBase
+from sympy import conjugate, im, re
 
 from ..pattern_matching import ProtoExpr
 from ..utils.containers import nested_tuple
@@ -767,11 +770,28 @@ def substitute(expr, var_map):
     2*x + y
 
     ```
+
+    The replacement for a symbol in a SymPy expression may be any scalar, such
+    as a {class}`.BraKet`. The sums, products, and powers of the SymPy
+    expression then become operations in the algebra of scalars:
+
+    ```python
+    >>> braket = KetSymbol("a", hs=0).dag() * KetSymbol("b", hs=0)
+    >>> print(ascii(substitute(2 * x**2 + y, {x: braket})))
+    y + 2 * (<a|b>^(0))**2
+
+    ```
+
+    Raises:
+
+    - {exc}`ValueError`: if the result would contain a function that is not
+      defined for such a scalar, such as the exponential of a
+      {class}`.BraKet`.
     """
     try:
         # A mutable SymPy matrix is not an instance of `SympyBasic`
         if isinstance(expr, (SympyBasic, SympyMatrixBase)):
-            return _subs(expr, var_map)
+            return _substitute_in_sympy(expr, var_map)
         else:
             return expr.substitute(var_map)
     except AttributeError:
@@ -800,6 +820,58 @@ def substitute(expr, var_map):
             return result
         else:
             return expr
+
+
+def _substitute_in_sympy(expr, var_map):
+    """Apply {func}`substitute` to the SymPy object `expr`."""
+    # Expressions that cannot be converted to SymPy go through a placeholder
+    placeholders = {}
+    sympy_var_map = {}
+    for key, val in var_map.items():
+        if not isinstance(key, SympyBasic):
+            continue
+        if isinstance(val, Expression) and not hasattr(val, '_sympy_'):
+            dummy = Dummy()
+            placeholders[dummy] = val
+            val = dummy
+        sympy_var_map[key] = val
+    res = _subs(expr, sympy_var_map)
+    if res.free_symbols.isdisjoint(placeholders):
+        return res
+    return _eval_as_scalar(res, placeholders)
+
+
+def _eval_as_scalar(expr, var_map):
+    """Evaluate the SymPy expression `expr` in the algebra of scalars.
+
+    The dict `var_map` contains the values for some of the symbols.
+    """
+    from .scalar_algebra import One, Scalar, ScalarPower, ScalarValue, Zero
+
+    if isinstance(expr, SympyBasic):
+        if expr in var_map:
+            return var_map[expr]
+        if expr.free_symbols.isdisjoint(var_map):
+            return ScalarValue.create(expr)
+        args = [_eval_as_scalar(arg, var_map) for arg in expr.args]
+        if all(isinstance(arg, Scalar) for arg in args):
+            if expr.is_Add:
+                return sum(args, Zero)
+            elif expr.is_Mul:
+                return prod(args, start=One)
+            elif expr.is_Pow:
+                return ScalarPower.create(*args)
+            elif isinstance(expr, conjugate):
+                return args[0].conjugate()
+            elif isinstance(expr, re):
+                return args[0].real
+            elif isinstance(expr, im):
+                return args[0].imag
+    vals = [str(val) for (sym, val) in var_map.items() if expr.has(sym)]
+    raise ValueError(
+        "Cannot substitute %s in a SymPy object of type %s"
+        % (", ".join(vals), expr.__class__.__name__)
+    )
 
 
 def _apply_rules_no_recurse(expr, rules):

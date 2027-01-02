@@ -158,6 +158,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: products with a `TensorKet` that has factors in both `TrivialSpace` and `FullSpace` no longer raise an `AlgebraError`
 * Fixed: the partial trace of an operator in `FullSpace` can be added to and multiplied with other operators
 * Changed: a factor of -1 is distributed over sums of scalars, states, and superoperators, as for operators. Thus, `P - P` is zero for any sum `P`, and `(a + b) - a` is `b`. In return, comparisons such as `(-P) * Q == -(P * Q)` and `2 * P - P == P` require calling `expand` first
+* Fixed: the square root of a square, and other nested powers of scalars, are no longer simplified if this is wrong for negative or complex values. For a `BraKet` `p`, `sqrt(p**2)` is no longer `p`
+* Fixed: products of scalars with powers have a unique form that does not depend on the order of the multiplications, e.g. `p * (p * q) == p**2 * q`
+* Fixed: a power of a scalar is evaluated if its base becomes zero or one in a substitution
+* Fixed: the derivative of a power such as `p**z` with respect to a symbol in the exponent was zero. It is now an unevaluated derivative
+* Fixed: the series expansion of negative, fractional, and symbolic powers of a scalar
+* Fixed: infinite recursion when multiplying a `ScalarDerivative` with itself
+* Fixed: powers of scalars are printed in mathematical notation by `ascii`, `unicode`, and `latex`
+* Fixed: the series expansion of SymPy scalars with floating point exponents such as `x**2.0` or `(1 + x)**2.0`
+* Fixed: the series expansion of scalars with `Abs`, `sign`, and similar functions was wrong at a kink or discontinuity, and did not terminate for a negative or symbolic expansion point
+* Changed: `series_expand` raises a `ValueError` if the expansions on the two sides of the expansion point are different, e.g. for `Abs(x)` about zero
+* Fixed: negative powers of zero, and the division of a `Matrix` by zero, always raise a `ZeroDivisionError`
+* Fixed: any scalar, such as a `BraKet`, can be substituted for a symbol in a SymPy expression. This raises a `ValueError` if the result is not defined, e.g. for `exp(x)`
+* Fixed: products of `Displace` or `Phase` with an argument that contains a `BraKet` raised a `SympifyError`. They now remain unevaluated
 
 ## [v0.2.0] - 2020-12-30
 

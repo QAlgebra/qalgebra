@@ -5,7 +5,7 @@ from sympy.printing.pretty.pretty_symbology import modifier_dict
 
 from ..utils.indices import StrLabel
 from ._precedence import PRECEDENCE, precedence
-from ._unicode_mappings import render_unicode_sub_super
+from ._unicode_mappings import _SUPERSCRIPT_MAPPING, render_unicode_sub_super
 from .asciiprinter import QalgebraAsciiPrinter
 from .sympy import SympyUnicodePrinter
 
@@ -186,6 +186,21 @@ class QalgebraUnicodePrinter(QalgebraAsciiPrinter):
         )
         res += args_str
         return res
+
+    def _render_sqrt(self, base):
+        return "√" + self._parenthesize_in_power(base)
+
+    def _render_power(self, base, exp):
+        base_str = self._parenthesize_in_power(base)
+        if self._settings['unicode_sub_super']:
+            exp_str = self.doprint(exp)
+            if " " in exp_str:
+                exp_str = "(%s)" % exp_str
+            if all(letter in _SUPERSCRIPT_MAPPING for letter in exp_str):
+                return base_str + "".join(
+                    [_SUPERSCRIPT_MAPPING[letter] for letter in exp_str]
+                )
+        return super()._render_power(base, exp)
 
     def _print_Feedback(self, expr):
         operand = self.doprint(expr.operand)
