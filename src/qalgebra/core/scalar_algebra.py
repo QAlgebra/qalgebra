@@ -321,6 +321,16 @@ class ScalarValue(Scalar):
 
     def _diff(self, sym):
         if isinstance(self.val, sympy.Basic):
+            for element in self.val.free_symbols:
+                if (
+                    isinstance(element, sympy.Indexed)
+                    and any(sym in i.free_symbols for i in element.indices)
+                    and _diff_sympy(self.val, element) != 0
+                ):
+                    raise ValueError(
+                        "Cannot differentiate %s with respect to %s, which is "
+                        "an index of %s" % (self, sym, element)
+                    )
             return ScalarValue.create(_diff_sympy(self.val, sym))
         else:
             return Zero

@@ -426,6 +426,37 @@ def test_diff_indexed_substitute(n):
                     assert diff.simplify_scalar().expand().is_zero
 
 
+def test_diff_by_index():
+    """Test the derivative with respect to an index"""
+    x = symbols('x')
+    t = IndexedBase('t')
+    i, j, k = symbols('i, j, k', cls=IdxSym)
+    B = OperatorSymbol('B', hs=0)
+
+    def A(*args):
+        return OperatorSymbol('A', *args, hs=0)
+
+    for expr, sym in [
+        (t[i] * B, i),
+        (i * abs(t[i]) * A(i), i),
+        (t[i + j] * B, j),
+        (t[t[i]] * B, t[i]),
+        (t[x] * B, x),
+        (Sum(j, 0, 2)(t[i + j] * B), i),
+        (Sum(j, (i, 2))(t[j] * B), i),
+        (ScalarValue(t[i]), i),
+    ]:
+        with pytest.raises(ValueError, match='which is an index of'):
+            expr.diff(sym)
+    assert (i * t[j] * B).diff(i) == t[j] * B
+    for expr in (A(i), A(t[i]), OperatorSymbol(StrLabel(t[i]), hs=0)):
+        deriv = OperatorDerivative(expr, derivs={i: 1})
+        assert expr.diff(i) == deriv
+        assert (i * expr).diff(i) == expr + i * deriv
+    # the index of a sum is not a free symbol
+    assert Sum(i, 0, 2)(t[i] * B).diff(i) == ZeroOperator
+
+
 def test_series_expand_indexed():
     """Test the series expansion in an element of an array"""
     t = IndexedBase('t')

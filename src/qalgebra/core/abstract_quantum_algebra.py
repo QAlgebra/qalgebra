@@ -193,7 +193,9 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
           conjugate $z^*$ of a symbol, or a function $f(t)$ that the expression
           depends on. This also applies to an element $t_1$ if the expression
           contains an indexed sum over $t_i$. Call `doit` to write out the sum
-          before taking the derivative.
+          before taking the derivative. Lastly, the derivative with respect to
+          the index $i$ is not defined if a scalar in the expression depends on
+          an element $t_i$.
 
         The derivative is defined for a real change of the symbol, even if the
         symbol $z$ may have complex values:
