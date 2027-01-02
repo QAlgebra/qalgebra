@@ -1242,6 +1242,79 @@ def test_scalar_exceptions():
     assert "Cannot evaluate" in str(exc_info.value)
 
 
+def test_derivatives():
+    """Test that symbolic derivatives are converted only via the `mapping`"""
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    x = symbols('x', real=True)
+    A = OperatorSymbol('A', x, hs=hs1)
+    N = OperatorSymbol('N', x, hs=hs1 * hs2)
+    psi = KetSymbol('Psi', x, hs=hs1)
+    S = SuperOperatorSymbol('S', x, hs=hs1)
+    b = Destroy(hs=hs2)
+    dA, dN, dpsi, dS = (expr.diff(x) for expr in (A, N, psi, S))
+    dA0 = dA.evaluate_at({x: 0})
+    ds = ScalarDerivative(ScalarValue(x * symbols('z')), derivs={x: 1})
+
+    A_q, dA_q, dA0_q = (qutip.rand_dm(3, seed=n) * 1j**n for n in (1, 2, 3))
+    dN_q = 1j * qutip.rand_dm([3, 2], seed=4)
+    psi_q, dpsi_q = (qutip.rand_ket(3, seed=n) for n in (5, 6))
+    dS_q = qutip.spre(dA_q) * qutip.spost(A_q)
+    b_q, one = qutip.destroy(2), qutip.qeye(2)
+    operands = {A: A_q, psi: psi_q}
+    mapping = {
+        **operands,
+        dA: dA_q,
+        dA0: lambda expr: dA0_q,
+        dN: dN_q,
+        dpsi: dpsi_q,
+        dS: dS_q,
+        ds: 2j,
+    }
+    for expr, expected in [
+        (dA, dA_q),
+        (dA0, dA0_q),
+        (dN, dN_q),
+        (dpsi, dpsi_q),
+        (dS, dS_q),
+        (ds * A, 2j * A_q),
+        (2 * dA + A, 2 * dA_q + A_q),
+        (dA * b, qutip.tensor(dA_q, b_q)),
+        (dN * b, dN_q * qutip.tensor(qutip.qeye(3), b_q)),
+        ((A * psi).diff(x), dA_q * psi_q + A_q * dpsi_q),
+        (dpsi * psi.dag(), dpsi_q * psi_q.dag()),
+        (SPre(A).diff(x), qutip.spre(dA_q)),
+        (dS * A, dS_q(A_q)),
+    ]:
+        _assert_close(convert_to_qutip(expr, mapping=mapping), expected)
+        _assert_close(
+            convert_to_qutip(expr.dag(), mapping=mapping), expected.dag()
+        )
+    _assert_close(
+        convert_to_qutip(dA.dag(), full_space=hs1 * hs2, mapping=mapping),
+        qutip.tensor(dA_q.dag(), one),
+    )
+    ket = BasisKet(1, hs=hs1)
+    _assert_close(
+        convert_to_qutip(
+            (ket.dag() * psi).diff(x), full_space=hs2, mapping=mapping
+        ),
+        dpsi_q.full()[1, 0] * one,
+    )
+
+    for deriv in (dA, dA.dag(), dA0, dN, dpsi, dS, dS.dag(), ds):
+        for expr in (deriv, 2 * deriv, deriv + deriv.diff(x)):
+            for incomplete in (None, operands):
+                with pytest.raises(ValueError) as exc_info:
+                    convert_to_qutip(
+                        expr, full_space=hs1 * hs2, mapping=incomplete
+                    )
+                msg = str(exc_info.value)
+                assert "Cannot convert the derivative" in msg
+                assert str(deriv) in msg
+                assert "`mapping`" in msg
+
+
 def test_zero_ket():
     """Test the conversion of states that are zero"""
     hs1 = LocalSpace('1', dimension=2)

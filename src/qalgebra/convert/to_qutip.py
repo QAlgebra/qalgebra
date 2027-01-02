@@ -13,6 +13,7 @@ from sympy import symbols
 from sympy.utilities.lambdify import lambdify
 
 from ..core.abstract_algebra import Operation
+from ..core.abstract_quantum_algebra import QuantumDerivative
 from ..core.exceptions import AlgebraError
 from ..core.hilbert_space_algebra import TrivialSpace
 from ..core.indexed_operations import IndexedSum
@@ -32,6 +33,7 @@ from ..core.operator_algebra import (
 )
 from ..core.scalar_algebra import (
     Scalar,
+    ScalarDerivative,
     ScalarIndexedSum,
     ScalarPlus,
     ScalarPower,
@@ -103,6 +105,9 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
       `full_space` already.
       A {class}`.Scalar`, or a SymPy symbol in a scalar, is mapped to a number,
       or to a callable that returns a number.
+      A symbolic derivative, such as an {class}`.OperatorDerivative`, can only
+      be converted if the derivative or its adjoint is in the `mapping`. An
+      object for the operand does not determine the derivative.
 
     Returns a `qutip.Qobj`.
 
@@ -136,7 +141,8 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
     Raises:
 
     - {exc}`ValueError`: if `expr` is not in `full_space`, if `expr` cannot be
-      converted, or if an object from `mapping` has the wrong number of tensor
+      converted, e.g., because of a symbol or derivative that is not in
+      `mapping`, or if an object from `mapping` has the wrong number of tensor
       factors
     - {exc}`TypeError`: if `expr` contains a scalar that is not numerical,
       e.g., because of a symbol that is not in `mapping`, or if the `mapping`
@@ -172,6 +178,9 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
         return _convert_scalar(expr, mapping) * convert_to_qutip(
             IdentityOperator, full_space
         )
+    elif isinstance(expr, QuantumDerivative):
+        adjoint = _get_mapped_adjoint(expr, mapping)
+        return convert_to_qutip(adjoint, full_space, mapping=mapping).dag()
     elif isinstance(expr, IndexedSum):
         # The product of an indexed sum of scalars with an operator or state
         # may be an indexed sum of operators or states
@@ -245,6 +254,9 @@ def _convert_scalar(expr, mapping):
                 % (expr, bra.shape, ket.shape)
             )
         return complex((bra @ ket)[0, 0])
+    elif isinstance(expr, ScalarDerivative):
+        adjoint = _get_mapped_adjoint(expr, mapping)
+        return complex(_convert_scalar(adjoint, mapping)).conjugate()
     elif isinstance(expr, Operation):
         raise ValueError(
             "Cannot convert '%s' of type %s" % (str(expr), type(expr))
@@ -287,6 +299,23 @@ def _get_mapped_number(expr, mapping):
             % (expr, type(number))
         )
     return number
+
+
+def _get_mapped_adjoint(derivative, mapping):
+    """The adjoint of a `derivative` that is not in the `mapping` itself.
+
+    The adjoint of a derivative is the derivative of the adjoint operand, not
+    an {class}`.Adjoint`. Raises a {exc}`ValueError` if it is not in the
+    `mapping` either.
+    """
+    adjoint = derivative.adjoint()
+    if mapping and adjoint in mapping:
+        return adjoint
+    raise ValueError(
+        "Cannot convert the derivative '%s' of type %s. You may pass a "
+        "`mapping` that contains this derivative"
+        % (derivative, type(derivative))
+    )
 
 
 def _contains_mapped_operation(expr, mapping):
