@@ -173,7 +173,7 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         return self
 
     def diff(self, sym: Symbol, n: int = 1, expand_simplify: bool = True):
-        """Differentiate by the scalar parameter `sym`.
+        r"""Differentiate by the scalar parameter `sym`.
 
         Arguments:
 
@@ -188,6 +188,11 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         Raises:
 
         - {exc}`TypeError`: if `sym` is not a SymPy object.
+        - {exc}`ValueError`: if `sym` is not a symbol, such as the complex
+          conjugate $z^*$ of a symbol, or a function $f(t)$ that the expression
+          depends on. This also applies to an element $t_1$ if the expression
+          contains an indexed sum over $t_i$. Call `doit` to write out the sum
+          before taking the derivative.
 
         Unless `sym` was declared as real (or imaginary), the derivative of its
         complex conjugate remains unevaluated. This also applies to the
@@ -204,9 +209,9 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         ```
         """
         # Note: subclasses must not override the diff method, only _diff
-        if not isinstance(sym, sympy.Basic):
-            raise TypeError("%s needs to be a Sympy symbol" % sym)
-        if sym in self.free_symbols:
+        _check_diff_symbol(sym)
+        # The free symbols of an indexed sum over `i` may include `t[i]`
+        if sym in self.free_symbols and sym.free_symbols <= self.free_symbols:
             # QuantumDerivative.create delegates internally to _diff (the
             # explicit non-trivial derivative). Using `create` gives us free
             # caching
@@ -214,8 +219,30 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
             if not deriv.is_zero and expand_simplify:
                 deriv = deriv.expand().simplify_scalar()
             return deriv
+        elif self._may_contain(sym):
+            raise ValueError(
+                "Cannot differentiate %s with respect to %s" % (self, sym)
+            )
         else:
             return self.__class__._zero
+
+    def _may_contain(self, sym):
+        """Whether the expression might contain a `sym` that is not one of its
+        free symbols.
+
+        This applies to a `sym` that is not a symbol, such as `f(x)`, and to an
+        element such as `t[1]` if the expression is a sum over `t[i]`.
+        """
+        if sym not in sym.free_symbols:
+            return self.substitute({sym: sympy.Dummy()}) != self
+        return isinstance(sym, sympy.Indexed) and any(
+            isinstance(s, sympy.Indexed)
+            and not self.bound_symbols.isdisjoint(
+                set().union(*[index.free_symbols for index in s.indices])
+            )
+            and s.diff(sym) != 0
+            for s in self.free_symbols
+        )
 
     @abstractmethod
     def _diff(self, sym):
@@ -885,8 +912,9 @@ class QuantumDerivative(SingleQuantumOperation):
     Raises:
 
     - {exc}`ValueError`: if `vals` contains a symbol that `op` does not depend
-      on, or if the order of the derivative with respect to a symbol is not
-      positive.
+      on, if the order of the derivative with respect to a symbol is not
+      positive, or if a symbol in `derivs` is a SymPy expression by which one
+      cannot differentiate, such as $x^*$.
     - {exc}`TypeError`: if a symbol in `derivs` is not a SymPy object.
 
     A {class}`.QuantumDerivative` is intended to be instantiated only inside
@@ -933,8 +961,7 @@ class QuantumDerivative(SingleQuantumOperation):
         self._n = 0
         syms = []
         for sym, n in dict(derivs).items():
-            if not isinstance(sym, sympy.Basic):
-                raise TypeError("%s needs to be a Sympy symbol" % sym)
+            _check_diff_symbol(sym)
             syms.append(sym)
             n = int(n)
             if n <= 0:
@@ -1687,6 +1714,17 @@ def _evaluate_at(expr, vals):
         )
         return expr.evaluate_at(new_vals)
     return expr.substitute(vals)
+
+
+def _check_diff_symbol(sym):
+    """Check that `sym` is an object by which SymPy can differentiate."""
+    if not isinstance(sym, sympy.Basic):
+        raise TypeError("%s needs to be a Sympy symbol" % sym)
+    if not sym._diff_wrt:
+        raise ValueError(
+            "Cannot differentiate with respect to %s, which is not a scalar "
+            "symbol" % sym
+        )
 
 
 def _is_symbol(expr):
