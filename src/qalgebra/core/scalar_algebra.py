@@ -9,6 +9,7 @@ import numpy
 import sympy
 from numpy import complex128, float64, int64
 from sympy.concrete.delta import _simplify_delta
+from sympy.core.function import AppliedUndef
 
 from ..utils.indices import IdxSym, SymbolicLabelBase
 from ..utils.ordering import KeyTuple
@@ -363,22 +364,13 @@ class ScalarValue(Scalar):
                         "its terms depend on the symbolic exponent %s"
                         % (self, param, about, exponent)
                     )
-            series = sympy.series(c, x=param, x0=0, n=None)
-            res = []
-            next_order = 0
-            for term in series:
-                c, o = term.as_coeff_exponent(param)
-                if o < 0 or o.is_noninteger or param in c.free_symbols:
-                    raise ValueError(
-                        "%s is singular at expansion point %s=%s."
-                        % (self, param, about)
-                    )
-                if o > order:
-                    break
-                res.extend([0] * (o - next_order))
-                res.append(c)
-                next_order = o + 1
-            res.extend([0] * (order + 1 - next_order))
+            try:
+                res = _expand_sympy(c, param, order)
+            except ValueError as exc_info:
+                raise ValueError(
+                    "%s is singular at expansion point %s=%s, or cannot be "
+                    "expanded: %s" % (self, param, about, exc_info)
+                ) from exc_info
             return tuple([ScalarValue.create(c) for c in res])
         else:
             return tuple([self] + [Zero] * order)
@@ -1524,6 +1516,207 @@ def _is_real_fraction(scalar):
         return bool(-1 < val < 1)
     except TypeError:
         return False
+
+
+def _expand_sympy(expr, param, order):
+    """Calculate the coefficients of a power series of a SymPy expression.
+
+    Arguments:
+
+    - `expr`: The SymPy expression, as a function of the distance from the
+      expansion point.
+    - `param`: The symbol in `expr` for that distance, which is assumed to be
+      real.
+    - `order`: The maximum order of the expansion.
+
+    Returns a list of `order + 1` coefficients. Raises a {exc}`ValueError` if
+    the expansion does not exist, or if SymPy cannot find it.
+
+    Calling {func}`sympy.series.series.series` without a limit for the order
+    may never return. Also, SymPy assumes a positive distance, which is wrong
+    for an expression such as `Abs(param)`. Therefore, this uses the
+    derivatives of `expr` if they exist. Otherwise, e.g. for `sin(x) / x`, it
+    compares the expansions on both sides of the expansion point.
+    """
+    if expr.is_polynomial(param):
+        coeffs = sympy.Poly(expr, param).all_coeffs()[::-1]
+        return (coeffs + [sympy.S.Zero] * (order + 1))[: order + 1]
+    if param.is_real is False:
+        for func in expr.atoms(
+            sympy.Abs,
+            sympy.arg,
+            sympy.conjugate,
+            sympy.im,
+            sympy.re,
+            sympy.sign,
+        ):
+            if param in func.free_symbols:
+                raise ValueError("%s is not a real symbol" % param)
+    x = sympy.Dummy('x', real=True)
+    expr = _eval_floor(expr.subs(param, x), x)
+    for delta in expr.atoms(sympy.DiracDelta):
+        if delta.args[0].subs(x, 0) in (0, 0.0):
+            raise ValueError("%s is not a regular function" % delta)
+    if not expr.has(sympy.Piecewise):
+        coeffs = _expand_by_derivatives(expr, x, order)
+        if coeffs is not None:
+            return coeffs
+    distance = sympy.Dummy('x', positive=True)
+    one_sided_coeffs = []
+    for side in (expr.subs(x, distance), expr.subs(x, -distance)):
+        side = _resolve_signs(side, distance, order)
+        for cond in side.atoms(sympy.core.relational.Relational):
+            if (cond.lhs - cond.rhs).subs(distance, 0) in (0, 0.0):
+                raise ValueError("cannot evaluate the condition %s" % cond)
+        coeffs = _expand_by_derivatives(side, distance, order)
+        if coeffs is None:
+            coeffs = _expand_by_series(side, distance, order)
+        one_sided_coeffs.append(coeffs)
+    for n, (right, left) in enumerate(zip(*one_sided_coeffs)):
+        if sympy.simplify(right - (-1) ** n * left) != 0:
+            raise ValueError("the expansions on the two sides are different")
+    return one_sided_coeffs[0]
+
+
+def _eval_floor(expr, x):
+    """Replace `floor` and related functions by their value around `x=0`.
+
+    Raises a {exc}`ValueError` if the function is not constant around `x=0`.
+    """
+    if expr.has(sympy.ceiling, sympy.frac, sympy.Mod):
+        expr = expr.rewrite(sympy.floor)
+    for func in expr.atoms(sympy.floor):
+        arg = func.args[0]
+        arg0 = arg.subs(x, 0)
+        re, im = arg0.as_real_imag()
+        if x in arg.free_symbols and (
+            arg0.is_finite is False
+            or re.is_integer
+            or (im.is_integer and not arg.is_real)
+        ):
+            raise ValueError("%s is not continuous" % func)
+    return expr.replace(sympy.floor, lambda arg: sympy.floor(arg.subs(x, 0)))
+
+
+def _resolve_signs(expr, x, order):
+    """Rewrite the absolute value or sign of any term that is zero at `x=0`.
+
+    The result is valid for infinitesimal positive `x`.
+    """
+
+    def resolve(e):
+        arg = e.args[0]
+        if x not in arg.free_symbols or arg.subs(x, 0) not in (0, 0.0):
+            return e
+        if arg.is_extended_real:
+            coeffs = _expand_by_derivatives(arg, x, order + 1)
+            if coeffs is None:
+                coeffs = _expand_by_series(arg, x, order + 1)
+            for coeff in coeffs:
+                if coeff != 0:  # leading order
+                    sign = sympy.sign(coeff)
+                    break
+            else:
+                raise ValueError("the sign of %s is unknown" % arg)
+            abs_val = sign * arg
+        else:
+            abs_val = sympy.sqrt(arg * sympy.conjugate(arg))
+            sign = arg / abs_val
+        if isinstance(e, sympy.Abs):
+            return abs_val
+        elif isinstance(e, sympy.sign):
+            return sign
+        else:
+            return (1 + sign) / 2
+
+    return expr.replace(
+        lambda e: isinstance(e, (sympy.Abs, sympy.sign, sympy.Heaviside)),
+        resolve,
+    )
+
+
+def _expand_by_derivatives(expr, x, order):
+    """Calculate the coefficients of a Taylor series of `expr` about `x=0`.
+
+    Returns None unless `expr` and its first `order + 1` derivatives are all
+    regular. This includes one more derivative than required for the
+    coefficients, so that the remainder has the correct order.
+    """
+    res = []
+    for n in range(order + 2):
+        for func in expr.atoms(sympy.sign, sympy.Heaviside, sympy.DiracDelta):
+            if func.args[0].subs(x, 0) in (0, 0.0):
+                return None  # discontinuity
+        # Away from the peak, a delta function is zero. A symbol stands for
+        # any generic value.
+        expr = expr.replace(sympy.DiracDelta, lambda *args: sympy.S.Zero)
+        try:
+            val = expr.subs(x, 0)
+        except TypeError:
+            return None  # comparison with an invalid number
+        val = val.replace(
+            lambda e: isinstance(e, sympy.Integral)
+            and any(len(lim) == 3 and lim[1] == lim[2] for lim in e.limits),
+            lambda e: sympy.S.Zero,
+        )
+        if x in val.free_symbols or val.has(
+            sympy.nan,
+            sympy.zoo,
+            sympy.oo,
+            -sympy.oo,
+            sympy.AccumBounds,
+        ):
+            return None
+        for deriv in val.atoms(sympy.Derivative):
+            if not isinstance(deriv.expr, AppliedUndef):
+                return None  # SymPy does not know the derivative
+        res.append(sympy.factor_terms(val / sympy.factorial(n)))
+        # SymPy cannot differentiate the sign of a complex number
+        expr = expr.replace(
+            lambda e: isinstance(e, sympy.sign)
+            and not e.args[0].is_extended_real,
+            lambda e: e.args[0] / sympy.Abs(e.args[0]),
+        ).diff(x)
+    return res[:-1]
+
+
+def _expand_by_series(expr, x, order):
+    """Calculate the coefficients from a SymPy series about `x=0`.
+
+    Raises a {exc}`ValueError` if there is no expansion in integer powers.
+    """
+    for func in expr.atoms(sympy.arg, sympy.atan2, sympy.log):
+        # SymPy may not terminate for `arg` and `atan2`, and ignores a
+        # logarithmic singularity inside another function
+        if x in func.free_symbols and not (
+            isinstance(func, sympy.log)
+            and func.args[0].subs(x, 0).is_zero is False
+        ):
+            raise ValueError("the series of %s is unknown" % func)
+    try:
+        series = sympy.series(expr, x, 0, order + 1)
+        remainder = series.getO()
+        remainder_order = None if remainder is None else remainder.getn()
+    except Exception as exc_info:
+        # There is no common type for exceptions from SymPy
+        raise ValueError(
+            "SymPy cannot calculate the series (%s: %s)"
+            % (type(exc_info).__name__, exc_info)
+        ) from exc_info
+    if remainder_order is not None and remainder_order < order + 1:
+        raise ValueError("there is a term of order %s" % remainder_order)
+    res = [sympy.S.Zero] * (order + 1)
+    for term in sympy.Add.make_args(series.removeO().expand()):
+        coeff, n = term.as_coeff_exponent(x)
+        if x in coeff.free_symbols or coeff.has(
+            sympy.nan, sympy.zoo, sympy.oo, -sympy.oo, sympy.AccumBounds
+        ):
+            raise ValueError("there is a term that is not a power")
+        if not (n.is_integer and n.is_nonnegative):
+            raise ValueError("there is a term of order %s" % n)
+        if n <= order:
+            res[int(n)] += coeff
+    return res
 
 
 def _is_array(obj):

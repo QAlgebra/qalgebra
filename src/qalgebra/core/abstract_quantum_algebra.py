@@ -262,7 +262,9 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         - {exc}`ValueError`: if a coefficient of the expression is singular at
           `about`, or if it contains a power such as $(x - x_0)^n$ with a
           symbolic exponent $n$. For an indexed sum over such an exponent, call
-          `doit` before the expansion.
+          `doit` before the expansion. This also applies to a coefficient that
+          has different expansions for $x < x_0$ and $x > x_0$, such as $|x|$
+          about zero, or if SymPy cannot find the expansion.
 
         The expansion coefficients are "type-stable", in that they share a
         common base class with the original expression. In particular, this

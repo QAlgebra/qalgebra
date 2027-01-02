@@ -5,10 +5,11 @@ from itertools import permutations
 import numpy as np
 import pytest
 import sympy
+from sympy import Abs
 from sympy import Basic as SympyBasic
 from sympy import I, IndexedBase
 from sympy import KroneckerDelta as SympyKroneckerDelta
-from sympy import Rational, SympifyError
+from sympy import Rational, SympifyError, sign
 from sympy import sqrt as sympy_sqrt
 from sympy import symbols, sympify
 from sympy import zoo as sympy_infinity
@@ -1694,6 +1695,80 @@ def test_series_expand_float_exponent():
         ScalarValue(x**-2.0).series_expand(x, 0, 2)
     with pytest.raises(ValueError, match='singular'):
         ScalarValue(x**2.5).series_expand(x, 0, 3)
+
+
+@pytest.mark.parametrize('assumptions', [{}, {'real': True}])
+def test_series_expand_abs(assumptions):
+    """Test the expansion of absolute values and discontinuous functions"""
+    x = symbols('x', **assumptions)
+    a = symbols('a', real=True)
+    b = symbols('b', positive=True)
+
+    def expand(expr, about, order=2):
+        return ScalarValue.create(expr).series_expand(x, about, order)
+
+    assert expand(Abs(x), 1) == (1, 1, 0)
+    assert expand(Abs(x), -1) == (1, -1, 0)
+    assert expand(Abs(x), a) == (Abs(a), sign(a), 0)
+    assert expand(Abs(x - 1), 0) == (1, -1, 0)
+    assert expand(sympy_sqrt(x**2), -1) == (1, -1, 0)
+    assert expand(sign(x), -1) == (-1, 0, 0)
+    assert expand(sympy.Heaviside(x), 1) == (1, 0, 0)
+    assert expand(sympy.Max(x, 0), -1) == (0, 0, 0)
+    assert expand(sympy.floor(x), Rational(1, 2)) == (0, 0, 0)
+
+    # An absolute value may be regular up to a limited order
+    assert expand(Abs(x) ** 2, 0) == (0, 0, 1)
+    assert expand(Abs(x) ** 3, 0) == (0, 0, 0)
+    assert expand(Abs(b + I * x), 0) == (b, 0, 1 / (2 * b))
+    assert expand(Abs(x), 0, order=0) == (0,)
+    for expr, about, order in (
+        (Abs(x), 0, 1),
+        (Abs(x) ** 3, 0, 3),
+        (Abs(x - 1), 1, 1),
+        (Abs(b * x), 0, 1),
+        (sympy_sqrt(x**2), 0, 1),
+        (x * Abs(x), 0, 2),
+        (sign(x), 0, 0),
+        (sympy.arg(x), 0, 0),
+        (sympy.Heaviside(x), 0, 0),
+        (sympy.DiracDelta(x), 0, 0),
+        (sympy.Max(x, 0), 0, 1),
+        (sympy.floor(x), 1, 0),
+        (sympy.cos(sympy.floor(x)), 0, 0),
+        (sympy.Piecewise((x**2, x > 0), (0, True)), 0, 2),
+    ):
+        with pytest.raises(ValueError, match='singular'):
+            expand(expr, about, order)
+
+
+@pytest.mark.parametrize(
+    'assumptions', [{'real': False}, {'real': False, 'finite': True}]
+)
+def test_series_expand_abs_not_real(assumptions):
+    """Test that the absolute value of a non-real parameter has no series"""
+    x = symbols('x', **assumptions)
+    for expr in (Abs(x), sympy.conjugate(x), sympy.re(x), sign(x)):
+        for about in (0, 1, I):
+            with pytest.raises(ValueError, match='not a real symbol'):
+                ScalarValue(expr).series_expand(x, about, 1)
+    assert ScalarValue(x**2).series_expand(x, 0, 2) == (0, 0, 1)
+
+
+def test_series_expand_removable_singularity():
+    """Test expressions that are undefined at the expansion point"""
+    x = symbols('x')
+    for expr, expected in (
+        (sympy.sin(x) / x, (1, 0, Rational(-1, 6))),
+        ((sympy.exp(x) - 1) / x, (1, Rational(1, 2), Rational(1, 6))),
+        (sympy.sin(Abs(x)) / Abs(x), (1, 0, Rational(-1, 6))),
+        (sign(x) ** 2, (1, 0, 0)),
+        (sympy.exp(-1 / x**2), (0, 0, 0)),
+    ):
+        assert ScalarValue(expr).series_expand(x, 0, 2) == expected
+    for expr in (1 / x, sympy.exp(1 / x), sympy.sin(1 / x)):
+        with pytest.raises(ValueError, match='singular'):
+            ScalarValue(expr).series_expand(x, 0, 2)
 
 
 def test_series_expand_logarithm():
