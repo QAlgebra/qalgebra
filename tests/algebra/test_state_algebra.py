@@ -1,7 +1,18 @@
 import unittest
 
 import pytest
-from sympy import Function, I, IndexedBase, exp, factorial, pi, sqrt, symbols
+from sympy import (
+    Derivative,
+    Function,
+    I,
+    IndexedBase,
+    conjugate,
+    exp,
+    factorial,
+    pi,
+    sqrt,
+    symbols,
+)
 
 from qalgebra.core.abstract_algebra import _apply_rules
 from qalgebra.core.exceptions import SpaceTooLargeError, UnequalSpaces
@@ -872,6 +883,88 @@ def test_state_derivative_adjoint():
         r'\Psi\left(x, y\right) \right\rangle^{(0)}\right)^{\dagger}'
     )
     assert srepr(bra) == 'Bra(%s)' % srepr(dpsi)
+
+
+@pytest.mark.parametrize(
+    'z',
+    [
+        symbols('z'),
+        symbols('z', complex=True),
+        symbols('z', imaginary=True),
+        symbols('z', real=True),
+    ],
+)
+def test_bra_deriv(z):
+    """Test that the derivative of a bra differentiates the coefficients of the
+    bra, not those of the associated ket, as for the adjoint of an operator"""
+    i = IdxSym('i')
+    hs = LocalSpace(0)
+    z_cc = conjugate(z)
+    d = z_cc.diff(z)  # unevaluated unless `z` is real or imaginary
+    k = KetSymbol('k', hs=hs)
+    phi = KetSymbol('phi', hs=hs)
+    m = KetSymbol('m', hs=1)
+    A = OperatorSymbol('A', hs=hs)
+    B = OperatorSymbol('B', hs=hs)
+    psi = KetSymbol('Psi', z, hs=hs)
+
+    # coefficient of the ket, and the derivative of its conjugate
+    for c, dc in (
+        (z, d),
+        (z_cc, 1),
+        (z**2, 2 * z_cc * d),
+        (z * z_cc, z_cc + z * d),
+        (exp(I * z_cc), -I * exp(-I * z)),
+    ):
+        bra = k.dag()
+        assert (c * A).dag().diff(z) == (dc * A.dag()).simplify_scalar()
+        for ket, expected in (
+            (c * k, dc * bra),
+            (phi + c * k, dc * bra),
+            ((B + c * A) * k, dc * Bra(A * k)),
+            ((phi + c * k) * m, dc * (bra * m.dag())),
+            (c * psi, dc * psi.dag() + c.conjugate() * psi.dag().diff(z)),
+        ):
+            for expand_simplify in (True, False):
+                deriv = ket.dag().diff(z, expand_simplify=expand_simplify)
+                assert isinstance(deriv, Bra)
+                diff = (deriv - expected).expand().simplify_scalar()
+                assert diff == Bra(ZeroKet)
+
+        braket = BraKet.create(phi + c * k, phi)
+        assert braket.diff(z) == (dc * (bra * phi)).simplify_scalar()
+        assert braket.diff(z) == braket.conjugate().conjugate().diff(z)
+        ketbra = KetBra.create(phi, phi + c * k)
+        assert ketbra.diff(z) == (dc * KetBra(phi, k)).simplify_scalar()
+
+    ket = KetIndexedSum(
+        z**i * BasisKet(FockIndex(i), hs=hs), ranges=(IndexOverRange(i, 0, 2),)
+    )
+    expected = Bra(
+        conjugate(d) * (BasisKet(1, hs=hs) + 2 * z * BasisKet(2, hs=hs))
+    )
+    deriv = ket.dag().diff(z).ket.doit().dag()
+    assert (deriv - expected).expand().simplify_scalar() == Bra(ZeroKet)
+
+    # a symbolic derivative
+    assert psi.dag().diff(z) == Bra(psi.diff(z))
+
+
+def test_coherent_state_bra_deriv():
+    """Test the derivative of a coherent bra for a symbol that is not real"""
+    for z, d in (
+        (symbols('z'), Derivative(conjugate(symbols('z')), symbols('z'))),
+        (symbols('z', imaginary=True), -1),
+    ):
+        ket = CoherentStateKet(z, hs=1)
+        bra = ket.dag()
+        d_norm = -(conjugate(z) + z * d) / 2
+        for deriv, expected in (
+            (ket.diff(z), Create(hs=1) * ket + d_norm * ket),
+            (bra.diff(z), d * (bra * Destroy(hs=1)) + d_norm * bra),
+        ):
+            diff = (deriv - expected).expand().simplify_scalar()
+            assert diff.is_zero
 
 
 def test_state_products_second_derivative():

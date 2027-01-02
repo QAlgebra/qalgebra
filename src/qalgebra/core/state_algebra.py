@@ -497,6 +497,14 @@ class CoherentStateKet(LocalKet):
         ampl = ScalarValue.create(self._ampl)
         return self._diff_ampl(sym, ampl.diff(sym), ampl.conjugate().diff(sym))
 
+    def _diff_via_adjoint(self, sym):
+        ampl = ScalarValue.create(self._ampl)
+        return self._diff_ampl(
+            sym,
+            ampl.conjugate().diff(sym).conjugate(),
+            ampl.diff(sym).conjugate(),
+        )
+
     def _diff_ampl(self, sym, d_ampl, d_ampl_cc):
         """Derivative for the given derivatives of the amplitude and of its
         complex conjugate.
@@ -720,6 +728,11 @@ class OperatorTimesKet(State, Operation):
         t2 = self.operator * self.ket.diff(sym)
         return t1 + t2
 
+    def _diff_via_adjoint(self, sym):
+        t1 = self.operator._diff_via_adjoint(sym) * self.ket
+        t2 = self.operator * self.ket._diff_via_adjoint(sym)
+        return t1 + t2
+
     def _series_expand(self, param, about, order):
         ce = self.operator.series_expand(param, about, order)
         te = self.ket.series_expand(param, about, order)
@@ -833,7 +846,7 @@ class BraKet(ScalarExpression, Operation):
 
     def _diff(self, sym):
         bra, ket = self.operands
-        t1 = self.__class__.create(bra.diff(sym), ket)
+        t1 = self.__class__.create(Bra(bra).diff(sym).ket, ket)
         t2 = self.__class__.create(bra, ket.diff(sym))
         return t1 + t2
 
@@ -900,7 +913,7 @@ class KetBra(Operator, Operation):
     def _diff(self, sym):
         ket, bra = self.operands
         t1 = self.__class__.create(ket.diff(sym), bra)
-        t2 = self.__class__.create(ket, bra.diff(sym))
+        t2 = self.__class__.create(ket, Bra(bra).diff(sym).ket)
         return t1 + t2
 
     def _expand(self):
