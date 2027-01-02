@@ -1,7 +1,7 @@
 """Test indexed sums over operators"""
 
 import pytest
-from sympy import IndexedBase, exp, symbols
+from sympy import I, IndexedBase, Rational, exp, pi, symbols
 
 from qalgebra import (
     BasisKet,
@@ -11,6 +11,8 @@ from qalgebra import (
     IndexOverFockSpace,
     IndexOverList,
     IndexOverRange,
+    IndexValueError,
+    KetSymbol,
     KroneckerDelta,
     LocalSigma,
     LocalSpace,
@@ -333,6 +335,61 @@ def test_indexed_sum_diff_symbolic_values_in_label():
         Sum(j, (1, 2))(_indexed_op('A', j)),
         deriv.evaluate_at({n: 1}),
     )
+
+
+def test_indexed_sum_index_value_error():
+    """Test that the index of a sum can't take a value that contradicts its
+    assumptions"""
+    i, j = IdxSym('i'), IdxSym('j', integer=None)
+    x = symbols('x')
+    half = Rational(1, 2)
+    A = OperatorSymbol('A', hs=0)
+    B = OperatorSymbol('B', i, hs=0)
+    with pytest.raises(IndexValueError):
+        Sum(i, (I, 2))(i * A)
+    with pytest.raises(IndexValueError):
+        Sum(i, (x, 2))(i * A).substitute({x: I})
+
+    expr = Sum(j, (I, 2))(j * A * B)
+    with pytest.raises(IndexValueError):
+        Sum(j, (I, 2))(j * A).substitute({j: i})
+    # The index isn't renamed if the new symbol is already in the sum
+    assert expr.substitute({j: i}) == expr
+    assert Sum(i, (1, 2))(i * A).substitute({i: j}) == Sum(j, (1, 2))(j * A)
+
+    # The index is primed, without losing its assumptions
+    prod = expr * expr
+    assert [r.index_symbol.is_integer for r in prod.ranges] == [None, None]
+    assert prod.doit() == (3 + 4 * I) * A * B * A * B
+
+    # The exception also applies when writing out the sum over `j`
+    expr = Sum(j, (x, half))(j * Sum(i, (j, 2))(i * A))
+    for func in (
+        lambda: expr.doit(),
+        lambda: expr.diff(x),
+        lambda: expr.series_expand(x, 0, 1),
+    ):
+        with pytest.raises(IndexValueError, match="value 1/2 of the index i"):
+            func()
+
+
+@pytest.mark.parametrize('values', [(I, 2), (1j, 2), (Rational(1, 2), 1)])
+def test_indexed_sum_not_an_integer(values):
+    """Test that operations on a sum over values that aren't integers match
+    those on the explicit sum"""
+    i = IdxSym('i', integer=None)
+    A = OperatorSymbol('A', hs=0)
+    ket1, ket2 = (KetSymbol(s, hs=0) for s in ('k1', 'k2'))
+    expr = Sum(i, values)(i * A)
+    diff = expr.dag().doit() - expr.doit().dag()
+    assert diff.expand().simplify_scalar() == ZeroOperator
+    for term in (abs(i) ** 2, exp(2 * pi * I * i), (-1) ** (2 * i)):
+        expected = sum(term.subs({i: val}) for val in values) * A
+        diff = Sum(i, values)(term * A).doit() - expected
+        assert diff.expand().simplify_scalar() == ZeroOperator
+    kets = Sum(i, values)(i * ket1)
+    diff = (kets.dag() * ket2).doit() - kets.doit().dag() * ket2
+    assert diff.expand().simplify_scalar() == 0
 
 
 def test_indexed_sum_over_fock_space_symbolic_label():

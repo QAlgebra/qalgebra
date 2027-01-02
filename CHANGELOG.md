@@ -195,6 +195,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: the derivative with respect to an element of an `IndexedBase` takes into account any other element in the expression that may be the same, with a `KroneckerDelta` of the indices, instead of being zero
 * Fixed: `series_expand` in an element of an `IndexedBase` raises a `ValueError` if the expression depends on another element that may be the same, or contains an indexed sum over the elements, instead of ignoring it
 * Fixed: the derivative of a scalar that depends on an element of an `IndexedBase` with respect to the index raises a `ValueError` that explains the problem, instead of "Invalid value nan"
+* Changed: an index of a sum can no longer take a value that is known to contradict its assumptions, such as `1j` or `1/2` for the default `IdxSym`, which is an integer. This gave wrong results, e.g. for the adjoint, and now raises an `IndexValueError` (a `ValueError`). Declare the index as `IdxSym('i', integer=None)` for such values
 
 ## [v0.2.0] - 2020-12-30
 

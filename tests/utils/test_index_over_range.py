@@ -1,7 +1,14 @@
 import pytest
-from sympy import Piecewise, Rational, symbols
+from sympy import I, IndexedBase, Piecewise, Rational, oo, sqrt, symbols
 
-from qalgebra import IdxSym, IndexOverFockSpace, IndexOverRange, LocalSpace
+from qalgebra import (
+    IdxSym,
+    IndexOverFockSpace,
+    IndexOverList,
+    IndexOverRange,
+    IndexValueError,
+    LocalSpace,
+)
 
 
 def test_index_over_range_with_step():
@@ -75,3 +82,73 @@ def test_index_over_fock_space_len():
     assert len(IndexOverFockSpace(i, LocalSpace(0, dimension=3))) == 3
     with pytest.raises(TypeError, match="infinite"):
         len(IndexOverFockSpace(i, LocalSpace(0)))
+
+
+@pytest.mark.parametrize(
+    'val',
+    [
+        I,
+        1j,
+        Rational(1, 2),
+        2.5,
+        sqrt(2),
+        oo,
+        symbols('n', integer=True) + 0.5,
+    ],
+)
+def test_index_over_list_not_an_integer(val):
+    """Test that an integer index can't have a value that is known not to be an
+    integer."""
+    i = IdxSym('i')
+    for idx in (i, i.prime):
+        with pytest.raises(ValueError, match=r"IdxSym\('i', integer=None\)"):
+            IndexOverList(idx, (1, val))
+        with pytest.raises(IndexValueError):
+            IndexOverList(idx, (symbols('x'), 1)).substitute(
+                {symbols('x'): val}
+            )
+    i = IdxSym('i', integer=None)
+    for idx in (i, i.prime):
+        assert IndexOverList(idx, (1, val)).values == (1, val)
+
+
+def test_index_over_list_allowed_values():
+    """Test that an integer index can have any value that may be an integer."""
+    x, n = symbols('x'), symbols('n', integer=True)
+    values = (2, 2.0, 0.1 * 3 * 10, 2 + 0j, x, x / 2, n, IndexedBase('t')[n])
+    values += (IdxSym('j'), IdxSym('j', integer=None))
+    values += ('g', '+1/2')  # labels
+    for i in (IdxSym('i'), IdxSym('i', integer=None)):
+        assert IndexOverList(i, values).values == values
+
+
+def test_index_over_list_assumptions():
+    """Test that the values can't contradict any assumption of the index."""
+    i = IdxSym('i', positive=True)
+    assert len(IndexOverList(i, (1, 2.0, symbols('x')))) == 3
+    with pytest.raises(
+        ValueError, match=r"IdxSym\('i', integer=True, positive=None\)"
+    ):
+        IndexOverList(i, (-1, 1))
+    with pytest.raises(
+        ValueError, match=r"IdxSym\('i', integer=None, positive=True\)"
+    ):
+        IndexOverList(i, (Rational(1, 2), 1))
+    for val in (2, 2.0):
+        with pytest.raises(ValueError, match=r"IdxSym\('i', integer=None\)"):
+            IndexOverList(IdxSym('i', integer=False), (I, val))
+    i = IdxSym('i', integer=None, real=True)
+    assert len(IndexOverList(i, (1, 2.5))) == 2
+    with pytest.raises(ValueError, match="real=None"):
+        IndexOverList(i, (1j, 1))
+
+
+def test_index_over_list_substitute_index_symbol():
+    """Test that the check applies to a new index symbol."""
+    x = symbols('x')
+    i, j = IdxSym('i'), IdxSym('j', integer=None)
+    assert IndexOverList(j, (1, 2)).substitute({j: i}).index_symbol == i
+    with pytest.raises(IndexValueError):
+        IndexOverList(j, (I, 2)).substitute({j: i})
+    r = IndexOverList(i, (x, 2)).substitute({i: j, x: I})
+    assert r == IndexOverList(j, (I, 2))

@@ -347,10 +347,7 @@ class IndexedSum(Operation, metaclass=ABCMeta):
                 for (k, v) in term_map.items()
             }
         term = substitute(self.term, term_map)
-        ranges = tuple(
-            attr.evolve(r.substitute(var_map), index_symbol=r.index_symbol)
-            for r in self.ranges
-        )
+        ranges = tuple(r._substitute_values(var_map) for r in self.ranges)
         if safe:
             return self.__class__(term, ranges=ranges)
         else:
