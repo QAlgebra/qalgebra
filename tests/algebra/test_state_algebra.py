@@ -13,6 +13,7 @@ from qalgebra.core.hilbert_space_algebra import (
 from qalgebra.core.indexed_operations import IndexedSum
 from qalgebra.core.operator_algebra import (
     IdentityOperator,
+    LocalProjector,
     LocalSigma,
     OperatorPlus,
     OperatorSymbol,
@@ -320,6 +321,30 @@ class TestLocalOperatorKetRelations(unittest.TestCase):
         assert (Create(hs=hs1) * Destroy(hs=hs2)) * (
             BasisKet(2, hs=hs1) * BasisKet(1, hs=hs2)
         ) == sqrt(3) * BasisKet(3, hs=hs1) * BasisKet(0, hs=hs2)
+
+    def testActLocallyNonCommuting(self):
+        """Test that a product is only split if the two parts commute, even if
+        some of the factors would cancel in one of the two parts.
+        """
+        hs1, hs2, hs3 = (LocalSpace(i, dimension=2) for i in (1, 2, 3))
+        A = OperatorSymbol("A", hs=hs1 * hs2)
+        k = KetSymbol("k", hs=hs1 * hs2)
+        b = KetSymbol("b", hs=hs3)
+        P0, P1 = LocalProjector(0, hs=hs2), LocalProjector(1, hs=hs2)
+        U, U_dag = Phase(1, hs=hs2), Phase(-1, hs=hs2)
+        for op in [P0 * A * P1, U * A * U_dag]:
+            assert op * (k * b) == OperatorTimesKet(op, k) * b
+
+    def testActLocallySymbolicSpace(self):
+        """Test that operators act on the factors of a product, for which the
+        symbolic label of one of the Hilbert spaces must be different.
+        """
+        i = symbols('i', cls=IdxSym)
+        hs1, hs_i = LocalSpace(1), LocalSpace(StrLabel(i))
+        A, B = OperatorSymbol("A", hs=hs1), OperatorSymbol("B", hs=hs_i)
+        a, b = KetSymbol("a", hs=hs1), KetSymbol("b", hs=hs_i)
+        assert (A * B) * (a * b) == (A * a) * (B * b)
+        assert (B * A) * (a * b) == (A * a) * (B * b)
 
     def testOperatorTensorProduct(self):
         hs1 = LocalSpace(1)

@@ -902,17 +902,26 @@ def act_locally_times_tensor(op, ket):
     local_spaces = op.space.local_factors
     for spc in local_spaces:
         while spc < ket.space:
-            op_on, op_off = op.factor_for_space(spc)
+            ops_on = [o for o in op.operands if (o.space & spc) > TrivialSpace]
+            ops_off = [
+                o for o in op.operands if (o.space & spc) is TrivialSpace
+            ]
             ket_on, ket_off = ket.factor_for_space(spc)
-
+            # The product of `ops_on` or `ops_off` may simplify to an operator
+            # on a smaller space, but they only commute if this condition holds
+            # for the original factors
+            space_on = ProductSpace.create(*[o.space for o in ops_on])
+            space_off = ProductSpace.create(*[o.space for o in ops_off])
             if (
-                op_on.space <= ket_on.space
-                and op_off.space <= ket_off.space
+                space_on <= ket_on.space
+                and space_off <= ket_off.space
                 and ket_off != TrivialKet
             ):
+                op_on = OperatorTimes.create(*ops_on)
+                op_off = OperatorTimes.create(*ops_off)
                 return (op_on * ket_on) * (op_off * ket_off)
             else:
-                spc = op_on.space * ket_on.space
+                spc = space_on * ket_on.space
     raise CannotSimplify()
 
 
