@@ -276,3 +276,15 @@ True
 ```
 
 The result is an operator.
+
+The adjoint $\mathcal{L}^\dagger$ of a super-operator $\mathcal{L}$ is defined by the Hilbert-Schmidt inner product ${\rm Tr}[M^\dagger N]$ of two operators, such that ${\rm Tr}[M^\dagger (\mathcal{L} N)] = {\rm Tr}[(\mathcal{L}^\dagger M)^\dagger N]$. Thus, it conjugates scalar coefficients, and the adjoint of a pre- or post-multiplication is the multiplication from the same side with the adjoint operator:
+
+```python
+>>> (2j * SPre(A)).dag()
+-2j SPre(Â^(total)†)
+>>> SPost(A).dag() == SPost(A.dag())
+True
+
+```
+
+See {class}`.SuperAdjoint` for details, including the relation to the definition without complex conjugation, and {func}`.liouvillian` for the adjoint of a Liouvillian, which describes the Heisenberg picture.

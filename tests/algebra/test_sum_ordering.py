@@ -89,7 +89,7 @@ def test_sum_with_coefficients_adding_up_to_one(cls, symbol):
 def test_adjoint_of_sum():
     """Test that the terms in the adjoint of a sum are in the correct order"""
     A, B, C = (OperatorSymbol(name, hs=0) for name in ('A', 'B', 'C'))
-    expr = (SPost(A) + 2 * SPre(A)).adjoint()
-    assert expr == SPre(A) + 2 * SPost(A)
+    expr = (SPost(A * C) + SPost(B * A)).adjoint()
+    assert expr == SPost(C.dag() * A.dag()) + SPost(A.dag() * B.dag())
     expr = (A * C + B * A).adjoint()
     assert expr == C.dag() * A.dag() + A.dag() * B.dag()

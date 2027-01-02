@@ -1,6 +1,7 @@
 import unittest
 
 import pytest
+from sympy import I
 from sympy import S as sympy_S
 from sympy import conjugate, symbols
 
@@ -19,6 +20,7 @@ from qalgebra.core.super_operator_algebra import (
     ScalarTimesSuperOperator,
     SPost,
     SPre,
+    SuperAdjoint,
     SuperOperator,
     SuperOperatorPlus,
     SuperOperatorSymbol,
@@ -30,7 +32,7 @@ from qalgebra.core.super_operator_algebra import (
     lindblad,
     liouvillian,
 )
-from qalgebra.library.fock_operators import Create
+from qalgebra.library.fock_operators import Create, Destroy
 from qalgebra.pattern_matching import ProtoExpr, pattern_head, wc
 
 
@@ -237,6 +239,58 @@ def test_scalar_times_superoperator_adjoint():
     """Test the adjoint of a scaled superoperator"""
     S = SuperOperatorSymbol('S', hs=0)
     assert (2j * S).adjoint() == -2j * S.adjoint()
+
+
+def test_adjoint_spre_spost():
+    """Test that the adjoint is the Hilbert-Schmidt adjoint"""
+    z = symbols('z')
+    A, B = (OperatorSymbol(label, hs=0) for label in 'AB')
+    A_dag, B_dag = A.dag(), B.dag()
+    S = SuperOperatorSymbol('S', hs=0)
+    for cls in (SPre, SPost):
+        assert cls(A).dag() == cls(A_dag)
+        assert cls(A).dag().dag() == cls(A)
+        assert SuperAdjoint.create(cls(A)) == cls(A_dag)
+        assert (S * cls(A)).dag() == cls(A_dag) * S.dag()
+        expr = cls(A + z * B)
+        assert expr.dag() == cls(A_dag + conjugate(z) * B_dag)
+        assert expr.dag().expand() == expr.expand().dag()
+        # the operand may be an instance that `create` would simplify
+        assert cls(z * A).dag() == conjugate(z) * cls(A_dag)
+    assert (SPre(A) * SPost(B)).dag() == SPre(A_dag) * SPost(B_dag)
+    # this is not the adjoint of the resulting operator
+    assert SPre(A).dag() * B == A_dag * B
+    assert (SPre(A) * B).dag() == B_dag * A_dag
+    assert (SPost(A) * B).dag() == A_dag * B_dag
+
+
+def test_adjoint_liouvillian():
+    """Test that the adjoint generates the dynamics in the Heisenberg
+    picture"""
+    hs = LocalSpace(0)
+    a = Destroy(hs=hs)
+    H = a.dag() * a
+    L1, L2, O = (OperatorSymbol(s, hs=hs) for s in ('L1', 'L2', 'O'))
+    assert (-I * commutator(H)).dag() == I * commutator(H)
+    expected = I * commutator(H, O)
+    for L in (L1, L2):
+        L_dag = L.dag()
+        expected += L_dag * O * L - anti_commutator(L_dag * L, O) / 2
+    res = liouvillian(H, [L1, L2]).dag() * O
+    assert (res - expected).expand() == ZeroOperator
+
+
+@pytest.mark.parametrize('cls', [SPre, SPost])
+def test_diff_adjoint_spre_spost(cls):
+    """Test that the derivative of an unevaluated adjoint is consistent with
+    that of the explicit form"""
+    z = symbols('z')
+    A, B = (OperatorSymbol(label, hs=0) for label in 'AB')
+    for coeff in (z, conjugate(z)):
+        sop = cls(A + coeff * B)
+        expected = conjugate(coeff).diff(z) * cls(B.dag())
+        assert sop.dag().diff(z) == expected
+        assert SuperAdjoint(sop).diff(z) == expected
 
 
 @pytest.mark.parametrize('zero', [0, 0.0, sympy_S.Zero, Zero, ZeroOperator])

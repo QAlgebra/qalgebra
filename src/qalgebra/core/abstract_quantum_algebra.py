@@ -134,7 +134,11 @@ class QuantumExpression(Expression, metaclass=ABCMeta):
         raise NotImplementedError(self.__class__.__name__)
 
     def adjoint(self):
-        """Return the Hermitian adjoint of the expression."""
+        """Return the Hermitian adjoint of the expression.
+
+        For a super-operator, the adjoint is defined by the Hilbert-Schmidt
+        inner product, see {class}`.SuperAdjoint`.
+        """
         return self._adjoint()
 
     def dag(self):

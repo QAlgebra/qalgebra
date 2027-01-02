@@ -225,22 +225,75 @@ class ScalarTimesSuperOperator(SuperOperator, ScalarTimesQuantumExpression):
 class SuperAdjoint(QuantumAdjoint, SuperOperator):
     r"""Adjoint of a super-operator.
 
-    The mathematical notation for this is typically
+    The adjoint $\mathcal{L}^\dagger$ of a super-operator $\mathcal{L}$ is
+    defined by the Hilbert-Schmidt inner product ${\rm Tr}[M^\dagger N]$ of two
+    operators $M$ and $N$. For any $M$ and $N$, it satisfies
 
     $$
-    {\rm SuperAdjoint}(\mathcal{L}) =: \mathcal{L}^*
-    $$
-
-    and for any super-operator $\mathcal{L}$, its super-adjoint $\mathcal{L}^*$
-    satisfies for any pair of operators $M, N$:
-
-    $$
-    {\rm Tr}[M (\mathcal{L}N)] = {\rm Tr}[(\mathcal{L}^*M) N]
+    {\rm Tr}[M^\dagger (\mathcal{L} N)]
+        = {\rm Tr}[(\mathcal{L}^\dagger M)^\dagger N]
     $$
 
     Arguments:
 
     - `operand`: The {class}`.SuperOperator` to take the adjoint of.
+
+    As for an operator, the adjoint conjugates scalar coefficients and reverses
+    the order of the factors in a product:
+
+    ```python
+    >>> z = sympy.symbols('z')
+    >>> S, T = (SuperOperatorSymbol(name, hs=0) for name in ('S', 'T'))
+    >>> print(ascii((z * S).dag()))
+    conjugate(z) * S^(0)H
+    >>> print(ascii((S * T).dag()))
+    T^(0)H * S^(0)H
+
+    ```
+
+    The adjoint of {class}`.SPre` or {class}`.SPost` is the multiplication from
+    the same side with the adjoint operator:
+
+    ```python
+    >>> A, B = (OperatorSymbol(name, hs=0) for name in ('A', 'B'))
+    >>> print(ascii(SPre(A).dag()))
+    SPre(A^(0)H)
+    >>> print(ascii(SPost(A).dag()))
+    SPost(A^(0)H)
+    >>> print(ascii(SPre(A + z * B).dag()))
+    SPre(A^(0)H + conjugate(z) * B^(0)H)
+
+    ```
+
+    In the matrix representation of {func}`.convert_to_qutip`,
+    $\mathcal{L}^\dagger$ is the conjugate transpose of $\mathcal{L}$. For the
+    adjoint of a Liouvillian, which describes the Heisenberg picture, see
+    {func}`.liouvillian`.
+
+    The adjoint of a super-operator is different from the adjoint of the
+    operator that results from applying it, $(\mathcal{L} N)^\dagger$:
+
+    ```python
+    >>> print(ascii(SPre(A).dag() * B))
+    A^(0)H * B^(0)
+    >>> print(ascii((SPre(A) * B).dag()))
+    B^(0)H * A^(0)H
+
+    ```
+
+    In the literature, the adjoint is also defined without complex conjugation,
+    by ${\rm Tr}[M (\mathcal{L} N)] = {\rm Tr}[(\mathcal{L}^* M) N]$. That
+    adjoint $\mathcal{L}^*$ is linear in $\mathcal{L}$, and turns `SPre(A)` into
+    `SPost(A)`. It can be obtained from $\mathcal{L}^\dagger$ as
+
+    $$
+    \mathcal{L}^* M = (\mathcal{L}^\dagger M^\dagger)^\dagger
+    $$
+
+    Both definitions are the same, $\mathcal{L}^* = \mathcal{L}^\dagger$, for a
+    super-operator that preserves Hermiticity, i.e.,
+    $(\mathcal{L} N)^\dagger = \mathcal{L} N^\dagger$ for any $N$. This
+    includes every Liouvillian with a Hermitian Hamiltonian.
     """
 
     simplifications = [delegate_to_method('_adjoint')]
@@ -252,7 +305,8 @@ class SuperAdjoint(QuantumAdjoint, SuperOperator):
 class SPre(SuperOperator, Operation):
     """Linear pre-multiplication operator.
 
-    Applying `SPre(A)` to an operator `B` yields the product `A * B`.
+    Applying `SPre(A)` to an operator `B` yields the product `A * B`. The
+    adjoint of `SPre(A)` is `SPre(A.adjoint())`, see {class}`.SuperAdjoint`.
     """
 
     _rules = OrderedDict()  # see end of module
@@ -278,22 +332,20 @@ class SPre(SuperOperator, Operation):
     def _diff(self, sym):
         return SPre.create(self.operands[0].diff(sym))
 
-    def _diff_via_adjoint(self, sym):
-        # for the adjoint of the operator that results from applying `self`
-        return SPre.create(self.operands[0]._diff_via_adjoint(sym))
-
     def _series_expand(self, param, about, order):
         ope = self.operands[0].series_expand(param, about, order)
         return tuple(SPre.create(opet) for opet in ope)
 
     def _adjoint(self):
-        return SPost(self.operands[0])
+        return SPre.create(self.operands[0].adjoint())
 
 
 class SPost(SuperOperator, Operation):
     """Linear post-multiplication operator.
 
     Applying `SPost(A)` to an operator `B` yields the reversed product `B * A`.
+    The adjoint of `SPost(A)` is `SPost(A.adjoint())`, see
+    {class}`.SuperAdjoint`.
     """
 
     _order_index = -1
@@ -321,16 +373,12 @@ class SPost(SuperOperator, Operation):
     def _diff(self, sym):
         return SPost.create(self.operands[0].diff(sym))
 
-    def _diff_via_adjoint(self, sym):
-        # for the adjoint of the operator that results from applying `self`
-        return SPost.create(self.operands[0]._diff_via_adjoint(sym))
-
     def _series_expand(self, param, about, order):
         ope = self.operands[0].series_expand(param, about, order)
         return tuple(SPost.create(opet) for opet in ope)
 
     def _adjoint(self):
-        return SPre(self.operands[0])
+        return SPost.create(self.operands[0].adjoint())
 
 
 class SuperOperatorTimesOperator(Operator, Operation):
@@ -498,6 +546,30 @@ def liouvillian(H, Ls=None):
 
     - `H`: The associated Hamiltonian {class}`.Operator`.
     - `Ls`: A list or {class}`.Matrix` of Lindblad operators, or None.
+
+    For a Hermitian $H$, the adjoint of the Liouvillian (see
+    {class}`.SuperAdjoint`) generates the dynamics of an observable $O$ in the
+    Heisenberg picture:
+
+    $$
+    \dot{O} = \mathcal{L}^\dagger O
+        = i[H, O] + \sum_{j=1}^n \left(
+            L_j^\dagger O L_j - \frac{1}{2} \{L_j^\dagger L_j, O\}
+        \right)
+    $$
+
+    For example, for a harmonic oscillator with frequency $\omega$ and decay
+    rate $\gamma$, the equation of motion for the annihilation operator is
+    $\dot{a} = -(i \omega + \frac{\gamma}{2}) a$:
+
+    ```python
+    >>> omega, gamma = sympy.symbols('omega, gamma', positive=True)
+    >>> a = Destroy(hs=0)
+    >>> L = liouvillian(omega * a.dag() * a, [sympy.sqrt(gamma) * a])
+    >>> print(ascii((L.dag() * a).expand()))
+    (-gamma/2 - I*omega) * a^(0)
+
+    ```
     """
     if Ls is None:
         Ls = []

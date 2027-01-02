@@ -51,6 +51,8 @@ from qalgebra.core.super_operator_algebra import (
     SPre,
     SuperOperatorSymbol,
     SuperOperatorTimesOperator,
+    commutator,
+    liouvillian,
 )
 from qalgebra.library.fock_operators import (
     Create,
@@ -828,6 +830,52 @@ def test_superoperators():
     )
     identity = convert_to_qutip(IdentitySuperOperator, full_space=H)
     assert identity == qutip.spre(qutip.qeye(5))
+
+
+def test_superoperator_adjoint():
+    """Test that the adjoint of a superoperator is the conjugate transpose of
+    its matrix, and fulfills the definition of the Hilbert-Schmidt adjoint"""
+    hs1 = LocalSpace('1', dimension=2)
+    hs2 = LocalSpace('2', dimension=3)
+    hs = hs1 * hs2
+    A, B = (OperatorSymbol(label, hs=hs1) for label in 'AB')
+    C = OperatorSymbol('C', hs=hs2)
+    H, M, N = (OperatorSymbol(label, hs=hs) for label in 'HMN')
+    z = symbols('z')
+    rng = np.random.default_rng(1)
+
+    def rand_op(*dims):
+        n = int(np.prod(dims))
+        array = rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n))
+        return qutip.Qobj(array, dims=[list(dims), list(dims)])
+
+    mapping = {A: rand_op(2), B: rand_op(2), C: rand_op(3), z: 0.3 - 0.7j}
+    mapping.update({op: rand_op(2, 3) for op in (H, M, N)})
+
+    def convert(expr):
+        return convert_to_qutip(expr, full_space=hs, mapping=mapping)
+
+    def inner_product(op1, op2):
+        return (convert(op1).dag() * convert(op2)).tr()
+
+    for sop in [
+        IdentitySuperOperator,
+        SPre(A),
+        SPost(A),
+        SPre(A + z * B),
+        SPost(z * A * B + C),
+        z * SPre(A) * SPost(B * C) + 2j * SPost(H) * SPre(B),
+        (SPre(A) + z * SPost(C)) * (SPost(H) - 1j * SPre(H * B)),
+        -1j * commutator(H),
+        liouvillian(H, [A, z * B, A * C + z * H]),
+    ]:
+        sop_dag = sop.dag()
+        _assert_close(convert(sop_dag), convert(sop).dag())
+        _assert_close(convert(sop_dag.expand()), convert(sop).dag())
+        _assert_close(convert(sop.expand().dag()), convert(sop).dag())
+        assert np.isclose(
+            inner_product(M, sop * N), inner_product(sop_dag * M, N)
+        )
 
 
 def test_superoperator_times_operator():
