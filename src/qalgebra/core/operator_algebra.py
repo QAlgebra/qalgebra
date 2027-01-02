@@ -827,6 +827,11 @@ class OperatorTrace(SingleQuantumOperation, Operator):
         o = self.operand
         return OperatorTrace.create(o._diff(sym), over_space=s)
 
+    def _diff_via_adjoint(self, sym):
+        s = self._over_space
+        o = self.operand
+        return OperatorTrace.create(o._diff_via_adjoint(sym), over_space=s)
+
     def _adjoint(self):
         # there is a rule Tr[A^\dagger] -> Tr[A]^\dagger, which we don't want
         # to counteract here with an inverse rule

@@ -4,8 +4,10 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 ## Wrong results
 
-- For a symbol `z` that is not known to be real, the derivative of a bra is inconsistent with that of an operator: with a ket `k`, `(z * k).dag().diff(z)` gives `k.dag()` instead of a term with the derivative of `conjugate(z)`, and the derivative of `(conjugate(z) * k).dag()` is not simplified to `k.dag()`. The derivative of a `BraKet` is wrong for the same reason.
 - The series expansion of `Abs(z)` about 0 gives `(0, 1)`, which is only correct for a positive `z`. About a negative or symbolic point, it never returns.
+- For a symbol `z` that is not known to be real, the adjoint of a symbolic derivative is the derivative of the adjoint, which is only correct for a real symbol: `A(z).diff(z).dag()` is equal to `A(z).dag().diff(z)`, for operators and states. A complete solution requires derivatives with respect to `conjugate(z)`.
+- The adjoint of a superoperator is inconsistent for complex coefficients: `SPre(z * B + A).dag()` is `SPost(A + z * B)`, but after calling `expand`, the coefficient is `conjugate(z)`.
+- The derivative of `p**z` with respect to `z` is zero for a `BraKet` `p`.
 - The square root of the square of a `BraKet` `p` is always `p`, which is wrong for, e.g., a negative value.
 - Products of scalars with a power can have two forms that are not equal: for two different `BraKet` instances `p` and `q`, `p * (p * q)` is not equal to `p**2 * q`.
 - Derivatives and series expansions ignore the symbols in the values of an `IndexOverList`: `Sum(i, (x, 2))(i).diff(x)` is zero, although the sum is `x + 2`.
@@ -25,7 +27,7 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 - The inner and outer products of a `TensorKet` with one factor in `TrivialSpace` and one in `FullSpace` raise an `AlgebraError`.
 - Dividing a `Matrix` of operators by zero, and `Zero ** sympy.Integer(-1)`, raise a `ValueError` instead of a `ZeroDivisionError`. Dividing a `Matrix` of numbers by zero gives infinite elements.
 
-- The product `(A * LocalSigma(2, 1, hs=h)) * CoherentStateKet(0.5, hs=h)` raises a `RecursionError` for an operator symbol `A`.
+- The product `(A * LocalSigma(2, 1, hs=h)) * CoherentStateKet(0.5, hs=h)` raises a `RecursionError` for an operator symbol `A`, and so does applying `Create` twice to a `CoherentStateKet`. Therefore, second derivatives of a coherent state fail.
 - A product such as `Displace(2 * p, hs=h) * CoherentStateKet(0.9, hs=h)` for a `BraKet` `p` raises a `SympifyError`. The same is true for `Phase`.
 - The function `convert_to_sympy_matrix` cannot convert scalars, or an operator with a `BraKet` in its coefficient.
 
