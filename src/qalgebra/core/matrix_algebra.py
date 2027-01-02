@@ -4,7 +4,7 @@ import numpy as np
 import sympy
 from sympy import I, Symbol, sympify
 
-from .abstract_algebra import Expression, substitute
+from .abstract_algebra import Expression, substitute, type_signature
 from .abstract_quantum_algebra import QuantumExpression
 from .exceptions import NoConjugateMatrix, NonSquareMatrix
 from .hilbert_space_algebra import ProductSpace, TrivialSpace
@@ -141,6 +141,10 @@ class Matrix:
                 if not o == 0:
                     return False
         return True
+
+    @property
+    def _type_signature(self):
+        return (Matrix, type_signature(tuple(self.matrix.ravel())))
 
     def __hash__(self):
         if not self._hash:

@@ -413,6 +413,43 @@ def test_print_equal_scalars(print_func):
     assert res[1] == print_func(2 + 0j, cache={}) != '2'
 
 
+@pytest.mark.parametrize('print_func', [ascii, unicode, latex])
+def test_print_equal_expressions(print_func):
+    """Test that the result of printing an expression does not depend on which
+    equal expressions were printed before"""
+    A = OperatorSymbol('A', hs=0)
+    exprs = [2 * A, (2 + 0j) * A, 2 * A]
+    assert exprs[0] == exprs[1]
+    expected = [print_func(expr, cache={}) for expr in exprs]
+    assert expected[0] != expected[1]
+    cache = {}
+    assert [print_func(expr, cache=cache) for expr in exprs] == expected
+    # the default printer keeps its cache between calls
+    assert [print_func(expr) for expr in exprs] == [
+        print_func(expr) for expr in reversed(exprs)
+    ]
+    # a custom string applies to any equal expression
+    cache = {2 * A: 'X'}
+    assert [print_func(expr, cache=cache) for expr in exprs] == ['X'] * 3
+
+
+@pytest.mark.parametrize('indented', [True, False])
+def test_srepr_equal_expressions(indented):
+    """Test that `srepr` does not mix up equal sub-expressions that contain
+    different types of numbers"""
+    A, B = symbols('A, B', cls=OperatorSymbol, hs=0)
+    expr = Commutator(2 * A, B) * Commutator(Integer(2) * A, B)
+    res = srepr(expr, indented=indented)
+    assert res.count('Integer(2)') == 1
+    assert eval(res) == expr
+    matrices = [Matrix([[2, x]]) for x in (1, Integer(1))]
+    assert matrices[0] == matrices[1]
+    cache = {}
+    assert [srepr(m, indented=indented, cache=cache) for m in matrices] == [
+        srepr(m, indented=indented) for m in matrices
+    ]
+
+
 def test_cached_srepr(bell1_expr):
     """Test that we can get simplified expressions by passing a cache, and that
     the cache is updated appropriately while printing"""

@@ -13,6 +13,8 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 - The derivative `(t[i] * A).diff(i)` for an `IndexedBase` `t` raises a `ValueError` ("Invalid value nan").
 - Substituting the Hilbert space of `BasisKet(0, hs=LocalSpace('1'))` with a `SpinSpace` raises a `TypeError` about the type of a label.
+- For `numpy` numbers, `ScalarValue(numpy.int64(6)).doit()` raises a `RecursionError`.
+- Expressions with a coefficient such as `3 * A` cannot be copied with `copy.deepcopy` or `pickle`, which raise a `RecursionError`.
 - The root of a negative `numpy.float64` raises a `ValueError`, e.g. in `ScalarValue.create(numpy.float64(-4))**0.5`.
 - The `to_fock_representation` of a `CoherentStateKet` with a `BraKet` as the amplitude raises a `SympifyError`.
 - The function `convert_to_sympy_matrix` cannot convert scalars, or an operator with a `BraKet` in its coefficient.

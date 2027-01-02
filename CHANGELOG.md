@@ -189,6 +189,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Changed: the adjoint of a superoperator is the Hilbert-Schmidt adjoint, defined by `Tr(M^† L(N)) = Tr(L^†(M)^† N)`. Thus, `SPre(X).dag()` is now `SPre(X.dag())` instead of `SPost(X)`, and `SPost(X).dag()` is `SPost(X.dag())` instead of `SPre(X)`. The result is consistent with the complex conjugation of scalar coefficients, and with the adjoint in QuTiP. The previous definition without complex conjugation, `Tr(M L(N)) = Tr(L^*(M) N)`, can be obtained as `L^*(M) = (L.dag() * M.dag()).dag()`. Both are the same for any Liouvillian with a Hermitian Hamiltonian
 * Fixed: `convert_to_qutip` for the adjoint of a `SuperOperatorSymbol` in the `mapping`
 * Changed: creating a `CoherentStateKet` in a `SpinSpace` raises a `TypeError`, because it is defined in terms of Fock states. Previously, the state could be created, but failed later with an unrelated error, e.g. when multiplying it with `Displace`
+* Fixed: the result of a calculation no longer depends on earlier calculations with equal numbers of a different type. For example, `(3 * A) / 2` had the coefficient `1.5` instead of `3/2` if `3.0 * A` was calculated before
+* Fixed: the printed form of an expression no longer depends on whether an equal expression with a different type of number was printed before, e.g. `(3+0j) * A` and `3 * A`
 
 ## [v0.2.0] - 2020-12-30
 
