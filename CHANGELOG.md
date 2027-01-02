@@ -139,6 +139,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Changed: the `mapping` of `convert_to_qutip` can contain numbers for scalars and for SymPy symbols
 * Fixed: `convert_to_qutip` converts indexed sums of operators and states
 * Fixed: `TrivialSpace` is disjoint from every Hilbert space, including `FullSpace` and spaces with a symbolic label, so that operators in `TrivialSpace` commute with all other operators
+* Fixed: products of operators or superoperators no longer exchange factors that do not commute, which gave wrong results for factors in overlapping product spaces, in `FullSpace`, or in spaces with a symbolic label, and for superoperator symbols multiplied with `SPre` and `SPost`
+* Fixed: the order of the factors in a product of operators no longer depends on how the product was grouped, including when some of the factors cancel
+* Changed: in a product of superoperators, `SPost` goes after any other superoperator that it commutes with
+* Changed: a custom `order_key` for products in which only some factors commute must define a method `commutes_with`
 
 ## [v0.2.0] - 2020-12-30
 

@@ -35,6 +35,7 @@ from .algebraic_properties import (
     match_replace,
     match_replace_binary,
     orderby,
+    reorder,
 )
 from .exceptions import CannotSymbolicallyDiagonalize
 from .hilbert_space_algebra import TrivialSpace
@@ -171,15 +172,24 @@ class SuperOperatorPlus(QuantumPlus, SuperOperator):
 class SuperCommutativeHSOrder(DisjunctCommutativeHSOrder):
     """Ordering class that acts like `DisjunctCommutativeHSOrder`, but also
     commutes any {class}`.SPost` and {class}`.SPre`.
+
+    An {class}`.SPost` goes after any other super-operator that it commutes
+    with.
     """
 
-    def __lt__(self, other):
-        if isinstance(self.op, SPre) and isinstance(other.op, SPost):
+    def commutes_with(self, other):
+        if super().commutes_with(other):
             return True
-        elif isinstance(self.op, SPost) and isinstance(other.op, SPre):
-            return False
-        else:
-            return DisjunctCommutativeHSOrder.__lt__(self, other)
+        if isinstance(self.op, SPre):
+            return isinstance(other.op, SPost)
+        return isinstance(self.op, SPost) and isinstance(other.op, SPre)
+
+    def __lt__(self, other):
+        is_post = isinstance(self.op, SPost)
+        other_is_post = isinstance(other.op, SPost)
+        if is_post != other_is_post and self.commutes_with(other):
+            return other_is_post
+        return super().__lt__(other)
 
 
 class SuperOperatorTimes(QuantumTimes, SuperOperator):
@@ -187,7 +197,13 @@ class SuperOperatorTimes(QuantumTimes, SuperOperator):
 
     _neutral_element = IdentitySuperOperator
     _binary_rules = OrderedDict()  # see end of module
-    simplifications = [assoc, orderby, filter_neutral, match_replace_binary]
+    simplifications = [
+        assoc,
+        orderby,
+        filter_neutral,
+        match_replace_binary,
+        reorder,
+    ]
 
     order_key = SuperCommutativeHSOrder
 

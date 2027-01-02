@@ -19,6 +19,7 @@ from sympy.core.function import AppliedUndef
 
 from ..pattern_matching import Pattern, ProtoExpr, match_pattern
 from ..utils.indices import IdxSym, IndexOverList, SymbolicLabelBase
+from ..utils.ordering import sort_commuting
 from .abstract_algebra import LEVEL, LOG, LOG_NO_MATCH, Expression
 from .exceptions import CannotSimplify
 
@@ -31,6 +32,7 @@ __private__ = [
     'filter_neutral',
     'match_replace',
     'match_replace_binary',
+    'reorder',
     'check_cdims',
     'convert_to_spaces',
     'empty_trivial',
@@ -163,7 +165,9 @@ def idem(cls, ops, kwargs):
 def orderby(cls, ops, kwargs):
     """Re-order arguments via the `order_key` of `cls`.
 
-    Use this for commutative operations. For example:
+    Use this for commutative operations, or for operations where some of the
+    operands commute, if the `order_key` defines which ones, see
+    {mod}`qalgebra.utils.ordering`. For example:
 
     ```python
     >>> class Times(Operation):
@@ -174,7 +178,7 @@ def orderby(cls, ops, kwargs):
 
     ```
     """
-    return sorted(ops, key=cls.order_key), kwargs
+    return sort_commuting(ops, key=cls.order_key), kwargs
 
 
 def filter_neutral(cls, ops, kwargs):
@@ -564,6 +568,32 @@ def _match_replace_binary_combine(cls, a: list, b: list) -> list:
     return _match_replace_binary_combine(
         cls, _match_replace_binary_combine(cls, a[:-1], r), b[1:]
     )
+
+
+def reorder(cls, ops, kwargs):
+    """Restore the order of `orderby` after a rule has removed operands.
+
+    Use this after `match_replace_binary` if only some of the operands commute.
+    If two operands cancel, others that did not commute with them may have to
+    be exchanged:
+
+    ```python
+    >>> A = OperatorSymbol('A', hs=1)
+    >>> B = OperatorSymbol('B', hs=LocalSpace(0) * LocalSpace(2))
+    >>> reorder(OperatorTimes, (A, B), {})
+    B^(0*2) * A^(1)
+    >>> (A * Phase(1, hs=2)) * (Phase(-1, hs=2) * B)
+    B^(0*2) * A^(1)
+
+    ```
+
+    As this may result in new pairs for `match_replace_binary`, the expression
+    is then created from the re-ordered operands.
+    """
+    ordered_ops, _ = orderby(cls, ops, kwargs)
+    if ordered_ops == list(ops):
+        return ops, kwargs
+    return cls.create(*ordered_ops, **kwargs)
 
 
 def check_cdims(cls, ops, kwargs):

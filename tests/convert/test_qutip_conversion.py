@@ -213,6 +213,20 @@ def test_nonlocal_sum():
     )
 
 
+def test_nonlocal_sum_times_local_operators():
+    """Test that the order of non-commuting factors is preserved."""
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=3)
+    ops = [Create(hs=hs1) + Create(hs=hs2), Destroy(hs=hs2), Destroy(hs=hs1)]
+    a, one = qutip.destroy(3), qutip.qeye(3)
+    a1, a2 = qutip.tensor(a, one), qutip.tensor(one, a)
+    expected = (a1 + a2).dag() * a2 * a1
+    for prod in [(ops[0] * ops[1]) * ops[2], ops[0] * (ops[1] * ops[2])]:
+        assert prod == ops[0] * ops[2] * ops[1]
+        assert (convert_to_qutip(prod) - expected).norm() < 1e-12
+        assert (convert_to_qutip(prod.expand()) - expected).norm() < 1e-12
+
+
 def test_scalar_coeffs():
     H = LocalSpace(hs_name(), dimension=5)
     a = Create(hs=H).adjoint()

@@ -6,9 +6,8 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 - For a symbol `z` that is not known to be real, the derivative of a bra is inconsistent with that of an operator: with a ket `k`, `(z * k).dag().diff(z)` gives `k.dag()` instead of a term with the derivative of `conjugate(z)`, and the derivative of `(conjugate(z) * k).dag()` is not simplified to `k.dag()`. The derivative of a `BraKet` is wrong for the same reason.
 - The series expansion of `Abs(z)` about 0 gives `(0, 1)`, which is only correct for a positive `z`. About a negative or symbolic point, it never returns.
-- The factors in a product of operators can be sorted incorrectly: for `A` in `h1 * h3`, `B` in `h3`, and `C` in `h1`, `(A * B) * C` gives `C * A * B`, although `A` and `C` don't commute.
+- Partial traces can change the order of operators that don't commute: for `A` in `h1 * h3` and `B` in `h3`, `OperatorTrace.create(A * B, over_space=h1)` gives `B` times the trace of `A`. The method `factor_for_space` of a product has a similar problem.
 - The square root of the square of a `BraKet` `p` is always `p`, which is wrong for, e.g., a negative value.
-- The factors in a product of superoperators can be sorted incorrectly: with a superoperator symbol `S`, `(S * SPost(B)) * SPre(A)` gives `SPre(A) * S * SPost(B)`, although `SPre(A)` and `S` don't commute.
 - Products of scalars with a power can have two forms that are not equal: for two different `BraKet` instances `p` and `q`, `p * (p * q)` is not equal to `p**2 * q`.
 - Derivatives and series expansions ignore the symbols in the values of an `IndexOverList`: `Sum(i, (x, 2))(i).diff(x)` is zero, although the sum is `x + 2`.
 - Replacing a compound expression in a derivative with a value that contains a symbol of the derivative mixes up the two: with a SymPy function `f`, `A(x, f(y)).diff(x).substitute({f(y): x})` gives the derivative of `A(x, x)`.
@@ -19,6 +18,7 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 ## Exceptions
 
+- If a rule gives zero for two factors in a product of three or more superoperators, the result is a product that contains `ZeroSuperOperator`, instead of `ZeroSuperOperator` itself.
 - Printing the adjoint of a superoperator applied to an operator as a factor in a product raises a `TypeError`, e.g. in `ascii(((S * A) * B).dag())` for a superoperator `S`.
 - The function `latex` raises a `RecursionError` for an `IdxSym` that is a scalar or an argument, e.g. in `latex(ScalarValue(i))`.
 - `ScalarValue(x**2.0).series_expand(x, 0, 2)` raises a `TypeError`, and the expansion of `(1 + x)**2.0` never returns, because of an infinite loop in SymPy. A solution is to convert exponents with an integer value to integers.
@@ -46,6 +46,7 @@ In `convert_to_qutip`:
   - For an indexed sum of scalars `s = Sum(i, 0, 2)(i)`, `s + s` is not equal to `2 * s`, and `2 * s - s` is not simplified to `s`.
   - An `OperatorSymbol` is not applied to the matching factor of a `TensorKet`, unlike a `LocalOperator` such as `Create`. Thus, a product of operator symbols times `k * l` is not equal to the product of the states that result from applying each of them.
   - `KroneckerDelta(i, 2*j).substitute({i: n})` is not equal to `KroneckerDelta(n, 2*j)`.
+  - Products of superoperators that combine symbols with `SPre` and `SPost` can depend on the grouping of the factors, because the product of `SPre(A)` and `SPre(B)` is always combined to `SPre(A * B)`, even if `A` and `B` are in different Hilbert spaces.
   - A derivative that is evaluated at a symbol can be written with different bound symbols: `A(x).diff(x).substitute({x: y})` is the derivative of `A(y)`, and is not equal to `A(x).diff(x).evaluate_at({x: y})`.
 - There are no indexed sums of superoperators.
 - Creating a `TensorKet` of basis states builds the labels of all basis states of the product space. This takes 0.13 seconds for six factors of dimension 10, and ten times longer for each additional factor.
