@@ -271,22 +271,15 @@ class LocalSpace(HilbertSpace, Expression):
         order_index=None,
     ):
 
-        default_args = []
-        if basis is None:
-            default_args.append('basis')
-        else:
+        if basis is not None:
             basis = tuple([str(label) for label in basis])
-        if dimension is None:
-            default_args.append('dimension')
-        else:
+        if dimension is not None:
             dimension = int(dimension)
         if order_index in [None, float('inf')]:
-            default_args.append('order_index')
             order_index = float('inf')  # ensure sort as last
         else:
             order_index = int(order_index)
         if local_identifiers is None:
-            default_args.append('local_identifiers')
             local_identifiers = {}
         else:
             local_identifiers = dict(local_identifiers)
@@ -319,6 +312,20 @@ class LocalSpace(HilbertSpace, Expression):
             else:
                 if dimension != len(basis):
                     raise ValueError("basis and dimension are incompatible")
+
+        # Equal instances must have the same minimal kwargs, no matter how they
+        # were instantiated, so the defaults are recognized by value
+        default_args = []
+        if basis is None or basis == tuple(str(i) for i in range(dimension)):
+            default_args.append('basis')  # implied by `dimension`
+        else:
+            default_args.append('dimension')  # implied by `basis`
+        if dimension is None:
+            default_args.append('dimension')
+        if len(local_identifiers) == 0:
+            default_args.append('local_identifiers')
+        if order_index == float('inf'):
+            default_args.append('order_index')
 
         self._label = label
         self._order_key = KeyTuple(
