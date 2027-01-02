@@ -49,6 +49,7 @@ from .algebraic_properties import (
     orderby,
     reorder,
     scalars_to_op,
+    zero_operand,
 )
 from .exceptions import CannotSimplify
 from .hilbert_space_algebra import (
@@ -874,6 +875,8 @@ class OperatorPlusMinusCC(SingleQuantumOperation, Operator):
     - `sign`: If positive, add the complex conjugate; if negative, subtract it.
     """
 
+    simplifications = [scalars_to_op, zero_operand]
+
     def __init__(self, op, *, sign=+1):
         self._sign = sign
         super().__init__(op, sign=sign)
@@ -904,10 +907,7 @@ class OperatorPlusMinusCC(SingleQuantumOperation, Operator):
             # The derivative commutes with the complex conjugation only for a
             # real symbol. Otherwise, both summands must be differentiated.
             return self._doit().diff(sym)
-        deriv = self.operand.diff(sym)
-        if deriv.is_zero:
-            return ZeroOperator
-        return self.create(deriv, sign=self._sign)
+        return self.create(self.operand.diff(sym), sign=self._sign)
 
     def _series_expand(self, param, about, order):
         about_scalar = ScalarValue.create(about)
@@ -917,7 +917,7 @@ class OperatorPlusMinusCC(SingleQuantumOperation, Operator):
             # conjugation only for real values.
             return self._doit().series_expand(param, about, order)
         return tuple(
-            ZeroOperator if c.is_zero else self.create(c, sign=self._sign)
+            self.create(c, sign=self._sign)
             for c in self.operand.series_expand(param, about, order)
         )
 

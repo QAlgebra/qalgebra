@@ -3,6 +3,7 @@ from sympy import I, Symbol, conjugate
 
 from qalgebra.core.hilbert_space_algebra import LocalSpace
 from qalgebra.core.operator_algebra import (
+    IdentityOperator,
     LocalSigma,
     OperatorPlus,
     OperatorPlusMinusCC,
@@ -255,3 +256,17 @@ def test_series_expand_non_real(sign):
             OperatorPlusMinusCC(x0 * A, sign=sign),
             OperatorPlusMinusCC(A, sign=sign),
         )
+
+
+@pytest.mark.parametrize('sign', [+1, -1])
+def test_zero_operand(sign):
+    """Test that the expression is zero if the operand is zero"""
+    x = Symbol('x')
+    A = OperatorSymbol('A', hs=0)
+    assert OperatorPlusMinusCC.create(ZeroOperator, sign=sign) is ZeroOperator
+    assert OperatorPlusMinusCC.create(0, sign=sign) is ZeroOperator
+    expr = OperatorPlusMinusCC.create(x * A, sign=sign)
+    assert expr == OperatorPlusMinusCC(x * A, sign=sign)
+    assert expr.substitute({x: 0}) is ZeroOperator
+    assert expr.substitute({A: ZeroOperator}) is ZeroOperator
+    assert (1 + expr).substitute({x: 0}) is IdentityOperator

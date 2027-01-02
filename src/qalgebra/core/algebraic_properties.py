@@ -43,6 +43,7 @@ __private__ = [
     'implied_local_space',
     'delegate_to_method',
     'scalars_to_op',
+    'zero_operand',
     'convert_to_scalars',
     'disjunct_hs_zero',
     'commutator_order',
@@ -978,6 +979,15 @@ def scalars_to_op(cls, ops, kwargs):
         else:
             op_ops.append(op)
     return op_ops, kwargs
+
+
+def zero_operand(cls, ops, kwargs):
+    """Simplify to zero if the single operand in `ops` is zero."""
+    assert len(ops) == 1
+    if ops[0].is_zero:
+        return cls._zero
+    else:
+        return ops, kwargs
 
 
 def convert_to_scalars(cls, ops, kwargs):
