@@ -39,7 +39,6 @@ In `convert_to_qutip`:
 
 - With a `numpy` array on the left, `array == matrix` compares each element of the array with the entire `Matrix`, and `array + matrix` returns an array instead of a `Matrix`.
 - A sum over a `KroneckerDelta` ignores the range of the index if the index is replaced by a symbol: `Sum(i, 0, 2)(KroneckerDelta(i, j))` is 1 for any `j`. This is a documented trade-off, see `_RESOLVE_KRONECKER_WITH_PIECEWISE` in `algebraic_properties.py`.
-- `FullSpace.isdisjoint(TrivialSpace)` is false, as documented, although the two have no common local factor. Therefore, operators in these two spaces are not recognized as commuting.
 - `convert_to_sympy_matrix` is very slow for `Displace` and `Squeeze` with a numerical amplitude in larger Hilbert spaces: dimension 3 takes 0.04 seconds, and dimension 6 more than 4 seconds.
 - Some equal expressions have different forms, and are not equal when compared:
   - The difference `P - P` is zero if `P` is a sum of operators, but not for a sum of scalars, states, or superoperators. Call `expand` to simplify it.

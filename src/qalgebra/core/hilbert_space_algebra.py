@@ -73,13 +73,15 @@ class HilbertSpace(metaclass=ABCMeta):
         """Check whether two Hilbert spaces are disjoint.
 
         Disjoint Hilbert spaces do not have any common local factors. Note that
-        no Hilbert space is disjoint from {obj}`.FullSpace`, while
-        {obj}`.TrivialSpace` is disjoint from any local or product space, and
-        even from itself. A Hilbert space with a symbolic label (a
-        {class}`.StrLabel`) is never considered to be disjoint from another
-        space.
+        {obj}`.TrivialSpace` has no local factors, and is thus disjoint from
+        every Hilbert space, even from {obj}`.FullSpace` and from itself. No
+        other Hilbert space is disjoint from {obj}`.FullSpace`, and a Hilbert
+        space with a symbolic label (a {class}`.StrLabel`) is never considered
+        to be disjoint from any space except {obj}`.TrivialSpace`.
         """
-        if FullSpace in (self, other):
+        if TrivialSpace in (self, other):
+            return True
+        elif FullSpace in (self, other):
             return False
         else:
             for ls in self.local_factors:
