@@ -8,6 +8,7 @@ import sympy
 from sympy.physics.quantum import TensorProduct as tensor
 
 from ..core.abstract_algebra import Operation
+from ..core.indexed_operations import IndexedSum
 from ..core.operator_algebra import (
     Adjoint,
     IdentityOperator,
@@ -21,6 +22,7 @@ from ..core.operator_algebra import (
     ScalarTimesOperator,
     ZeroOperator,
 )
+from ..core.scalar_algebra import Scalar
 from ..library.fock_operators import Create, Destroy, Displace, Phase, Squeeze
 from ..library.spin_algebra import (
     Jminus,
@@ -57,12 +59,42 @@ def SympyCreate(n):
     return a
 
 
+def _convert_scalar(expr):
+    """Convert a {class}`.Scalar` or scalar value to a SymPy expression."""
+    if isinstance(expr, Operation):
+        # Writing out the indexed sums may leave a plain `ScalarValue`
+        expr = expr.doit(classes=[IndexedSum])
+    if isinstance(expr, Operation):
+        raise ValueError(
+            "Cannot convert scalar '%s' of type %s to SymPy, because it "
+            "contains a state or a derivative" % (expr, type(expr))
+        )
+    return sympy.sympify(expr)
+
+
+def _convert_explicit(expr, full_space):
+    """Convert the explicit form of an unevaluated expression.
+
+    Unlike for {func}`.convert_to_sympy_matrix`, the result is a matrix even if
+    `expr` is the {obj}`.ZeroOperator`, so that it can be added to others.
+    """
+    if expr is ZeroOperator:
+        return sympy.zeros(full_space.dimension)
+    return convert_to_sympy_matrix(expr, full_space)
+
+
 def convert_to_sympy_matrix(expr, full_space=None):
     r"""Convert a QAlgebra expression to an explicit SymPy matrix.
 
     Returns an $n \times n$ instance of `sympy.Matrix`, where $n$ is the
     dimension of `full_space`. The entries of the matrix may contain symbols.
     As an exception, the {obj}`.ZeroOperator` is converted to the number 0.
+
+    A {class}`.Scalar` is converted to its value times the identity in
+    `full_space`. Like for the {obj}`.IdentityOperator`, this is a
+    $1 \times 1$ matrix if `full_space` is not given. States cannot be
+    converted. This includes any {class}`.BraKet`, on its own or in the
+    coefficient of an operator.
 
     The rows and columns follow the order of the basis states in the Hilbert
     space. For a {class}`.SpinSpace` with spin $s$, this is the order from the
@@ -81,6 +113,8 @@ def convert_to_sympy_matrix(expr, full_space=None):
     - {exc}`.BasisNotSetError`: if `full_space` does not have a defined basis
     - {exc}`ValueError`: if `expr` is not in `full_space`, or if `expr` cannot
       be converted
+    - {exc}`.InfiniteSumError`: if `expr` contains an indexed sum with
+      infinitely many terms, or with too many terms to write out
     - {exc}`NotImplementedError`: if `expr` contains a {class}`.PseudoInverse`
       or {class}`.NullSpaceProjector`, or if SymPy cannot calculate the matrix
       exponential for {class}`.Displace` or {class}`.Squeeze`, e.g., for a
@@ -90,7 +124,14 @@ def convert_to_sympy_matrix(expr, full_space=None):
         full_space = expr.space
     if not expr.space.is_tensor_factor_of(full_space):
         raise ValueError("expr must be in full_space")
-    if expr is IdentityOperator:
+    if isinstance(expr, Scalar):
+        return _convert_scalar(expr) * sympy.eye(full_space.dimension)
+    elif isinstance(expr, IndexedSum):
+        # The product of an indexed sum of scalars with an operator may be an
+        # indexed sum of operators
+        explicit_sum = expr.doit(classes=[IndexedSum], recursive=False)
+        return _convert_explicit(explicit_sum, full_space)
+    elif expr is IdentityOperator:
         return sympy.eye(full_space.dimension)
     elif expr is ZeroOperator:
         return 0
@@ -130,17 +171,17 @@ def convert_to_sympy_matrix(expr, full_space=None):
                 result[i - 1, i] = Jmjmcoeff(expr.space, i, shift=True)
             return result
         elif isinstance(expr, Phase):
-            phi = expr.phase
+            phi = _convert_scalar(expr.phase)
             result = sympy.zeros(n)
             for i in range(n):
                 result[i, i] = sympy.exp(sympy.I * i * phi)
             return result
         elif isinstance(expr, Displace):
-            alpha = sympy.sympify(expr.displacement)
+            alpha = _convert_scalar(expr.displacement)
             a = SympyCreate(n)
             return (alpha * a - alpha.conjugate() * a.H).exp()
         elif isinstance(expr, Squeeze):
-            eta = sympy.sympify(expr.squeezing_factor)
+            eta = _convert_scalar(expr.squeezing_factor)
             a = SympyCreate(n)
             return (
                 (eta / 2) * a**2 - (eta.conjugate() / 2) * (a.H) ** 2
@@ -161,13 +202,18 @@ def convert_to_sympy_matrix(expr, full_space=None):
             return s
         elif isinstance(expr, OperatorTimes):
             # if any factor acts non-locally, we need to expand distributively.
-            if any(len(op.space) > 1 for op in expr.operands):
+            # An indexed sum of multiples of the identity is not in any local
+            # space either.
+            if any(len(op.space) != 1 for op in expr.operands):
                 se = expr.expand()
-                if se == expr:
-                    raise ValueError(
-                        "Cannot represent as sympy matrix: %s" % expr
-                    )
-                return convert_to_sympy_matrix(se, full_space)
+                if se != expr:
+                    return _convert_explicit(se, full_space)
+                # a factor that cannot be split into local operators, such as
+                # an indexed sum
+                result = sympy.eye(full_space.dimension)
+                for op in expr.operands:
+                    result *= convert_to_sympy_matrix(op, full_space)
+                return result
             all_spaces = full_space.local_factors
             by_space = []
             ck = 0
@@ -204,7 +250,9 @@ def convert_to_sympy_matrix(expr, full_space=None):
                 'Cannot convert NullSpaceProjector to sympy'
             )
         elif isinstance(expr, ScalarTimesOperator):
-            return expr.coeff * convert_to_sympy_matrix(expr.term, full_space)
+            return _convert_scalar(expr.coeff) * convert_to_sympy_matrix(
+                expr.term, full_space
+            )
         else:
             raise ValueError(
                 "Cannot convert '%s' of type %s" % (str(expr), type(expr))
