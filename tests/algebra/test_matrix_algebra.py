@@ -2,7 +2,7 @@ from fractions import Fraction
 
 import numpy as np
 import pytest
-from sympy import Array, I, ImmutableMatrix, im, re, symbols
+from sympy import Array, I, ImmutableMatrix, im, re, symbols, sympify
 
 from qalgebra import (
     IdentityOperator,
@@ -230,3 +230,13 @@ def test_matrix_not_equal_to_hashable_array():
         assert hash(row) != hash(other)
         assert (row == other) is False
         assert (other == row) is False
+
+
+@pytest.mark.parametrize(
+    'zero', [0, 0.0, np.float64(0), sympify(0), sympify(0.0), Zero]
+)
+def test_matrix_division_by_zero(zero):
+    """Test the division of a matrix of operators or numbers by zero"""
+    for element in (OperatorSymbol('A', hs=0), 1, symbols('x')):
+        with pytest.raises(ZeroDivisionError):
+            Matrix([[element, 0]]) / zero

@@ -1676,6 +1676,31 @@ def test_series_expand_symbolic_exponent(assumptions):
     assert ScalarValue(x**n).series_expand(x, 1, 2) == expected
 
 
+@pytest.mark.parametrize(
+    'exponent',
+    [
+        -1,
+        -1.0,
+        np.int64(-1),
+        sympify(-1),
+        sympify(-1.0),
+        Rational(-1, 2),
+        -1 + I,
+        ScalarValue(sympify(-1)),
+        symbols('n', negative=True),
+    ],
+)
+def test_negative_power_of_zero(exponent):
+    """Test that a negative power of zero is a division by zero"""
+    for zero in (Zero, ScalarValue(0), ScalarValue(sympify(0.0))):
+        with pytest.raises(ZeroDivisionError):
+            zero**exponent
+        with pytest.raises(ZeroDivisionError):
+            ScalarPower.create(zero, exponent)
+    with pytest.raises(ZeroDivisionError):
+        0 ** ScalarValue.create(exponent)
+
+
 def test_series_expand_float_exponent():
     """Test the series expansion of a power with a floating point exponent"""
     x, a = symbols('x, a')

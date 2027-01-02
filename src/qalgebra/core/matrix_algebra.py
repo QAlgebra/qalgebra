@@ -9,7 +9,7 @@ from .abstract_quantum_algebra import QuantumExpression
 from .exceptions import NoConjugateMatrix, NonSquareMatrix
 from .hilbert_space_algebra import ProductSpace, TrivialSpace
 from .operator_algebra import adjoint
-from .scalar_algebra import is_scalar
+from .scalar_algebra import _check_divisor, is_scalar
 
 __all__ = [
     'Matrix',
@@ -191,6 +191,7 @@ class Matrix:
 
     def __truediv__(self, other):
         if is_scalar(other):
+            _check_divisor(other)
             return self * (sympify(1) / other)
         raise NotImplementedError(
             "Can't divide matrix %s by %s" % (self, other)

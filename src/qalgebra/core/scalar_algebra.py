@@ -491,6 +491,7 @@ class ScalarValue(Scalar):
             return super().__mod__(other)  # other == 0, 1
 
     def __pow__(self, other):
+        _check_power(self, other)
         if isinstance(other, ScalarValue):
             return self.create(self.val**other.val)
         elif isinstance(other, self._val_types):
@@ -546,6 +547,7 @@ class ScalarValue(Scalar):
             return super().__rmod__(other)  # other == 0
 
     def __rpow__(self, other):
+        _check_power(other, self)
         if isinstance(other, self._val_types):
             return self.create(other**self.val)
         else:
@@ -710,6 +712,7 @@ class Zero(Scalar, metaclass=Singleton):
             return super().__mod__(other)
 
     def __pow__(self, other):
+        _check_power(self, other)
         if isinstance(other, ScalarValue):
             return ScalarValue.create(0**other.val)
         elif isinstance(other, self._val_types):
@@ -1740,6 +1743,15 @@ def _check_divisor(divisor):
     # SymPy floats do not compare equal to integers
     if is_scalar(divisor) and (divisor == 0 or divisor == 0.0):
         raise ZeroDivisionError("division or modulo by zero")
+
+
+def _check_power(base, exponent):
+    """Raise a {exc}`ZeroDivisionError` for a negative power of zero."""
+    if isinstance(exponent, ScalarValue):
+        exponent = exponent.val
+    if isinstance(exponent, Scalar._val_types):
+        if sympy.re(exponent).is_extended_negative:
+            _check_divisor(base)
 
 
 Scalar._zero = Zero
