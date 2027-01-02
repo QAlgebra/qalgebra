@@ -1383,7 +1383,11 @@ def _puts_symbol_in_label(expr, idx, value):
     `value` in `expr` results in any symbolic label that contains a symbol (or
     an undefined function) from `value`, other than an {class}`.IdxSym`. The
     value of such a symbol must be known to render the label.
+
+    This is always False if `value` is not a SymPy expression.
     """
+    if not isinstance(value, sympy.Basic):
+        return False
     symbols = {s for s in value.free_symbols if not isinstance(s, IdxSym)}
     symbols |= value.atoms(AppliedUndef)
     if len(symbols) == 0:

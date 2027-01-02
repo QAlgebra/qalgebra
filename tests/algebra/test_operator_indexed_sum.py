@@ -246,3 +246,29 @@ def test_indexed_sum_over_symbolic_values():
     expr = Sum(j, 1, 2)(j * Sum(i, (j, 2 * j))(A(i)))
     assert expr.free_symbols == set()
     assert expr.doit() == (A(1) + A(2)) + 2 * (A(2) + A(4))
+
+
+def test_doit_symbolic_values_in_label():
+    """Test that a sum cannot be written out if this would put a symbol into a
+    label"""
+    i, j = symbols('i, j', cls=IdxSym)
+    n = symbols('n')
+    A_j = _indexed_op('A', j)
+    A0, A1, A2 = (OperatorSymbol(f'A_{i}', hs=0) for i in range(3))
+    hs = LocalSpace(1, dimension=3)
+
+    expr = Sum(j, (n, 2))(A_j)
+    for kwargs in ({}, {'indices': [j]}, {'max_terms': 2}):
+        with pytest.raises(ValueError, match="the value n of the index j"):
+            expr.doit(**kwargs)
+    assert expr.substitute({n: 1}).doit() == A1 + A2
+    with pytest.raises(ValueError, match="the value n of the index j"):
+        Sum(j, (n, 2))(BasisKet(FockIndex(j), hs=hs)).doit()
+
+    # An index symbol may be part of a label
+    assert expr.substitute({n: i}).doit() == _indexed_op('A', i) + A2
+    # A symbol may be part of anything but a label
+    B = OperatorSymbol('B', j, hs=0)
+    expr = Sum(j, (n, 2))(B * Sum(i, 0, 1)(_indexed_op('A', i)))
+    expected = (B.substitute({j: n}) + B.substitute({j: 2})) * (A0 + A1)
+    assert expr.doit().expand() == expected.expand()
