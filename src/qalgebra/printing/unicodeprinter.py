@@ -223,13 +223,13 @@ class QalgebraUnicodePrinter(QalgebraAsciiPrinter):
             'ℌ', subs=[self._render_hs_label(expr)]
         )
 
-    def _print_IdentityOperator(self, expr):
+    def _print_IdentityOperator(self, expr, adjoint=False):
         return "𝟙"
 
-    def _print_IdentitySuperOperator(self, expr, superop=True):
+    def _print_IdentitySuperOperator(self, expr, adjoint=False, superop=True):
         return "𝟙"
 
-    def _print_QuantumDerivative(self, expr, adjoint=False):
+    def _print_QuantumDerivative(self, expr, adjoint=False, superop=False):
         res = ""
         for sym, n in expr.derivs.items():
             sym_str = self.doprint(sym)
