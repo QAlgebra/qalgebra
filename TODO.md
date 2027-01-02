@@ -4,6 +4,8 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 ## Wrong results
 
+- The factors in a product of superoperators can be sorted incorrectly: with a superoperator symbol `S`, `(S * SPost(B)) * SPre(A)` gives `SPre(A) * S * SPost(B)`, although `SPre(A)` and `S` don't commute.
+- Products of scalars with a power can have two forms that are not equal: for two different `BraKet` instances `p` and `q`, `p * (p * q)` is not equal to `p**2 * q`.
 - The series expansion of a scalar treats a parameter as real if it has no assumptions: `ScalarValue(conjugate(z)).series_expand(z, 0, 1)` gives `(0, 1)`, because SymPy expands `conjugate(z)` as `z`. This also affects `OperatorPlusMinusCC`.
 - Derivatives and series expansions ignore the symbols in the values of an `IndexOverList`: `Sum(i, (x, 2))(i).diff(x)` is zero, although the sum is `x + 2`.
 - Replacing a compound expression in a derivative with a value that contains a symbol of the derivative mixes up the two: with a SymPy function `f`, `A(x, f(y)).diff(x).substitute({f(y): x})` gives the derivative of `A(x, x)`.
@@ -14,6 +16,7 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 ## Exceptions
 
+- Printing the adjoint of a superoperator applied to an operator as a factor in a product raises a `TypeError`, e.g. in `ascii(((S * A) * B).dag())` for a superoperator `S`.
 - The function `latex` raises a `RecursionError` for an `IdxSym` that is a scalar or an argument, e.g. in `latex(ScalarValue(i))`.
 - `ScalarValue(x**2.0).series_expand(x, 0, 2)` raises a `TypeError`, and the expansion of `(1 + x)**2.0` never returns, because of an infinite loop in SymPy. A solution is to convert exponents with an integer value to integers.
 - A `CoherentStateKet` can be created in a `SpinSpace`, although it is defined in terms of Fock states. Multiplying it with `Displace` then raises a `TypeError` about the type of a label.

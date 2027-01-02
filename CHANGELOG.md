@@ -133,6 +133,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * Fixed: a sum over a `KroneckerDelta` with a SymPy symbol that is not an `IdxSym`, e.g. `Sum(i, 0, 2)(KroneckerDelta(i, n) * A_i)`, remains unevaluated if resolving it would put the symbol in a label. It is resolved when a number is substituted for the symbol. Previously, the symbol became a fixed part of the label, or creating the sum raised an exception
 * Changed: a `Matrix` is never equal to a single element, such as a number or an operator. Previously, all elements were compared, so that a matrix in which every element is 1 was equal to the number 1
 * Fixed: comparing a `Matrix` with a list is true only for a nested list of the same shape with equal elements, instead of broadcasting the list or raising a `ValueError`. A `Matrix` is no longer equal to a nested tuple or a `sympy.Array`, which have a different hash
+* Fixed: `expand` multiplies out powers of sums of scalars, such as `(a + b)**2`
+* Fixed: the negative of a scalar expression is printed as `-a` instead of `-1 * a`, and a coefficient that is a sum of scalars is printed in parentheses
 
 ## [v0.2.0] - 2020-12-30
 
