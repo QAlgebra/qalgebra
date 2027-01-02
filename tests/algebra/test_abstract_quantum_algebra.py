@@ -325,6 +325,16 @@ def test_quantum_derivative_evaluated_at_expression():
     )
 
 
+def test_create_derivative_explicit_vals():
+    """Test that `vals` is respected if the derivative is explicit"""
+    x, y = symbols('x, y')
+    A = OperatorSymbol("A", hs=0)
+    create = OperatorDerivative.create
+    assert create(x**2 * A, derivs={x: 1}, vals={x: 3}) == 6 * A
+    assert create(x**2 * A, derivs={x: 1}, vals={x: y}) == 2 * y * A
+    assert create(x**2 * A, derivs={x: 1}) == 2 * x * A
+
+
 def test_quantum_derivative_nonatomic_free_symbols(MyScalarFunc):
     """Test the free_symbols of an evaluated derivative for non-atomic
     symbols"""

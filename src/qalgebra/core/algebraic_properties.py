@@ -1220,6 +1220,6 @@ def derivative_via_diff(cls, ops, kwargs):
             return op.evaluate_at(vals)
         except AttributeError:
             # for explicit Expression
-            return op.substitute(vals)
+            return op.substitute(dict(vals))
     else:
         return op
