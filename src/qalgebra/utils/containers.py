@@ -54,6 +54,8 @@ def nested_tuple(container):
 
     Returns a nested tuple containing the same data as `container`.
     """
+    if not hasattr(type(container), '__len__'):
+        return container  # avoid the slow checks for abstract base classes
     if isinstance(container, OrderedDict):
         return tuple(map(nested_tuple, container.items()))
     if isinstance(container, Mapping):
