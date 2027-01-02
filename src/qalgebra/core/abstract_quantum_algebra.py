@@ -499,7 +499,8 @@ class QuantumSymbol(QuantumExpression, metaclass=ABCMeta):
 
     def _simplify_scalar(self, func):
         simplified_sym_args = [func(sym) for sym in self._sym_args]
-        return self.create(self.label, *simplified_sym_args, hs=self.space)
+        # For a BasisKet, `self.args` may contain the index instead of a label
+        return self.create(self.args[0], *simplified_sym_args, hs=self.space)
 
     def _expand(self):
         return self

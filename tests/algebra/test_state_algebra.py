@@ -1235,3 +1235,19 @@ def test_tensor_products_with_trivial_space(hs):
     assert (T * F) * ket1 == OperatorTimesKet(T * F, ket1)
     assert (T * F) * ket1 == T * (F * ket1) == F * (T * ket1)
     assert ket1.dag() * (F * ket2) == (ket1.dag() * F) * ket2
+
+
+def test_basis_ket_simplify_scalar():
+    """Test that simplifying a basis state has no effect, whether or not the
+    Hilbert space has a basis"""
+    x = symbols('x')
+    i = IdxSym('i')
+    hs_tls = LocalSpace('tls', basis=('g', 'e'))
+    psi = KetSymbol('Psi', x, hs=2)
+    for ket in (
+        BasisKet(0, hs=1),
+        BasisKet(FockIndex(i), hs=1),
+        BasisKet(1, hs=hs_tls),
+    ):
+        assert ket.simplify_scalar() == ket
+        assert (ket * psi).diff(x) == ket * psi.diff(x)
