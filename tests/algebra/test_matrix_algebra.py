@@ -1,3 +1,4 @@
+import operator
 from fractions import Fraction
 
 import numpy as np
@@ -230,6 +231,94 @@ def test_matrix_not_equal_to_hashable_array():
         assert hash(row) != hash(other)
         assert (row == other) is False
         assert (other == row) is False
+
+
+@pytest.mark.parametrize('dtype', [int, float, object])
+def test_matrix_array_equality(dtype):
+    """Test that comparing a matrix and an array does not depend on the order
+    of the operands"""
+    matrix = Matrix([[1, 2], [3, 4]])
+    array = np.array([[1, 2], [3, 4]], dtype=dtype)
+    assert (array == matrix) is True
+    assert (matrix == array) is True
+    assert (array != matrix) is False
+    for other in (array + 1, array[0], array[:1], array[:, :1], array[:0]):
+        assert (other == matrix) is False
+        assert (matrix == other) is False
+        assert (other != matrix) is True
+
+
+def test_matrix_array_arithmetic():
+    """Test that an operation of an array and a matrix is elementwise, and
+    results in a matrix, for any order of the operands"""
+    A, B, C, D, X, Y = (OperatorSymbol(name, hs=0) for name in 'ABCDXY')
+    matrix = Matrix([[A, B], [C, D]])
+    for dtype in (int, float, complex, object):
+        array = np.array([[1, 2], [3, 5]], dtype=dtype)
+        for res, expected in [
+            (array + matrix, [[1 + A, 2 + B], [3 + C, 5 + D]]),
+            (matrix + array, [[1 + A, 2 + B], [3 + C, 5 + D]]),
+            (array - matrix, [[1 - A, 2 - B], [3 - C, 5 - D]]),
+            (matrix - array, [[A - 1, B - 2], [C - 3, D - 5]]),
+            (array * matrix, [[A, 2 * B], [3 * C, 5 * D]]),
+            (matrix * array, [[A, 2 * B], [3 * C, 5 * D]]),
+        ]:
+            assert isinstance(res, Matrix)
+            assert res == Matrix(expected)
+
+    # The factors do not commute
+    array = np.array([[X, Y], [Y, X]])
+    assert array * matrix == Matrix([[X * A, Y * B], [Y * C, X * D]])
+    assert matrix * array == Matrix([[A * X, B * Y], [C * Y, D * X]])
+
+    # Broadcasting
+    row = np.array([1, 2])
+    for res in (row * matrix, matrix * row):
+        assert isinstance(res, Matrix)
+        assert res == Matrix([[A, 2 * B], [C, 2 * D]])
+    with pytest.raises(ValueError):
+        np.array([1, 2, 3]) * matrix
+
+    for func in (operator.truediv, operator.matmul, operator.pow):
+        with pytest.raises(TypeError):
+            func(array, matrix)
+
+
+@pytest.mark.parametrize(
+    'number', [np.float64(2), np.int64(2), np.complex128(2j), np.array(2)]
+)
+def test_matrix_numpy_scalar_arithmetic(number):
+    """Test the operations of a matrix with a numpy scalar on the left"""
+    A = OperatorSymbol('A', hs=0)
+    matrix = Matrix([[A, 1]])
+    val = number.item()
+    for res, expected in [
+        (number * matrix, [[val * A, val]]),
+        (number + matrix, [[val + A, val + 1]]),
+        (number - matrix, [[val - A, val - 1]]),
+    ]:
+        assert isinstance(res, Matrix)
+        assert res == Matrix(expected)
+
+
+def test_numpy_functions_of_matrix():
+    """Test numpy functions that call a method of the matrix"""
+    matrix = Matrix([[1, 2j]])
+    assert np.conjugate(matrix) == matrix.conjugate()
+    assert np.negative(matrix) == -matrix
+    assert np.sum([matrix, matrix]) == 2 * matrix
+
+
+def test_array_times_operator():
+    """Test that an operation of an array and an operator results in an
+    array"""
+    A = OperatorSymbol('A', hs=0)
+    array = np.array([1, 2])
+    for res in (array * A, A * array):
+        assert isinstance(res, np.ndarray)
+        assert list(res) == [A, 2 * A]
+    assert isinstance(array + A, np.ndarray)
+    assert np.float64(2) * A == 2 * A
 
 
 @pytest.mark.parametrize(
