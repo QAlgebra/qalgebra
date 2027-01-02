@@ -648,6 +648,30 @@ def test_coherent_state_deriv_phase():
     assert ket.diff(t) == I * exp(I * t) * Create(hs=1) * ket
 
 
+def test_coherent_state_series_expand():
+    """Test that the series expansion of a coherent state assumes a real
+    distance from the expansion point"""
+    x = symbols('x', real=True)
+    z, z0 = symbols('z, z_0')
+    for param, about, d_norm in (
+        (x, 2, -2),
+        (x, I, 0),
+        (z, 0, 0),
+        (z, 2 + I, -2),
+        (z, z0, -(z0 + z0.conjugate()) / 2),
+    ):
+        ket = CoherentStateKet(param, hs=1)
+        ket0 = CoherentStateKet(about, hs=1)
+        series = ket.series_expand(param, about, 1)
+        assert series[0] == ket0
+        diff = series[1] - (Create(hs=1) * ket0 + d_norm * ket0)
+        assert diff.expand().simplify_scalar() == ZeroKet
+        assert ket.dag().series_expand(param, about, 1) == (
+            series[0].dag(),
+            series[1].dag(),
+        )
+
+
 def test_scalar_times_bra():
     """Test that multiplication of a scalar with a bra is handled correctly"""
     alpha_sym = symbols('alpha')

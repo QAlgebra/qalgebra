@@ -516,6 +516,19 @@ class CoherentStateKet(LocalKet):
         )
         return d_exponent * self
 
+    def _series_expand(self, param, about, order):
+        about_scalar = ScalarValue.create(about)
+        about_is_real = about_scalar.conjugate() == about_scalar
+        if param in self.space.free_symbols or (
+            param.is_extended_real and about_is_real
+        ):
+            return super()._series_expand(param, about, order)
+        # The derivative of the conjugate of the amplitude is only known for a
+        # real symbol, so we expand in the (real) distance from `about`
+        distance = sympy.Dummy(real=True)
+        shifted = self.substitute({param: about + distance})
+        return shifted._series_expand(distance, 0, order)
+
     def to_fock_representation(self, index_symbol='n', max_terms=None):
         """Return the coherent state written out as an indexed sum over Fock
         basis states.
