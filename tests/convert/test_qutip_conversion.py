@@ -44,6 +44,7 @@ from qalgebra.core.state_algebra import (
     KetSymbol,
     OperatorTimesKet,
     TensorKet,
+    TrivialKet,
     ZeroKet,
 )
 from qalgebra.core.super_operator_algebra import (
@@ -278,6 +279,31 @@ def test_product_state_full_space():
     assert convert_to_qutip(op_ket, full_space=full_space) == (
         qutip.tensor(qutip.basis(3, 2), one, qutip.basis(4, 0))
     )
+
+
+def test_trivial_ket():
+    """Test that `TrivialKet` is converted to the identity.
+
+    It is the neutral element of the tensor product, and a state is extended to
+    the full space with an identity for each additional factor.
+    """
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    for space, one in [
+        (hs1, qutip.qeye(3)),
+        (hs1 * hs2, qutip.qeye([3, 2])),
+    ]:
+        assert convert_to_qutip(TrivialKet, full_space=space) == one
+        assert convert_to_qutip(Bra(TrivialKet), full_space=space) == one
+        assert convert_to_qutip(2j * TrivialKet, full_space=space) == 2j * one
+    # The `TrivialKet` is the factor for the space that a state is not in
+    ket = BasisKet(2, hs=hs1)
+    assert convert_to_qutip(ket, full_space=hs1 * hs2) == qutip.tensor(
+        convert_to_qutip(ket), convert_to_qutip(TrivialKet, full_space=hs2)
+    )
+    with pytest.raises(AlgebraError) as exc_info:
+        convert_to_qutip(TrivialKet)
+    assert "Cannot convert object in TrivialSpace" in str(exc_info.value)
 
 
 def test_operator_times_ket():
@@ -1216,6 +1242,79 @@ def test_scalar_exceptions():
     assert "Cannot evaluate" in str(exc_info.value)
 
 
+def test_derivatives():
+    """Test that symbolic derivatives are converted only via the `mapping`"""
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    x = symbols('x', real=True)
+    A = OperatorSymbol('A', x, hs=hs1)
+    N = OperatorSymbol('N', x, hs=hs1 * hs2)
+    psi = KetSymbol('Psi', x, hs=hs1)
+    S = SuperOperatorSymbol('S', x, hs=hs1)
+    b = Destroy(hs=hs2)
+    dA, dN, dpsi, dS = (expr.diff(x) for expr in (A, N, psi, S))
+    dA0 = dA.evaluate_at({x: 0})
+    ds = ScalarDerivative(ScalarValue(x * symbols('z')), derivs={x: 1})
+
+    A_q, dA_q, dA0_q = (qutip.rand_dm(3, seed=n) * 1j**n for n in (1, 2, 3))
+    dN_q = 1j * qutip.rand_dm([3, 2], seed=4)
+    psi_q, dpsi_q = (qutip.rand_ket(3, seed=n) for n in (5, 6))
+    dS_q = qutip.spre(dA_q) * qutip.spost(A_q)
+    b_q, one = qutip.destroy(2), qutip.qeye(2)
+    operands = {A: A_q, psi: psi_q}
+    mapping = {
+        **operands,
+        dA: dA_q,
+        dA0: lambda expr: dA0_q,
+        dN: dN_q,
+        dpsi: dpsi_q,
+        dS: dS_q,
+        ds: 2j,
+    }
+    for expr, expected in [
+        (dA, dA_q),
+        (dA0, dA0_q),
+        (dN, dN_q),
+        (dpsi, dpsi_q),
+        (dS, dS_q),
+        (ds * A, 2j * A_q),
+        (2 * dA + A, 2 * dA_q + A_q),
+        (dA * b, qutip.tensor(dA_q, b_q)),
+        (dN * b, dN_q * qutip.tensor(qutip.qeye(3), b_q)),
+        ((A * psi).diff(x), dA_q * psi_q + A_q * dpsi_q),
+        (dpsi * psi.dag(), dpsi_q * psi_q.dag()),
+        (SPre(A).diff(x), qutip.spre(dA_q)),
+        (dS * A, dS_q(A_q)),
+    ]:
+        _assert_close(convert_to_qutip(expr, mapping=mapping), expected)
+        _assert_close(
+            convert_to_qutip(expr.dag(), mapping=mapping), expected.dag()
+        )
+    _assert_close(
+        convert_to_qutip(dA.dag(), full_space=hs1 * hs2, mapping=mapping),
+        qutip.tensor(dA_q.dag(), one),
+    )
+    ket = BasisKet(1, hs=hs1)
+    _assert_close(
+        convert_to_qutip(
+            (ket.dag() * psi).diff(x), full_space=hs2, mapping=mapping
+        ),
+        dpsi_q.full()[1, 0] * one,
+    )
+
+    for deriv in (dA, dA.dag(), dA0, dN, dpsi, dS, dS.dag(), ds):
+        for expr in (deriv, 2 * deriv, deriv + deriv.diff(x)):
+            for incomplete in (None, operands):
+                with pytest.raises(ValueError) as exc_info:
+                    convert_to_qutip(
+                        expr, full_space=hs1 * hs2, mapping=incomplete
+                    )
+                msg = str(exc_info.value)
+                assert "Cannot convert the derivative" in msg
+                assert str(deriv) in msg
+                assert "`mapping`" in msg
+
+
 def test_zero_ket():
     """Test the conversion of states that are zero"""
     hs1 = LocalSpace('1', dimension=2)
@@ -1234,3 +1333,15 @@ def test_zero_ket():
     with pytest.raises(BasisNotSetError):
         # The Hilbert space must be given
         convert_to_qutip(ZeroKet)
+
+
+def test_product_with_sum_of_identities():
+    """Test the conversion of a product with an indexed sum of multiples of the
+    identity, which is in the trivial space"""
+    hs = LocalSpace('1', dimension=3)
+    i = IdxSym('i')
+    a = Destroy(hs=hs)
+    id_sum = Sum(i, 1, 2)(i * IdentityOperator)
+    for expr, expected in (((1 + a) * id_sum, 3 + 3 * a), (a * id_sum, 3 * a)):
+        res = convert_to_qutip(expr, hs)
+        assert (res - convert_to_qutip(expected, hs)).norm() < 1e-12

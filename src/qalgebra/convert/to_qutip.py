@@ -13,6 +13,7 @@ from sympy import symbols
 from sympy.utilities.lambdify import lambdify
 
 from ..core.abstract_algebra import Operation
+from ..core.abstract_quantum_algebra import QuantumDerivative
 from ..core.exceptions import AlgebraError
 from ..core.hilbert_space_algebra import TrivialSpace
 from ..core.indexed_operations import IndexedSum
@@ -32,6 +33,7 @@ from ..core.operator_algebra import (
 )
 from ..core.scalar_algebra import (
     Scalar,
+    ScalarDerivative,
     ScalarIndexedSum,
     ScalarPlus,
     ScalarPower,
@@ -50,6 +52,7 @@ from ..core.state_algebra import (
     ScalarTimesKet,
     State,
     TensorKet,
+    TrivialKet,
     ZeroKet,
 )
 from ..core.super_operator_algebra import (
@@ -102,6 +105,9 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
       `full_space` already.
       A {class}`.Scalar`, or a SymPy symbol in a scalar, is mapped to a number,
       or to a callable that returns a number.
+      A symbolic derivative, such as an {class}`.OperatorDerivative`, can only
+      be converted if the derivative or its adjoint is in the `mapping`. An
+      object for the operand does not determine the derivative.
 
     Returns a `qutip.Qobj`.
 
@@ -117,8 +123,13 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
     $+s$. Note that this is the reverse of the order in QuTiP's own functions
     for spin systems, such as `qutip.jmat` and `qutip.spin_state`.
 
-    The {obj}`.ZeroKet` is converted to a state with only zeros in
-    `full_space`, which must be given.
+    A state in a Hilbert space smaller than `full_space` is extended with an
+    identity for each additional factor. The result is not a state, but the
+    operator that maps any state of the additional factors to its tensor
+    product with the given state. Accordingly, the {obj}`.TrivialKet` is
+    converted to the identity in `full_space`. The {obj}`.ZeroKet` is converted
+    to a state with only zeros in `full_space`. For both, `full_space` must be
+    given.
 
     A {class}`.CoherentStateKet` is converted by applying the matrix of
     {class}`.Displace` in the truncated Hilbert space to the vacuum state. The
@@ -130,7 +141,8 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
     Raises:
 
     - {exc}`ValueError`: if `expr` is not in `full_space`, if `expr` cannot be
-      converted, or if an object from `mapping` has the wrong number of tensor
+      converted, e.g., because of a symbol or derivative that is not in
+      `mapping`, or if an object from `mapping` has the wrong number of tensor
       factors
     - {exc}`TypeError`: if `expr` contains a scalar that is not numerical,
       e.g., because of a symbol that is not in `mapping`, or if the `mapping`
@@ -166,6 +178,9 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
         return _convert_scalar(expr, mapping) * convert_to_qutip(
             IdentityOperator, full_space
         )
+    elif isinstance(expr, QuantumDerivative):
+        adjoint = _get_mapped_adjoint(expr, mapping)
+        return convert_to_qutip(adjoint, full_space, mapping=mapping).dag()
     elif isinstance(expr, IndexedSum):
         # The product of an indexed sum of scalars with an operator or state
         # may be an indexed sum of operators or states
@@ -239,6 +254,9 @@ def _convert_scalar(expr, mapping):
                 % (expr, bra.shape, ket.shape)
             )
         return complex((bra @ ket)[0, 0])
+    elif isinstance(expr, ScalarDerivative):
+        adjoint = _get_mapped_adjoint(expr, mapping)
+        return complex(_convert_scalar(adjoint, mapping)).conjugate()
     elif isinstance(expr, Operation):
         raise ValueError(
             "Cannot convert '%s' of type %s" % (str(expr), type(expr))
@@ -281,6 +299,23 @@ def _get_mapped_number(expr, mapping):
             % (expr, type(number))
         )
     return number
+
+
+def _get_mapped_adjoint(derivative, mapping):
+    """The adjoint of a `derivative` that is not in the `mapping` itself.
+
+    The adjoint of a derivative is the derivative of the adjoint operand, not
+    an {class}`.Adjoint`. Raises a {exc}`ValueError` if it is not in the
+    `mapping` either.
+    """
+    adjoint = derivative.adjoint()
+    if mapping and adjoint in mapping:
+        return adjoint
+    raise ValueError(
+        "Cannot convert the derivative '%s' of type %s. You may pass a "
+        "`mapping` that contains this derivative"
+        % (derivative, type(derivative))
+    )
 
 
 def _contains_mapped_operation(expr, mapping):
@@ -437,7 +472,9 @@ def _convert_operator_operation_to_qutip(expr, full_space, mapping):
         )
     elif isinstance(expr, OperatorTimes):
         # if any factor acts non-locally, we need to expand distributively.
-        if any(len(op.space) > 1 for op in expr.operands):
+        # An indexed sum of multiples of the identity is not in any local space
+        # either.
+        if any(len(op.space) != 1 for op in expr.operands):
             if not _contains_mapped_operation(expr, mapping):
                 se = expr.expand()
                 if se != expr:
@@ -521,6 +558,9 @@ def _convert_ket_to_qutip(expr, full_space, mapping):
         return convert_to_qutip(expr.ket, full_space, mapping=mapping).dag()
     if expr is ZeroKet:
         return qutip.zero_ket([s.dimension for s in full_space.local_factors])
+    if expr is TrivialKet:
+        # The tensor product of no states, extended to the `full_space`
+        return convert_to_qutip(IdentityOperator, full_space)
     if full_space != expr.space and len(expr.space) == 1:
         all_spaces = full_space.local_factors
         own_space_index = all_spaces.index(expr.space)
