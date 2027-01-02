@@ -17,6 +17,7 @@ from qalgebra.core.exceptions import (
     InfiniteSumError,
 )
 from qalgebra.core.hilbert_space_algebra import LocalSpace
+from qalgebra.core.indexed_operations import IndexedSum
 from qalgebra.core.operator_algebra import (
     Adjoint,
     IdentityOperator,
@@ -1115,6 +1116,13 @@ def test_braket_amplitude():
         _assert_close(res, expected)
         res = convert_to_qutip(cls(3 * x, hs=hs1), mapping={x: 0.1j})
         _assert_close(res, expected)
+    # Without truncation, the expansion in Fock states gives the same state
+    hs = LocalSpace('1', dimension=20)
+    ket = CoherentStateKet(psi.dag() * phi, hs=hs)
+    expected = convert_to_qutip(CoherentStateKet(0.3j, hs=hs))
+    expr = ket.to_fock_representation()
+    for res in (expr, expr.doit([IndexedSum])):
+        _assert_close(convert_to_qutip(res, mapping=mapping), expected)
 
 
 def test_scalar_mapping():

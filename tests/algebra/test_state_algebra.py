@@ -2,9 +2,11 @@ import unittest
 
 import pytest
 from sympy import (
+    E,
     Function,
     I,
     IndexedBase,
+    Rational,
     conjugate,
     exp,
     factorial,
@@ -31,7 +33,14 @@ from qalgebra.core.operator_algebra import (
     OperatorTimes,
     ZeroOperator,
 )
-from qalgebra.core.scalar_algebra import KroneckerDelta, One, ScalarValue, Zero
+from qalgebra.core.scalar_algebra import (
+    KroneckerDelta,
+    One,
+    ScalarIndexedSum,
+    ScalarPower,
+    ScalarValue,
+    Zero,
+)
 from qalgebra.core.state_algebra import (
     BasisKet,
     Bra,
@@ -652,6 +661,42 @@ def test_coherent_state_to_fock_representation_index():
         exp(-alpha[n] * alpha[n].conjugate() / 2)
         * (BasisKet(0, hs=1) + alpha[n] * BasisKet(1, hs=1))
     )
+
+
+def test_coherent_state_to_fock_representation_scalar():
+    """Test the Fock representation for an amplitude that cannot be converted
+    to SymPy"""
+    hs = LocalSpace(1, dimension=5)
+    n = IdxSym('n')
+    braket = KetSymbol('Psi', hs=0).dag() * KetSymbol('Phi', hs=0)
+    x = symbols('x')
+    index_range = IndexOverRange(n, 1, 2)
+    for ampl, abs_sq in [
+        (braket, braket * braket.dag()),
+        (2 * x * braket, 4 * x * x.conjugate() * braket * braket.dag()),
+        (1 + braket, (1 + braket) * (1 + braket.dag())),
+        (braket**2, braket**2 * braket.dag() ** 2),
+        (
+            ScalarIndexedSum(n * braket, ranges=[index_range]),
+            ScalarIndexedSum(n * braket, ranges=[index_range])
+            * ScalarIndexedSum(n * braket.dag(), ranges=[index_range]),
+        ),
+    ]:
+        ket = CoherentStateKet(ampl, hs=hs)
+        expr = ket.to_fock_representation()
+        assert expr.coeff == ScalarPower.create(E, Rational(-1, 2) * abs_sq)
+        assert expr.term.ranges == (IndexOverFockSpace(n, hs),)
+        assert expr.term.term == (
+            ampl**n / sqrt(factorial(n)) * BasisKet(FockIndex(n), hs=hs)
+        )
+        expr = ket.to_fock_representation(max_terms=3)
+        assert expr.coeff == ScalarPower.create(E, Rational(-1, 2) * abs_sq)
+        expected = (
+            BasisKet(0, hs=hs)
+            + ampl * BasisKet(1, hs=hs)
+            + ampl**2 / sqrt(2) * BasisKet(2, hs=hs)
+        )
+        assert expr.term.doit().expand() == expected.doit().expand()
 
 
 def test_coherent_state_deriv():

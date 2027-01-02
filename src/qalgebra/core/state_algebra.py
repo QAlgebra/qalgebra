@@ -49,7 +49,13 @@ from .algebraic_properties import (
 from .exceptions import OverlappingSpaces, SpaceTooLargeError, UnequalSpaces
 from .hilbert_space_algebra import FullSpace, TrivialSpace
 from .operator_algebra import Operator, OperatorPlus, PseudoInverse
-from .scalar_algebra import ScalarExpression, ScalarValue, is_scalar
+from .scalar_algebra import (
+    Scalar,
+    ScalarExpression,
+    ScalarPower,
+    ScalarValue,
+    is_scalar,
+)
 
 __all__ = [
     'BasisKet',
@@ -546,9 +552,12 @@ class CoherentStateKet(LocalKet):
         - `max_terms`: The number of terms in the sum. If None, sum over the
           entire Fock space.
         """
-        phase_factor = sympy.exp(
-            sympy.Rational(-1, 2) * self.ampl * self.ampl.conjugate()
-        )
+        exponent = sympy.Rational(-1, 2) * self.ampl * self.ampl.conjugate()
+        if isinstance(exponent, Scalar) and not hasattr(exponent, '_sympy_'):
+            # SymPy's `exp` is not defined for a scalar such as a `BraKet`
+            phase_factor = ScalarPower.create(sympy.E, exponent)
+        else:
+            phase_factor = sympy.exp(exponent)
         if not isinstance(index_symbol, IdxSym):
             index_symbol = IdxSym(index_symbol)
         while index_symbol in self.free_symbols:
