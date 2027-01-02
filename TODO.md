@@ -6,7 +6,6 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 - For a symbol `z` that is not known to be real, the derivative of a bra is inconsistent with that of an operator: with a ket `k`, `(z * k).dag().diff(z)` gives `k.dag()` instead of a term with the derivative of `conjugate(z)`, and the derivative of `(conjugate(z) * k).dag()` is not simplified to `k.dag()`. The derivative of a `BraKet` is wrong for the same reason.
 - The series expansion of `Abs(z)` about 0 gives `(0, 1)`, which is only correct for a positive `z`. About a negative or symbolic point, it never returns.
-- Partial traces can change the order of operators that don't commute: for `A` in `h1 * h3` and `B` in `h3`, `OperatorTrace.create(A * B, over_space=h1)` gives `B` times the trace of `A`. The method `factor_for_space` of a product has a similar problem.
 - The square root of the square of a `BraKet` `p` is always `p`, which is wrong for, e.g., a negative value.
 - Products of scalars with a power can have two forms that are not equal: for two different `BraKet` instances `p` and `q`, `p * (p * q)` is not equal to `p**2 * q`.
 - Derivatives and series expansions ignore the symbols in the values of an `IndexOverList`: `Sum(i, (x, 2))(i).diff(x)` is zero, although the sum is `x + 2`.
@@ -18,7 +17,6 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 ## Exceptions
 
-- If a rule gives zero for two factors in a product of three or more superoperators, the result is a product that contains `ZeroSuperOperator`, instead of `ZeroSuperOperator` itself.
 - Printing the adjoint of a superoperator applied to an operator as a factor in a product raises a `TypeError`, e.g. in `ascii(((S * A) * B).dag())` for a superoperator `S`.
 - The function `latex` raises a `RecursionError` for an `IdxSym` that is a scalar or an argument, e.g. in `latex(ScalarValue(i))`.
 - `ScalarValue(x**2.0).series_expand(x, 0, 2)` raises a `TypeError`, and the expansion of `(1 + x)**2.0` never returns, because of an infinite loop in SymPy. A solution is to convert exponents with an integer value to integers.
@@ -30,6 +28,9 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 - The product `(A * LocalSigma(2, 1, hs=h)) * CoherentStateKet(0.5, hs=h)` raises a `RecursionError` for an operator symbol `A`.
 - A product such as `Displace(2 * p, hs=h) * CoherentStateKet(0.9, hs=h)` for a `BraKet` `p` raises a `SympifyError`. The same is true for `Phase`.
 - The function `convert_to_sympy_matrix` cannot convert scalars, or an operator with a `BraKet` in its coefficient.
+
+- Applying a local operator to a product of kets that all have symbolic labels raises a `SpaceTooLargeError`, e.g. for `LocalSigma(0, 1, hs=h1) * (BasisKet(1, hs=h_i) * BasisKet(1, hs=h_j))`.
+- The `space` of an `OperatorTrace` raises an `AlgebraError` if the operand is in `FullSpace`, so that such a trace cannot be multiplied with anything.
 
 In `convert_to_qutip`:
 

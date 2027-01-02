@@ -762,6 +762,20 @@ def _algebraic_rules_superop():
                 lambda A, B: SPost.create(B * A),
             ),
         ),
+        (
+            'R005',
+            (
+                pattern_head(ZeroSuperOperator, sB),
+                lambda sB: ZeroSuperOperator,
+            ),
+        ),
+        (
+            'R006',
+            (
+                pattern_head(sA, ZeroSuperOperator),
+                lambda sA: ZeroSuperOperator,
+            ),
+        ),
     ]
     SuperOperatorTimes._binary_rules.update(check_rules_dict(_rules))
 

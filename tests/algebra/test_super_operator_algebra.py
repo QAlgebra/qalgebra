@@ -7,6 +7,7 @@ from sympy import symbols
 from qalgebra.core.hilbert_space_algebra import LocalSpace, TrivialSpace
 from qalgebra.core.operator_algebra import (
     IdentityOperator,
+    LocalSigma,
     OperatorSymbol,
     ZeroOperator,
 )
@@ -27,6 +28,7 @@ from qalgebra.core.super_operator_algebra import (
     lindblad,
     liouvillian,
 )
+from qalgebra.library.fock_operators import Create
 from qalgebra.pattern_matching import ProtoExpr, pattern_head, wc
 
 
@@ -389,3 +391,24 @@ def test_series_expand_superoperator_times_operator():
         T * B,
     ]
     assert terms[3] == ZeroOperator
+
+
+def test_product_with_vanishing_factors():
+    """Test that a product is zero if some of its factors multiply to zero."""
+    hs = LocalSpace(1, dimension=2)
+    A = OperatorSymbol('A', hs=hs)
+    S = SuperOperatorSymbol('S', hs=2)
+    pre = (SPre(Create(hs=hs)), SPre(LocalSigma(1, 0, hs=hs)))
+    post = (SPost(LocalSigma(0, 0, hs=hs)), SPost(LocalSigma(1, 1, hs=hs)))
+    for zero in (pre, post):
+        for factors in [
+            zero,
+            (*zero, SPost(A)),
+            (*zero, SPre(A)),
+            (SPre(A), *zero),
+            (SPost(A), *zero),
+            (S, *zero, SPost(A), S),
+        ]:
+            assert SuperOperatorTimes.create(*factors) is ZeroSuperOperator
+    for factors in [(ZeroSuperOperator, S), (S, ZeroSuperOperator, SPre(A))]:
+        assert SuperOperatorTimes.create(*factors) is ZeroSuperOperator
