@@ -50,6 +50,7 @@ from ..core.state_algebra import (
     ScalarTimesKet,
     State,
     TensorKet,
+    TrivialKet,
     ZeroKet,
 )
 from ..core.super_operator_algebra import (
@@ -117,8 +118,13 @@ def convert_to_qutip(expr, full_space=None, mapping=None):
     $+s$. Note that this is the reverse of the order in QuTiP's own functions
     for spin systems, such as `qutip.jmat` and `qutip.spin_state`.
 
-    The {obj}`.ZeroKet` is converted to a state with only zeros in
-    `full_space`, which must be given.
+    A state in a Hilbert space smaller than `full_space` is extended with an
+    identity for each additional factor. The result is not a state, but the
+    operator that maps any state of the additional factors to its tensor
+    product with the given state. Accordingly, the {obj}`.TrivialKet` is
+    converted to the identity in `full_space`. The {obj}`.ZeroKet` is converted
+    to a state with only zeros in `full_space`. For both, `full_space` must be
+    given.
 
     A {class}`.CoherentStateKet` is converted by applying the matrix of
     {class}`.Displace` in the truncated Hilbert space to the vacuum state. The
@@ -521,6 +527,9 @@ def _convert_ket_to_qutip(expr, full_space, mapping):
         return convert_to_qutip(expr.ket, full_space, mapping=mapping).dag()
     if expr is ZeroKet:
         return qutip.zero_ket([s.dimension for s in full_space.local_factors])
+    if expr is TrivialKet:
+        # The tensor product of no states, extended to the `full_space`
+        return convert_to_qutip(IdentityOperator, full_space)
     if full_space != expr.space and len(expr.space) == 1:
         all_spaces = full_space.local_factors
         own_space_index = all_spaces.index(expr.space)

@@ -44,6 +44,7 @@ from qalgebra.core.state_algebra import (
     KetSymbol,
     OperatorTimesKet,
     TensorKet,
+    TrivialKet,
     ZeroKet,
 )
 from qalgebra.core.super_operator_algebra import (
@@ -278,6 +279,31 @@ def test_product_state_full_space():
     assert convert_to_qutip(op_ket, full_space=full_space) == (
         qutip.tensor(qutip.basis(3, 2), one, qutip.basis(4, 0))
     )
+
+
+def test_trivial_ket():
+    """Test that `TrivialKet` is converted to the identity.
+
+    It is the neutral element of the tensor product, and a state is extended to
+    the full space with an identity for each additional factor.
+    """
+    hs1 = LocalSpace('1', dimension=3)
+    hs2 = LocalSpace('2', dimension=2)
+    for space, one in [
+        (hs1, qutip.qeye(3)),
+        (hs1 * hs2, qutip.qeye([3, 2])),
+    ]:
+        assert convert_to_qutip(TrivialKet, full_space=space) == one
+        assert convert_to_qutip(Bra(TrivialKet), full_space=space) == one
+        assert convert_to_qutip(2j * TrivialKet, full_space=space) == 2j * one
+    # The `TrivialKet` is the factor for the space that a state is not in
+    ket = BasisKet(2, hs=hs1)
+    assert convert_to_qutip(ket, full_space=hs1 * hs2) == qutip.tensor(
+        convert_to_qutip(ket), convert_to_qutip(TrivialKet, full_space=hs2)
+    )
+    with pytest.raises(AlgebraError) as exc_info:
+        convert_to_qutip(TrivialKet)
+    assert "Cannot convert object in TrivialSpace" in str(exc_info.value)
 
 
 def test_operator_times_ket():
