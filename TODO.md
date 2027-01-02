@@ -4,17 +4,18 @@ All of these bugs were reproduced by running the code. In the examples, `A`, `B`
 
 ## Wrong results
 
-- Eliminating a `KroneckerDelta` with a plain SymPy symbol `n` turns `n` into a fixed part of the label of a symbol. A later `substitute({n: 1})` has no effect. For a `FockIndex`, `FockLabel`, or `SpinIndex`, creating the sum raises a `TypeError` or `ValueError`. A solution is not to eliminate the delta in these cases.
 - The series expansion of a scalar treats a parameter as real if it has no assumptions: `ScalarValue(conjugate(z)).series_expand(z, 0, 1)` gives `(0, 1)`, because SymPy expands `conjugate(z)` as `z`. This also affects `OperatorPlusMinusCC`.
 - Derivatives and series expansions ignore the symbols in the values of an `IndexOverList`: `Sum(i, (x, 2))(i).diff(x)` is zero, although the sum is `x + 2`.
 - Replacing a compound expression in a derivative with a value that contains a symbol of the derivative mixes up the two: with a SymPy function `f`, `A(x, f(y)).diff(x).substitute({f(y): x})` gives the derivative of `A(x, x)`.
 - The `free_symbols` of an evaluated derivative don't include any `sympy.Dummy`.
+- A plain SymPy symbol in the values of an `IndexOverList` becomes a fixed part of a label in `doit`, so that a later substitution of the symbol has no effect.
 - Comparing a `Matrix` with a number compares all elements, so that `Matrix([[1, 1]]) == 1` is true.
 - An `IndexOverFockSpace` ignores substitutions for a symbol in the label of its Hilbert space, and its `free_symbols` don't include that symbol.
 
 
 ## Exceptions
 
+- The function `latex` raises a `RecursionError` for an `IdxSym` that is a scalar or an argument, e.g. in `latex(ScalarValue(i))`.
 - `ScalarValue(x**2.0).series_expand(x, 0, 2)` raises a `TypeError`, and the expansion of `(1 + x)**2.0` never returns, because of an infinite loop in SymPy. A solution is to convert exponents with an integer value to integers.
 - A `CoherentStateKet` can be created in a `SpinSpace`, although it is defined in terms of Fock states. Multiplying it with `Displace` then raises a `TypeError` about the type of a label.
 - Substituting a `BraKet` for a symbol raises a `SympifyError` if the expression contains any SymPy scalar, e.g. in `(x * A).substitute({y: k.dag() * k})`.
