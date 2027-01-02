@@ -1064,15 +1064,14 @@ class QuantumDerivative(SingleQuantumOperation):
             if len(self._vals) == 0:
                 self._free_symbols = self.operand.free_symbols
             else:
-                dummy_map = {}
-                for sym in self._vals.keys():
-                    dummy_map[sym] = sympy.Dummy()
                 # bound symbols may not be atomic, so we have to replace them
                 # with dummies
+                dummy_map = {sym: sympy.Dummy() for sym in self._vals}
+                operand = self.operand.substitute(dummy_map)
                 self._free_symbols = {
                     sym
-                    for sym in self.operand.substitute(dummy_map).free_symbols
-                    if not isinstance(sym, sympy.Dummy)
+                    for sym in operand.free_symbols
+                    if sym.free_symbols.isdisjoint(dummy_map.values())
                 }
                 for val in self._vals.values():
                     # val may be a plain number, without free_symbols

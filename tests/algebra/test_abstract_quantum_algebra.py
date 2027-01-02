@@ -493,6 +493,24 @@ def test_quantum_derivative_evaluated_at_other_symbol(MyScalarFunc):
             df.evaluate_at({z: 3})
 
 
+def test_quantum_derivative_dummy_free_symbols():
+    """Test that an evaluated derivative depends on any dummy symbol of the
+    user"""
+    x = symbols('x')
+    d, e = sympy.Dummy('d'), sympy.Dummy('e')
+    dA = OperatorSymbol("A", x, d, hs=0).diff(x)
+    expr = dA.evaluate_at({x: 1})
+    assert expr.free_symbols == {d}
+    assert expr.diff(d) == dA.diff(d).evaluate_at({x: 1})
+    assert dA.evaluate_at({x: e}).free_symbols == {d, e}
+    assert dA.diff(d).evaluate_at({d: 1}).free_symbols == {x}
+    # the internal dummy symbols must not occur in any other symbol
+    t = IndexedBase('t')
+    i = IdxSym('i')
+    dA = OperatorSymbol("A", t[i], i, d, hs=0).diff(i)
+    assert dA.evaluate_at({i: 1}).free_symbols == {t.args[0], d}
+
+
 def test_quantum_derivative_rebuild_without_symbol():
     """Test that a rule may remove an evaluated symbol from the operand"""
     x, y = symbols('x, y')
