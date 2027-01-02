@@ -19,6 +19,7 @@ from qalgebra import (
     FullSpace,
     IdentityOperator,
     IdxSym,
+    IndexOverRange,
     Jminus,
     Jplus,
     Jz,
@@ -29,6 +30,7 @@ from qalgebra import (
     NoConjugateMatrix,
     NullSpaceProjector,
     OperatorDerivative,
+    OperatorIndexedSum,
     OperatorPlus,
     OperatorSymbol,
     OperatorTimes,
@@ -41,6 +43,7 @@ from qalgebra import (
     PseudoInverse,
     ScalarTimesOperator,
     SpinSpace,
+    StrLabel,
     TrivialSpace,
     ZeroKet,
     ZeroOperator,
@@ -861,6 +864,40 @@ def test_trace_cyclic_permutation():
         (A * sig * B * sig, sig * A * sig * B * P),
     ]:
         assert tr_1(E * op) == E * OperatorTrace(permuted, over_space=h1)
+
+
+def test_trace_symbolic_hilbert_space_labels():
+    """Test that Hilbert spaces with a symbolic label are not considered as
+    disjoint from the space that is traced over.
+    """
+    i = symbols('i', cls=IdxSym)
+    h1, h2, h3 = (LocalSpace(i, dimension=2) for i in (1, 2, 3))
+    h_i = LocalSpace(StrLabel(i), dimension=2)
+    A = OperatorSymbol("A", hs=h1)
+    A_i = OperatorSymbol("A", hs=h_i)
+    B = OperatorSymbol("B", hs=h1)
+    C = OperatorSymbol("C", hs=h3)
+
+    for op, over_space in [(A_i, h1), (A, h_i), (A_i * B, h1), (A_i * B, h_i)]:
+        expr = tr(op, over_space=over_space)
+        assert expr == OperatorTrace(op, over_space=over_space)
+        for val in (1, 2):
+            assert expr.substitute({i: val}) == tr(
+                op.substitute({i: val}),
+                over_space=over_space.substitute({i: val}),
+            )
+    assert tr(A_i, over_space=h1).substitute({i: 1}) == tr(A, over_space=h1)
+    assert tr(A_i, over_space=h1).substitute({i: 2}) == (
+        2 * OperatorSymbol("A", hs=h2)
+    )
+    assert tr(A_i, over_space=h_i).space is TrivialSpace
+    # the sum includes an operator on `h1`
+    op_sum = OperatorIndexedSum(A_i, ranges=(IndexOverRange(i, 1, 2),))
+    assert tr(op_sum, over_space=h1).doit() == (
+        tr(A, over_space=h1) + 2 * OperatorSymbol("A", hs=h2)
+    )
+    # factors on spaces that are known to be different are pulled out
+    assert tr(A_i * C, over_space=h1) == OperatorTrace(A_i, over_space=h1) * C
 
 
 def test_trace_full_space():

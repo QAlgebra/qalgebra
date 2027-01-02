@@ -1066,7 +1066,10 @@ def factor_for_trace(ls: HilbertSpace, op: Operator) -> Operator:
     {\rm Tr}_1 \Op{B} \Op{A} = \Op{B} ({\rm Tr}_1 \Op{A})\,,
     $$
 
-    but ${\rm Tr}_1 \Op{A} \Op{B} \Op{C}$ does not factor.
+    but ${\rm Tr}_1 \Op{A} \Op{B} \Op{C}$ does not factor. An operator that
+    acts on a Hilbert space with a symbolic label stays in the trace, as the
+    label could evaluate to that of `ls`, and likewise if `ls` has a symbolic
+    label, see {meth}`.HilbertSpace.isdisjoint`.
 
     If operators are pulled out and there are {class}`.LocalSigma` operators on
     `ls` among the remaining factors, the trace's cyclical property is used to
@@ -1099,15 +1102,15 @@ def factor_for_trace(ls: HilbertSpace, op: Operator) -> Operator:
                     OperatorTimes.create(*rest), over_space=ls
                 )
         raise CannotSimplify()
-    if ls & op.space == TrivialSpace:
+    if ls.isdisjoint(op.space):
         return ls.dimension * op
     if op.space is FullSpace:
         # the space of the remaining trace would be undefined
         raise CannotSimplify()
-    if ls < op.space and isinstance(op, OperatorTimes):
+    if isinstance(op, OperatorTimes):
 
         def not_on_ls(o):
-            return (o.space & ls) == TrivialSpace
+            return ls.isdisjoint(o.space)
 
         key = OperatorTimes.order_key
         rest, right = split_off_right(op.operands, not_on_ls, key=key)
